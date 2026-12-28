@@ -34,10 +34,10 @@ describe("@fluent-ui-sdk/solid Avatar", () => {
     );
 
     const avatarEl = asInstance(container.querySelector('[data-fluent="avatar"]'), HTMLElement);
-    expect(avatarEl.dataset.shape).toBe("square");
-    expect(avatarEl.dataset.size).toBe("48");
-    expect(avatarEl.dataset.color).toBe("brand");
-    expect(avatarEl.dataset.active).toBe("active");
+    expect(avatarEl.dataset["shape"]).toBe("square");
+    expect(avatarEl.dataset["size"]).toBe("48");
+    expect(avatarEl.dataset["color"]).toBe("brand");
+    expect(avatarEl.dataset["active"]).toBe("active");
     expect(avatarEl.textContent).toContain("AL");
   });
 });

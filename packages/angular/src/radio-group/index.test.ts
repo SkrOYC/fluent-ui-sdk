@@ -41,7 +41,7 @@ describe("@fluent-ui-sdk/angular RadioGroup", () => {
       HTMLElement,
     );
     const radios = fixture.nativeElement.querySelectorAll("button[role='radio']");
-    expect(group.dataset.layout).toBe("horizontal");
+    expect(group.dataset["layout"]).toBe("horizontal");
     expect(radios[0]?.getAttribute("aria-checked")).toBe("true");
 
     asInstance(radios[1], HTMLButtonElement).click();

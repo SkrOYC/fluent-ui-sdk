@@ -34,8 +34,8 @@ describe("@fluent-ui-sdk/vue Link", () => {
     cleanupApp = () => app.unmount();
 
     const linkEl = asInstance(root.querySelector('[data-fluent="link"]'), HTMLElement);
-    expect(linkEl.dataset.appearance).toBe("subtle");
-    expect(linkEl.dataset.inline).toBe("true");
+    expect(linkEl.dataset["appearance"]).toBe("subtle");
+    expect(linkEl.dataset["inline"]).toBe("true");
 
     await user.click(linkEl);
     expect(onClick).toHaveBeenCalledTimes(1);

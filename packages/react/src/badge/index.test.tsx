@@ -28,11 +28,11 @@ describe("@fluent-ui-sdk/react Badge", () => {
     );
 
     const badgeEl = asInstance(container.querySelector('[data-fluent="badge"]'), HTMLElement);
-    expect(badgeEl.dataset.appearance).toBe("tint");
-    expect(badgeEl.dataset.color).toBe("success");
-    expect(badgeEl.dataset.shape).toBe("rounded");
-    expect(badgeEl.dataset.size).toBe("large");
-    expect(badgeEl.dataset.iconPosition).toBe("after");
+    expect(badgeEl.dataset["appearance"]).toBe("tint");
+    expect(badgeEl.dataset["color"]).toBe("success");
+    expect(badgeEl.dataset["shape"]).toBe("rounded");
+    expect(badgeEl.dataset["size"]).toBe("large");
+    expect(badgeEl.dataset["iconPosition"]).toBe("after");
     expect(badgeEl.textContent).toContain("Active");
     expect(badgeEl.querySelector('[data-fluent="badge-icon"]')?.getAttribute("aria-hidden")).toBe(
       "true",
@@ -57,10 +57,10 @@ describe("@fluent-ui-sdk/react Badge", () => {
         </Badge>
       </div>,
     );
-    expect(badgeEl.dataset.appearance).toBe("outline");
-    expect(badgeEl.dataset.color).toBe("warning");
-    expect(badgeEl.dataset.shape).toBe("square");
-    expect(badgeEl.dataset.size).toBe("small");
-    expect(badgeEl.dataset.iconPosition).toBe("before");
+    expect(badgeEl.dataset["appearance"]).toBe("outline");
+    expect(badgeEl.dataset["color"]).toBe("warning");
+    expect(badgeEl.dataset["shape"]).toBe("square");
+    expect(badgeEl.dataset["size"]).toBe("small");
+    expect(badgeEl.dataset["iconPosition"]).toBe("before");
   });
 });

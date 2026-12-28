@@ -24,9 +24,9 @@ describe("@fluent-ui-sdk/web Link", () => {
 
     const btnEl = asInstance(container.querySelector("button"), HTMLButtonElement);
     applyFluentLink(btnEl, { appearance: "subtle", inline: true });
-    expect(btnEl.dataset.fluent).toBe("link");
-    expect(btnEl.dataset.appearance).toBe("subtle");
-    expect(btnEl.dataset.inline).toBe("true");
+    expect(btnEl.dataset["fluent"]).toBe("link");
+    expect(btnEl.dataset["appearance"]).toBe("subtle");
+    expect(btnEl.dataset["inline"]).toBe("true");
 
     const onClick = vi.fn<(...args: unknown[]) => void>();
     btnEl.addEventListener("click", onClick);

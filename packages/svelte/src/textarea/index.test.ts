@@ -13,10 +13,10 @@ describe("@fluent-ui-sdk/svelte Textarea", () => {
     const ta = must(container.querySelector("textarea"));
     const out = must(container.querySelector('[data-testid="val"]'));
 
-    expect(ta.dataset.fluent).toBe("textarea");
-    expect(ta.dataset.appearance).toBe("filled-darker");
-    expect(ta.dataset.size).toBe("large");
-    expect(ta.dataset.resize).toBe("vertical");
+    expect(ta.dataset["fluent"]).toBe("textarea");
+    expect(ta.dataset["appearance"]).toBe("filled-darker");
+    expect(ta.dataset["size"]).toBe("large");
+    expect(ta.dataset["resize"]).toBe("vertical");
     expect(out.textContent).toBe("Draft");
 
     await fireEvent.input(ta, { target: { value: "Typed notes" } });

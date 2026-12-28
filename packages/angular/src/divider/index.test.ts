@@ -41,9 +41,9 @@ describe("@fluent-ui-sdk/angular Divider", () => {
     );
     expect(dividerEl.getAttribute("role")).toBe("separator");
     expect(dividerEl.getAttribute("aria-orientation")).toBe("vertical");
-    expect(dividerEl.dataset.appearance).toBe("brand");
-    expect(dividerEl.dataset.alignContent).toBe("start");
-    expect(dividerEl.dataset.inset).toBe("true");
+    expect(dividerEl.dataset["appearance"]).toBe("brand");
+    expect(dividerEl.dataset["alignContent"]).toBe("start");
+    expect(dividerEl.dataset["inset"]).toBe("true");
     expect(dividerEl.textContent).toContain("Section");
   });
 });

@@ -41,10 +41,10 @@ describe("@fluent-ui-sdk/vue Textarea", () => {
 
     const screen = within(root);
     const ta = asInstance(screen.getByRole("textbox", { name: "Feedback" }), HTMLTextAreaElement);
-    expect(ta.dataset.fluent).toBe("textarea");
-    expect(ta.dataset.appearance).toBe("filled-lighter-shadow");
-    expect(ta.dataset.size).toBe("small");
-    expect(ta.dataset.resize).toBe("both");
+    expect(ta.dataset["fluent"]).toBe("textarea");
+    expect(ta.dataset["appearance"]).toBe("filled-lighter-shadow");
+    expect(ta.dataset["size"]).toBe("small");
+    expect(ta.dataset["resize"]).toBe("both");
 
     const user = userEvent.setup();
     await user.type(ta, "Great work");

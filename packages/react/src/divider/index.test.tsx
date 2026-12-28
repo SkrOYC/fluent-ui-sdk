@@ -37,9 +37,9 @@ describe("@fluent-ui-sdk/react Divider", () => {
     }
 
     const dividerEl = asInstance(container.querySelector('[data-fluent="divider"]'), HTMLElement);
-    expect(dividerEl.dataset.appearance).toBe("brand");
-    expect(dividerEl.dataset.alignContent).toBe("start");
-    expect(dividerEl.dataset.inset).toBe("true");
+    expect(dividerEl.dataset["appearance"]).toBe("brand");
+    expect(dividerEl.dataset["alignContent"]).toBe("start");
+    expect(dividerEl.dataset["inset"]).toBe("true");
     expect(dividerEl.textContent).toContain("Section");
   });
 });

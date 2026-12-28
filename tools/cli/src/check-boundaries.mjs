@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import ts from "typescript";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const PACKAGES_DIR = join(ROOT, "packages");
@@ -29,11 +30,27 @@ function addViolation(file, rule, message) {
   violations.push(`${relative(ROOT, file)} [${rule}]: ${message}`);
 }
 
-function stripImportsAndComments(source) {
-  return source
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\/\/[^\n]*/g, "")
-    .replace(/^\s*(?:import|export)\s+[\s\S]*?\bfrom\s+["'][^"']+["'];?/gm, "");
+function checkVuePropTypeAssertions(file, content) {
+  const sf = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  function visit(node) {
+    if (ts.isAsExpression(node)) {
+      const typeNode = node.type;
+      const isAllowed =
+        ts.isTypeReferenceNode(typeNode) &&
+        ts.isIdentifier(typeNode.typeName) &&
+        (typeNode.typeName.text === "const" || typeNode.typeName.text === "PropType");
+      if (!isAllowed) {
+        const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+        addViolation(
+          file,
+          "vue-proptype-only-assertion",
+          `Line ${line + 1}: Vue's oxlint override only permits "as PropType<...>" and "as const". Found disallowed assertion "${node.getText(sf)}".`,
+        );
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sf);
 }
 
 for (const pkgName of readdirSync(PACKAGES_DIR)) {
@@ -103,15 +120,7 @@ for (const pkgName of readdirSync(PACKAGES_DIR)) {
     }
 
     if (pkgName === "vue" && !isTest && file.endsWith("/index.ts")) {
-      const codeOnly = stripImportsAndComments(content);
-      const nonPropTypeCast = codeOnly.match(/\bas\s+(?!const\b|PropType\b)[A-Za-z_$][^\s;,)]*/);
-      if (nonPropTypeCast) {
-        addViolation(
-          file,
-          "vue-proptype-only-assertion",
-          `Vue's oxlint override only permits "as PropType<...>" and "as const". Found disallowed assertion "${nonPropTypeCast[0]}".`,
-        );
-      }
+      checkVuePropTypeAssertions(file, content);
     }
 
     if (requiresStrictTests && isTestFile && !/__UI_SDK_STRICT__\s*=\s*true/.test(content)) {

@@ -45,9 +45,9 @@ describe("@fluent-ui-sdk/angular ProgressBar", () => {
     );
     expect(barEl.getAttribute("role")).toBe("progressbar");
     expect(barEl.getAttribute("aria-valuenow")).toBe("0.5");
-    expect(barEl.dataset.shape).toBe("square");
-    expect(barEl.dataset.thickness).toBe("large");
-    expect(barEl.dataset.color).toBe("success");
+    expect(barEl.dataset["shape"]).toBe("square");
+    expect(barEl.dataset["thickness"]).toBe("large");
+    expect(barEl.dataset["color"]).toBe("success");
     expect(barEl.querySelector('[data-fluent="progress-bar-track"]')).not.toBeNull();
     expect(barEl.querySelector('[data-fluent="progress-bar-indicator"]')).not.toBeNull();
   });

@@ -59,9 +59,9 @@ describe("@fluent-ui-sdk/web Dialog", () => {
     applyFluentDialogDescription(desc);
     applyFluentDialogClose(close);
 
-    expect(content.dataset.fluent).toBe("dialog-content");
-    expect(title.dataset.fluent).toBe("dialog-title");
-    expect(desc.dataset.fluent).toBe("dialog-description");
+    expect(content.dataset["fluent"]).toBe("dialog-content");
+    expect(title.dataset["fluent"]).toBe("dialog-title");
+    expect(desc.dataset["fluent"]).toBe("dialog-description");
 
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Open dialog" }));

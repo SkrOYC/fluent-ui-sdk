@@ -30,18 +30,18 @@ describe("@fluent-ui-sdk/web Badge", () => {
     await Promise.resolve();
 
     const badgeEl = asInstance(container.querySelector("fluent-badge"), HTMLElement);
-    expect(badgeEl.dataset.fluent).toBe("badge");
-    expect(badgeEl.dataset.appearance).toBe("tint");
-    expect(badgeEl.dataset.color).toBe("success");
-    expect(badgeEl.dataset.shape).toBe("rounded");
-    expect(badgeEl.dataset.size).toBe("large");
-    expect(badgeEl.dataset.iconPosition).toBe("after");
+    expect(badgeEl.dataset["fluent"]).toBe("badge");
+    expect(badgeEl.dataset["appearance"]).toBe("tint");
+    expect(badgeEl.dataset["color"]).toBe("success");
+    expect(badgeEl.dataset["shape"]).toBe("rounded");
+    expect(badgeEl.dataset["size"]).toBe("large");
+    expect(badgeEl.dataset["iconPosition"]).toBe("after");
     expect(badgeEl.querySelector("fluent-badge-icon")?.getAttribute("aria-hidden")).toBe("true");
 
     badgeEl.setAttribute("appearance", "outline");
     badgeEl.setAttribute("color", "warning");
     await Promise.resolve();
-    expect(badgeEl.dataset.appearance).toBe("outline");
-    expect(badgeEl.dataset.color).toBe("warning");
+    expect(badgeEl.dataset["appearance"]).toBe("outline");
+    expect(badgeEl.dataset["color"]).toBe("warning");
   });
 });

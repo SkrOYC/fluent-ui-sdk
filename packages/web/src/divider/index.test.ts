@@ -34,10 +34,10 @@ describe("@fluent-ui-sdk/web Divider", () => {
 
     expect(sepEl.getAttribute("role")).toBe("separator");
     expect(sepEl.getAttribute("aria-orientation")).toBe("vertical");
-    expect(sepEl.dataset.fluent).toBe("divider");
-    expect(sepEl.dataset.appearance).toBe("brand");
-    expect(sepEl.dataset.alignContent).toBe("start");
-    expect(sepEl.dataset.inset).toBe("true");
+    expect(sepEl.dataset["fluent"]).toBe("divider");
+    expect(sepEl.dataset["appearance"]).toBe("brand");
+    expect(sepEl.dataset["alignContent"]).toBe("start");
+    expect(sepEl.dataset["inset"]).toBe("true");
     expect(sepEl.textContent).toContain("Section");
   });
 });

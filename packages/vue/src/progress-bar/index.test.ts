@@ -44,9 +44,9 @@ describe("@fluent-ui-sdk/vue ProgressBar", () => {
     const first = asInstance(bars[0], HTMLElement);
     expect(first.getAttribute("role")).toBe("progressbar");
     expect(first.getAttribute("aria-valuenow")).toBe("0.5");
-    expect(first.dataset.shape).toBe("square");
-    expect(first.dataset.thickness).toBe("large");
-    expect(first.dataset.color).toBe("success");
+    expect(first.dataset["shape"]).toBe("square");
+    expect(first.dataset["thickness"]).toBe("large");
+    expect(first.dataset["color"]).toBe("success");
 
     const second = asInstance(bars[1], HTMLElement);
     expect(second.hasAttribute("data-indeterminate")).toBe(true);

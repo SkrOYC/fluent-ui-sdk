@@ -38,10 +38,10 @@ describe("@fluent-ui-sdk/web ProgressBar", () => {
 
     expect(progressEl.getAttribute("role")).toBe("progressbar");
     expect(progressEl.getAttribute("aria-valuenow")).toBe("0.5");
-    expect(progressEl.dataset.fluent).toBe("progress-bar");
-    expect(progressEl.dataset.shape).toBe("square");
-    expect(progressEl.dataset.thickness).toBe("large");
-    expect(progressEl.dataset.color).toBe("success");
+    expect(progressEl.dataset["fluent"]).toBe("progress-bar");
+    expect(progressEl.dataset["shape"]).toBe("square");
+    expect(progressEl.dataset["thickness"]).toBe("large");
+    expect(progressEl.dataset["color"]).toBe("success");
     expect(progressEl.querySelector("ui-progress-track")?.getAttribute("data-fluent")).toBe(
       "progress-bar-track",
     );

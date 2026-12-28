@@ -38,8 +38,8 @@ describe("@fluent-ui-sdk/angular Link", () => {
       fixture.nativeElement.querySelector('[data-fluent="link"]'),
       HTMLElement,
     );
-    expect(linkEl.dataset.appearance).toBe("subtle");
-    expect(linkEl.dataset.inline).toBe("true");
+    expect(linkEl.dataset["appearance"]).toBe("subtle");
+    expect(linkEl.dataset["inline"]).toBe("true");
 
     linkEl.click();
     expect(onAction).toHaveBeenCalledTimes(1);

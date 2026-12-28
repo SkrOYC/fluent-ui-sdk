@@ -26,7 +26,7 @@
   }: ProgressBarProps = $props();
 </script>
 
-{#if rest.children}
+{#if rest["children"]}
   <UiProgress
     data-fluent="progress-bar"
     data-shape={shape}

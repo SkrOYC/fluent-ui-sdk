@@ -44,11 +44,11 @@ describe("@fluent-ui-sdk/vue Badge", () => {
     cleanupApp = () => app.unmount();
 
     const badgeEl = asInstance(root.querySelector('[data-fluent="badge"]'), HTMLElement);
-    expect(badgeEl.dataset.appearance).toBe("tint");
-    expect(badgeEl.dataset.color).toBe("success");
-    expect(badgeEl.dataset.shape).toBe("rounded");
-    expect(badgeEl.dataset.size).toBe("large");
-    expect(badgeEl.dataset.iconPosition).toBe("after");
+    expect(badgeEl.dataset["appearance"]).toBe("tint");
+    expect(badgeEl.dataset["color"]).toBe("success");
+    expect(badgeEl.dataset["shape"]).toBe("rounded");
+    expect(badgeEl.dataset["size"]).toBe("large");
+    expect(badgeEl.dataset["iconPosition"]).toBe("after");
     expect(badgeEl.textContent).toContain("Active");
     expect(badgeEl.querySelector('[data-fluent="badge-icon"]')?.getAttribute("aria-hidden")).toBe(
       "true",
@@ -57,7 +57,7 @@ describe("@fluent-ui-sdk/vue Badge", () => {
     appearance.value = "outline";
     color.value = "warning";
     await nextTick();
-    expect(badgeEl.dataset.appearance).toBe("outline");
-    expect(badgeEl.dataset.color).toBe("warning");
+    expect(badgeEl.dataset["appearance"]).toBe("outline");
+    expect(badgeEl.dataset["color"]).toBe("warning");
   });
 });

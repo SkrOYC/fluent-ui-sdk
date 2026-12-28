@@ -40,10 +40,10 @@ describe("@fluent-ui-sdk/web Field", () => {
       validationState: "error",
     });
 
-    expect(fieldEl.dataset.fluent).toBe("field");
-    expect(fieldEl.dataset.orientation).toBe("horizontal");
-    expect(fieldEl.dataset.size).toBe("large");
-    expect(fieldEl.dataset.validationState).toBe("error");
+    expect(fieldEl.dataset["fluent"]).toBe("field");
+    expect(fieldEl.dataset["orientation"]).toBe("horizontal");
+    expect(fieldEl.dataset["size"]).toBe("large");
+    expect(fieldEl.dataset["validationState"]).toBe("error");
 
     const result = await agent.act({
       steps: [{ ref: "Work email", action: "setValue", args: ["ada@contoso.com"] }],

@@ -17,9 +17,9 @@ describe("@fluent-ui-sdk/svelte Divider", () => {
     expect(sep.getAttribute("aria-orientation")).toBe("vertical");
 
     const dividerEl = asInstance(container.querySelector('[data-fluent="divider"]'), HTMLElement);
-    expect(dividerEl.dataset.appearance).toBe("brand");
-    expect(dividerEl.dataset.alignContent).toBe("start");
-    expect(dividerEl.dataset.inset).toBe("true");
+    expect(dividerEl.dataset["appearance"]).toBe("brand");
+    expect(dividerEl.dataset["alignContent"]).toBe("start");
+    expect(dividerEl.dataset["inset"]).toBe("true");
     expect(dividerEl.textContent).toContain("Section");
   });
 });

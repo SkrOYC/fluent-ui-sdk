@@ -44,10 +44,10 @@ describe("@fluent-ui-sdk/solid Textarea", () => {
       screen.getByRole("textbox", { name: "Description" }),
       HTMLTextAreaElement,
     );
-    expect(ta.dataset.fluent).toBe("textarea");
-    expect(ta.dataset.appearance).toBe("filled-darker-shadow");
-    expect(ta.dataset.size).toBe("large");
-    expect(ta.dataset.resize).toBe("vertical");
+    expect(ta.dataset["fluent"]).toBe("textarea");
+    expect(ta.dataset["appearance"]).toBe("filled-darker-shadow");
+    expect(ta.dataset["size"]).toBe("large");
+    expect(ta.dataset["resize"]).toBe("vertical");
 
     const user = userEvent.setup();
     await user.type(ta, "Detailed description");

@@ -20,9 +20,9 @@ describe("@fluent-ui-sdk/svelte ProgressBar", () => {
 
     const fluentBars = container.querySelectorAll('[data-fluent="progress-bar"]');
     const first = asInstance(fluentBars[0], HTMLElement);
-    expect(first.dataset.shape).toBe("square");
-    expect(first.dataset.thickness).toBe("large");
-    expect(first.dataset.color).toBe("success");
+    expect(first.dataset["shape"]).toBe("square");
+    expect(first.dataset["thickness"]).toBe("large");
+    expect(first.dataset["color"]).toBe("success");
 
     const second = asInstance(fluentBars[1], HTMLElement);
     expect(second.hasAttribute("data-indeterminate")).toBe(true);

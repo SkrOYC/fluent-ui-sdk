@@ -34,10 +34,10 @@ describe("@fluent-ui-sdk/angular Textarea", () => {
     const agent = createAgent();
 
     const ta = asInstance(fixture.nativeElement.querySelector("textarea"), HTMLTextAreaElement);
-    expect(ta.dataset.fluent).toBe("textarea");
-    expect(ta.dataset.appearance).toBe("filled-darker");
-    expect(ta.dataset.size).toBe("large");
-    expect(ta.dataset.resize).toBe("vertical");
+    expect(ta.dataset["fluent"]).toBe("textarea");
+    expect(ta.dataset["appearance"]).toBe("filled-darker");
+    expect(ta.dataset["size"]).toBe("large");
+    expect(ta.dataset["resize"]).toBe("vertical");
 
     ta.value = "Manual edit";
     ta.dispatchEvent(new Event("input", { bubbles: true }));

@@ -66,9 +66,9 @@ describe("@fluent-ui-sdk/web Drawer", () => {
     applyFluentDrawerDescription(desc);
     applyFluentDrawerClose(close);
 
-    expect(content.dataset.fluent).toBe("drawer-content");
-    expect(content.dataset.size).toBe("medium");
-    expect(content.dataset.separator).toBe("true");
+    expect(content.dataset["fluent"]).toBe("drawer-content");
+    expect(content.dataset["size"]).toBe("medium");
+    expect(content.dataset["separator"]).toBe("true");
 
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Open drawer" }));

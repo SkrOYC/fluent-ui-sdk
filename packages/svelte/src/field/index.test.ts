@@ -19,9 +19,9 @@ describe("@fluent-ui-sdk/svelte Field", () => {
     const input = asInstance(screen.getByRole("textbox", { name: "Work email" }), HTMLInputElement);
     const fieldEl = asInstance(input.closest('[data-fluent="field"]'), HTMLElement);
 
-    expect(fieldEl.dataset.orientation).toBe("horizontal");
-    expect(fieldEl.dataset.size).toBe("large");
-    expect(fieldEl.dataset.validationState).toBe("error");
+    expect(fieldEl.dataset["orientation"]).toBe("horizontal");
+    expect(fieldEl.dataset["size"]).toBe("large");
+    expect(fieldEl.dataset["validationState"]).toBe("error");
     expect(input.getAttribute("aria-invalid")).toBe("true");
 
     const result = await agent.act({

@@ -18,9 +18,9 @@ describe("@fluent-ui-sdk/svelte Link", () => {
     render(LinkFixture, { props: { onclick } });
 
     const linkEl = screen.getByRole("button", { name: "Learn more" });
-    expect(linkEl.dataset.fluent).toBe("link");
-    expect(linkEl.dataset.appearance).toBe("subtle");
-    expect(linkEl.dataset.inline).toBe("true");
+    expect(linkEl.dataset["fluent"]).toBe("link");
+    expect(linkEl.dataset["appearance"]).toBe("subtle");
+    expect(linkEl.dataset["inline"]).toBe("true");
 
     await user.click(linkEl);
     expect(onclick).toHaveBeenCalledTimes(1);

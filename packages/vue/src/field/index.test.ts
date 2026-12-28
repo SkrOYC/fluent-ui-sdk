@@ -43,9 +43,9 @@ describe("@fluent-ui-sdk/vue Field", () => {
     const input = asInstance(screen.getByRole("textbox", { name: "Work email" }), HTMLInputElement);
     const fieldEl = asInstance(input.closest('[data-fluent="field"]'), HTMLElement);
 
-    expect(fieldEl.dataset.orientation).toBe("horizontal");
-    expect(fieldEl.dataset.size).toBe("small");
-    expect(fieldEl.dataset.validationState).toBe("warning");
+    expect(fieldEl.dataset["orientation"]).toBe("horizontal");
+    expect(fieldEl.dataset["size"]).toBe("small");
+    expect(fieldEl.dataset["validationState"]).toBe("warning");
 
     const result = await agent.act({
       steps: [{ ref: "Work email", action: "setValue", args: ["ada@contoso.com"] }],

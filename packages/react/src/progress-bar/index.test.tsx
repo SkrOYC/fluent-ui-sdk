@@ -44,9 +44,9 @@ describe("@fluent-ui-sdk/react ProgressBar", () => {
     const fluentBars = container.querySelectorAll('[data-fluent="progress-bar"]');
     expect(fluentBars.length).toBe(2);
     const detBar = asInstance(fluentBars[0], HTMLElement);
-    expect(detBar.dataset.shape).toBe("square");
-    expect(detBar.dataset.thickness).toBe("large");
-    expect(detBar.dataset.color).toBe("success");
+    expect(detBar.dataset["shape"]).toBe("square");
+    expect(detBar.dataset["thickness"]).toBe("large");
+    expect(detBar.dataset["color"]).toBe("success");
     expect(detBar.hasAttribute("data-progressing")).toBe(true);
 
     const indBar = asInstance(fluentBars[1], HTMLElement);

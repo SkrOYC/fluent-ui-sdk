@@ -50,14 +50,14 @@ describe("@fluent-ui-sdk/solid Spinner", () => {
       HTMLElement,
     );
     expect(spinnerEl.getAttribute("aria-labelledby")).toBe(labelEl.id);
-    expect(spinnerEl.dataset.appearance).toBe("inverted");
-    expect(spinnerEl.dataset.size).toBe("large");
-    expect(spinnerEl.dataset.labelPosition).toBe("below");
+    expect(spinnerEl.dataset["appearance"]).toBe("inverted");
+    expect(spinnerEl.dataset["size"]).toBe("large");
+    expect(spinnerEl.dataset["labelPosition"]).toBe("below");
 
     setAppearance("primary");
     setSize("small");
     flush();
-    expect(spinnerEl.dataset.appearance).toBe("primary");
-    expect(spinnerEl.dataset.size).toBe("small");
+    expect(spinnerEl.dataset["appearance"]).toBe("primary");
+    expect(spinnerEl.dataset["size"]).toBe("small");
   });
 });

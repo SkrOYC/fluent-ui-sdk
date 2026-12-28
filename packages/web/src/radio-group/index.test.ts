@@ -36,8 +36,8 @@ describe("@fluent-ui-sdk/web RadioGroup", () => {
     applyFluentRadioGroup(group, { layout: "horizontal" });
     radios.forEach((r) => applyFluentRadio(asInstance(r, HTMLElement)));
 
-    expect(group.dataset.fluent).toBe("radio-group");
-    expect(group.dataset.layout).toBe("horizontal");
+    expect(group.dataset["fluent"]).toBe("radio-group");
+    expect(group.dataset["layout"]).toBe("horizontal");
 
     const result = await agent.act({
       steps: [{ ref: "Theme", action: "setValue", args: ["dark"] }],

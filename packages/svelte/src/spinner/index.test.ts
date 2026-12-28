@@ -18,16 +18,16 @@ describe("@fluent-ui-sdk/svelte Spinner", () => {
     expect(bar).toBeTruthy();
 
     const spinnerEl = asInstance(container.querySelector('[data-fluent="spinner"]'), HTMLElement);
-    expect(spinnerEl.dataset.appearance).toBe("inverted");
-    expect(spinnerEl.dataset.size).toBe("large");
-    expect(spinnerEl.dataset.labelPosition).toBe("below");
+    expect(spinnerEl.dataset["appearance"]).toBe("inverted");
+    expect(spinnerEl.dataset["size"]).toBe("large");
+    expect(spinnerEl.dataset["labelPosition"]).toBe("below");
     expect(
       spinnerEl.querySelector('[data-fluent="spinner-track"]')?.getAttribute("aria-hidden"),
     ).toBe("true");
 
     await rerender({ appearance: "primary", size: "small", labelPosition: "before" });
-    expect(spinnerEl.dataset.appearance).toBe("primary");
-    expect(spinnerEl.dataset.size).toBe("small");
-    expect(spinnerEl.dataset.labelPosition).toBe("before");
+    expect(spinnerEl.dataset["appearance"]).toBe("primary");
+    expect(spinnerEl.dataset["size"]).toBe("small");
+    expect(spinnerEl.dataset["labelPosition"]).toBe("before");
   });
 });

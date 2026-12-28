@@ -46,9 +46,9 @@ describe("@fluent-ui-sdk/angular Field", () => {
       HTMLElement,
     );
     const input = asInstance(fixture.nativeElement.querySelector("input"), HTMLInputElement);
-    expect(fieldEl.dataset.orientation).toBe("horizontal");
-    expect(fieldEl.dataset.size).toBe("large");
-    expect(fieldEl.dataset.validationState).toBe("error");
+    expect(fieldEl.dataset["orientation"]).toBe("horizontal");
+    expect(fieldEl.dataset["size"]).toBe("large");
+    expect(fieldEl.dataset["validationState"]).toBe("error");
     expect(input.getAttribute("aria-invalid")).toBe("true");
 
     const result = await agent.act({

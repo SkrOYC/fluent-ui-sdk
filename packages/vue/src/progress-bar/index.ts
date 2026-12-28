@@ -72,7 +72,7 @@ export const ProgressBar = defineComponent({
           "data-thickness": props.thickness,
           "data-color": props.color,
         },
-        slots.default
+        slots["default"]
           ? slots
           : {
               default: () => h(ProgressTrack, null, () => h(ProgressIndicator)),

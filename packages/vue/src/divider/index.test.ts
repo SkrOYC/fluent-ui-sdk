@@ -37,9 +37,9 @@ describe("@fluent-ui-sdk/vue Divider", () => {
     const dividerEl = asInstance(root.querySelector('[data-fluent="divider"]'), HTMLElement);
     expect(dividerEl.getAttribute("role")).toBe("separator");
     expect(dividerEl.getAttribute("aria-orientation")).toBe("vertical");
-    expect(dividerEl.dataset.appearance).toBe("brand");
-    expect(dividerEl.dataset.alignContent).toBe("start");
-    expect(dividerEl.dataset.inset).toBe("true");
+    expect(dividerEl.dataset["appearance"]).toBe("brand");
+    expect(dividerEl.dataset["alignContent"]).toBe("start");
+    expect(dividerEl.dataset["inset"]).toBe("true");
     expect(dividerEl.textContent).toContain("Section");
   });
 });

@@ -45,9 +45,9 @@ describe("@fluent-ui-sdk/react Field", () => {
     const input = asInstance(screen.getByRole("textbox", { name: "Work email" }), HTMLInputElement);
     const fieldEl = asInstance(input.closest('[data-fluent="field"]'), HTMLElement);
 
-    expect(fieldEl.dataset.orientation).toBe("horizontal");
-    expect(fieldEl.dataset.size).toBe("large");
-    expect(fieldEl.dataset.validationState).toBe("error");
+    expect(fieldEl.dataset["orientation"]).toBe("horizontal");
+    expect(fieldEl.dataset["size"]).toBe("large");
+    expect(fieldEl.dataset["validationState"]).toBe("error");
     expect(input.getAttribute("aria-invalid")).toBe(upstreamInput.getAttribute("aria-invalid"));
     expect(input.getAttribute("aria-describedby")).toBeTruthy();
 

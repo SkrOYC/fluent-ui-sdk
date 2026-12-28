@@ -71,7 +71,7 @@ describe("spinner primitive", () => {
       expect(attrs["data-appearance"]).toBe("inverted");
       expect(attrs["data-size"]).toBe("huge");
       expect(attrs["data-label-position"]).toBe("above");
-      expect(attrs["aria-labelledby"]).toBe(partAttrs(inst.part("label")).id);
+      expect(attrs["aria-labelledby"]).toBe(partAttrs(inst.part("label"))["id"]);
     } finally {
       inst.destroy();
     }

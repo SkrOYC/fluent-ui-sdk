@@ -33,9 +33,9 @@ describe("@fluent-ui-sdk/svelte Drawer", () => {
     expect(state.textContent).toBe("open");
     expect(drawer?.getAttribute("role")).toBe("dialog");
     expect(drawer?.hasAttribute("data-open")).toBe(true);
-    expect(drawer?.dataset.size).toBe("medium");
-    expect(drawer?.dataset.separator).toBe("true");
-    expect(drawer?.dataset.side).toBe("right");
+    expect(drawer?.dataset["size"]).toBe("medium");
+    expect(drawer?.dataset["separator"]).toBe("true");
+    expect(drawer?.dataset["side"]).toBe("right");
 
     await user.click(screen.getByRole("button", { name: "Close", hidden: true }));
     expect(state.textContent).toBe("closed");

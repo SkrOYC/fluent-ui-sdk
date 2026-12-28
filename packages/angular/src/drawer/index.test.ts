@@ -69,15 +69,15 @@ describe("@fluent-ui-sdk/angular Drawer", () => {
       HTMLElement,
     );
     expect(drawer.hasAttribute("data-open")).toBe(false);
-    expect(drawer.dataset.size).toBe("medium");
-    expect(drawer.dataset.separator).toBe("true");
+    expect(drawer.dataset["size"]).toBe("medium");
+    expect(drawer.dataset["separator"]).toBe("true");
 
     trigger.click();
     fixture.detectChanges();
 
     expect(drawer.getAttribute("role")).toBe("dialog");
     expect(drawer.hasAttribute("data-open")).toBe(true);
-    expect(drawer.dataset.side).toBe("right");
+    expect(drawer.dataset["side"]).toBe("right");
 
     const closeBtn = asInstance(
       drawer.querySelector("[data-fluent='drawer-close']"),

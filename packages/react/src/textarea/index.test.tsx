@@ -41,10 +41,10 @@ describe("@fluent-ui-sdk/react Textarea", () => {
     );
 
     expect(ta.tagName).toBe(upstream.tagName);
-    expect(ta.dataset.fluent).toBe("textarea");
-    expect(ta.dataset.appearance).toBe("filled-darker");
-    expect(ta.dataset.size).toBe("large");
-    expect(ta.dataset.resize).toBe("vertical");
+    expect(ta.dataset["fluent"]).toBe("textarea");
+    expect(ta.dataset["appearance"]).toBe("filled-darker");
+    expect(ta.dataset["size"]).toBe("large");
+    expect(ta.dataset["resize"]).toBe("vertical");
 
     const user = userEvent.setup();
     await user.type(ta, "Updated notes");

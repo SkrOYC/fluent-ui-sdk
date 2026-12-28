@@ -42,8 +42,8 @@ describe("@fluent-ui-sdk/react RadioGroup", () => {
     const upstreamGroup = screen.getByRole("radiogroup", { name: "Upstream fruit" });
     const group = screen.getByRole("radiogroup", { name: "Theme" });
     expect(group.getAttribute("role")).toBe(upstreamGroup.getAttribute("role"));
-    expect(group.dataset.fluent).toBe("radio-group");
-    expect(group.dataset.layout).toBe("horizontal");
+    expect(group.dataset["fluent"]).toBe("radio-group");
+    expect(group.dataset["layout"]).toBe("horizontal");
 
     const light = screen.getByRole("radio", { name: "Light" });
     const dark = screen.getByRole("radio", { name: "Dark" });

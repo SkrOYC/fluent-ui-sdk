@@ -43,9 +43,9 @@ describe("@fluent-ui-sdk/solid Field", () => {
     const input = asInstance(screen.getByRole("textbox", { name: "Work email" }), HTMLInputElement);
     const fieldEl = asInstance(input.closest('[data-fluent="field"]'), HTMLElement);
 
-    expect(fieldEl.dataset.orientation).toBe("horizontal");
-    expect(fieldEl.dataset.size).toBe("large");
-    expect(fieldEl.dataset.validationState).toBe("success");
+    expect(fieldEl.dataset["orientation"]).toBe("horizontal");
+    expect(fieldEl.dataset["size"]).toBe("large");
+    expect(fieldEl.dataset["validationState"]).toBe("success");
 
     const result = await agent.act({
       steps: [{ ref: "Work email", action: "setValue", args: ["ada@contoso.com"] }],
