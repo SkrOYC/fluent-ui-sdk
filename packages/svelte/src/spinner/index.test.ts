@@ -1,0 +1,27 @@
+import { cleanup, render, screen } from "@testing-library/svelte";
+import { afterEach, describe, expect, it } from "vitest";
+import SpinnerFixture from "./SpinnerFixture.svelte";
+
+declare global {
+  var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
+afterEach(cleanup);
+
+describe("@fluent-ui-sdk/svelte Spinner", () => {
+  it("renders Fluent Spinner with progressbar role, linked label, and variants", () => {
+    const { container } = render(SpinnerFixture);
+
+    const bar = screen.getByRole("progressbar", { name: "Loading data" });
+    expect(bar).toBeTruthy();
+
+    const spinnerEl = container.querySelector('[data-fluent="spinner"]') as HTMLElement;
+    expect(spinnerEl.dataset.appearance).toBe("inverted");
+    expect(spinnerEl.dataset.size).toBe("large");
+    expect(spinnerEl.dataset.labelPosition).toBe("below");
+    expect(spinnerEl.querySelector('[data-fluent="spinner-track"]')?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+  });
+});

@@ -58,6 +58,10 @@
     "./badge": {
       "types": "./src/badge/index.tsx",
       "default": "./src/badge/index.tsx"
+    },
+    "./spinner": {
+      "types": "./src/spinner/index.tsx",
+      "default": "./src/spinner/index.tsx"
     }
   },
   "dependencies": {
