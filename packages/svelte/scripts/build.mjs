@@ -92,24 +92,89 @@ function buildSvelteDeclaration(source) {
   return `${lines.join("\n")}\n`;
 }
 
-function buildTsDeclaration(source) {
+function buildTsDeclaration(source, relPath) {
   if (!source.includes("createParts(")) {
     return source;
   }
-  const lines = ['import type { Component } from "svelte";'];
-  const exportedNames = new Set();
-  for (const m of source.matchAll(/export\s*\{([^}]+)\}(?!\s*from)/g)) {
-    for (const part of m[1].split(",")) {
-      const cleaned = part.trim().split(/\s+as\s+/).pop()?.trim();
-      if (cleaned) exportedNames.add(cleaned);
+
+  const sf = ts.createSourceFile(relPath, source, ts.ScriptTarget.ESNext, true);
+  const importMap = new Map();
+  const typeExports = [];
+  let primitiveIdent = null;
+  const tagMembers = [];
+  const bindings = [];
+
+  for (const stmt of sf.statements) {
+    if (ts.isImportDeclaration(stmt) && ts.isStringLiteral(stmt.moduleSpecifier)) {
+      const mod = stmt.moduleSpecifier.text;
+      const named = stmt.importClause?.namedBindings;
+      if (named && ts.isNamedImports(named)) {
+        for (const el of named.elements) {
+          importMap.set(el.name.text, {
+            imported: (el.propertyName ?? el.name).text,
+            mod,
+          });
+        }
+      }
+    } else if (ts.isVariableStatement(stmt)) {
+      for (const decl of stmt.declarationList.declarations) {
+        if (
+          decl.initializer &&
+          ts.isCallExpression(decl.initializer) &&
+          ts.isIdentifier(decl.initializer.expression) &&
+          decl.initializer.expression.text === "createParts" &&
+          ts.isObjectBindingPattern(decl.name)
+        ) {
+          const [primArg, tagsArg] = decl.initializer.arguments;
+          if (primArg && ts.isIdentifier(primArg)) {
+            primitiveIdent = primArg.text;
+          }
+          if (tagsArg && ts.isObjectLiteralExpression(tagsArg)) {
+            for (const prop of tagsArg.properties) {
+              if (ts.isPropertyAssignment(prop) && ts.isStringLiteral(prop.initializer)) {
+                const keyText = prop.name.getText(sf);
+                const valText = JSON.stringify(prop.initializer.text);
+                tagMembers.push(`  ${keyText}: ${valText};`);
+              }
+            }
+          }
+          for (const el of decl.name.elements) {
+            if (ts.isIdentifier(el.name)) {
+              const partKey = el.propertyName ? el.propertyName.getText(sf) : el.name.text;
+              bindings.push({ partKey, exportName: el.name.text });
+            }
+          }
+        }
+      }
+    } else if (ts.isExportDeclaration(stmt) && stmt.isTypeOnly) {
+      typeExports.push(stmt.getText(sf).trim());
     }
   }
-  for (const name of exportedNames) {
-    lines.push(`export declare const ${name}: Component<Record<string, unknown>>;`);
+
+  if (!primitiveIdent || !importMap.has(primitiveIdent) || bindings.length === 0) {
+    throw new Error(`Could not derive typed createParts declaration for ${relPath}`);
   }
-  for (const m of source.matchAll(/export\s+type\s*\{[\s\S]*?\}\s*from\s*["'][^"']+["']\s*;?/g)) {
-    lines.push(m[0].trim());
+
+  const primImport = importMap.get(primitiveIdent);
+  const primSpec =
+    primImport.imported === primitiveIdent
+      ? primitiveIdent
+      : `${primImport.imported} as ${primitiveIdent}`;
+
+  const lines = [
+    `import type { ${primSpec} } from ${JSON.stringify(primImport.mod)};`,
+    'import type { Parts } from "@ui-sdk/svelte/primitive";',
+    `type FluentParts = Parts<typeof ${primitiveIdent}, {\n${tagMembers.join("\n")}\n}>;`,
+  ];
+
+  for (const { partKey, exportName } of bindings) {
+    lines.push(`export declare const ${exportName}: FluentParts[${JSON.stringify(partKey)}];`);
   }
+
+  for (const exp of typeExports) {
+    lines.push(exp);
+  }
+
   return `${lines.join("\n")}\n`;
 }
 
@@ -119,6 +184,7 @@ async function main() {
 
   const files = walk(srcDir);
   const builtSvelteChecks = [];
+  const createPartsDtsFiles = [];
 
   for (const fullPath of files) {
     const relPath = path.relative(srcDir, fullPath).replaceAll("\\", "/");
@@ -165,7 +231,10 @@ async function main() {
       const jsOut = outBase.replace(/\.ts$/, ".js");
       const dtsOut = outBase.replace(/\.ts$/, ".d.ts");
       fs.writeFileSync(jsOut, transpiled.outputText);
-      fs.writeFileSync(dtsOut, buildTsDeclaration(source));
+      fs.writeFileSync(dtsOut, buildTsDeclaration(source, relPath));
+      if (source.includes("createParts(")) {
+        createPartsDtsFiles.push(dtsOut);
+      }
     }
   }
 
@@ -188,7 +257,16 @@ async function main() {
   }
 
   // Post-build verification 2: every re-exported type in dist/*/index.d.ts exists in target .svelte.d.ts
+  // and no dist .d.ts file erases component props to Record<string, unknown>
   for (const fullPath of walk(distDir)) {
+    if (fullPath.endsWith(".d.ts")) {
+      const dts = fs.readFileSync(fullPath, "utf8");
+      if (dts.includes("Component<Record<string, unknown>>")) {
+        buildErrors.push(
+          `${path.relative(pkgRoot, fullPath)}: erased component props to Component<Record<string, unknown>>`,
+        );
+      }
+    }
     if (!fullPath.endsWith("/index.d.ts")) continue;
     const dts = fs.readFileSync(fullPath, "utf8");
     for (const m of dts.matchAll(
@@ -215,7 +293,25 @@ async function main() {
     }
   }
 
-  // Post-build verification 3: every package.json export target exists in dist/
+  // Post-build verification 3: typecheck emitted createParts .d.ts files directly
+  if (createPartsDtsFiles.length > 0) {
+    const program = ts.createProgram(createPartsDtsFiles, {
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      target: ts.ScriptTarget.ESNext,
+      strict: true,
+      noEmit: true,
+      skipLibCheck: true,
+    });
+    const diagnostics = ts.getPreEmitDiagnostics(program);
+    for (const diag of diagnostics) {
+      const file = diag.file ? path.relative(pkgRoot, diag.file.fileName) : "unknown";
+      const msg = ts.flattenDiagnosticMessageText(diag.messageText, "\n");
+      buildErrors.push(`${file}: ${msg}`);
+    }
+  }
+
+  // Post-build verification 4: every package.json export target exists in dist/
   const pkg = JSON.parse(fs.readFileSync(path.join(pkgRoot, "package.json"), "utf8"));
   for (const [subpath, conds] of Object.entries(pkg.exports ?? {})) {
     for (const [cond, target] of Object.entries(conds)) {
