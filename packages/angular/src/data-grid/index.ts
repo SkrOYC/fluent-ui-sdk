@@ -10,6 +10,7 @@ import {
 import { usePart, usePrimitive } from "@ui-sdk/angular/primitive"
 
 @Directive({
+  standalone: true,
   selector: "[fluentDataGrid]",
   exportAs: "fluentDataGrid",
 })
@@ -65,6 +66,7 @@ export class DataGrid {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentDataGridHeader]",
   exportAs: "fluentDataGridHeader",
 })
@@ -73,6 +75,7 @@ export class DataGridHeader {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentDataGridBody]",
   exportAs: "fluentDataGridBody",
 })
@@ -81,6 +84,7 @@ export class DataGridBody {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentDataGridRow]",
   exportAs: "fluentDataGridRow",
 })
@@ -97,6 +101,7 @@ export class DataGridRow {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentDataGridHeaderCell]",
   exportAs: "fluentDataGridHeaderCell",
 })
@@ -111,6 +116,7 @@ export class DataGridHeaderCell {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentDataGridCell]",
   exportAs: "fluentDataGridCell",
 })
@@ -123,6 +129,7 @@ export class DataGridCell {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentDataGridSelectionCell]",
   exportAs: "fluentDataGridSelectionCell",
 })

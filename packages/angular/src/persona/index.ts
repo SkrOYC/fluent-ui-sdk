@@ -9,6 +9,7 @@ import {
 import { usePart, usePrimitive } from "@ui-sdk/angular/primitive"
 
 @Directive({
+  standalone: true,
   selector: "[fluentPersona]",
   exportAs: "fluentPersona",
 })
@@ -33,6 +34,7 @@ export class Persona {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentPersonaAvatar]",
   exportAs: "fluentPersonaAvatar",
 })
@@ -41,6 +43,7 @@ export class PersonaAvatar {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentPersonaPresence]",
   exportAs: "fluentPersonaPresence",
 })
@@ -49,6 +52,7 @@ export class PersonaPresence {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentPersonaPrimaryText]",
   exportAs: "fluentPersonaPrimaryText",
 })
@@ -57,6 +61,7 @@ export class PersonaPrimaryText {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentPersonaSecondaryText]",
   exportAs: "fluentPersonaSecondaryText",
 })
@@ -65,6 +70,7 @@ export class PersonaSecondaryText {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentPersonaTertiaryText]",
   exportAs: "fluentPersonaTertiaryText",
 })
@@ -73,6 +79,7 @@ export class PersonaTertiaryText {
 }
 
 @Directive({
+  standalone: true,
   selector: "[fluentPersonaQuaternaryText]",
   exportAs: "fluentPersonaQuaternaryText",
 })

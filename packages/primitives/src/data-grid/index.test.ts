@@ -1,3 +1,4 @@
+import { createAgent } from "@ui-sdk/core/agent"
 import { checkServer, mount } from "@ui-sdk/core/testing"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vitest"
@@ -72,6 +73,46 @@ describe("dataGrid primitive", () => {
       view.api.clearSelection()
       expect(view.state.selectedRows).toEqual([])
       expect(row1.getAttribute("aria-selected")).toBe("false")
+    } finally {
+      view.unmount()
+    }
+  })
+
+  it("supports @ui-sdk/core/agent actions", async () => {
+    const view = mount(
+      dataGrid,
+      { sortable: true, selectionMode: "multiselect", label: "Team directory" },
+      MARKUP
+    )
+    try {
+      const agent = createAgent()
+      const sortRes = await agent.act({
+        steps: [{ ref: "Team directory", action: "sortBy", args: ["role"] }],
+      })
+      expect(sortRes.ok, sortRes.error?.message).toBe(true)
+      expect(view.state.sortColumn).toBe("role")
+      expect(view.state.sortDirection).toBe("ascending")
+
+      const selectRes = await agent.act({
+        steps: [
+          { ref: "Team directory", action: "selectRow", args: ["r1"] },
+          { ref: "Team directory", action: "toggleRow", args: ["r2"] },
+        ],
+      })
+      expect(selectRes.ok, selectRes.error?.message).toBe(true)
+      expect(view.state.selectedRows).toEqual(["r1", "r2"])
+
+      const deselectRes = await agent.act({
+        steps: [{ ref: "Team directory", action: "deselectRow", args: ["r1"] }],
+      })
+      expect(deselectRes.ok, deselectRes.error?.message).toBe(true)
+      expect(view.state.selectedRows).toEqual(["r2"])
+
+      const clearRes = await agent.act({
+        steps: [{ ref: "Team directory", action: "clearSelection" }],
+      })
+      expect(clearRes.ok, clearRes.error?.message).toBe(true)
+      expect(view.state.selectedRows).toEqual([])
     } finally {
       view.unmount()
     }

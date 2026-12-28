@@ -37,6 +37,14 @@
           "circular",
           "square"
         ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
       }
     },
     {
@@ -63,6 +71,14 @@
           "rounded",
           "square"
         ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
       }
     },
     {
@@ -91,6 +107,14 @@
           "circular",
           "square"
         ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
       }
     },
     {
@@ -113,6 +137,14 @@
           "medium",
           "large"
         ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
       }
     },
     {
@@ -169,6 +201,14 @@
           "medium",
           "large"
         ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
       }
     },
     {
@@ -185,6 +225,14 @@
           "before",
           "above"
         ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
       }
     },
     {
@@ -496,7 +544,15 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "tabs",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "accordion",
@@ -504,7 +560,15 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "accordion",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "toast",
@@ -512,14 +576,30 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "toast",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "breadcrumb",
       "upstreamName": "Breadcrumb",
       "tier": 2,
       "strategy": "custom-primitive",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "link",
@@ -548,7 +628,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "select",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "combobox",
@@ -556,7 +644,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "combobox",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "dropdown",
@@ -564,7 +660,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "select",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "slider",
@@ -572,7 +676,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "slider",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "spin-button",
@@ -580,7 +692,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "number-input",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "rating",
@@ -588,7 +708,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "rating",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "calendar",
@@ -596,7 +724,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "calendar",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "date-picker",
@@ -604,7 +740,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "date-picker",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "time-picker",
@@ -612,7 +756,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "time-input",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "tag-picker",
@@ -620,7 +772,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "token-input",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "swatch-picker",
@@ -628,7 +788,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "color-picker",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "tree",
@@ -636,7 +804,15 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "tree",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "toolbar",
@@ -644,7 +820,15 @@
       "tier": 4,
       "strategy": "wrap",
       "uiSdkEntry": "toolbar",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "carousel",
@@ -652,21 +836,45 @@
       "tier": 4,
       "strategy": "wrap",
       "uiSdkEntry": "carousel",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "data-grid",
       "upstreamName": "DataGrid",
       "tier": 4,
       "strategy": "custom-primitive",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "persona",
       "upstreamName": "Persona",
       "tier": 4,
       "strategy": "custom-primitive",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "teaching-popover",
@@ -674,14 +882,30 @@
       "tier": 4,
       "strategy": "wrap",
       "uiSdkEntry": "popover",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "overflow",
       "upstreamName": "Overflow",
       "tier": 4,
       "strategy": "custom-primitive",
-      "status": "implemented"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     }
   ]
 }

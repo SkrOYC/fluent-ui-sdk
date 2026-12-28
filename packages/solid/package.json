@@ -194,12 +194,14 @@
       "default": "./src/persona/index.tsx"
     },
     "./teaching-popover": {
-      "types": "./dist/teaching-popover/index.d.ts",
-      "import": "./dist/teaching-popover/index.js"
+      "types": "./src/teaching-popover/index.tsx",
+      "solid": "./src/teaching-popover/index.tsx",
+      "default": "./src/teaching-popover/index.tsx"
     },
     "./overflow": {
-      "types": "./dist/overflow/index.d.ts",
-      "import": "./dist/overflow/index.js"
+      "types": "./src/overflow/index.tsx",
+      "solid": "./src/overflow/index.tsx",
+      "default": "./src/overflow/index.tsx"
     }
   },
   "dependencies": {
