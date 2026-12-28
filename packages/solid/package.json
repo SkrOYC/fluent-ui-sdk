@@ -54,6 +54,14 @@
     "./progress-bar": {
       "types": "./src/progress-bar/index.tsx",
       "default": "./src/progress-bar/index.tsx"
+    },
+    "./badge": {
+      "types": "./src/badge/index.tsx",
+      "default": "./src/badge/index.tsx"
+    },
+    "./spinner": {
+      "types": "./src/spinner/index.tsx",
+      "default": "./src/spinner/index.tsx"
     }
   },
   "dependencies": {

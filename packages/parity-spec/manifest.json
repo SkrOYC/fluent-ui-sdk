@@ -344,14 +344,44 @@
       "upstreamName": "Badge",
       "tier": 1,
       "strategy": "custom-primitive",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "badge.css",
+      "variants": [
+        "appearance",
+        "color",
+        "shape",
+        "size",
+        "iconPosition"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "spinner",
       "upstreamName": "Spinner",
       "tier": 1,
       "strategy": "custom-primitive",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "spinner.css",
+      "variants": [
+        "appearance",
+        "size",
+        "labelPosition"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "dialog",

@@ -6,6 +6,14 @@
     "./message-bar": {
       "types": "./dist/message-bar/index.d.ts",
       "default": "./dist/message-bar/index.js"
+    },
+    "./badge": {
+      "types": "./dist/badge/index.d.ts",
+      "default": "./dist/badge/index.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner/index.d.ts",
+      "default": "./dist/spinner/index.js"
     }
   },
   "dependencies": {
