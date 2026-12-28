@@ -142,6 +142,11 @@
       "svelte": "./src/combobox/index.ts",
       "types": "./src/combobox/index.ts",
       "default": "./src/combobox/index.ts"
+    },
+    "./slider": {
+      "svelte": "./src/slider/index.ts",
+      "types": "./src/slider/index.ts",
+      "default": "./src/slider/index.ts"
     }
   },
   "dependencies": {

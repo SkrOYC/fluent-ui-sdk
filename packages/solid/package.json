@@ -127,6 +127,11 @@
       "types": "./src/combobox/index.tsx",
       "solid": "./src/combobox/index.tsx",
       "default": "./src/combobox/index.tsx"
+    },
+    "./slider": {
+      "types": "./src/slider/index.tsx",
+      "solid": "./src/slider/index.tsx",
+      "default": "./src/slider/index.tsx"
     }
   },
   "dependencies": {

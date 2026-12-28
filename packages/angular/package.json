@@ -114,6 +114,10 @@
     "./combobox": {
       "types": "./dist/combobox/index.d.ts",
       "default": "./dist/combobox/index.js"
+    },
+    "./slider": {
+      "types": "./dist/slider/index.d.ts",
+      "default": "./dist/slider/index.js"
     }
   },
   "dependencies": {
