@@ -130,6 +130,10 @@
     "./calendar": {
       "types": "./dist/calendar/index.d.ts",
       "default": "./dist/calendar/index.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker/index.d.ts",
+      "default": "./dist/date-picker/index.js"
     }
   },
   "dependencies": {

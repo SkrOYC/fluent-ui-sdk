@@ -147,6 +147,11 @@
       "types": "./src/calendar/index.tsx",
       "solid": "./src/calendar/index.tsx",
       "default": "./src/calendar/index.tsx"
+    },
+    "./date-picker": {
+      "types": "./src/date-picker/index.tsx",
+      "solid": "./src/date-picker/index.tsx",
+      "default": "./src/date-picker/index.tsx"
     }
   },
   "dependencies": {
