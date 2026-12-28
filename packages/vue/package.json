@@ -66,6 +66,10 @@
     "./link": {
       "types": "./dist/link/index.d.ts",
       "import": "./dist/link/index.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog/index.d.ts",
+      "default": "./dist/dialog/index.js"
     }
   },
   "dependencies": {

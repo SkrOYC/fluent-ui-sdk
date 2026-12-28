@@ -82,6 +82,11 @@
       "svelte": "./src/link/index.ts",
       "types": "./src/link/index.ts",
       "default": "./src/link/index.ts"
+    },
+    "./dialog": {
+      "svelte": "./src/dialog/index.ts",
+      "types": "./src/dialog/index.ts",
+      "default": "./src/dialog/index.ts"
     }
   },
   "dependencies": {

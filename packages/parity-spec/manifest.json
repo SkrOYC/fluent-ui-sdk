@@ -389,7 +389,21 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "dialog",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "dialog.css",
+      "variants": [
+        "modal",
+        "non-modal",
+        "alert"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "drawer",

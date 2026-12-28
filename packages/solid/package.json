@@ -66,6 +66,11 @@
     "./link": {
       "types": "./src/link/index.tsx",
       "import": "./src/link/index.tsx"
+    },
+    "./dialog": {
+      "solid": "./src/dialog/index.tsx",
+      "types": "./src/dialog/index.tsx",
+      "default": "./src/dialog/index.tsx"
     }
   },
   "dependencies": {
