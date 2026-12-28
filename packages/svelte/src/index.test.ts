@@ -12,7 +12,7 @@ globalThis.__UI_SDK_STRICT__ = true
 afterEach(cleanup)
 
 describe("@fluent-ui-sdk/svelte", () => {
-  it("renders Fluent Button and MessageBar with variants, interactions, and agent support", async () => {
+  it("renders Fluent Button, ToggleButton, and MessageBar with variants, interactions, and agent support", async () => {
     const agent = createAgent()
     const onSave = vi.fn()
     render(TestFixture, { props: { onSave } })
@@ -23,9 +23,18 @@ describe("@fluent-ui-sdk/svelte", () => {
     expect(button.getAttribute("data-size")).toBe("large")
     expect(button.getAttribute("data-shape")).toBe("circular")
 
+    const toggle = screen.getByRole("button", { name: "Mute audio" })
+    expect(toggle.getAttribute("data-fluent")).toBe("toggle-button")
+    expect(toggle.getAttribute("data-appearance")).toBe("subtle")
+    expect(toggle.getAttribute("data-size")).toBe("small")
+    expect(toggle.getAttribute("aria-pressed")).toBe("false")
+
     const user = userEvent.setup()
     await user.click(button)
     expect(onSave).toHaveBeenCalledTimes(1)
+
+    await user.click(toggle)
+    expect(toggle.getAttribute("aria-pressed")).toBe("true")
 
     const alert = screen.getByRole("alert")
     expect(alert.getAttribute("data-intent")).toBe("warning")
@@ -40,7 +49,14 @@ describe("@fluent-ui-sdk/svelte", () => {
       )
     const labels = snapshot.map((entry) => entry.label)
     expect(labels).toContain("Save document")
+    expect(labels).toContain("Mute audio")
     expect(labels).toContain("Storage warning")
+
+    const toggleResult = await agent.act({
+      steps: [{ ref: "Mute audio", action: "toggle" }],
+    })
+    expect(toggleResult.ok, toggleResult.error?.message).toBe(true)
+    expect(toggle.getAttribute("aria-pressed")).toBe("false")
 
     const dismissResult = await agent.act({
       steps: [{ ref: "Storage warning", action: "dismiss" }],

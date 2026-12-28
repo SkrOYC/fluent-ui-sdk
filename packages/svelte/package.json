@@ -17,6 +17,26 @@
       "svelte": "./src/agent/index.ts",
       "types": "./src/agent/index.ts",
       "default": "./src/agent/index.ts"
+    },
+    "./toggle-button": {
+      "svelte": "./src/toggle-button/index.ts",
+      "types": "./src/toggle-button/index.ts",
+      "default": "./src/toggle-button/index.ts"
+    },
+    "./input": {
+      "svelte": "./src/input/index.ts",
+      "types": "./src/input/index.ts",
+      "default": "./src/input/index.ts"
+    },
+    "./checkbox": {
+      "svelte": "./src/checkbox/index.ts",
+      "types": "./src/checkbox/index.ts",
+      "default": "./src/checkbox/index.ts"
+    },
+    "./switch": {
+      "svelte": "./src/switch/index.ts",
+      "types": "./src/switch/index.ts",
+      "default": "./src/switch/index.ts"
     }
   },
   "dependencies": {

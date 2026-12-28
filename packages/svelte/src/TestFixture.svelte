@@ -7,6 +7,7 @@
     MessageBarDismiss,
     MessageBarTitle,
   } from "./message-bar/index.js"
+  import { ToggleButton } from "./toggle-button/index.js"
 
   interface Props {
     onSave?: () => void
@@ -19,6 +20,9 @@
   <Button appearance="primary" size="large" shape="circular" onclick={onSave}>
     Save document
   </Button>
+  <ToggleButton appearance="subtle" size="small">
+    Mute audio
+  </ToggleButton>
   <MessageBar intent="warning" aria-label="Storage warning">
     <MessageBarBody>
       <MessageBarTitle>Storage almost full</MessageBarTitle>

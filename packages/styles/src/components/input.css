@@ -1,0 +1,142 @@
+@layer fluent {
+  [data-fluent="input"][data-slot="input"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 5px var(--spacingHorizontalMNudge, 10px);
+    border: var(--strokeWidthThin, 1px) solid var(--colorNeutralStroke1);
+    border-bottom-color: var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusMedium, 4px);
+    background-color: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300, 14px);
+    font-weight: var(--fontWeightRegular, 400);
+    line-height: var(--lineHeightBase300, 20px);
+    outline: none;
+    transition:
+      border-color var(--durationFaster, 100ms) var(--curveEasyEase, ease),
+      background-color var(--durationFaster, 100ms) var(--curveEasyEase, ease);
+  }
+
+  [data-fluent="input"][data-slot="input"]::placeholder {
+    color: var(--colorNeutralForeground4);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-appearance="outline"]:hover:not(:disabled):not([data-disabled]) {
+    border-color: var(--colorNeutralStroke1Hover);
+    border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+  }
+
+  [data-fluent="input"][data-slot="input"]:focus-visible {
+    border-bottom-color: var(--colorCompoundBrandStroke);
+    box-shadow: inset 0 -1px 0 0 var(--colorCompoundBrandStroke);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-appearance="underline"] {
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-left-color: transparent;
+    border-radius: var(--borderRadiusNone, 0px);
+    background-color: var(--colorTransparentBackground);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-appearance="underline"]:hover:not(:disabled):not([data-disabled]) {
+    border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-appearance="filled-darker"] {
+    border-color: transparent;
+    background-color: var(--colorNeutralBackground3);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-appearance="filled-darker"]:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--colorNeutralBackground3Hover);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-appearance="filled-lighter"] {
+    border-color: transparent;
+    background-color: var(--colorNeutralBackground1);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-appearance="filled-lighter"]:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--colorNeutralBackground1Hover);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-size="small"] {
+    min-height: 24px;
+    padding: 2px var(--spacingHorizontalS, 8px);
+    font-size: var(--fontSizeBase200, 12px);
+    line-height: var(--lineHeightBase200, 16px);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-size="large"] {
+    min-height: 40px;
+    padding: 8px var(--spacingHorizontalM, 12px);
+    font-size: var(--fontSizeBase400, 16px);
+    line-height: var(--lineHeightBase400, 22px);
+  }
+
+  [data-fluent="input"][data-slot="input"][data-invalid],
+  [data-fluent="input"][data-slot="input"][aria-invalid="true"] {
+    border-color: var(--colorPaletteRedBorder2);
+  }
+
+  [data-fluent="input"][data-slot="input"]:disabled,
+  [data-fluent="input"][data-slot="input"][data-disabled] {
+    background-color: var(--colorTransparentBackground);
+    border-color: var(--colorNeutralStrokeDisabled);
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+  }
+
+  [data-slot="input-group"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXXS, 2px);
+    padding: 0 var(--spacingHorizontalMNudge, 10px);
+    min-height: 32px;
+    border: var(--strokeWidthThin, 1px) solid var(--colorNeutralStroke1);
+    border-bottom-color: var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusMedium, 4px);
+    background-color: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-slot="input-group"]:has(input:focus-visible) {
+    border-bottom-color: var(--colorCompoundBrandStroke);
+    box-shadow: inset 0 -1px 0 0 var(--colorCompoundBrandStroke);
+  }
+
+  [data-slot="input-group"] [data-fluent="input"][data-slot="input"] {
+    border: none;
+    background-color: transparent;
+    padding-inline: 0;
+    box-shadow: none;
+    min-height: 0;
+  }
+
+  [data-slot="input-clear"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: none;
+    border-radius: var(--borderRadiusSmall, 2px);
+    background-color: transparent;
+    color: var(--colorNeutralForeground2);
+    cursor: pointer;
+  }
+
+  [data-slot="input-clear"]:hover:not(:disabled) {
+    background-color: var(--colorSubtleBackgroundHover);
+    color: var(--colorNeutralForeground2Hover);
+  }
+
+  [data-slot="input-clear"]:focus-visible {
+    outline: var(--strokeWidthThick, 2px) solid var(--colorStrokeFocus2);
+    outline-offset: 1px;
+  }
+}

@@ -1,0 +1,87 @@
+@layer fluent {
+  [data-fluent="switch"][data-slot="switch"] {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 40px;
+    height: 20px;
+    padding: 0 2px;
+    border: var(--strokeWidthThin, 1px) solid var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusCircular, 10000px);
+    background-color: var(--colorTransparentBackground);
+    cursor: pointer;
+    transition:
+      background-color var(--durationFaster, 100ms) var(--curveEasyEase, ease),
+      border-color var(--durationFaster, 100ms) var(--curveEasyEase, ease);
+  }
+
+  [data-fluent="switch"][data-slot="switch"][data-label-position="after"] {
+    margin-inline-end: var(--spacingHorizontalS, 8px);
+  }
+
+  [data-fluent="switch"][data-slot="switch"][data-label-position="before"] {
+    margin-inline-start: var(--spacingHorizontalS, 8px);
+  }
+
+  [data-fluent="switch"][data-slot="switch"][data-label-position="above"] {
+    margin-block-start: var(--spacingVerticalXS, 4px);
+  }
+
+  [data-fluent="switch"][data-slot="switch"]:hover:not(:disabled, [data-disabled]) {
+    border-color: var(--colorNeutralStrokeAccessibleHover);
+  }
+
+  [data-fluent="switch"][data-slot="switch"][data-checked]:not(:disabled, [data-disabled]) {
+    background-color: var(--colorCompoundBrandBackground);
+    border-color: transparent;
+  }
+
+  [data-fluent="switch"][data-slot="switch"][data-checked]:hover:not(:disabled, [data-disabled]) {
+    background-color: var(--colorCompoundBrandBackgroundHover);
+  }
+
+  [data-fluent="switch"][data-slot="switch"][data-invalid],
+  [data-fluent="switch"][data-slot="switch"][aria-invalid="true"] {
+    border-color: var(--colorPaletteRedBorder2);
+  }
+
+  [data-fluent="switch"][data-slot="switch"] [data-slot="switch-thumb"] {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--borderRadiusCircular, 10000px);
+    background-color: var(--colorNeutralStrokeAccessible);
+    transform: translateX(0);
+    transition:
+      transform var(--durationNormal, 200ms) var(--curveEasyEase, ease),
+      background-color var(--durationFaster, 100ms) var(--curveEasyEase, ease);
+  }
+
+  [data-fluent="switch"][data-slot="switch"][data-checked] [data-slot="switch-thumb"] {
+    background-color: var(--colorNeutralForegroundOnBrand);
+    transform: translateX(20px);
+  }
+
+  [dir="rtl"] [data-fluent="switch"][data-slot="switch"][data-checked] [data-slot="switch-thumb"],
+  [data-fluent="switch"][data-slot="switch"][data-checked]:dir(rtl) [data-slot="switch-thumb"] {
+    transform: translateX(-20px);
+  }
+
+  [data-fluent="switch"][data-slot="switch"]:focus-visible {
+    outline: var(--strokeWidthThick, 2px) solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+  }
+
+  [data-fluent="switch"][data-slot="switch"]:disabled,
+  [data-fluent="switch"][data-slot="switch"][data-disabled] {
+    border-color: var(--colorNeutralStrokeDisabled);
+    background-color: var(--colorTransparentBackground);
+    cursor: not-allowed;
+  }
+
+  [data-fluent="switch"][data-slot="switch"]:disabled [data-slot="switch-thumb"],
+  [data-fluent="switch"][data-slot="switch"][data-disabled] [data-slot="switch-thumb"] {
+    background-color: var(--colorNeutralForegroundDisabled);
+  }
+}

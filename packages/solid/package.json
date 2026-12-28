@@ -14,6 +14,22 @@
     "./agent": {
       "types": "./src/agent/index.ts",
       "default": "./src/agent/index.ts"
+    },
+    "./toggle-button": {
+      "types": "./src/toggle-button/index.tsx",
+      "default": "./src/toggle-button/index.tsx"
+    },
+    "./input": {
+      "types": "./src/input/index.tsx",
+      "default": "./src/input/index.tsx"
+    },
+    "./checkbox": {
+      "types": "./src/checkbox/index.tsx",
+      "default": "./src/checkbox/index.tsx"
+    },
+    "./switch": {
+      "types": "./src/switch/index.tsx",
+      "default": "./src/switch/index.tsx"
     }
   },
   "dependencies": {
