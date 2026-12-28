@@ -196,6 +196,10 @@
     "./teaching-popover": {
       "types": "./dist/teaching-popover/index.d.ts",
       "import": "./dist/teaching-popover/index.js"
+    },
+    "./overflow": {
+      "types": "./dist/overflow/index.d.ts",
+      "import": "./dist/overflow/index.js"
     }
   },
   "dependencies": {

@@ -26,6 +26,10 @@
     "./persona": {
       "types": "./dist/persona/index.d.ts",
       "default": "./dist/persona/index.js"
+    },
+    "./overflow": {
+      "types": "./dist/overflow/index.d.ts",
+      "default": "./dist/overflow/index.js"
     }
   },
   "dependencies": {

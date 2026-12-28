@@ -45,7 +45,8 @@
     "./carousel.css": "./src/components/carousel.css",
     "./data-grid.css": "./src/components/data-grid.css",
     "./persona.css": "./src/components/persona.css",
-    "./teaching-popover.css": "./src/components/teaching-popover.css"
+    "./teaching-popover.css": "./src/components/teaching-popover.css",
+    "./overflow.css": "./src/components/overflow.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

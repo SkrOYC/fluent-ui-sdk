@@ -212,6 +212,11 @@
       "types": "./dist/teaching-popover/index.d.ts",
       "svelte": "./dist/teaching-popover/index.js",
       "default": "./dist/teaching-popover/index.js"
+    },
+    "./overflow": {
+      "types": "./dist/overflow/index.d.ts",
+      "svelte": "./dist/overflow/index.js",
+      "default": "./dist/overflow/index.js"
     }
   },
   "dependencies": {
