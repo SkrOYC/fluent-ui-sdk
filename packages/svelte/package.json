@@ -177,6 +177,11 @@
       "svelte": "./src/tag-picker/index.ts",
       "types": "./src/tag-picker/index.ts",
       "default": "./src/tag-picker/index.ts"
+    },
+    "./swatch-picker": {
+      "svelte": "./src/swatch-picker/index.ts",
+      "types": "./src/swatch-picker/index.ts",
+      "default": "./src/swatch-picker/index.ts"
     }
   },
   "dependencies": {

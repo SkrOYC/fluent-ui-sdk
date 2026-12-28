@@ -162,6 +162,11 @@
       "types": "./src/tag-picker/index.tsx",
       "solid": "./src/tag-picker/index.tsx",
       "default": "./src/tag-picker/index.tsx"
+    },
+    "./swatch-picker": {
+      "types": "./src/swatch-picker/index.tsx",
+      "solid": "./src/swatch-picker/index.tsx",
+      "default": "./src/swatch-picker/index.tsx"
     }
   },
   "dependencies": {

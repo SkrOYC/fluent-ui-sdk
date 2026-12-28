@@ -1,0 +1,125 @@
+@layer fluent {
+  .fluent-swatch-picker {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalS);
+    font-family: var(--fontFamilyBase);
+    color: var(--colorNeutralForeground1);
+    --fluent-swatch-size: 28px;
+    --fluent-swatch-radius: var(--borderRadiusMedium);
+  }
+
+  .fluent-swatch-picker[data-size="extra-small"] {
+    --fluent-swatch-size: 20px;
+  }
+
+  .fluent-swatch-picker[data-size="small"] {
+    --fluent-swatch-size: 24px;
+  }
+
+  .fluent-swatch-picker[data-size="medium"] {
+    --fluent-swatch-size: 28px;
+  }
+
+  .fluent-swatch-picker[data-size="large"] {
+    --fluent-swatch-size: 32px;
+  }
+
+  .fluent-swatch-picker[data-shape="square"] {
+    --fluent-swatch-radius: var(--borderRadiusNone);
+  }
+
+  .fluent-swatch-picker[data-shape="rounded"] {
+    --fluent-swatch-radius: var(--borderRadiusMedium);
+  }
+
+  .fluent-swatch-picker[data-shape="circular"] {
+    --fluent-swatch-radius: var(--borderRadiusCircular);
+  }
+
+  .fluent-swatch-picker[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .fluent-swatch-picker-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacingHorizontalXS);
+  }
+
+  .fluent-swatch-picker[data-layout="grid"] .fluent-swatch-picker-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--fluent-swatch-size), 1fr));
+    gap: var(--spacingHorizontalXS);
+  }
+
+  .fluent-color-swatch,
+  ui-color-picker-swatch-item.fluent-color-swatch > button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--fluent-swatch-size);
+    height: var(--fluent-swatch-size);
+    padding: 0;
+    border-radius: var(--fluent-swatch-radius);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    background-color: var(--color-picker-color, var(--colorNeutralBackground3));
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+      transform var(--durationUltraFast) var(--curveEasyEase),
+      border-color var(--durationUltraFast) var(--curveEasyEase),
+      box-shadow var(--durationUltraFast) var(--curveEasyEase);
+  }
+
+  .fluent-color-swatch:hover,
+  ui-color-picker-swatch-item.fluent-color-swatch > button:hover {
+    border-color: var(--colorNeutralStroke1Hover);
+    transform: scale(1.06);
+  }
+
+  .fluent-color-swatch:focus-visible,
+  ui-color-picker-swatch-item.fluent-color-swatch > button:focus-visible {
+    outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+  }
+
+  .fluent-color-swatch[data-selected],
+  ui-color-picker-swatch-item.fluent-color-swatch > button[data-selected] {
+    border: var(--strokeWidthThick) solid var(--colorBrandStroke1);
+    box-shadow: inset 0 0 0 2px var(--colorNeutralBackground1);
+  }
+
+  .fluent-swatch-picker-preview {
+    width: var(--fluent-swatch-size);
+    height: var(--fluent-swatch-size);
+    border-radius: var(--fluent-swatch-radius);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    background-color: var(--color-picker-color, var(--colorNeutralBackground3));
+    box-sizing: border-box;
+  }
+
+  .fluent-swatch-picker-input,
+  ui-color-picker-input.fluent-swatch-picker-input > input {
+    height: 32px;
+    padding: 0 var(--spacingHorizontalS);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    border-bottom-color: var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusMedium);
+    background-color: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyMonospace);
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    box-sizing: border-box;
+  }
+
+  .fluent-swatch-picker-input:focus-visible,
+  ui-color-picker-input.fluent-swatch-picker-input > input:focus-visible {
+    outline: none;
+    border-bottom: var(--strokeWidthThick) solid var(--colorCompoundBrandStroke);
+  }
+}

@@ -142,6 +142,10 @@
     "./tag-picker": {
       "types": "./dist/tag-picker/index.d.ts",
       "default": "./dist/tag-picker/index.js"
+    },
+    "./swatch-picker": {
+      "types": "./dist/swatch-picker/index.d.ts",
+      "default": "./dist/swatch-picker/index.js"
     }
   },
   "dependencies": {

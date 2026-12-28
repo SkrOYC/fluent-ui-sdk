@@ -628,7 +628,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "color-picker",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "tree",
