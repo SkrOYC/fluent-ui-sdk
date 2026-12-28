@@ -251,7 +251,48 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "avatar",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "avatar.css",
+      "variants": {
+        "shape": [
+          "circular",
+          "square"
+        ],
+        "size": [
+          16,
+          20,
+          24,
+          28,
+          32,
+          36,
+          40,
+          48,
+          56,
+          64,
+          72,
+          96,
+          120,
+          128
+        ],
+        "color": [
+          "neutral",
+          "brand",
+          "colorful"
+        ],
+        "active": [
+          "active",
+          "inactive",
+          "unset"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "divider",

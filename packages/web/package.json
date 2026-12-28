@@ -42,6 +42,10 @@
     "./field": {
       "types": "./dist/field/index.d.ts",
       "default": "./dist/field/index.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar/index.d.ts",
+      "default": "./dist/avatar/index.js"
     }
   },
   "dependencies": {
