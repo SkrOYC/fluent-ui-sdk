@@ -193,7 +193,23 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "radio",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "radio-group.css",
+      "variants": {
+        "layout": [
+          "vertical",
+          "horizontal",
+          "horizontal-stacked"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "field",

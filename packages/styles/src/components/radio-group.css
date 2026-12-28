@@ -1,0 +1,90 @@
+@layer fluent {
+  [data-fluent="radio-group"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalS);
+    font-family: var(--fontFamilyBase);
+  }
+
+  [data-fluent="radio-group"][data-layout="horizontal"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacingHorizontalL);
+  }
+
+  [data-fluent="radio-group"][data-layout="horizontal-stacked"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacingHorizontalL);
+    align-items: flex-start;
+  }
+
+  [data-fluent="radio"],
+  [data-fluent="radio-group"] [data-slot="radio"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border-radius: var(--borderRadiusCircular);
+    border: 1px solid var(--colorNeutralStrokeAccessible);
+    background: var(--colorNeutralBackground1);
+    color: var(--colorCompoundBrandForeground1);
+    cursor: pointer;
+    outline: none;
+    transition:
+      border-color var(--durationFaster) var(--curveEasyEase),
+      background-color var(--durationFaster) var(--curveEasyEase);
+  }
+
+  [data-fluent="radio"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="radio-group"] [data-slot="radio"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    border-color: var(--colorNeutralStrokeAccessibleHover);
+  }
+
+  [data-fluent="radio"][data-checked]:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="radio-group"] [data-slot="radio"][data-checked]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    border-color: var(--colorCompoundBrandStroke);
+  }
+
+  [data-fluent="radio"][data-checked]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="radio-group"] [data-slot="radio"][data-checked]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    border-color: var(--colorCompoundBrandStrokeHover);
+  }
+
+  [data-fluent="radio"]:focus-visible,
+  [data-fluent="radio-group"] [data-slot="radio"]:focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+  }
+
+  [data-fluent="radio"][data-invalid],
+  [data-fluent="radio"][aria-invalid="true"],
+  [data-fluent="radio-group"][data-invalid] [data-slot="radio"] {
+    border-color: var(--colorPaletteRedBorder2);
+  }
+
+  [data-fluent="radio"]:disabled,
+  [data-fluent="radio"][data-disabled],
+  [data-fluent="radio"][aria-disabled="true"],
+  [data-fluent="radio-group"] [data-slot="radio"]:disabled,
+  [data-fluent="radio-group"] [data-slot="radio"][data-disabled],
+  [data-fluent="radio-group"] [data-slot="radio"][aria-disabled="true"] {
+    border-color: var(--colorNeutralStrokeDisabled);
+    background: var(--colorNeutralBackgroundDisabled);
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+  }
+
+  [data-fluent="radio"] [data-slot="radio-indicator"],
+  [data-fluent="radio-group"] [data-slot="radio-indicator"] {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--borderRadiusCircular);
+    background: currentColor;
+  }
+}

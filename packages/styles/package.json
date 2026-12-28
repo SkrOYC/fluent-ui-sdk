@@ -11,7 +11,8 @@
     "./input.css": "./src/components/input.css",
     "./checkbox.css": "./src/components/checkbox.css",
     "./switch.css": "./src/components/switch.css",
-    "./textarea.css": "./src/components/textarea.css"
+    "./textarea.css": "./src/components/textarea.css",
+    "./radio-group.css": "./src/components/radio-group.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",
