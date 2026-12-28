@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe("@fluent-ui-sdk/angular Drawer", () => {
-  it("renders Fluent Drawer directives with variants, opens/closes, and supports agent press", async () => {
+  it("renders Fluent Drawer directives with position/type variants, opens/closes, and supports agent press", async () => {
     @Component({
       standalone: true,
       imports: [
@@ -42,7 +42,7 @@ describe("@fluent-ui-sdk/angular Drawer", () => {
         DrawerClose,
       ],
       template: `
-        <div fluentDrawer side="end">
+        <div fluentDrawer type="overlay" position="end">
           <button type="button" uiDrawerTrigger>Open drawer</button>
           <div fluentDrawerBackdrop></div>
           <div fluentDrawerContent size="medium" [separator]="true">

@@ -84,4 +84,52 @@ describe("@fluent-ui-sdk/angular Dialog", () => {
     expect(openResult.ok, openResult.error?.message).toBe(true);
     expect(dialog.hasAttribute("data-open")).toBe(true);
   });
+
+  it("respects modalType='alert' by preventing Escape dismissal", () => {
+    @Component({
+      standalone: true,
+      imports: [
+        Dialog,
+        DialogTrigger,
+        DialogContent,
+        DialogTitle,
+        DialogClose,
+      ],
+      template: `
+        <div fluentDialog modalType="alert">
+          <button type="button" uiDialogTrigger>Open alert</button>
+          <div fluentDialogContent>
+            <h2 fluentDialogTitle>Confirm deletion</h2>
+            <button type="button" fluentDialogClose>Cancel</button>
+          </div>
+        </div>
+      `,
+    })
+    class AlertHost {}
+
+    const fixture = TestBed.createComponent(AlertHost);
+    fixture.detectChanges();
+
+    const trigger = fixture.nativeElement.querySelector(
+      "button[uiDialogTrigger]",
+    ) as HTMLButtonElement;
+    const dialog = document.querySelector("[data-fluent='dialog-content']") as HTMLElement;
+
+    trigger.click();
+    fixture.detectChanges();
+    expect(dialog.hasAttribute("data-open")).toBe(true);
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    fixture.detectChanges();
+    expect(dialog.hasAttribute("data-open")).toBe(true);
+
+    const closeBtn = dialog.querySelector(
+      "[data-fluent='dialog-close']",
+    ) as HTMLButtonElement;
+    closeBtn.click();
+    fixture.detectChanges();
+    expect(dialog.hasAttribute("data-open")).toBe(false);
+  });
 });

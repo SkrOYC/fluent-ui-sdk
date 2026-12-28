@@ -116,6 +116,26 @@
     background-color: var(--colorNeutralBackground1Pressed);
   }
 
+  [data-fluent="popover-content"][data-appearance="brand"]
+    [data-fluent="popover-close"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--colorBrandBackgroundHover);
+  }
+
+  [data-fluent="popover-content"][data-appearance="brand"]
+    [data-fluent="popover-close"]:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--colorBrandBackgroundPressed);
+  }
+
+  [data-fluent="popover-content"][data-appearance="inverted"]
+    [data-fluent="popover-close"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--colorNeutralBackgroundInvertedHover);
+  }
+
+  [data-fluent="popover-content"][data-appearance="inverted"]
+    [data-fluent="popover-close"]:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--colorNeutralBackgroundInvertedPressed);
+  }
+
   [data-fluent="popover-close"]:focus-visible {
     outline: 2px solid var(--colorStrokeFocus2);
     outline-offset: 1px;

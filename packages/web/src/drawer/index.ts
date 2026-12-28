@@ -12,9 +12,7 @@ export function applyFluentDrawer(
   const position = options.position ?? "start";
   el.setAttribute("data-fluent", "drawer");
   el.setAttribute("side", position);
-  if (type === "inline") {
-    el.setAttribute("modal", "false");
-  }
+  el.setAttribute("modal", type === "overlay" ? "true" : "false");
 }
 
 export function applyFluentDrawerBackdrop(el: HTMLElement): void {
@@ -60,7 +58,6 @@ export type {
   DrawerDismissAttemptDetails,
   DrawerDismissReason,
   DrawerDriver,
-  DrawerEvents,
   DrawerHandleState,
   DrawerKeyframes,
   DrawerOpenChangeReason,

@@ -1,4 +1,4 @@
-import { Directive } from "@angular/core";
+import { Directive, effect, inject, input } from "@angular/core";
 import {
   Dialog as UiDialog,
   DialogBackdrop as UiDialogBackdrop,
@@ -44,7 +44,58 @@ export type DialogModalType = "modal" | "non-modal" | "alert";
     },
   ],
 })
-export class Dialog {}
+export class Dialog {
+  readonly modalType = input<DialogModalType | undefined>(undefined);
+  private readonly uiDialog = inject(UiDialog, { self: true });
+
+  constructor() {
+    effect(() => {
+      const mt = this.modalType();
+      if (mt === undefined) {
+        return;
+      }
+      const resolvedModal = this.uiDialog.modal() ?? mt !== "non-modal";
+      const resolvedDismissible = this.uiDialog.dismissible() ?? mt !== "alert";
+      const resolvedCloseOnOutsidePress =
+        this.uiDialog.closeOnOutsidePress() ?? mt === "modal";
+
+      this.uiDialog.handle.instance.setOptions({
+        id: "",
+        open: this.uiDialog.open(),
+        defaultOpen: this.uiDialog.defaultOpen(),
+        modal: resolvedModal,
+        closeOnOutsidePress: resolvedCloseOnOutsidePress,
+        presentation: this.uiDialog.presentation(),
+        dismissible: resolvedDismissible,
+        debug: this.uiDialog.debug(),
+        persistentElements: this.uiDialog.persistentElements(),
+        pendingAnnouncement: this.uiDialog.pendingAnnouncement(),
+        controller: this.uiDialog.controller(),
+        onOpenChange: (open, details) => {
+          this.uiDialog.beforeOpenChange.emit({ ...details, value: open });
+          if (!details.canceled) {
+            this.uiDialog.openChange.emit(open);
+          }
+        },
+        onOpenChangeComplete: (open: boolean) => {
+          this.uiDialog.openChangeComplete.emit(open);
+        },
+        onPayloadChange: (payload, details) => {
+          this.uiDialog.beforePayloadChange.emit({
+            ...details,
+            value: payload,
+          });
+          if (!details.canceled) {
+            this.uiDialog.payloadChange.emit(payload);
+          }
+        },
+        onDismissAttempt: (details) => {
+          this.uiDialog.dismissAttempt.emit(details);
+        },
+      });
+    });
+  }
+}
 
 @Directive({
   selector: "[fluentDialogBackdrop]",

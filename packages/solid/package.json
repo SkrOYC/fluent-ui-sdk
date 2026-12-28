@@ -65,7 +65,8 @@
     },
     "./link": {
       "types": "./src/link/index.tsx",
-      "import": "./src/link/index.tsx"
+      "solid": "./src/link/index.tsx",
+      "default": "./src/link/index.tsx"
     },
     "./dialog": {
       "solid": "./src/dialog/index.tsx",

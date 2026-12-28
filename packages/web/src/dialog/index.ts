@@ -8,14 +8,12 @@ export function applyFluentDialog(
 ): void {
   const modalType = options.modalType ?? "modal";
   el.setAttribute("data-fluent", "dialog");
-  if (modalType === "non-modal") {
-    el.setAttribute("modal", "false");
-    el.setAttribute("close-on-outside-press", "false");
-  } else if (modalType === "alert") {
-    el.setAttribute("modal", "true");
-    el.setAttribute("dismissible", "false");
-    el.setAttribute("close-on-outside-press", "false");
-  }
+  el.setAttribute("modal", modalType !== "non-modal" ? "true" : "false");
+  el.setAttribute("dismissible", modalType !== "alert" ? "true" : "false");
+  el.setAttribute(
+    "close-on-outside-press",
+    modalType === "modal" ? "true" : "false",
+  );
 }
 
 export function applyFluentDialogBackdrop(el: HTMLElement): void {

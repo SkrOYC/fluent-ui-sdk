@@ -1,4 +1,4 @@
-import { Directive, input } from "@angular/core";
+import { Directive, effect, inject, input } from "@angular/core";
 import {
   Drawer as UiDrawer,
   DrawerBackdrop as UiDrawerBackdrop,
@@ -36,7 +36,7 @@ export type DrawerSize = "small" | "medium" | "large" | "full";
         "snapPoints",
         "snapPoint",
         "defaultSnapPoint",
-        "side",
+        "side: position",
         "modalAbove",
         "driver",
         "expandOnScroll",
@@ -59,7 +59,76 @@ export type DrawerSize = "small" | "medium" | "large" | "full";
     },
   ],
 })
-export class Drawer {}
+export class Drawer {
+  readonly type = input<DrawerType | undefined>(undefined);
+  private readonly uiDrawer = inject(UiDrawer, { self: true });
+
+  constructor() {
+    effect(() => {
+      const drawerType = this.type();
+      if (drawerType === undefined) {
+        return;
+      }
+
+      const resolvedModal =
+        this.uiDrawer.modal() ?? drawerType === "overlay";
+      const resolvedSide = this.uiDrawer.side();
+
+      this.uiDrawer.handle.instance.setOptions({
+        id: "",
+        open: this.uiDrawer.open(),
+        defaultOpen: this.uiDrawer.defaultOpen(),
+        modal: resolvedModal,
+        closeOnOutsidePress: this.uiDrawer.closeOnOutsidePress(),
+        dismissible: this.uiDrawer.dismissible(),
+        persistentElements: this.uiDrawer.persistentElements(),
+        pendingAnnouncement: this.uiDrawer.pendingAnnouncement(),
+        controller: this.uiDrawer.controller(),
+        snapPoints: this.uiDrawer.snapPoints(),
+        snapPoint: this.uiDrawer.snapPoint(),
+        defaultSnapPoint: this.uiDrawer.defaultSnapPoint(),
+        side: resolvedSide,
+        modalAbove: this.uiDrawer.modalAbove(),
+        driver: this.uiDrawer.driver(),
+        expandOnScroll: this.uiDrawer.expandOnScroll(),
+        physics: this.uiDrawer.physics(),
+        themeColor: this.uiDrawer.themeColor(),
+        preventEdgeSwipe: this.uiDrawer.preventEdgeSwipe(),
+        debug: this.uiDrawer.debug(),
+        onOpenChange: (open, details) => {
+          this.uiDrawer.beforeOpenChange.emit({ ...details, value: open });
+          if (!details.canceled) {
+            this.uiDrawer.openChange.emit(open);
+          }
+        },
+        onOpenChangeComplete: (open) => {
+          this.uiDrawer.openChangeComplete.emit(open);
+        },
+        onPayloadChange: (payload, details) => {
+          this.uiDrawer.beforePayloadChange.emit({
+            ...details,
+            value: payload,
+          });
+          if (!details.canceled) {
+            this.uiDrawer.payloadChange.emit(payload);
+          }
+        },
+        onSnapPointChange: (snapPoint, details) => {
+          this.uiDrawer.beforeSnapPointChange.emit({
+            ...details,
+            value: snapPoint,
+          });
+          if (!details.canceled) {
+            this.uiDrawer.snapPointChange.emit(snapPoint);
+          }
+        },
+        onDismissAttempt: (details) => {
+          this.uiDrawer.dismissAttempt.emit(details);
+        },
+      });
+    });
+  }
+}
 
 @Directive({
   selector: "[fluentDrawerBackdrop]",
@@ -168,7 +237,6 @@ export type {
   DrawerOutletProps,
   DrawerOutletState,
   DrawerPayloadChange,
-  DrawerPayloadChangeReason,
   DrawerPrimitive,
   DrawerSide,
   DrawerSnapPointChange,
