@@ -172,6 +172,36 @@
       "types": "./src/tree/index.tsx",
       "solid": "./src/tree/index.tsx",
       "default": "./src/tree/index.tsx"
+    },
+    "./toolbar": {
+      "types": "./src/toolbar/index.tsx",
+      "solid": "./src/toolbar/index.tsx",
+      "default": "./src/toolbar/index.tsx"
+    },
+    "./carousel": {
+      "types": "./src/carousel/index.tsx",
+      "solid": "./src/carousel/index.tsx",
+      "default": "./src/carousel/index.tsx"
+    },
+    "./data-grid": {
+      "types": "./src/data-grid/index.tsx",
+      "solid": "./src/data-grid/index.tsx",
+      "default": "./src/data-grid/index.tsx"
+    },
+    "./persona": {
+      "types": "./src/persona/index.tsx",
+      "solid": "./src/persona/index.tsx",
+      "default": "./src/persona/index.tsx"
+    },
+    "./teaching-popover": {
+      "types": "./src/teaching-popover/index.tsx",
+      "solid": "./src/teaching-popover/index.tsx",
+      "default": "./src/teaching-popover/index.tsx"
+    },
+    "./overflow": {
+      "types": "./src/overflow/index.tsx",
+      "solid": "./src/overflow/index.tsx",
+      "default": "./src/overflow/index.tsx"
     }
   },
   "dependencies": {

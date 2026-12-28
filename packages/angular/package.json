@@ -150,6 +150,30 @@
     "./tree": {
       "types": "./dist/tree/index.d.ts",
       "default": "./dist/tree/index.js"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar/index.d.ts",
+      "default": "./dist/toolbar/index.js"
+    },
+    "./carousel": {
+      "types": "./dist/carousel/index.d.ts",
+      "default": "./dist/carousel/index.js"
+    },
+    "./data-grid": {
+      "types": "./dist/data-grid/index.d.ts",
+      "default": "./dist/data-grid/index.js"
+    },
+    "./persona": {
+      "types": "./dist/persona/index.d.ts",
+      "default": "./dist/persona/index.js"
+    },
+    "./teaching-popover": {
+      "types": "./dist/teaching-popover/index.d.ts",
+      "default": "./dist/teaching-popover/index.js"
+    },
+    "./overflow": {
+      "types": "./dist/overflow/index.d.ts",
+      "default": "./dist/overflow/index.js"
     }
   },
   "dependencies": {

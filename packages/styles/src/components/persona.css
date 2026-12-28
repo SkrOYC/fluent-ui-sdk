@@ -1,0 +1,101 @@
+@layer fluent {
+  [data-fluent="persona"] {
+    display: inline-grid;
+    grid-auto-flow: column;
+    align-items: center;
+    column-gap: var(--spacingHorizontalS);
+    row-gap: var(--spacingVerticalXXS);
+    font-family: var(--fontFamilyBase);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="persona"][data-text-position="below"] {
+    grid-auto-flow: row;
+    justify-items: center;
+    text-align: center;
+  }
+
+  [data-fluent="persona"][data-text-alignment="center"] {
+    align-items: center;
+  }
+
+  [data-fluent="persona-avatar"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorNeutralBackground3);
+    color: var(--colorNeutralForeground2);
+    font-weight: var(--fontWeightSemibold);
+    width: 32px;
+    height: 32px;
+  }
+
+  [data-fluent="persona"][data-size="extra-small"] [data-fluent="persona-avatar"] {
+    width: 20px;
+    height: 20px;
+    font-size: var(--fontSizeBase100);
+  }
+
+  [data-fluent="persona"][data-size="small"] [data-fluent="persona-avatar"] {
+    width: 24px;
+    height: 24px;
+    font-size: var(--fontSizeBase200);
+  }
+
+  [data-fluent="persona"][data-size="large"] [data-fluent="persona-avatar"] {
+    width: 40px;
+    height: 40px;
+    font-size: var(--fontSizeBase400);
+  }
+
+  [data-fluent="persona"][data-size="extra-large"] [data-fluent="persona-avatar"] {
+    width: 48px;
+    height: 48px;
+    font-size: var(--fontSizeBase500);
+  }
+
+  [data-fluent="persona"][data-size="huge"] [data-fluent="persona-avatar"] {
+    width: 56px;
+    height: 56px;
+    font-size: var(--fontSizeBase600);
+  }
+
+  [data-fluent="persona-presence"] {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorNeutralForeground3);
+  }
+
+  [data-fluent="persona-presence"][data-status="available"] {
+    background-color: var(--colorPaletteLightGreenBackground3);
+  }
+
+  [data-fluent="persona-presence"][data-status="busy"],
+  [data-fluent="persona-presence"][data-status="do-not-disturb"] {
+    background-color: var(--colorPaletteRedBackground3);
+  }
+
+  [data-fluent="persona-presence"][data-status="away"] {
+    background-color: var(--colorPaletteMarigoldBackground3);
+  }
+
+  [data-fluent="persona-primary-text"] {
+    display: block;
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    font-weight: var(--fontWeightRegular);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="persona-secondary-text"],
+  [data-fluent="persona-tertiary-text"],
+  [data-fluent="persona-quaternary-text"] {
+    display: block;
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    color: var(--colorNeutralForeground2);
+  }
+}
