@@ -150,6 +150,10 @@
     "./tree": {
       "types": "./dist/tree/index.d.ts",
       "default": "./dist/tree/index.js"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar/index.d.ts",
+      "default": "./dist/toolbar/index.js"
     }
   },
   "dependencies": {

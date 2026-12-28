@@ -187,6 +187,11 @@
       "svelte": "./src/tree/index.ts",
       "types": "./src/tree/index.ts",
       "default": "./src/tree/index.ts"
+    },
+    "./toolbar": {
+      "svelte": "./src/toolbar/index.ts",
+      "types": "./src/toolbar/index.ts",
+      "default": "./src/toolbar/index.ts"
     }
   },
   "dependencies": {

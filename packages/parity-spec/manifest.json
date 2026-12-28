@@ -644,7 +644,7 @@
       "tier": 4,
       "strategy": "wrap",
       "uiSdkEntry": "toolbar",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "carousel",

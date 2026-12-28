@@ -172,6 +172,11 @@
       "types": "./src/tree/index.tsx",
       "solid": "./src/tree/index.tsx",
       "default": "./src/tree/index.tsx"
+    },
+    "./toolbar": {
+      "types": "./src/toolbar/index.tsx",
+      "solid": "./src/toolbar/index.tsx",
+      "default": "./src/toolbar/index.tsx"
     }
   },
   "dependencies": {
