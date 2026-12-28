@@ -16,7 +16,8 @@
     "./field.css": "./src/components/field.css",
     "./avatar.css": "./src/components/avatar.css",
     "./divider.css": "./src/components/divider.css",
-    "./progress-bar.css": "./src/components/progress-bar.css"
+    "./progress-bar.css": "./src/components/progress-bar.css",
+    "./badge.css": "./src/components/badge.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

@@ -1,0 +1,235 @@
+@layer fluent {
+  [data-fluent="badge"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacingHorizontalXXS);
+    min-width: 20px;
+    height: 20px;
+    padding: 0 calc(var(--spacingHorizontalXS) + var(--spacingHorizontalXXS));
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase200);
+    font-weight: var(--fontWeightSemibold);
+    line-height: var(--lineHeightBase200);
+    border-radius: var(--borderRadiusCircular);
+    border: 1px solid transparent;
+    background-color: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+    vertical-align: middle;
+  }
+
+  [data-fluent="badge"][data-icon-position="after"] {
+    flex-direction: row-reverse;
+  }
+
+  [data-fluent="badge-icon"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    line-height: 1;
+  }
+
+  /* Shapes */
+  [data-fluent="badge"][data-shape="rounded"] {
+    border-radius: var(--borderRadiusMedium);
+  }
+
+  [data-fluent="badge"][data-shape="square"] {
+    border-radius: var(--borderRadiusNone);
+  }
+
+  /* Sizes */
+  [data-fluent="badge"][data-size="tiny"] {
+    min-width: 6px;
+    height: 6px;
+    padding: 0;
+    font-size: 4px;
+  }
+
+  [data-fluent="badge"][data-size="extra-small"] {
+    min-width: 10px;
+    height: 10px;
+    padding: 0;
+    font-size: 6px;
+  }
+
+  [data-fluent="badge"][data-size="small"] {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 var(--spacingHorizontalXXS);
+    font-size: var(--fontSizeBase100);
+    line-height: var(--lineHeightBase100);
+  }
+
+  [data-fluent="badge"][data-size="large"] {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 calc(var(--spacingHorizontalXS) + var(--spacingHorizontalXXS));
+    font-size: var(--fontSizeBase200);
+  }
+
+  [data-fluent="badge"][data-size="extra-large"] {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 var(--spacingHorizontalS);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+  }
+
+  /* Colors (filled default) */
+  [data-fluent="badge"][data-color="danger"] {
+    background-color: var(--colorPaletteRedBackground3);
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+
+  [data-fluent="badge"][data-color="important"] {
+    background-color: var(--colorNeutralBackgroundInverted);
+    color: var(--colorNeutralForegroundInverted);
+  }
+
+  [data-fluent="badge"][data-color="informative"] {
+    background-color: var(--colorNeutralBackground5);
+    color: var(--colorNeutralForeground3);
+  }
+
+  [data-fluent="badge"][data-color="severe"] {
+    background-color: var(--colorPaletteDarkOrangeBackground3);
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+
+  [data-fluent="badge"][data-color="subtle"] {
+    background-color: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="badge"][data-color="success"] {
+    background-color: var(--colorPaletteGreenBackground3);
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+
+  [data-fluent="badge"][data-color="warning"] {
+    background-color: var(--colorPaletteYellowBackground3);
+    color: var(--colorNeutralForeground1);
+  }
+
+  /* Appearance: outline */
+  [data-fluent="badge"][data-appearance="outline"] {
+    background-color: transparent;
+    border-color: currentColor;
+    color: var(--colorBrandForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="outline"][data-color="danger"] {
+    color: var(--colorPaletteRedForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="outline"][data-color="important"] {
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="outline"][data-color="informative"] {
+    color: var(--colorNeutralForeground3);
+  }
+
+  [data-fluent="badge"][data-appearance="outline"][data-color="severe"] {
+    color: var(--colorPaletteDarkOrangeForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="outline"][data-color="subtle"] {
+    color: var(--colorNeutralForegroundInverted);
+  }
+
+  [data-fluent="badge"][data-appearance="outline"][data-color="success"] {
+    color: var(--colorPaletteGreenForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="outline"][data-color="warning"] {
+    color: var(--colorPaletteYellowForeground2);
+  }
+
+  /* Appearance: ghost */
+  [data-fluent="badge"][data-appearance="ghost"] {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--colorBrandForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="ghost"][data-color="danger"] {
+    color: var(--colorPaletteRedForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="ghost"][data-color="important"] {
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="ghost"][data-color="informative"] {
+    color: var(--colorNeutralForeground3);
+  }
+
+  [data-fluent="badge"][data-appearance="ghost"][data-color="severe"] {
+    color: var(--colorPaletteDarkOrangeForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="ghost"][data-color="subtle"] {
+    color: var(--colorNeutralForegroundInverted);
+  }
+
+  [data-fluent="badge"][data-appearance="ghost"][data-color="success"] {
+    color: var(--colorPaletteGreenForeground1);
+  }
+
+  [data-fluent="badge"][data-appearance="ghost"][data-color="warning"] {
+    color: var(--colorPaletteYellowForeground2);
+  }
+
+  /* Appearance: tint */
+  [data-fluent="badge"][data-appearance="tint"] {
+    background-color: var(--colorBrandBackground2);
+    color: var(--colorBrandForeground2);
+    border-color: var(--colorBrandStroke2);
+  }
+
+  [data-fluent="badge"][data-appearance="tint"][data-color="danger"] {
+    background-color: var(--colorPaletteRedBackground1);
+    color: var(--colorPaletteRedForeground1);
+    border-color: var(--colorPaletteRedBorder1);
+  }
+
+  [data-fluent="badge"][data-appearance="tint"][data-color="important"] {
+    background-color: var(--colorNeutralForeground3);
+    color: var(--colorNeutralBackground1);
+    border-color: transparent;
+  }
+
+  [data-fluent="badge"][data-appearance="tint"][data-color="informative"] {
+    background-color: var(--colorNeutralBackground4);
+    color: var(--colorNeutralForeground3);
+    border-color: var(--colorNeutralStroke2);
+  }
+
+  [data-fluent="badge"][data-appearance="tint"][data-color="severe"] {
+    background-color: var(--colorPaletteDarkOrangeBackground1);
+    color: var(--colorPaletteDarkOrangeForeground1);
+    border-color: var(--colorPaletteDarkOrangeBorder1);
+  }
+
+  [data-fluent="badge"][data-appearance="tint"][data-color="subtle"] {
+    background-color: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground3);
+    border-color: var(--colorNeutralStroke2);
+  }
+
+  [data-fluent="badge"][data-appearance="tint"][data-color="success"] {
+    background-color: var(--colorPaletteGreenBackground1);
+    color: var(--colorPaletteGreenForeground1);
+    border-color: var(--colorPaletteGreenBorder1);
+  }
+
+  [data-fluent="badge"][data-appearance="tint"][data-color="warning"] {
+    background-color: var(--colorPaletteYellowBackground1);
+    color: var(--colorPaletteYellowForeground2);
+    border-color: var(--colorPaletteYellowBorder1);
+  }
+}

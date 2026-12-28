@@ -54,6 +54,10 @@
     "./progress-bar": {
       "types": "./dist/progress-bar/index.d.ts",
       "default": "./dist/progress-bar/index.js"
+    },
+    "./badge": {
+      "types": "./dist/badge/index.d.ts",
+      "default": "./dist/badge/index.js"
     }
   },
   "dependencies": {

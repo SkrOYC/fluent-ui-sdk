@@ -67,6 +67,11 @@
       "svelte": "./src/progress-bar/index.ts",
       "types": "./src/progress-bar/index.ts",
       "default": "./src/progress-bar/index.ts"
+    },
+    "./badge": {
+      "svelte": "./src/badge/index.ts",
+      "types": "./src/badge/index.ts",
+      "default": "./src/badge/index.ts"
     }
   },
   "dependencies": {
