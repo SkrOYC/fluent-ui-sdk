@@ -30,6 +30,30 @@
     "./switch": {
       "types": "./src/switch/index.tsx",
       "default": "./src/switch/index.tsx"
+    },
+    "./textarea": {
+      "types": "./src/textarea/index.tsx",
+      "default": "./src/textarea/index.tsx"
+    },
+    "./radio-group": {
+      "types": "./src/radio-group/index.tsx",
+      "default": "./src/radio-group/index.tsx"
+    },
+    "./field": {
+      "types": "./src/field/index.tsx",
+      "default": "./src/field/index.tsx"
+    },
+    "./avatar": {
+      "types": "./src/avatar/index.tsx",
+      "default": "./src/avatar/index.tsx"
+    },
+    "./divider": {
+      "types": "./src/divider/index.tsx",
+      "default": "./src/divider/index.tsx"
+    },
+    "./progress-bar": {
+      "types": "./src/progress-bar/index.tsx",
+      "default": "./src/progress-bar/index.tsx"
     }
   },
   "dependencies": {

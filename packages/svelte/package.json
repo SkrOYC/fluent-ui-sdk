@@ -37,6 +37,36 @@
       "svelte": "./src/switch/index.ts",
       "types": "./src/switch/index.ts",
       "default": "./src/switch/index.ts"
+    },
+    "./textarea": {
+      "svelte": "./src/textarea/index.ts",
+      "types": "./src/textarea/index.ts",
+      "default": "./src/textarea/index.ts"
+    },
+    "./radio-group": {
+      "svelte": "./src/radio-group/index.ts",
+      "types": "./src/radio-group/index.ts",
+      "default": "./src/radio-group/index.ts"
+    },
+    "./field": {
+      "svelte": "./src/field/index.ts",
+      "types": "./src/field/index.ts",
+      "default": "./src/field/index.ts"
+    },
+    "./avatar": {
+      "svelte": "./src/avatar/index.ts",
+      "types": "./src/avatar/index.ts",
+      "default": "./src/avatar/index.ts"
+    },
+    "./divider": {
+      "svelte": "./src/divider/index.ts",
+      "types": "./src/divider/index.ts",
+      "default": "./src/divider/index.ts"
+    },
+    "./progress-bar": {
+      "svelte": "./src/progress-bar/index.ts",
+      "types": "./src/progress-bar/index.ts",
+      "default": "./src/progress-bar/index.ts"
     }
   },
   "dependencies": {

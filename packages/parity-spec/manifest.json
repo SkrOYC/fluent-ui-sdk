@@ -121,7 +121,36 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "textarea",
-      "status": "planned"
+      "status": "implemented",
+      "variants": {
+        "appearance": [
+          "outline",
+          "filled-darker",
+          "filled-lighter",
+          "filled-darker-shadow",
+          "filled-lighter-shadow"
+        ],
+        "size": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "resize": [
+          "none",
+          "horizontal",
+          "vertical",
+          "both"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      },
+      "cssFile": "textarea.css"
     },
     {
       "id": "checkbox",
@@ -164,7 +193,23 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "radio",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "radio-group.css",
+      "variants": {
+        "layout": [
+          "vertical",
+          "horizontal",
+          "horizontal-stacked"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "field",
@@ -172,7 +217,33 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "field",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "field.css",
+      "variants": {
+        "orientation": [
+          "vertical",
+          "horizontal"
+        ],
+        "size": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "validationState": [
+          "error",
+          "warning",
+          "success",
+          "none"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "avatar",
@@ -180,7 +251,48 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "avatar",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "avatar.css",
+      "variants": {
+        "shape": [
+          "circular",
+          "square"
+        ],
+        "size": [
+          16,
+          20,
+          24,
+          28,
+          32,
+          36,
+          40,
+          48,
+          56,
+          64,
+          72,
+          96,
+          120,
+          128
+        ],
+        "color": [
+          "neutral",
+          "brand",
+          "colorful"
+        ],
+        "active": [
+          "active",
+          "inactive",
+          "unset"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "divider",
@@ -188,7 +300,22 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "separator",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "divider.css",
+      "variants": [
+        "appearance",
+        "alignContent",
+        "inset",
+        "vertical"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "progress-bar",
@@ -196,7 +323,21 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "progress",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "progress-bar.css",
+      "variants": [
+        "shape",
+        "thickness",
+        "color"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "badge",

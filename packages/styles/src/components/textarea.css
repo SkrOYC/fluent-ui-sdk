@@ -1,0 +1,131 @@
+@layer fluent {
+  [data-fluent="textarea"],
+  [data-fluent="textarea"][data-slot="textarea"] {
+    box-sizing: border-box;
+    display: inline-block;
+    width: 100%;
+    min-height: 52px;
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    color: var(--colorNeutralForeground1);
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-bottom-color: var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusMedium);
+    padding: var(--spacingVerticalSNudge) var(--spacingHorizontalMNudge);
+    resize: none;
+    outline: none;
+    transition:
+      border-color var(--durationFaster) var(--curveEasyEase),
+      background-color var(--durationFaster) var(--curveEasyEase),
+      box-shadow var(--durationFaster) var(--curveEasyEase);
+  }
+
+  [data-fluent="textarea"]::placeholder {
+    color: var(--colorNeutralForeground4);
+  }
+
+  /* Appearance: outline (default) */
+  [data-fluent="textarea"]:not([data-appearance]):hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]),
+  [data-fluent="textarea"][data-appearance="outline"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+    border-color: var(--colorNeutralStroke1Hover);
+    border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+  }
+
+  /* Appearance: filled-darker */
+  [data-fluent="textarea"][data-appearance="filled-darker"] {
+    background: var(--colorNeutralBackground3);
+    border-color: transparent;
+  }
+
+  [data-fluent="textarea"][data-appearance="filled-darker"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+    border-color: var(--colorNeutralStroke1Hover);
+  }
+
+  /* Appearance: filled-lighter */
+  [data-fluent="textarea"][data-appearance="filled-lighter"] {
+    background: var(--colorNeutralBackground1);
+    border-color: transparent;
+  }
+
+  [data-fluent="textarea"][data-appearance="filled-lighter"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+    border-color: var(--colorNeutralStroke1Hover);
+  }
+
+  /* Appearance: filled-darker-shadow */
+  [data-fluent="textarea"][data-appearance="filled-darker-shadow"] {
+    background: var(--colorNeutralBackground3);
+    border-color: transparent;
+    box-shadow: var(--shadow2);
+  }
+
+  [data-fluent="textarea"][data-appearance="filled-darker-shadow"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+    border-color: var(--colorNeutralStroke1Hover);
+  }
+
+  /* Appearance: filled-lighter-shadow */
+  [data-fluent="textarea"][data-appearance="filled-lighter-shadow"] {
+    background: var(--colorNeutralBackground1);
+    border-color: transparent;
+    box-shadow: var(--shadow2);
+  }
+
+  [data-fluent="textarea"][data-appearance="filled-lighter-shadow"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+    border-color: var(--colorNeutralStroke1Hover);
+  }
+
+  /* Focus */
+  [data-fluent="textarea"]:focus-visible {
+    border-bottom-color: var(--colorCompoundBrandStroke);
+    box-shadow: inset 0 -2px 0 0 var(--colorCompoundBrandStroke);
+  }
+
+  /* Invalid */
+  [data-fluent="textarea"][data-invalid],
+  [data-fluent="textarea"][aria-invalid="true"] {
+    border-color: var(--colorPaletteRedBorder2);
+  }
+
+  /* Disabled */
+  [data-fluent="textarea"]:disabled,
+  [data-fluent="textarea"][data-disabled] {
+    background: var(--colorNeutralBackgroundDisabled);
+    color: var(--colorNeutralForegroundDisabled);
+    border-color: var(--colorNeutralStrokeDisabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Sizes */
+  [data-fluent="textarea"][data-size="small"] {
+    min-height: 40px;
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  }
+
+  [data-fluent="textarea"][data-size="large"] {
+    min-height: 64px;
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+    padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  }
+
+  /* Resize */
+  [data-fluent="textarea"][data-resize="none"] {
+    resize: none;
+  }
+
+  [data-fluent="textarea"][data-resize="horizontal"] {
+    resize: horizontal;
+  }
+
+  [data-fluent="textarea"][data-resize="vertical"] {
+    resize: vertical;
+  }
+
+  [data-fluent="textarea"][data-resize="both"] {
+    resize: both;
+  }
+}

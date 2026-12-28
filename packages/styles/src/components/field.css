@@ -1,0 +1,61 @@
+@layer fluent {
+  [data-fluent="field"] {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: var(--spacingVerticalXXS);
+    font-family: var(--fontFamilyBase);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="field"][data-orientation="horizontal"] {
+    grid-template-columns: minmax(120px, 33%) 1fr;
+    column-gap: var(--spacingHorizontalM);
+    align-items: start;
+  }
+
+  [data-fluent="field"] [data-slot="field-label"] {
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    font-weight: var(--fontWeightRegular);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="field"][data-size="small"] [data-slot="field-label"] {
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+  }
+
+  [data-fluent="field"][data-size="large"] [data-slot="field-label"] {
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+    font-weight: var(--fontWeightSemibold);
+  }
+
+  [data-fluent="field"][data-disabled] [data-slot="field-label"] {
+    color: var(--colorNeutralForegroundDisabled);
+  }
+
+  [data-fluent="field"] [data-slot="field-description"] {
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    color: var(--colorNeutralForeground3);
+  }
+
+  [data-fluent="field"] [data-slot="field-error"] {
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    color: var(--colorPaletteRedForeground1);
+  }
+
+  [data-fluent="field"][data-validation-state="error"] [data-slot="field-description"] {
+    color: var(--colorPaletteRedForeground1);
+  }
+
+  [data-fluent="field"][data-validation-state="warning"] [data-slot="field-description"] {
+    color: var(--colorPaletteDarkOrangeForeground1);
+  }
+
+  [data-fluent="field"][data-validation-state="success"] [data-slot="field-description"] {
+    color: var(--colorPaletteGreenForeground1);
+  }
+}
