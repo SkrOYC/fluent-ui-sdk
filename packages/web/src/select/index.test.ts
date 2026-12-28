@@ -1,8 +1,9 @@
 import { describe, expect, it, afterEach } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { applyFluentSelectTrigger, applyFluentSelectPart } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let host: HTMLDivElement | undefined;
 
@@ -28,8 +29,8 @@ describe("@fluent-ui-sdk/web/select", () => {
     `;
     document.body.appendChild(host);
 
-    const triggerBtn = host.querySelector("ui-select-trigger button") as HTMLElement;
-    const content = host.querySelector("ui-select-content") as HTMLElement;
+    const triggerBtn = asInstance(host.querySelector("ui-select-trigger button"), HTMLElement);
+    const content = asInstance(host.querySelector("ui-select-content"), HTMLElement);
     applyFluentSelectTrigger(triggerBtn, { appearance: "filled-darker", size: "large" });
     applyFluentSelectPart(content, "select-content");
 

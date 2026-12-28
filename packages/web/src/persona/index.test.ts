@@ -1,11 +1,12 @@
-import { afterEach, describe, expect, it } from "vitest"
-import "./index.js"
+import { afterEach, describe, expect, it } from "vitest";
+import "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
-  document.body.innerHTML = ""
-})
+  document.body.innerHTML = "";
+});
 
 describe("Fluent Web Persona", () => {
   it("registers fluent-persona custom elements with Fluent attributes and presence label", async () => {
@@ -16,19 +17,19 @@ describe("Fluent Web Persona", () => {
         <fluent-persona-primary-text>Ada Lovelace</fluent-persona-primary-text>
         <fluent-persona-secondary-text>Engineer</fluent-persona-secondary-text>
       </fluent-persona>
-    `
-    await Promise.resolve()
+    `;
+    await Promise.resolve();
 
-    const root = document.querySelector("fluent-persona") as HTMLElement
-    expect(root.getAttribute("data-fluent")).toBe("persona")
-    expect(root.getAttribute("aria-label")).toBe("Ada Lovelace")
-    expect(root.getAttribute("data-size")).toBe("large")
-    expect(root.getAttribute("data-text-position")).toBe("below")
-    expect(root.getAttribute("data-presence")).toBe("available")
+    const root = asInstance(document.querySelector("fluent-persona"), HTMLElement);
+    expect(root.getAttribute("data-fluent")).toBe("persona");
+    expect(root.getAttribute("aria-label")).toBe("Ada Lovelace");
+    expect(root.getAttribute("data-size")).toBe("large");
+    expect(root.getAttribute("data-text-position")).toBe("below");
+    expect(root.getAttribute("data-presence")).toBe("available");
 
-    const presence = document.querySelector("fluent-persona-presence") as HTMLElement
-    expect(presence.getAttribute("role")).toBe("img")
-    expect(presence.getAttribute("aria-label")).toBe("Available")
-    expect(presence.getAttribute("data-status")).toBe("available")
-  })
-})
+    const presence = asInstance(document.querySelector("fluent-persona-presence"), HTMLElement);
+    expect(presence.getAttribute("role")).toBe("img");
+    expect(presence.getAttribute("aria-label")).toBe("Available");
+    expect(presence.getAttribute("data-status")).toBe("available");
+  });
+});

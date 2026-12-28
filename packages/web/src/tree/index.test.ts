@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { TREE_CLASSES } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -25,12 +26,12 @@ describe("Fluent Web Tree", () => {
     `;
     await Promise.resolve();
 
-    const tree = document.querySelector("ui-tree") as HTMLElement;
+    const tree = asInstance(document.querySelector("ui-tree"), HTMLElement);
     expect(tree.classList.contains("fluent-tree")).toBe(true);
     expect(tree.getAttribute("data-size")).toBe("small");
     expect(tree.getAttribute("data-appearance")).toBe("subtle-alpha");
 
-    const srcItem = tree.querySelector('ui-tree-item[value="src"]') as HTMLElement;
+    const srcItem = asInstance(tree.querySelector('ui-tree-item[value="src"]'), HTMLElement);
     expect(srcItem.getAttribute("aria-expanded")).toBe("false");
     srcItem.click();
     await Promise.resolve();
@@ -62,7 +63,10 @@ describe("Fluent Web Tree", () => {
     });
     await Promise.resolve();
 
-    const guide = document.querySelector('ui-tree-item[value="docs/guide.md"]') as HTMLElement;
+    const guide = asInstance(
+      document.querySelector('ui-tree-item[value="docs/guide.md"]'),
+      HTMLElement,
+    );
     expect(guide.getAttribute("aria-selected")).toBe("true");
   });
 });

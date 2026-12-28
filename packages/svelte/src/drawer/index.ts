@@ -5,12 +5,7 @@ export { default as DrawerHandle } from "./DrawerHandle.svelte";
 export { default as DrawerTitle } from "./DrawerTitle.svelte";
 export { default as DrawerDescription } from "./DrawerDescription.svelte";
 export { default as DrawerClose } from "./DrawerClose.svelte";
-export type {
-  DrawerPosition,
-  DrawerProps,
-  DrawerSize,
-  DrawerType,
-} from "./Drawer.svelte";
+export type { DrawerPosition, DrawerProps, DrawerSize, DrawerType } from "./Drawer.svelte";
 export type { DrawerBackdropProps } from "./DrawerBackdrop.svelte";
 export type { DrawerContentProps } from "./DrawerContent.svelte";
 export type { DrawerHandleProps } from "./DrawerHandle.svelte";

@@ -15,8 +15,7 @@ export const ProgressTrack = defineComponent({
   name: "FluentProgressTrack",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiProgressTrack, { ...attrs, "data-fluent": "progress-bar-track" }, slots);
+    return () => h(UiProgressTrack, { ...attrs, "data-fluent": "progress-bar-track" }, slots);
   },
 });
 
@@ -33,8 +32,7 @@ export const ProgressLabel = defineComponent({
   name: "FluentProgressLabel",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiProgressLabel, { ...attrs, "data-fluent": "progress-bar-label" }, slots);
+    return () => h(UiProgressLabel, { ...attrs, "data-fluent": "progress-bar-label" }, slots);
   },
 });
 
@@ -42,8 +40,7 @@ export const ProgressValue = defineComponent({
   name: "FluentProgressValue",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiProgressValue, { ...attrs, "data-fluent": "progress-bar-value" }, slots);
+    return () => h(UiProgressValue, { ...attrs, "data-fluent": "progress-bar-value" }, slots);
   },
 });
 

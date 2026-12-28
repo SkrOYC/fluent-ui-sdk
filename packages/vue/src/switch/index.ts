@@ -1,7 +1,7 @@
-import { Switch as UiSwitch, SwitchThumb } from "@ui-sdk/vue/switch"
-import { defineComponent, h, type PropType } from "vue"
+import { Switch as UiSwitch, SwitchThumb } from "@ui-sdk/vue/switch";
+import { defineComponent, h, type PropType } from "vue";
 
-export type SwitchLabelPosition = "after" | "before" | "above"
+export type SwitchLabelPosition = "after" | "before" | "above";
 
 export const Switch = defineComponent({
   name: "FluentSwitch",
@@ -20,9 +20,9 @@ export const Switch = defineComponent({
           "data-fluent": "switch",
           "data-label-position": props.labelPosition,
         },
-        slots
-      )
+        slots,
+      );
   },
-})
+});
 
-export { SwitchThumb }
+export { SwitchThumb };

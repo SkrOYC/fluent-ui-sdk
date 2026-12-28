@@ -1,11 +1,8 @@
-import {
-  Badge as UpstreamBadge,
-  FluentProvider,
-  webLightTheme,
-} from "@fluentui/react-components";
+import { Badge as UpstreamBadge, FluentProvider, webLightTheme } from "@fluentui/react-components";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Badge, BadgeIcon } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -30,7 +27,7 @@ describe("@fluent-ui-sdk/react Badge", () => {
       </div>,
     );
 
-    const badgeEl = container.querySelector('[data-fluent="badge"]') as HTMLElement;
+    const badgeEl = asInstance(container.querySelector('[data-fluent="badge"]'), HTMLElement);
     expect(badgeEl.dataset.appearance).toBe("tint");
     expect(badgeEl.dataset.color).toBe("success");
     expect(badgeEl.dataset.shape).toBe("rounded");
@@ -48,7 +45,13 @@ describe("@fluent-ui-sdk/react Badge", () => {
             Active
           </UpstreamBadge>
         </FluentProvider>
-        <Badge appearance="outline" color="warning" shape="square" size="small" iconPosition="before">
+        <Badge
+          appearance="outline"
+          color="warning"
+          shape="square"
+          size="small"
+          iconPosition="before"
+        >
           <BadgeIcon>*</BadgeIcon>
           Active
         </Badge>

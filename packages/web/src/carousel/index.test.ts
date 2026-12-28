@@ -1,8 +1,9 @@
 import { describe, expect, it, beforeEach, afterEach } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { defineFluentCarouselElements } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 const origClientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth");
 const origScrollWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollWidth");
@@ -13,7 +14,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "clientWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-viewport" || this.getAttribute("data-fluent") === "carousel-viewport") {
+      if (
+        this.getAttribute("data-slot") === "carousel-viewport" ||
+        this.getAttribute("data-fluent") === "carousel-viewport"
+      ) {
         return 300;
       }
       return origClientWidth?.get ? origClientWidth.get.call(this) : 0;
@@ -22,7 +26,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-viewport" || this.getAttribute("data-fluent") === "carousel-viewport") {
+      if (
+        this.getAttribute("data-slot") === "carousel-viewport" ||
+        this.getAttribute("data-fluent") === "carousel-viewport"
+      ) {
         return 900;
       }
       return origScrollWidth?.get ? origScrollWidth.get.call(this) : 0;
@@ -31,7 +38,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-item" || this.getAttribute("data-fluent") === "carousel-item") {
+      if (
+        this.getAttribute("data-slot") === "carousel-item" ||
+        this.getAttribute("data-fluent") === "carousel-item"
+      ) {
         return 300;
       }
       return origOffsetWidth?.get ? origOffsetWidth.get.call(this) : 0;
@@ -40,7 +50,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "offsetLeft", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-item" || this.getAttribute("data-fluent") === "carousel-item") {
+      if (
+        this.getAttribute("data-slot") === "carousel-item" ||
+        this.getAttribute("data-fluent") === "carousel-item"
+      ) {
         const siblings = Array.from(this.parentElement?.children ?? []);
         return Math.max(0, siblings.indexOf(this)) * 300;
       }
@@ -93,16 +106,16 @@ describe("Fluent Web Carousel", () => {
     `;
     await Promise.resolve();
 
-    const root = document.querySelector("ui-carousel") as HTMLElement;
+    const root = asInstance(document.querySelector("ui-carousel"), HTMLElement);
     expect(root.getAttribute("role")).toBe("region");
     expect(root.getAttribute("data-fluent")).toBe("carousel");
     expect(root.getAttribute("data-appearance")).toBe("elevated");
 
-    const nextBtn = document.getElementById("next-btn") as HTMLButtonElement;
+    const nextBtn = asInstance(document.getElementById("next-btn"), HTMLButtonElement);
     nextBtn.click();
     await Promise.resolve();
 
-    const page2 = document.getElementById("page-2") as HTMLButtonElement;
+    const page2 = asInstance(document.getElementById("page-2"), HTMLButtonElement);
     expect(page2.getAttribute("aria-selected")).toBe("true");
 
     const agent = createAgent();
@@ -112,7 +125,7 @@ describe("Fluent Web Carousel", () => {
     expect(res.ok).toBe(true);
     await Promise.resolve();
 
-    const page3 = document.getElementById("page-3") as HTMLButtonElement;
+    const page3 = asInstance(document.getElementById("page-3"), HTMLButtonElement);
     expect(page3.getAttribute("aria-selected")).toBe("true");
   });
 });

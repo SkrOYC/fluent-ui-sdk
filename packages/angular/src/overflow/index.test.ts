@@ -8,25 +8,15 @@ import {
   OverflowItem,
   OverflowMenuTrigger,
 } from "../../dist/overflow/index.js";
+import { asInstance, must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 @Component({
   standalone: true,
   imports: [Overflow, OverflowItem, OverflowDivider, OverflowMenuTrigger],
   template: `
-    <div
-      fluentOverflow
-      label="Actions overflow"
-      [defaultOverflowingIds]="['export']"
-    >
+    <div fluentOverflow label="Actions overflow" [defaultOverflowingIds]="['export']">
       <div fluentOverflowItem value="copy" [priority]="1">Copy</div>
       <div fluentOverflowItem value="export" [priority]="2">Export</div>
       <div fluentOverflowDivider value="div-1" groupId="primary"></div>
@@ -47,19 +37,16 @@ describe("Angular Overflow", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector(
-      '[data-fluent="overflow"]',
-    ) as HTMLElement;
+    const root = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="overflow"]'),
+      HTMLElement,
+    );
     expect(root.getAttribute("data-overflow-count")).toBe("1");
 
-    const items = root.querySelectorAll<HTMLElement>(
-      '[data-fluent="overflow-item"]',
-    );
+    const items = root.querySelectorAll<HTMLElement>('[data-fluent="overflow-item"]');
     expect(items[1]?.hasAttribute("hidden")).toBe(true);
 
-    const trigger = must(root.querySelector<HTMLElement>(
-      '[data-fluent="overflow-menu-trigger"]',
-    ));
+    const trigger = must(root.querySelector<HTMLElement>('[data-fluent="overflow-menu-trigger"]'));
     expect(trigger.hasAttribute("hidden")).toBe(false);
 
     const agent = createAgent();

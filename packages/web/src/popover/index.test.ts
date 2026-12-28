@@ -7,15 +7,9 @@ import {
   applyFluentPopoverDescription,
   applyFluentPopoverTitle,
 } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -50,9 +44,7 @@ describe("Web Components Popover", () => {
     const content = must(container.querySelector<HTMLElement>("ui-popover-content"));
     const arrow = must(container.querySelector<HTMLElement>("ui-popover-arrow"));
     const title = must(container.querySelector<HTMLElement>("ui-popover-title"));
-    const description = must(container.querySelector<HTMLElement>(
-      "ui-popover-description",
-    ));
+    const description = must(container.querySelector<HTMLElement>("ui-popover-description"));
     const closeEl = must(container.querySelector<HTMLElement>("ui-popover-close"));
 
     applyFluentPopoverContent(content, { appearance: "brand", size: "large" });

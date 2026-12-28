@@ -11,7 +11,13 @@
   } from "../../src/../src/combobox/index.js";
 </script>
 
-<Combobox defaultValue="apple" items={[{ value: "apple", label: "Apple" }, { value: "banana", label: "Banana" }]}>
+<Combobox
+  defaultValue="apple"
+  items={[
+    { value: "apple", label: "Apple" },
+    { value: "banana", label: "Banana" },
+  ]}
+>
   <ComboboxLabel>Fruit</ComboboxLabel>
   <ComboboxInput appearance="filled-darker" size="large" placeholder="Search" />
   <ComboboxTrigger>v</ComboboxTrigger>

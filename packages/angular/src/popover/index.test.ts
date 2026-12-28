@@ -11,15 +11,9 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "../../dist/popover/index.js";
+import { asInstance, must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -63,28 +57,23 @@ describe("Angular Popover", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector(
-      "button[uiPopoverTrigger]",
-    ) as HTMLButtonElement;
+    const trigger = asInstance(
+      fixture.nativeElement.querySelector("button[uiPopoverTrigger]"),
+      HTMLButtonElement,
+    );
     expect(trigger).not.toBeNull();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
 
     trigger.click();
     fixture.detectChanges();
 
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="popover-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="popover-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("data-appearance")).toBe("brand");
     expect(content?.getAttribute("data-size")).toBe("large");
-    expect(
-      content?.querySelector('[data-fluent="popover-arrow"]'),
-    ).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="popover-arrow"]')).not.toBeNull();
 
-    const closeBtn = content?.querySelector<HTMLButtonElement>(
-      '[data-fluent="popover-close"]',
-    );
+    const closeBtn = content?.querySelector<HTMLButtonElement>('[data-fluent="popover-close"]');
     expect(closeBtn).not.toBeNull();
     must(closeBtn).click();
     fixture.detectChanges();

@@ -13,15 +13,9 @@ import {
   TeachingPopoverTitle,
   TeachingPopoverTrigger,
 } from "../../dist/teaching-popover/index.js";
+import { asInstance, must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -50,9 +44,7 @@ if (typeof globalThis.ResizeObserver === "undefined") {
         <div fluentTeachingPopoverArrow></div>
         <div fluentTeachingPopoverHeader>Tip 1 of 3</div>
         <h2 fluentTeachingPopoverTitle>New keyboard shortcuts</h2>
-        <p fluentTeachingPopoverBody>
-          Press Ctrl+K anywhere to jump to commands.
-        </p>
+        <p fluentTeachingPopoverBody>Press Ctrl+K anywhere to jump to commands.</p>
         <div fluentTeachingPopoverFooter layout="vertical">
           <button fluentTeachingPopoverClose type="button">Got it</button>
         </div>
@@ -72,32 +64,27 @@ describe("Angular TeachingPopover", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector(
-      "button[uiPopoverTrigger]",
-    ) as HTMLButtonElement;
+    const trigger = asInstance(
+      fixture.nativeElement.querySelector("button[uiPopoverTrigger]"),
+      HTMLButtonElement,
+    );
     expect(trigger).not.toBeNull();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
 
     trigger.click();
     fixture.detectChanges();
 
-    const surface = document.querySelector<HTMLElement>(
-      '[data-fluent="teaching-popover-surface"]',
-    );
+    const surface = document.querySelector<HTMLElement>('[data-fluent="teaching-popover-surface"]');
     expect(surface).not.toBeNull();
     expect(surface?.getAttribute("data-appearance")).toBe("brand");
     expect(surface?.getAttribute("data-size")).toBe("large");
-    expect(
-      surface?.querySelector('[data-fluent="teaching-popover-header"]'),
-    ).not.toBeNull();
+    expect(surface?.querySelector('[data-fluent="teaching-popover-header"]')).not.toBeNull();
     expect(
       surface
         ?.querySelector('[data-fluent="teaching-popover-footer"]')
         ?.getAttribute("data-layout"),
     ).toBe("vertical");
-    expect(
-      surface?.querySelector('[data-fluent="teaching-popover-arrow"]'),
-    ).not.toBeNull();
+    expect(surface?.querySelector('[data-fluent="teaching-popover-arrow"]')).not.toBeNull();
 
     const closeBtn = surface?.querySelector<HTMLButtonElement>(
       '[data-fluent="teaching-popover-close"]',

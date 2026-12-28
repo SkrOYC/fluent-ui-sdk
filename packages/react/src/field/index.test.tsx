@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
 import { Input } from "../input/index.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -23,7 +24,11 @@ describe("@fluent-ui-sdk/react Field", () => {
     render(
       <div>
         <FluentProvider theme={webLightTheme}>
-          <UpstreamField label="Upstream email" validationState="error" validationMessage="Required">
+          <UpstreamField
+            label="Upstream email"
+            validationState="error"
+            validationMessage="Required"
+          >
             <UpstreamInput />
           </UpstreamField>
         </FluentProvider>
@@ -37,8 +42,8 @@ describe("@fluent-ui-sdk/react Field", () => {
     );
 
     const upstreamInput = screen.getByRole("textbox", { name: "Upstream email" });
-    const input = screen.getByRole("textbox", { name: "Work email" }) as HTMLInputElement;
-    const fieldEl = input.closest('[data-fluent="field"]') as HTMLElement;
+    const input = asInstance(screen.getByRole("textbox", { name: "Work email" }), HTMLInputElement);
+    const fieldEl = asInstance(input.closest('[data-fluent="field"]'), HTMLElement);
 
     expect(fieldEl.dataset.orientation).toBe("horizontal");
     expect(fieldEl.dataset.size).toBe("large");

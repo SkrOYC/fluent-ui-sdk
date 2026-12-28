@@ -33,7 +33,9 @@ export const Select = UiSelect;
 export const SelectItems = UiSelectItems;
 export { createSelectController };
 
-export function SelectLabel(props: React.ComponentProps<typeof UiSelectLabel>): React.JSX.Element | null {
+export function SelectLabel(
+  props: React.ComponentProps<typeof UiSelectLabel>,
+): React.JSX.Element | null {
   return <UiSelectLabel {...props} data-fluent="select-label" />;
 }
 
@@ -61,11 +63,15 @@ export function SelectValue(props: React.ComponentProps<typeof UiSelectValue>): 
   return <UiSelectValue {...props} data-fluent="select-value" />;
 }
 
-export function SelectValueIcon(props: React.ComponentProps<typeof UiSelectValueIcon>): React.JSX.Element | null {
+export function SelectValueIcon(
+  props: React.ComponentProps<typeof UiSelectValueIcon>,
+): React.JSX.Element | null {
   return <UiSelectValueIcon {...props} data-fluent="select-value-icon" />;
 }
 
-export function SelectContent(props: React.ComponentProps<typeof UiSelectContent>): React.JSX.Element | null {
+export function SelectContent(
+  props: React.ComponentProps<typeof UiSelectContent>,
+): React.JSX.Element | null {
   return <UiSelectContent {...props} data-fluent="select-content" />;
 }
 
@@ -77,7 +83,9 @@ export function SelectItem(props: React.ComponentProps<typeof UiSelectItem>): Re
   return <UiSelectItem {...props} data-fluent="select-item" />;
 }
 
-export function SelectItemText(props: React.ComponentProps<typeof UiSelectItemText>): React.JSX.Element {
+export function SelectItemText(
+  props: React.ComponentProps<typeof UiSelectItemText>,
+): React.JSX.Element {
   return <UiSelectItemText {...props} data-fluent="select-item-text" />;
 }
 
@@ -87,7 +95,9 @@ export function SelectItemIndicator(
   return <UiSelectItemIndicator {...props} data-fluent="select-item-indicator" />;
 }
 
-export function SelectItemIcon(props: React.ComponentProps<typeof UiSelectItemIcon>): React.JSX.Element | null {
+export function SelectItemIcon(
+  props: React.ComponentProps<typeof UiSelectItemIcon>,
+): React.JSX.Element | null {
   return <UiSelectItemIcon {...props} data-fluent="select-item-icon" />;
 }
 
@@ -95,19 +105,27 @@ export function SelectGroup(props: React.ComponentProps<typeof UiSelectGroup>): 
   return <UiSelectGroup {...props} data-fluent="select-group" />;
 }
 
-export function SelectGroupLabel(props: React.ComponentProps<typeof UiSelectGroupLabel>): React.JSX.Element {
+export function SelectGroupLabel(
+  props: React.ComponentProps<typeof UiSelectGroupLabel>,
+): React.JSX.Element {
   return <UiSelectGroupLabel {...props} data-fluent="select-group-label" />;
 }
 
-export function SelectSeparator(props: React.ComponentProps<typeof UiSelectSeparator>): React.JSX.Element {
+export function SelectSeparator(
+  props: React.ComponentProps<typeof UiSelectSeparator>,
+): React.JSX.Element {
   return <UiSelectSeparator {...props} data-fluent="select-separator" />;
 }
 
-export function SelectClear(props: React.ComponentProps<typeof UiSelectClear>): React.JSX.Element | null {
+export function SelectClear(
+  props: React.ComponentProps<typeof UiSelectClear>,
+): React.JSX.Element | null {
   return <UiSelectClear {...props} data-fluent="select-clear" />;
 }
 
-export function SelectEmpty(props: React.ComponentProps<typeof UiSelectEmpty>): React.JSX.Element | null {
+export function SelectEmpty(
+  props: React.ComponentProps<typeof UiSelectEmpty>,
+): React.JSX.Element | null {
   return <UiSelectEmpty {...props} data-fluent="select-empty" />;
 }
 
@@ -115,15 +133,21 @@ export function SelectInput(props: React.ComponentProps<typeof UiSelectInput>): 
   return <UiSelectInput {...props} data-fluent="select-input" />;
 }
 
-export function SelectStatus(props: React.ComponentProps<typeof UiSelectStatus>): React.JSX.Element | null {
+export function SelectStatus(
+  props: React.ComponentProps<typeof UiSelectStatus>,
+): React.JSX.Element | null {
   return <UiSelectStatus {...props} data-fluent="select-status" />;
 }
 
-export function SelectSelectAll(props: React.ComponentProps<typeof UiSelectSelectAll>): React.JSX.Element | null {
+export function SelectSelectAll(
+  props: React.ComponentProps<typeof UiSelectSelectAll>,
+): React.JSX.Element | null {
   return <UiSelectSelectAll {...props} data-fluent="select-select-all" />;
 }
 
-export function SelectArrow(props: React.ComponentProps<typeof UiSelectArrow>): React.JSX.Element | null {
+export function SelectArrow(
+  props: React.ComponentProps<typeof UiSelectArrow>,
+): React.JSX.Element | null {
   return <UiSelectArrow {...props} data-fluent="select-arrow" />;
 }
 

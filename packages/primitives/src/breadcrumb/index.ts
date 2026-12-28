@@ -1,23 +1,23 @@
-import { definePrimitive } from "@ui-sdk/core"
+import { definePrimitive } from "@ui-sdk/core";
 
-export type BreadcrumbSize = "small" | "medium" | "large"
-export type BreadcrumbFocusMode = "tab" | "arrow"
+export type BreadcrumbSize = "small" | "medium" | "large";
+export type BreadcrumbFocusMode = "tab" | "arrow";
 
 export interface BreadcrumbOptions {
-  size?: BreadcrumbSize | undefined
-  focusMode?: BreadcrumbFocusMode | undefined
-  label?: string | undefined
+  size?: BreadcrumbSize | undefined;
+  focusMode?: BreadcrumbFocusMode | undefined;
+  label?: string | undefined;
 }
 
 export interface BreadcrumbState {
-  size: BreadcrumbSize
-  focusMode: BreadcrumbFocusMode
-  label: string
+  size: BreadcrumbSize;
+  focusMode: BreadcrumbFocusMode;
+  label: string;
 }
 
 export interface BreadcrumbButtonProps {
-  current?: boolean | undefined
-  disabled?: boolean | undefined
+  current?: boolean | undefined;
+  disabled?: boolean | undefined;
 }
 
 export const breadcrumb = definePrimitive({
@@ -34,17 +34,17 @@ export const breadcrumb = definePrimitive({
     label: options.label ?? "Breadcrumb",
   }),
   sync: (options): Partial<BreadcrumbState> => {
-    const next: Partial<BreadcrumbState> = {}
+    const next: Partial<BreadcrumbState> = {};
     if (options.size !== undefined) {
-      next.size = options.size
+      next.size = options.size;
     }
     if (options.focusMode !== undefined) {
-      next.focusMode = options.focusMode
+      next.focusMode = options.focusMode;
     }
     if (options.label !== undefined) {
-      next.label = options.label
+      next.label = options.label;
     }
-    return next
+    return next;
   },
   api: () => ({}),
   slots: (slot) => ({
@@ -90,4 +90,4 @@ export const breadcrumb = definePrimitive({
     actions: [],
     shown: () => true,
   },
-})
+});

@@ -64,7 +64,9 @@ export function DropdownOptionText(props: ComponentProps<typeof UiSelectItemText
   return <UiSelectItemText {...props} data-fluent="dropdown-option-text" />;
 }
 
-export function DropdownOptionIndicator(props: ComponentProps<typeof UiSelectItemIndicator>): JSX.Element {
+export function DropdownOptionIndicator(
+  props: ComponentProps<typeof UiSelectItemIndicator>,
+): JSX.Element {
   return <UiSelectItemIndicator {...props} data-fluent="dropdown-option-indicator" />;
 }
 
@@ -72,7 +74,9 @@ export function DropdownOptionGroup(props: ComponentProps<typeof UiSelectGroup>)
   return <UiSelectGroup {...props} data-fluent="dropdown-option-group" />;
 }
 
-export function DropdownOptionGroupLabel(props: ComponentProps<typeof UiSelectGroupLabel>): JSX.Element {
+export function DropdownOptionGroupLabel(
+  props: ComponentProps<typeof UiSelectGroupLabel>,
+): JSX.Element {
   return <UiSelectGroupLabel {...props} data-fluent="dropdown-option-group-label" />;
 }
 

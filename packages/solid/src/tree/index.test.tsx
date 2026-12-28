@@ -2,15 +2,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { createAgent } from "@ui-sdk/core/agent";
-import {
-  Tree,
-  TreeGroup,
-  TreeItem,
-  TreeItemIndicator,
-  TreeItemLabel,
-} from "./index.js";
+import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 
@@ -45,12 +40,12 @@ describe("Fluent Solid Tree", () => {
     );
     flush();
 
-    const tree = container.querySelector('[role="tree"]') as HTMLElement;
+    const tree = asInstance(container.querySelector('[role="tree"]'), HTMLElement);
     expect(tree.classList.contains("fluent-tree")).toBe(true);
     expect(tree.getAttribute("data-size")).toBe("small");
     expect(tree.getAttribute("data-appearance")).toBe("subtle-alpha");
 
-    const srcItem = container.querySelector('[role="treeitem"]') as HTMLElement;
+    const srcItem = asInstance(container.querySelector('[role="treeitem"]'), HTMLElement);
     expect(srcItem.getAttribute("aria-expanded")).toBe("false");
     srcItem.click();
     flush();
@@ -87,7 +82,10 @@ describe("Fluent Solid Tree", () => {
     });
     flush();
 
-    const guide = container.querySelector('[role="treeitem"][data-level="2"]') as HTMLElement;
+    const guide = asInstance(
+      container.querySelector('[role="treeitem"][data-level="2"]'),
+      HTMLElement,
+    );
     expect(guide.getAttribute("aria-selected")).toBe("true");
   });
 });

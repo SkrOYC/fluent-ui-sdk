@@ -1,12 +1,17 @@
 if (typeof ElementInternals !== "undefined") {
-  const proto = ElementInternals.prototype as ElementInternals & {
-    setFormValue?: (...args: unknown[]) => void
-    setValidity?: (...args: unknown[]) => void
-  }
+  const proto = ElementInternals.prototype;
   if (typeof proto.setFormValue !== "function") {
-    proto.setFormValue = () => {}
+    Object.defineProperty(proto, "setFormValue", {
+      value: () => {},
+      configurable: true,
+      writable: true,
+    });
   }
   if (typeof proto.setValidity !== "function") {
-    proto.setValidity = () => {}
+    Object.defineProperty(proto, "setValidity", {
+      value: () => {},
+      configurable: true,
+      writable: true,
+    });
   }
 }

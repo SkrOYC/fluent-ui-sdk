@@ -34,10 +34,7 @@ export function applyFluentAccordion(
 ): void {
   element.setAttribute("data-fluent", "accordion");
   element.setAttribute("data-size", options.size ?? "medium");
-  element.setAttribute(
-    "data-expand-icon-position",
-    options.expandIconPosition ?? "start",
-  );
+  element.setAttribute("data-expand-icon-position", options.expandIconPosition ?? "start");
 }
 
 export function applyFluentAccordionItem(element: HTMLElement): void {

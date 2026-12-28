@@ -12,7 +12,7 @@ import type { ComponentProps, JSX } from "react";
 
 export type SliderSize = "small" | "medium";
 
-type UiSliderBaseProps = Omit<ComponentProps<typeof UiSlider>, keyof SliderOptions<number | number[]>>;
+type UiSliderBaseProps = Omit<ComponentProps<typeof UiSlider>, keyof SliderOptions>;
 
 export type SliderProps<Value extends number | number[] = number | number[]> =
   SliderOptions<Value> &

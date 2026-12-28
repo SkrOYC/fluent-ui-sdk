@@ -1,10 +1,5 @@
 export { default as Field } from "./Field.svelte";
-export type {
-  FieldOrientation,
-  FieldProps,
-  FieldSize,
-  FieldValidationState,
-} from "./Field.svelte";
+export type { FieldOrientation, FieldProps, FieldSize, FieldValidationState } from "./Field.svelte";
 export {
   FieldControl,
   FieldDescription,

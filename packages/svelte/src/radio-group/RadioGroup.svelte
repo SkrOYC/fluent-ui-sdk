@@ -10,11 +10,7 @@
     layout?: RadioGroupLayout;
   };
 
-  let {
-    layout = "vertical",
-    value = $bindable(),
-    ...rest
-  }: RadioGroupProps = $props();
+  let { layout = "vertical", value = $bindable(), ...rest }: RadioGroupProps = $props();
 </script>
 
 <UiRadioGroup bind:value data-fluent="radio-group" data-layout={layout} {...rest} />

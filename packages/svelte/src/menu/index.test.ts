@@ -2,15 +2,9 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import MenuFixture from "../../test/menu/MenuFixture.svelte";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}

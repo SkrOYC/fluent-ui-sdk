@@ -13,7 +13,7 @@ import {
   DropdownOptionText,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 let host: HTMLDivElement | undefined;

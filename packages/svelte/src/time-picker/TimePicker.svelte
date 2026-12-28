@@ -6,8 +6,8 @@
   export type TimePickerSize = "small" | "medium" | "large";
 
   let {
-    appearance = "outline" as TimePickerAppearance,
-    size = "medium" as TimePickerSize,
+    appearance = "outline",
+    size = "medium",
     value = $bindable(),
     ...rest
   }: ComponentProps<typeof UiTimeInput> & {

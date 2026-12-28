@@ -10,8 +10,9 @@ import {
   SliderTrack,
   SliderValue,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 
@@ -56,7 +57,7 @@ describe("@fluent-ui-sdk/solid/slider", () => {
     expect(container.querySelector('[data-fluent="slider-indicator"]')).not.toBeNull();
     expect(container.querySelector('[data-fluent="slider-thumb"]')).not.toBeNull();
 
-    const input = container.querySelector('input[type="range"]') as HTMLInputElement;
+    const input = asInstance(container.querySelector('input[type="range"]'), HTMLInputElement);
     expect(input.value).toBe("25");
 
     const agent = createAgent();

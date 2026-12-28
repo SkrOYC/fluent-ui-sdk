@@ -10,6 +10,7 @@ import {
   applyFluentDrawerDescription,
   applyFluentDrawerTitle,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -51,12 +52,12 @@ describe("@fluent-ui-sdk/web Drawer", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const root = container.querySelector("ui-drawer") as HTMLElement;
-    const backdrop = container.querySelector("ui-drawer-backdrop") as HTMLElement;
-    const content = container.querySelector("ui-drawer-content") as HTMLElement;
-    const title = container.querySelector("ui-drawer-title") as HTMLElement;
-    const desc = container.querySelector("ui-drawer-description") as HTMLElement;
-    const close = container.querySelector("ui-drawer-close") as HTMLElement;
+    const root = asInstance(container.querySelector("ui-drawer"), HTMLElement);
+    const backdrop = asInstance(container.querySelector("ui-drawer-backdrop"), HTMLElement);
+    const content = asInstance(container.querySelector("ui-drawer-content"), HTMLElement);
+    const title = asInstance(container.querySelector("ui-drawer-title"), HTMLElement);
+    const desc = asInstance(container.querySelector("ui-drawer-description"), HTMLElement);
+    const close = asInstance(container.querySelector("ui-drawer-close"), HTMLElement);
 
     applyFluentDrawer(root, { type: "overlay", position: "end" });
     applyFluentDrawerBackdrop(backdrop);

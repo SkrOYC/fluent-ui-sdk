@@ -219,15 +219,16 @@
       "default": "./dist/overflow/index.jsx"
     }
   },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "test": "vitest run"
+  },
   "dependencies": {
     "@fluent-ui-sdk/primitives": "workspace:*",
     "@fluent-ui-sdk/styles": "workspace:*",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/solid": "0.1.0-beta.26"
-  },
-  "peerDependencies": {
-    "@solidjs/web": "^2.0.0",
-    "solid-js": "^2.0.0"
   },
   "devDependencies": {
     "@solidjs/compiler": "2.0.5",
@@ -237,9 +238,8 @@
     "@testing-library/user-event": "^14.6.1",
     "solid-js": "2.0.6"
   },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
   }
 }

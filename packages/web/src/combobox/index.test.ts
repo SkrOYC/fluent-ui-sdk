@@ -1,8 +1,9 @@
 import { describe, expect, it, afterEach } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { applyFluentComboboxInput, applyFluentComboboxPart } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let host: HTMLDivElement | undefined;
 
@@ -29,8 +30,8 @@ describe("@fluent-ui-sdk/web/combobox", () => {
     `;
     document.body.appendChild(host);
 
-    const inputEl = host.querySelector("ui-combobox-input input") as HTMLInputElement;
-    const content = host.querySelector("ui-combobox-content") as HTMLElement;
+    const inputEl = asInstance(host.querySelector("ui-combobox-input input"), HTMLInputElement);
+    const content = asInstance(host.querySelector("ui-combobox-content"), HTMLElement);
     applyFluentComboboxInput(inputEl, { appearance: "filled-darker", size: "large" });
     applyFluentComboboxPart(content, "combobox-content");
 
@@ -39,7 +40,9 @@ describe("@fluent-ui-sdk/web/combobox", () => {
     expect(inputEl.getAttribute("data-size")).toBe("large");
 
     const agent = createAgent();
-    const res = await agent.act({ steps: [{ ref: "Fruit", action: "setValue", args: ["banana"] }] });
+    const res = await agent.act({
+      steps: [{ ref: "Fruit", action: "setValue", args: ["banana"] }],
+    });
     expect(res.ok, res.error?.message).toBe(true);
     expect(inputEl.value).toBe("Banana");
   });

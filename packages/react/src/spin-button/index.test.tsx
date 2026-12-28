@@ -8,8 +8,9 @@ import {
   SpinButtonIncrement,
   SpinButtonInput,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -43,7 +44,7 @@ describe("@fluent-ui-sdk/react/spin-button", () => {
     expect(document.querySelector('[data-fluent="spin-button-increment"]')).not.toBeNull();
     expect(document.querySelector('[data-fluent="spin-button-decrement"]')).not.toBeNull();
 
-    const input = screen.getByRole("textbox", { name: "Quantity" }) as HTMLInputElement;
+    const input = asInstance(screen.getByRole("textbox", { name: "Quantity" }), HTMLInputElement);
     expect(input.value).toBe("10");
 
     const agent = createAgent();

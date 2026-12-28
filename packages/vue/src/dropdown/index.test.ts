@@ -12,7 +12,7 @@ import {
   DropdownOptionText,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let host: HTMLDivElement | undefined;
 let app: ReturnType<typeof createApp> | undefined;
@@ -39,8 +39,12 @@ describe("@fluent-ui-sdk/vue/dropdown", () => {
             ),
             h(DropdownContent, null, () =>
               h(DropdownList, null, () => [
-                h(DropdownOption, { value: "cat", label: "Cat" }, () => h(DropdownOptionText, null, () => "Cat")),
-                h(DropdownOption, { value: "dog", label: "Dog" }, () => h(DropdownOptionText, null, () => "Dog")),
+                h(DropdownOption, { value: "cat", label: "Cat" }, () =>
+                  h(DropdownOptionText, null, () => "Cat"),
+                ),
+                h(DropdownOption, { value: "dog", label: "Dog" }, () =>
+                  h(DropdownOptionText, null, () => "Dog"),
+                ),
               ]),
             ),
           ]);

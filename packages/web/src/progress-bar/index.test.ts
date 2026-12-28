@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFluentProgressBar } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -28,7 +29,7 @@ describe("@fluent-ui-sdk/web ProgressBar", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const progressEl = container.querySelector("ui-progress") as HTMLElement;
+    const progressEl = asInstance(container.querySelector("ui-progress"), HTMLElement);
     applyFluentProgressBar(progressEl, {
       shape: "square",
       thickness: "large",

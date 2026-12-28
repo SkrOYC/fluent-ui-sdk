@@ -35,6 +35,19 @@ import {
   type CarouselViewportState,
 } from "@ui-sdk/react/carousel";
 
+function mergeClass<S>(
+  base: string,
+  cls: string | ((state: S) => string | undefined) | undefined,
+): string | ((state: S) => string) {
+  if (typeof cls === "function") {
+    return (state: S) => {
+      const extra = cls(state);
+      return extra ? `${base} ${extra}` : base;
+    };
+  }
+  return cls ? `${base} ${cls}` : base;
+}
+
 export type FluentCarouselAppearance = "default" | "subtle" | "elevated";
 
 export type CarouselProps = React.ComponentProps<typeof UiCarousel> & {
@@ -46,7 +59,7 @@ export function Carousel({ appearance = "default", className, ...props }: Carous
     <UiCarousel
       data-fluent="carousel"
       data-appearance={appearance}
-      className={className ? `fluent-carousel ${className}` : "fluent-carousel"}
+      className={mergeClass("fluent-carousel", className)}
       {...props}
     />
   );
@@ -58,7 +71,7 @@ export function CarouselViewport({ className, ...props }: CarouselViewportProps)
   return (
     <UiCarouselViewport
       data-fluent="carousel-viewport"
-      className={className ? `fluent-carousel-viewport ${className}` : "fluent-carousel-viewport"}
+      className={mergeClass("fluent-carousel-viewport", className)}
       {...props}
     />
   );
@@ -70,7 +83,7 @@ export function CarouselContent({ className, ...props }: CarouselContentProps) {
   return (
     <UiCarouselContent
       data-fluent="carousel-content"
-      className={className ? `fluent-carousel-content ${className}` : "fluent-carousel-content"}
+      className={mergeClass("fluent-carousel-content", className)}
       {...props}
     />
   );
@@ -84,7 +97,7 @@ export function CarouselItem({ className, ...props }: CarouselItemProps) {
   return (
     <UiCarouselItem
       data-fluent="carousel-item"
-      className={className ? `fluent-carousel-item ${className}` : "fluent-carousel-item"}
+      className={mergeClass("fluent-carousel-item", className)}
       {...props}
     />
   );
@@ -98,7 +111,7 @@ export function CarouselPrevious({ className, ...props }: CarouselPreviousProps)
   return (
     <UiCarouselPrevious
       data-fluent="carousel-previous"
-      className={className ? `fluent-carousel-previous ${className}` : "fluent-carousel-previous"}
+      className={mergeClass("fluent-carousel-previous", className)}
       {...props}
     />
   );
@@ -110,7 +123,7 @@ export function CarouselNext({ className, ...props }: CarouselNextProps) {
   return (
     <UiCarouselNext
       data-fluent="carousel-next"
-      className={className ? `fluent-carousel-next ${className}` : "fluent-carousel-next"}
+      className={mergeClass("fluent-carousel-next", className)}
       {...props}
     />
   );
@@ -122,11 +135,7 @@ export function CarouselIndicatorGroup({ className, ...props }: CarouselIndicato
   return (
     <UiCarouselIndicatorGroup
       data-fluent="carousel-indicator-group"
-      className={
-        className
-          ? `fluent-carousel-indicator-group ${className}`
-          : "fluent-carousel-indicator-group"
-      }
+      className={mergeClass("fluent-carousel-indicator-group", className)}
       {...props}
     />
   );
@@ -140,7 +149,7 @@ export function CarouselIndicator({ className, ...props }: CarouselIndicatorProp
   return (
     <UiCarouselIndicator
       data-fluent="carousel-indicator"
-      className={className ? `fluent-carousel-indicator ${className}` : "fluent-carousel-indicator"}
+      className={mergeClass("fluent-carousel-indicator", className)}
       {...props}
     />
   );
@@ -154,9 +163,7 @@ export function CarouselPlayToggle({ className, ...props }: CarouselPlayTogglePr
   return (
     <UiCarouselPlayToggle
       data-fluent="carousel-play-toggle"
-      className={
-        className ? `fluent-carousel-play-toggle ${className}` : "fluent-carousel-play-toggle"
-      }
+      className={mergeClass("fluent-carousel-play-toggle", className)}
       {...props}
     />
   );

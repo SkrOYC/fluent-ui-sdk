@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { Divider } from "../../dist/divider/index.js";
-
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -19,7 +19,13 @@ describe("@fluent-ui-sdk/angular Divider", () => {
       standalone: true,
       imports: [Divider],
       template: `
-        <div fluentDivider orientation="vertical" appearance="brand" alignContent="start" [inset]="true">
+        <div
+          fluentDivider
+          orientation="vertical"
+          appearance="brand"
+          alignContent="start"
+          [inset]="true"
+        >
           Section
         </div>
       `,
@@ -29,7 +35,10 @@ describe("@fluent-ui-sdk/angular Divider", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const dividerEl = fixture.nativeElement.querySelector('[data-fluent="divider"]') as HTMLElement;
+    const dividerEl = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="divider"]'),
+      HTMLElement,
+    );
     expect(dividerEl.getAttribute("role")).toBe("separator");
     expect(dividerEl.getAttribute("aria-orientation")).toBe("vertical");
     expect(dividerEl.dataset.appearance).toBe("brand");

@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../dist/dialog/index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -52,10 +53,14 @@ describe("@fluent-ui-sdk/angular Dialog", () => {
     fixture.detectChanges();
     const agent = createAgent();
 
-    const trigger = fixture.nativeElement.querySelector(
-      "button[uiDialogTrigger]",
-    ) as HTMLButtonElement;
-    const dialog = document.querySelector("[data-fluent='dialog-content']") as HTMLElement;
+    const trigger = asInstance(
+      fixture.nativeElement.querySelector("button[uiDialogTrigger]"),
+      HTMLButtonElement,
+    );
+    const dialog = asInstance(
+      document.querySelector("[data-fluent='dialog-content']"),
+      HTMLElement,
+    );
     expect(dialog.hasAttribute("data-open")).toBe(false);
 
     trigger.click();
@@ -64,15 +69,17 @@ describe("@fluent-ui-sdk/angular Dialog", () => {
     expect(dialog.getAttribute("role")).toBe("dialog");
     expect(dialog.hasAttribute("data-open")).toBe(true);
     expect(
-      (dialog.querySelector("[data-fluent='dialog-title']") as HTMLElement)?.textContent,
+      asInstance(dialog.querySelector("[data-fluent='dialog-title']"), HTMLElement)?.textContent,
     ).toBe("Delete item");
     expect(
-      (dialog.querySelector("[data-fluent='dialog-description']") as HTMLElement)?.textContent,
+      asInstance(dialog.querySelector("[data-fluent='dialog-description']"), HTMLElement)
+        ?.textContent,
     ).toBe("This action cannot be undone.");
 
-    const closeBtn = dialog.querySelector(
-      "[data-fluent='dialog-close']",
-    ) as HTMLButtonElement;
+    const closeBtn = asInstance(
+      dialog.querySelector("[data-fluent='dialog-close']"),
+      HTMLButtonElement,
+    );
     closeBtn.click();
     fixture.detectChanges();
     expect(dialog.hasAttribute("data-open")).toBe(false);
@@ -88,13 +95,7 @@ describe("@fluent-ui-sdk/angular Dialog", () => {
   it("respects modalType='alert' by preventing Escape dismissal", () => {
     @Component({
       standalone: true,
-      imports: [
-        Dialog,
-        DialogTrigger,
-        DialogContent,
-        DialogTitle,
-        DialogClose,
-      ],
+      imports: [Dialog, DialogTrigger, DialogContent, DialogTitle, DialogClose],
       template: `
         <div fluentDialog modalType="alert">
           <button type="button" uiDialogTrigger>Open alert</button>
@@ -110,24 +111,27 @@ describe("@fluent-ui-sdk/angular Dialog", () => {
     const fixture = TestBed.createComponent(AlertHost);
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector(
-      "button[uiDialogTrigger]",
-    ) as HTMLButtonElement;
-    const dialog = document.querySelector("[data-fluent='dialog-content']") as HTMLElement;
+    const trigger = asInstance(
+      fixture.nativeElement.querySelector("button[uiDialogTrigger]"),
+      HTMLButtonElement,
+    );
+    const dialog = asInstance(
+      document.querySelector("[data-fluent='dialog-content']"),
+      HTMLElement,
+    );
 
     trigger.click();
     fixture.detectChanges();
     expect(dialog.hasAttribute("data-open")).toBe(true);
 
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     fixture.detectChanges();
     expect(dialog.hasAttribute("data-open")).toBe(true);
 
-    const closeBtn = dialog.querySelector(
-      "[data-fluent='dialog-close']",
-    ) as HTMLButtonElement;
+    const closeBtn = asInstance(
+      dialog.querySelector("[data-fluent='dialog-close']"),
+      HTMLButtonElement,
+    );
     closeBtn.click();
     fixture.detectChanges();
     expect(dialog.hasAttribute("data-open")).toBe(false);

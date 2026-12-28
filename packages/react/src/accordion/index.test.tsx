@@ -16,15 +16,9 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(cleanup);
 
@@ -40,19 +34,14 @@ describe("React Accordion", () => {
         </UpstreamAccordion>
       </FluentProvider>,
     );
-    expect(
-      screen.getByRole("button", { name: "Section 1" }).getAttribute("aria-expanded"),
-    ).toBe("true");
+    expect(screen.getByRole("button", { name: "Section 1" }).getAttribute("aria-expanded")).toBe(
+      "true",
+    );
   });
 
   it("expands and collapses items on click, applies Fluent attributes, and supports agent press", async () => {
     render(
-      <Accordion
-        defaultValue={["item-1"]}
-        collapsible
-        size="large"
-        expandIconPosition="end"
-      >
+      <Accordion defaultValue={["item-1"]} collapsible size="large" expandIconPosition="end">
         <AccordionItem value="item-1">
           <AccordionHeader>
             <AccordionTrigger>General</AccordionTrigger>

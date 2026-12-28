@@ -1,21 +1,9 @@
 import { createApp, h, nextTick } from "vue";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipShortcut,
-  TooltipTrigger,
-} from "./index.js";
+import { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -57,11 +45,7 @@ describe("Vue Tooltip", () => {
                 TooltipContent,
                 { appearance: "inverted" },
                 {
-                  default: () => [
-                    h(TooltipArrow),
-                    "Save changes",
-                    h(TooltipShortcut),
-                  ],
+                  default: () => [h(TooltipArrow), "Save changes", h(TooltipShortcut)],
                 },
               ),
             ],
@@ -74,9 +58,7 @@ describe("Vue Tooltip", () => {
     await nextTick();
 
     const trigger = must(container.querySelector<HTMLButtonElement>("button"));
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="tooltip-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="tooltip-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("role")).toBe("tooltip");
     expect(content?.getAttribute("data-appearance")).toBe("inverted");
@@ -85,16 +67,10 @@ describe("Vue Tooltip", () => {
     trigger.dispatchEvent(createMousePointerEnter());
     await nextTick();
     expect(content?.hasAttribute("data-open")).toBe(true);
-    expect(
-      content?.querySelector('[data-fluent="tooltip-arrow"]'),
-    ).not.toBeNull();
-    expect(
-      content?.querySelector('[data-fluent="tooltip-shortcut"]'),
-    ).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="tooltip-arrow"]')).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="tooltip-shortcut"]')).not.toBeNull();
 
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     await nextTick();
     expect(content?.hasAttribute("data-open")).toBe(false);
   });

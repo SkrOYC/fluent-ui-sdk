@@ -55,13 +55,11 @@
     pointer-events: none;
   }
 
-  [data-fluent="popover-content"][data-appearance="brand"]
-    [data-fluent="popover-arrow"] {
+  [data-fluent="popover-content"][data-appearance="brand"] [data-fluent="popover-arrow"] {
     background-color: var(--colorBrandBackground);
   }
 
-  [data-fluent="popover-content"][data-appearance="inverted"]
-    [data-fluent="popover-arrow"] {
+  [data-fluent="popover-content"][data-appearance="inverted"] [data-fluent="popover-arrow"] {
     background-color: var(--colorNeutralBackgroundInverted);
   }
 
@@ -83,10 +81,8 @@
     color: var(--colorNeutralForeground2);
   }
 
-  [data-fluent="popover-content"][data-appearance="brand"]
-    [data-fluent="popover-description"],
-  [data-fluent="popover-content"][data-appearance="inverted"]
-    [data-fluent="popover-description"] {
+  [data-fluent="popover-content"][data-appearance="brand"] [data-fluent="popover-description"],
+  [data-fluent="popover-content"][data-appearance="inverted"] [data-fluent="popover-description"] {
     color: inherit;
   }
 

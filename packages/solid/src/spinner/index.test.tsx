@@ -1,7 +1,14 @@
 import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { afterEach, describe, expect, it } from "vitest";
-import { Spinner, SpinnerLabel, SpinnerTrack, type SpinnerAppearance, type SpinnerSize } from "./index.js";
+import {
+  Spinner,
+  SpinnerLabel,
+  SpinnerTrack,
+  type SpinnerAppearance,
+  type SpinnerSize,
+} from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -36,9 +43,12 @@ describe("@fluent-ui-sdk/solid Spinner", () => {
       container,
     );
 
-    const spinnerEl = container.querySelector('[data-fluent="spinner"]') as HTMLElement;
+    const spinnerEl = asInstance(container.querySelector('[data-fluent="spinner"]'), HTMLElement);
     expect(spinnerEl.getAttribute("role")).toBe("progressbar");
-    const labelEl = spinnerEl.querySelector('[data-fluent="spinner-label"]') as HTMLElement;
+    const labelEl = asInstance(
+      spinnerEl.querySelector('[data-fluent="spinner-label"]'),
+      HTMLElement,
+    );
     expect(spinnerEl.getAttribute("aria-labelledby")).toBe(labelEl.id);
     expect(spinnerEl.dataset.appearance).toBe("inverted");
     expect(spinnerEl.dataset.size).toBe("large");

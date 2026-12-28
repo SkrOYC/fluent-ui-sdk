@@ -1,5 +1,5 @@
-import { dataGrid } from "@fluent-ui-sdk/primitives/data-grid"
-import { createParts } from "@ui-sdk/web"
+import { dataGrid } from "@fluent-ui-sdk/primitives/data-grid";
+import { createParts } from "@ui-sdk/web";
 
 const parts = createParts(dataGrid, {
   root: "fluent-data-grid",
@@ -9,15 +9,15 @@ const parts = createParts(dataGrid, {
   "header-cell": "fluent-data-grid-header-cell",
   cell: "fluent-data-grid-cell",
   "selection-cell": "fluent-data-grid-selection-cell",
-})
+});
 
-export const DataGrid = parts.Root
-export const DataGridHeader = parts.Header
-export const DataGridBody = parts.Body
-export const DataGridRow = parts.Row
-export const DataGridHeaderCell = parts.HeaderCell
-export const DataGridCell = parts.Cell
-export const DataGridSelectionCell = parts.SelectionCell
+export const DataGrid = parts.Root;
+export const DataGridHeader = parts.Header;
+export const DataGridBody = parts.Body;
+export const DataGridRow = parts.Row;
+export const DataGridHeaderCell = parts.HeaderCell;
+export const DataGridCell = parts.Cell;
+export const DataGridSelectionCell = parts.SelectionCell;
 
 export type {
   DataGridCellProps,
@@ -30,4 +30,4 @@ export type {
   DataGridSize,
   DataGridSortDirection,
   DataGridState,
-} from "@fluent-ui-sdk/primitives/data-grid"
+} from "@fluent-ui-sdk/primitives/data-grid";

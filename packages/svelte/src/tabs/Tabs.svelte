@@ -15,10 +15,4 @@
   }: Props = $props();
 </script>
 
-<UiTabs
-  bind:value
-  {...rest}
-  data-fluent="tabs"
-  data-appearance={appearance}
-  data-size={size}
-/>
+<UiTabs bind:value {...rest} data-fluent="tabs" data-appearance={appearance} data-size={size} />

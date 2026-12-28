@@ -11,8 +11,9 @@ import {
   ComboboxItem,
   ComboboxItemText,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/react/combobox", () => {
   it("renders Fluent data attributes and selects an option via click and agent", async () => {
@@ -34,18 +35,24 @@ describe("@fluent-ui-sdk/react/combobox", () => {
       </Combobox>,
     );
 
-    const input = container.querySelector('[data-fluent="combobox-input"]') as HTMLInputElement;
+    const input = asInstance(
+      container.querySelector('[data-fluent="combobox-input"]'),
+      HTMLInputElement,
+    );
     expect(input).not.toBeNull();
     expect(input.getAttribute("data-appearance")).toBe("filled-darker");
     expect(input.getAttribute("data-size")).toBe("large");
 
-    const trigger = container.querySelector('[data-fluent="combobox-trigger"]') as HTMLElement;
+    const trigger = asInstance(
+      container.querySelector('[data-fluent="combobox-trigger"]'),
+      HTMLElement,
+    );
     fireEvent.click(trigger);
-    const banana = Array.from(document.querySelectorAll('[data-fluent="combobox-item"]')).find((el) =>
-      el.textContent?.includes("Banana"),
+    const banana = Array.from(document.querySelectorAll('[data-fluent="combobox-item"]')).find(
+      (el) => el.textContent?.includes("Banana"),
     );
     expect(banana).not.toBeUndefined();
-    fireEvent.click(banana as HTMLElement);
+    fireEvent.click(asInstance(banana, HTMLElement));
     expect(input.value).toBe("Banana");
 
     const agent = createAgent();

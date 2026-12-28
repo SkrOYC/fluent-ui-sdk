@@ -14,11 +14,7 @@
     labelPosition?: SpinnerLabelPosition;
   }
 
-  let {
-    appearance = "inverted",
-    size = "large",
-    labelPosition = "below",
-  }: Props = $props();
+  let { appearance = "inverted", size = "large", labelPosition = "below" }: Props = $props();
 </script>
 
 <Spinner {appearance} {size} {labelPosition}>

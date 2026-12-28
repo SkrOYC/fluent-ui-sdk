@@ -13,9 +13,4 @@
   let { appearance = "outline", size = "medium", ...rest }: DatePickerProps = $props();
 </script>
 
-<UiDatePicker
-  data-fluent="date-picker"
-  data-appearance={appearance}
-  data-size={size}
-  {...rest}
-/>
+<UiDatePicker data-fluent="date-picker" data-appearance={appearance} data-size={size} {...rest} />

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../../dist/agent/index.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "../../dist/field/index.js";
 import { Input } from "../../dist/input/index.js";
-
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -21,7 +21,13 @@ describe("@fluent-ui-sdk/angular Field", () => {
       standalone: true,
       imports: [Field, FieldLabel, FieldDescription, FieldError, Input],
       template: `
-        <div fluentField orientation="horizontal" size="large" validationState="error" [invalid]="true">
+        <div
+          fluentField
+          orientation="horizontal"
+          size="large"
+          validationState="error"
+          [invalid]="true"
+        >
           <label uiFieldLabel>Work email</label>
           <input fluentInput />
           <span uiFieldDescription>Company domain</span>
@@ -35,8 +41,11 @@ describe("@fluent-ui-sdk/angular Field", () => {
     fixture.detectChanges();
     const agent = createAgent();
 
-    const fieldEl = fixture.nativeElement.querySelector('[data-fluent="field"]') as HTMLElement;
-    const input = fixture.nativeElement.querySelector("input") as HTMLInputElement;
+    const fieldEl = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="field"]'),
+      HTMLElement,
+    );
+    const input = asInstance(fixture.nativeElement.querySelector("input"), HTMLInputElement);
     expect(fieldEl.dataset.orientation).toBe("horizontal");
     expect(fieldEl.dataset.size).toBe("large");
     expect(fieldEl.dataset.validationState).toBe("error");

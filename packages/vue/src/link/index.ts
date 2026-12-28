@@ -1,7 +1,7 @@
-import { Button as UiButton } from "@ui-sdk/vue/button"
-import { defineComponent, h, type PropType } from "vue"
+import { Button as UiButton } from "@ui-sdk/vue/button";
+import { defineComponent, h, type PropType } from "vue";
 
-export type LinkAppearance = "default" | "subtle"
+export type LinkAppearance = "default" | "subtle";
 
 export const Link = defineComponent({
   name: "FluentLink",
@@ -25,7 +25,7 @@ export const Link = defineComponent({
           "data-appearance": props.appearance,
           "data-inline": props.inline ? "true" : undefined,
         },
-        slots
-      )
+        slots,
+      );
   },
-})
+});

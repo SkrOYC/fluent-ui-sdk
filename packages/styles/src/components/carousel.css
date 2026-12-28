@@ -65,7 +65,8 @@
     font-family: inherit;
     font-size: var(--fontSizeBase300);
     cursor: pointer;
-    transition: background-color var(--durationUltraFast) var(--curveEasyEase),
+    transition:
+      background-color var(--durationUltraFast) var(--curveEasyEase),
       border-color var(--durationUltraFast) var(--curveEasyEase);
   }
 
@@ -105,7 +106,8 @@
     border-radius: var(--borderRadiusCircular);
     background-color: var(--colorNeutralStroke1);
     cursor: pointer;
-    transition: background-color var(--durationFast) var(--curveEasyEase),
+    transition:
+      background-color var(--durationFast) var(--curveEasyEase),
       transform var(--durationFast) var(--curveEasyEase);
   }
 

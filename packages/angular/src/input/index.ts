@@ -1,16 +1,8 @@
-import { Directive, input } from "@angular/core"
-import {
-  Input as UiInput,
-  InputClear,
-  InputGroup,
-} from "@ui-sdk/angular/input"
+import { Directive, input } from "@angular/core";
+import { Input as UiInput, InputClear, InputGroup } from "@ui-sdk/angular/input";
 
-export type InputAppearance =
-  | "outline"
-  | "underline"
-  | "filled-darker"
-  | "filled-lighter"
-export type InputSize = "small" | "medium" | "large"
+export type InputAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
+export type InputSize = "small" | "medium" | "large";
 
 @Directive({
   selector: "[fluentInput]",
@@ -29,8 +21,8 @@ export type InputSize = "small" | "medium" | "large"
   },
 })
 export class Input {
-  readonly appearance = input<InputAppearance>("outline")
-  readonly size = input<InputSize>("medium")
+  readonly appearance = input<InputAppearance>("outline");
+  readonly size = input<InputSize>("medium");
 }
 
-export { InputClear, InputGroup }
+export { InputClear, InputGroup };

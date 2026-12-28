@@ -1,133 +1,143 @@
-import { readdirSync, readFileSync, statSync } from "node:fs"
-import { join, relative, resolve } from "node:path"
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
 
-const ROOT = resolve(import.meta.dirname, "../../..")
-const PACKAGES_DIR = join(ROOT, "packages")
-const ADAPTER_PACKAGES = new Set([
-  "react",
-  "svelte",
-  "vue",
-  "solid",
-  "web",
-  "angular",
-])
-const STRICT_TEST_PACKAGES = new Set([...ADAPTER_PACKAGES, "primitives"])
+const ROOT = resolve(import.meta.dirname, "../../..");
+const PACKAGES_DIR = join(ROOT, "packages");
+const ADAPTER_PACKAGES = new Set(["react", "svelte", "vue", "solid", "web", "angular"]);
+const STRICT_TEST_PACKAGES = new Set([...ADAPTER_PACKAGES, "primitives"]);
 
-const violations = []
+const violations = [];
 
 function walk(dir) {
-  const entries = []
+  const entries = [];
   for (const name of readdirSync(dir)) {
     if (name === "node_modules" || name === "dist" || name === ".turbo") {
-      continue
+      continue;
     }
-    const full = join(dir, name)
-    const st = statSync(full)
+    const full = join(dir, name);
+    const st = statSync(full);
     if (st.isDirectory()) {
-      entries.push(...walk(full))
+      entries.push(...walk(full));
     } else if (/\.(ts|tsx|js|mjs|svelte|vue)$/.test(name)) {
-      entries.push(full)
+      entries.push(full);
     }
   }
-  return entries
+  return entries;
 }
 
 function addViolation(file, rule, message) {
-  violations.push(`${relative(ROOT, file)} [${rule}]: ${message}`)
+  violations.push(`${relative(ROOT, file)} [${rule}]: ${message}`);
+}
+
+function stripImportsAndComments(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\/\/[^\n]*/g, "")
+    .replace(/^\s*(?:import|export)\s+[\s\S]*?\bfrom\s+["'][^"']+["'];?/gm, "");
 }
 
 for (const pkgName of readdirSync(PACKAGES_DIR)) {
-  const pkgDir = join(PACKAGES_DIR, pkgName)
-  if (!statSync(pkgDir).isDirectory()) continue
-  const srcDir = join(pkgDir, "src")
+  const pkgDir = join(PACKAGES_DIR, pkgName);
+  if (!statSync(pkgDir).isDirectory()) continue;
+  const srcDir = join(pkgDir, "src");
   try {
-    if (!statSync(srcDir).isDirectory()) continue
+    if (!statSync(srcDir).isDirectory()) continue;
   } catch {
-    continue
+    continue;
   }
 
-  const isAdapter = ADAPTER_PACKAGES.has(pkgName)
-  const requiresStrictTests = STRICT_TEST_PACKAGES.has(pkgName)
+  const isAdapter = ADAPTER_PACKAGES.has(pkgName);
+  const requiresStrictTests = STRICT_TEST_PACKAGES.has(pkgName);
 
   for (const file of walk(srcDir)) {
-    const isTestFile = /\.(test|spec)\.(ts|tsx|js)$/.test(file)
-    const isTest = isTestFile
+    const isTestFile = /\.(test|spec)\.(ts|tsx|js)$/.test(file);
+    const isTest = isTestFile;
     if (file.endsWith("Fixture.svelte")) {
       addViolation(
         file,
         "no-test-fixture-in-src",
-        `Test fixture .svelte files must live under packages/<fw>/test/, not packages/<fw>/src/. Move this fixture into packages/svelte/test/ and update the test import.`
-      )
+        `Test fixture .svelte files must live under packages/<fw>/test/, not packages/<fw>/src/. Move this fixture into packages/svelte/test/ and update the test import.`,
+      );
     }
-    const content = readFileSync(file, "utf8")
+    const content = readFileSync(file, "utf8");
 
     if (/from\s+["'](?:\.\.\/){2,}packages\//.test(content)) {
       addViolation(
         file,
         "no-cross-package-relative-import",
-        `Do not use relative imports across package boundaries. Import from the public package entry "@fluent-ui-sdk/<pkg>/<entry>".`
-      )
+        `Do not use relative imports across package boundaries. Import from the public package entry "@fluent-ui-sdk/<pkg>/<entry>".`,
+      );
     }
 
     if (/["']@ui-sdk\/core\/internal\//.test(content)) {
       addViolation(
         file,
         "no-ui-sdk-internal",
-        `Never import "@ui-sdk/core/internal/*". Use public "@ui-sdk/core" or "@ui-sdk/<fw>/<component>" entries.`
-      )
+        `Never import "@ui-sdk/core/internal/*". Use public "@ui-sdk/core" or "@ui-sdk/<fw>/<component>" entries.`,
+      );
     }
 
-    const barrelMatch = content.match(
-      /from\s+["']@ui-sdk\/(react|svelte|vue|solid|angular)["']/
-    )
+    const barrelMatch = content.match(/from\s+["']@ui-sdk\/(react|svelte|vue|solid|angular)["']/);
     if (barrelMatch) {
       addViolation(
         file,
         "no-ui-sdk-root-barrel",
-        `Do not import from "@ui-sdk/${barrelMatch[1]}" root. Import the per-component entry "@ui-sdk/${barrelMatch[1]}/<component>" or "@ui-sdk/${barrelMatch[1]}/primitive".`
-      )
+        `Do not import from "@ui-sdk/${barrelMatch[1]}" root. Import the per-component entry "@ui-sdk/${barrelMatch[1]}/<component>" or "@ui-sdk/${barrelMatch[1]}/primitive".`,
+      );
     }
 
     if (!isTest && /\/\/\s*(?:TODO|FIXME|HACK|temporary|wait for)\b/i.test(content)) {
       addViolation(
         file,
         "no-excuse-comments",
-        `Remove excuse/workaround comments. Encode invariants in tests/lints or record architectural trade-offs in docs/adr/.`
-      )
+        `Remove excuse/workaround comments. Encode invariants in tests/lints or record architectural trade-offs in docs/adr/.`,
+      );
     }
 
     if (!isTest && /\b(?:as\s+never|as\s+unknown\s+as)\b/.test(content)) {
       addViolation(
         file,
         "no-type-escape-hatch",
-        `Do not use "as never" or "as unknown as" type casts in non-test source. Declare proper component/prop types instead.`
-      )
+        `Do not use "as never" or "as unknown as" type casts in non-test source. Declare proper component/prop types instead.`,
+      );
+    }
+
+    if (pkgName === "vue" && !isTest && file.endsWith("/index.ts")) {
+      const codeOnly = stripImportsAndComments(content);
+      const nonPropTypeCast = codeOnly.match(/\bas\s+(?!const\b|PropType\b)[A-Za-z_$][^\s;,)]*/);
+      if (nonPropTypeCast) {
+        addViolation(
+          file,
+          "vue-proptype-only-assertion",
+          `Vue's oxlint override only permits "as PropType<...>" and "as const". Found disallowed assertion "${nonPropTypeCast[0]}".`,
+        );
+      }
     }
 
     if (requiresStrictTests && isTestFile && !/__UI_SDK_STRICT__\s*=\s*true/.test(content)) {
       addViolation(
         file,
         "require-ui-sdk-strict-in-tests",
-        `Enable "(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true" in every @ui-sdk test file.`
-      )
+        `Enable "globalThis.__UI_SDK_STRICT__ = true" in every @ui-sdk test file.`,
+      );
     }
 
     if (isAdapter && !isTest) {
       if (
         /role\s*=\s*["'](?:button|dialog|grid|listbox|menu|option|radiogroup|slider|switch|tab|tablist|toolbar|tree)["']/.test(
-          content
+          content,
         )
       ) {
         addViolation(
           file,
           "no-handrolled-aria-in-adapter",
-          `Framework adapters must not hand-roll interactive ARIA roles. Use "@ui-sdk/${pkgName}/<component>" or define a primitive in "packages/primitives".`
-        )
+          `Framework adapters must not hand-roll interactive ARIA roles. Use "@ui-sdk/${pkgName}/<component>" or define a primitive in "packages/primitives".`,
+        );
       }
 
       if (
         /\b(?:onKeyDown|onkeydown|onKeyUp|onkeyup|onKeyPress|onkeypress|tabIndex|tabindex)\b/.test(
-          content
+          content,
         ) ||
         /addEventListener\s*\(\s*["']key(?:down|up|press)["']/.test(content) ||
         /\.focus\s*\(/.test(content)
@@ -135,8 +145,8 @@ for (const pkgName of readdirSync(PACKAGES_DIR)) {
         addViolation(
           file,
           "no-keyboard-logic-in-adapter",
-          `Keyboard and focus handling belong in "@ui-sdk/*" or "packages/primitives", never in framework adapters.`
-        )
+          `Keyboard and focus handling belong in "@ui-sdk/*" or "packages/primitives", never in framework adapters.`,
+        );
       }
 
       if (
@@ -146,43 +156,46 @@ for (const pkgName of readdirSync(PACKAGES_DIR)) {
         addViolation(
           file,
           "no-timers-or-clocks-in-adapter",
-          `Timers and clocks belong in "@ui-sdk/*" or "packages/primitives" (via injected clocks), never in framework adapters.`
-        )
+          `Timers and clocks belong in "@ui-sdk/*" or "packages/primitives" (via injected clocks), never in framework adapters.`,
+        );
       }
 
       if (/\bstyle\s*=\s*[{"']/.test(content)) {
         addViolation(
           file,
           "no-inline-styles-in-adapter",
-          `Keep styling exclusively in "packages/styles" targeting [data-slot] and data-* attributes; do not use inline styles in adapters.`
-        )
+          `Keep styling exclusively in "packages/styles" targeting [data-slot] and data-* attributes; do not use inline styles in adapters.`,
+        );
       }
 
       if (/from\s+["']\.\.\/[^/"']+\/(?!index(?:\.(?:js|ts|tsx|svelte|vue))?["'])/.test(content)) {
         addViolation(
           file,
           "no-sibling-private-relative-import",
-          `Import sibling components through their public entry ("../<component>/index.js"), never internal files.`
-        )
+          `Import sibling components through their public entry ("../<component>/index.js"), never internal files.`,
+        );
       }
 
-      if (file.endsWith(".svelte") && /<script[^>]*\bmodule\b[^>]*>[\s\S]*?\$state\b/.test(content)) {
+      if (
+        file.endsWith(".svelte") &&
+        /<script[^>]*\bmodule\b[^>]*>[\s\S]*?\$state\b/.test(content)
+      ) {
         addViolation(
           file,
           "no-module-level-svelte-state",
-          `Never declare $state in <script module>: it leaks across SSR requests. Use component state or setContext/getContext.`
-        )
+          `Never declare $state in <script module>: it leaks across SSR requests. Use component state or setContext/getContext.`,
+        );
       }
     }
   }
 }
 
 if (violations.length > 0) {
-  console.error("Boundary check failed:\n")
+  console.error("Boundary check failed:\n");
   for (const v of violations) {
-    console.error(`  - ${v}`)
+    console.error(`  - ${v}`);
   }
-  process.exit(1)
+  process.exit(1);
 }
 
-console.log("Boundary check passed (0 violations).")
+console.log("Boundary check passed (0 violations).");

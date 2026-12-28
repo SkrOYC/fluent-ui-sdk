@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Link } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -35,7 +36,7 @@ describe("@fluent-ui-sdk/solid Link", () => {
       container,
     );
 
-    const linkEl = container.querySelector('[data-fluent="link"]') as HTMLElement;
+    const linkEl = asInstance(container.querySelector('[data-fluent="link"]'), HTMLElement);
     expect(linkEl.dataset.appearance).toBe("subtle");
     expect(linkEl.dataset.inline).toBe("true");
 

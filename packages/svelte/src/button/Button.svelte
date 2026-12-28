@@ -1,23 +1,18 @@
 <script lang="ts">
-  import type { ComponentProps } from "svelte"
-  import { Button as UiButton } from "@ui-sdk/svelte/button"
+  import type { ComponentProps } from "svelte";
+  import { Button as UiButton } from "@ui-sdk/svelte/button";
 
-  export type ButtonAppearance =
-    | "secondary"
-    | "primary"
-    | "outline"
-    | "subtle"
-    | "transparent"
-  export type ButtonSize = "small" | "medium" | "large"
-  export type ButtonShape = "rounded" | "circular" | "square"
+  export type ButtonAppearance = "secondary" | "primary" | "outline" | "subtle" | "transparent";
+  export type ButtonSize = "small" | "medium" | "large";
+  export type ButtonShape = "rounded" | "circular" | "square";
 
-  type UiButtonProps = ComponentProps<typeof UiButton>
+  type UiButtonProps = ComponentProps<typeof UiButton>;
 
   interface Props extends UiButtonProps {
-    appearance?: ButtonAppearance
-    size?: ButtonSize
-    shape?: ButtonShape
-    iconOnly?: boolean
+    appearance?: ButtonAppearance;
+    size?: ButtonSize;
+    shape?: ButtonShape;
+    iconOnly?: boolean;
   }
 
   let {
@@ -27,7 +22,7 @@
     iconOnly = false,
     children,
     ...rest
-  }: Props = $props()
+  }: Props = $props();
 </script>
 
 <UiButton

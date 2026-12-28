@@ -4,5 +4,11 @@
     "noEmit": true,
     "exactOptionalPropertyTypes": false
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte", "test/**/*.svelte"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.svelte",
+    "test/**/*.ts",
+    "test/**/*.svelte",
+    "../../types/global.d.ts"
+  ]
 }

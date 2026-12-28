@@ -1,8 +1,9 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFluentTagPickerControl } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -19,7 +20,7 @@ describe("@fluent-ui-sdk/web/tag-picker", () => {
     document.body.append(wrapper);
     await Promise.resolve();
 
-    const control = wrapper.querySelector("ui-token-input-editor") as HTMLElement;
+    const control = asInstance(wrapper.querySelector("ui-token-input-editor"), HTMLElement);
     applyFluentTagPickerControl(control, { appearance: "filled-darker", size: "large" });
 
     expect(control.getAttribute("data-fluent")).toBe("tag-picker-control");
@@ -28,7 +29,13 @@ describe("@fluent-ui-sdk/web/tag-picker", () => {
 
     const agent = createAgent();
     const res = await agent.act({
-      steps: [{ ref: "Project tags", action: "insert", args: [{ id: "t2", type: "tag", value: "design", label: "Design" }] }],
+      steps: [
+        {
+          ref: "Project tags",
+          action: "insert",
+          args: [{ id: "t2", type: "tag", value: "design", label: "Design" }],
+        },
+      ],
     });
     expect(res.ok).toBe(true);
     expect(control.textContent).toContain("Design");

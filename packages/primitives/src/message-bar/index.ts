@@ -1,36 +1,29 @@
-import {
-  createChange,
-  definePrimitive,
-  type ChangeDetails,
-} from "@ui-sdk/core"
+import { createChange, definePrimitive, type ChangeDetails } from "@ui-sdk/core";
 
-export type MessageBarIntent = "info" | "warning" | "error" | "success"
-export type MessageBarLayout = "singleline" | "multiline" | "auto"
-export type MessageBarShape = "rounded" | "square"
-export type MessageBarPoliteness = "assertive" | "polite"
-export type MessageBarChangeReason = "dismiss" | "restore"
+export type MessageBarIntent = "info" | "warning" | "error" | "success";
+export type MessageBarLayout = "singleline" | "multiline" | "auto";
+export type MessageBarShape = "rounded" | "square";
+export type MessageBarPoliteness = "assertive" | "polite";
+export type MessageBarChangeReason = "dismiss" | "restore";
 
 export interface MessageBarOptions {
-  intent?: MessageBarIntent | undefined
-  layout?: MessageBarLayout | undefined
-  shape?: MessageBarShape | undefined
-  politeness?: MessageBarPoliteness | undefined
-  dismissed?: boolean | undefined
-  defaultDismissed?: boolean | undefined
-  onDismissedChange?: (
-    dismissed: boolean,
-    details: ChangeDetails<MessageBarChangeReason>
-  ) => void
+  intent?: MessageBarIntent | undefined;
+  layout?: MessageBarLayout | undefined;
+  shape?: MessageBarShape | undefined;
+  politeness?: MessageBarPoliteness | undefined;
+  dismissed?: boolean | undefined;
+  defaultDismissed?: boolean | undefined;
+  onDismissedChange?: (dismissed: boolean, details: ChangeDetails<MessageBarChangeReason>) => void;
 }
 
 function resolvePoliteness(
   intent: MessageBarIntent,
-  politeness?: MessageBarPoliteness
+  politeness?: MessageBarPoliteness,
 ): MessageBarPoliteness {
   if (politeness) {
-    return politeness
+    return politeness;
   }
-  return intent === "error" || intent === "warning" ? "assertive" : "polite"
+  return intent === "error" || intent === "warning" ? "assertive" : "polite";
 }
 
 export const messageBar = definePrimitive({
@@ -46,56 +39,58 @@ export const messageBar = definePrimitive({
   },
   controlled: ["dismissed"],
   state: (options: MessageBarOptions) => {
-    const intent: MessageBarIntent = options.intent ?? "info"
+    const intent: MessageBarIntent = options.intent ?? "info";
+    const layout: MessageBarLayout = options.layout ?? "singleline";
+    const shape: MessageBarShape = options.shape ?? "rounded";
     return {
       intent,
-      layout: (options.layout ?? "singleline") as MessageBarLayout,
-      shape: (options.shape ?? "rounded") as MessageBarShape,
+      layout,
+      shape,
       politeness: resolvePoliteness(intent, options.politeness),
       dismissed: options.dismissed ?? options.defaultDismissed ?? false,
-    }
+    };
   },
   sync: (options) => {
     const next: Partial<{
-      intent: MessageBarIntent
-      layout: MessageBarLayout
-      shape: MessageBarShape
-      politeness: MessageBarPoliteness
-      dismissed: boolean
-    }> = {}
+      intent: MessageBarIntent;
+      layout: MessageBarLayout;
+      shape: MessageBarShape;
+      politeness: MessageBarPoliteness;
+      dismissed: boolean;
+    }> = {};
     if (options.intent !== undefined) {
-      next.intent = options.intent
-      next.politeness = resolvePoliteness(options.intent, options.politeness)
+      next.intent = options.intent;
+      next.politeness = resolvePoliteness(options.intent, options.politeness);
     } else if (options.politeness !== undefined) {
-      next.politeness = options.politeness
+      next.politeness = options.politeness;
     }
     if (options.layout !== undefined) {
-      next.layout = options.layout
+      next.layout = options.layout;
     }
     if (options.shape !== undefined) {
-      next.shape = options.shape
+      next.shape = options.shape;
     }
     if (options.dismissed !== undefined) {
-      next.dismissed = options.dismissed
+      next.dismissed = options.dismissed;
     }
-    return next
+    return next;
   },
   api: (context) => {
-    const change = createChange(context)
+    const change = createChange(context);
     return {
       dismiss: (event?: Event) => {
         if (context.store.get().dismissed) {
-          return false
+          return false;
         }
-        return change("dismissed", true, { reason: "dismiss", event })
+        return change("dismissed", true, { reason: "dismiss", event });
       },
       restore: (event?: Event) => {
         if (!context.store.get().dismissed) {
-          return false
+          return false;
         }
-        return change("dismissed", false, { reason: "restore", event })
+        return change("dismissed", false, { reason: "restore", event });
       },
-    }
+    };
   },
   slots: (slot) => ({
     root: slot({
@@ -127,11 +122,11 @@ export const messageBar = definePrimitive({
         "aria-disabled": state.dismissed ? "true" : undefined,
       }),
       press: ({ api }, event) => {
-        api.dismiss(event)
+        api.dismiss(event);
       },
     }),
   }),
   agent: {
     actions: ["dismiss", "restore"],
   },
-})
+});

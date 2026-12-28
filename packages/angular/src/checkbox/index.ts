@@ -1,12 +1,8 @@
-import { Directive, input } from "@angular/core"
-import {
-  Checkbox as UiCheckbox,
-  CheckboxGroup,
-  CheckboxIndicator,
-} from "@ui-sdk/angular/checkbox"
+import { Directive, input } from "@angular/core";
+import { Checkbox as UiCheckbox, CheckboxGroup, CheckboxIndicator } from "@ui-sdk/angular/checkbox";
 
-export type CheckboxShape = "square" | "circular"
-export type CheckboxSize = "medium" | "large"
+export type CheckboxShape = "square" | "circular";
+export type CheckboxSize = "medium" | "large";
 
 @Directive({
   selector: "[fluentCheckbox]",
@@ -35,8 +31,8 @@ export type CheckboxSize = "medium" | "large"
   },
 })
 export class Checkbox {
-  readonly shape = input<CheckboxShape>("square")
-  readonly size = input<CheckboxSize>("medium")
+  readonly shape = input<CheckboxShape>("square");
+  readonly size = input<CheckboxSize>("medium");
 }
 
-export { CheckboxGroup, CheckboxIndicator }
+export { CheckboxGroup, CheckboxIndicator };

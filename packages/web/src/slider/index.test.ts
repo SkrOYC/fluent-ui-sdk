@@ -1,8 +1,9 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFluentSlider } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -25,7 +26,7 @@ describe("@fluent-ui-sdk/web/slider", () => {
     document.body.append(wrapper);
     await Promise.resolve();
 
-    const root = wrapper.querySelector("ui-slider") as HTMLElement;
+    const root = asInstance(wrapper.querySelector("ui-slider"), HTMLElement);
     applyFluentSlider(root, { size: "small" });
 
     expect(root.getAttribute("data-fluent")).toBe("slider");
@@ -33,7 +34,7 @@ describe("@fluent-ui-sdk/web/slider", () => {
     expect(root.querySelector('[data-fluent="slider-track"]')).not.toBeNull();
     expect(root.querySelector('[data-fluent="slider-thumb"]')).not.toBeNull();
 
-    const input = root.querySelector('input[type="range"]') as HTMLInputElement;
+    const input = asInstance(root.querySelector('input[type="range"]'), HTMLInputElement);
     expect(input).not.toBeNull();
     expect(input.value).toBe("25");
 

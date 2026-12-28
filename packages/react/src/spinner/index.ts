@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { spinner } from "@fluent-ui-sdk/primitives/spinner"
-import { createParts } from "@ui-sdk/react/primitive"
+import { spinner } from "@fluent-ui-sdk/primitives/spinner";
+import { createParts } from "@ui-sdk/react/primitive";
 
 const {
   Root: Spinner,
@@ -11,12 +11,12 @@ const {
   root: "div",
   track: "span",
   label: "span",
-})
+});
 
-export { Spinner, SpinnerLabel, SpinnerTrack }
+export { Spinner, SpinnerLabel, SpinnerTrack };
 export type {
   SpinnerAppearance,
   SpinnerLabelPosition,
   SpinnerOptions,
   SpinnerSize,
-} from "@fluent-ui-sdk/primitives/spinner"
+} from "@fluent-ui-sdk/primitives/spinner";

@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { dataGrid } from "@fluent-ui-sdk/primitives/data-grid"
-import { createParts } from "@ui-sdk/react/primitive"
+import { dataGrid } from "@fluent-ui-sdk/primitives/data-grid";
+import { createParts } from "@ui-sdk/react/primitive";
 
 const {
   Root: DataGrid,
@@ -19,7 +19,7 @@ const {
   "header-cell": "div",
   cell: "div",
   "selection-cell": "div",
-})
+});
 
 export {
   DataGrid,
@@ -29,7 +29,7 @@ export {
   DataGridHeaderCell,
   DataGridRow,
   DataGridSelectionCell,
-}
+};
 export type {
   DataGridCellProps,
   DataGridChangeReason,
@@ -41,4 +41,4 @@ export type {
   DataGridSize,
   DataGridSortDirection,
   DataGridState,
-} from "@fluent-ui-sdk/primitives/data-grid"
+} from "@fluent-ui-sdk/primitives/data-grid";

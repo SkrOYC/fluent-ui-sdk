@@ -9,8 +9,9 @@ import {
   SwatchPickerInput,
   SwatchPickerPreview,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 
@@ -39,12 +40,15 @@ describe("Fluent Solid SwatchPicker", () => {
     );
     flush();
 
-    const root = container.querySelector('[role="group"]') as HTMLElement;
+    const root = asInstance(container.querySelector('[role="group"]'), HTMLElement);
     expect(root.classList.contains("fluent-swatch-picker")).toBe(true);
     expect(root.getAttribute("data-size")).toBe("large");
     expect(root.getAttribute("data-shape")).toBe("circular");
 
-    const redSwatch = container.querySelector('button[aria-label="Red"]') as HTMLButtonElement;
+    const redSwatch = asInstance(
+      container.querySelector('button[aria-label="Red"]'),
+      HTMLButtonElement,
+    );
     redSwatch.click();
     flush();
     expect(redSwatch.hasAttribute("data-selected")).toBe(true);
@@ -72,7 +76,10 @@ describe("Fluent Solid SwatchPicker", () => {
     });
     flush();
 
-    const greenSwatch = container.querySelector('button[aria-label="Green"]') as HTMLButtonElement;
+    const greenSwatch = asInstance(
+      container.querySelector('button[aria-label="Green"]'),
+      HTMLButtonElement,
+    );
     expect(greenSwatch.hasAttribute("data-selected")).toBe(true);
   });
 });

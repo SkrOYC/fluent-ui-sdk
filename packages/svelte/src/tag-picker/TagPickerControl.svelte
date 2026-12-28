@@ -6,8 +6,8 @@
   export type TagPickerSize = "medium" | "large" | "extra-large";
 
   let {
-    appearance = "outline" as TagPickerAppearance,
-    size = "medium" as TagPickerSize,
+    appearance = "outline",
+    size = "medium",
     ...rest
   }: ComponentProps<typeof UiTokenInputEditor> & {
     appearance?: TagPickerAppearance;

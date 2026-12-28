@@ -3,7 +3,7 @@ import { mount, unmount, flushSync } from "svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import SelectFixture from "../../test/select/SelectFixture.svelte";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/svelte/select", () => {
   it("renders Fluent data attributes and selects an option via agent", async () => {
@@ -20,12 +20,14 @@ describe("@fluent-ui-sdk/svelte/select", () => {
       expect(trigger?.textContent).toContain("Red");
 
       const agent = createAgent();
-      const res = await agent.act({ steps: [{ ref: "Color", action: "setValue", args: ["blue"] }] });
-    expect(res.ok, res.error?.message).toBe(true);
+      const res = await agent.act({
+        steps: [{ ref: "Color", action: "setValue", args: ["blue"] }],
+      });
+      expect(res.ok, res.error?.message).toBe(true);
       flushSync();
       expect(trigger?.textContent).toContain("Blue");
     } finally {
-      unmount(app);
+      await unmount(app);
       target.remove();
     }
   });

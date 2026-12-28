@@ -12,7 +12,7 @@ import {
   SelectItemText,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let host: HTMLDivElement | undefined;
 let app: ReturnType<typeof createApp> | undefined;
@@ -39,8 +39,12 @@ describe("@fluent-ui-sdk/vue/select", () => {
             ),
             h(SelectContent, null, () =>
               h(SelectList, null, () => [
-                h(SelectItem, { value: "red", label: "Red" }, () => h(SelectItemText, null, () => "Red")),
-                h(SelectItem, { value: "blue", label: "Blue" }, () => h(SelectItemText, null, () => "Blue")),
+                h(SelectItem, { value: "red", label: "Red" }, () =>
+                  h(SelectItemText, null, () => "Red"),
+                ),
+                h(SelectItem, { value: "blue", label: "Blue" }, () =>
+                  h(SelectItemText, null, () => "Blue"),
+                ),
               ]),
             ),
           ]);

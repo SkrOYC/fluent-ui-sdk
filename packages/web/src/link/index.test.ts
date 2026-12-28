@@ -1,6 +1,7 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { applyFluentLink } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -21,7 +22,7 @@ describe("@fluent-ui-sdk/web Link", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const btnEl = container.querySelector("button") as HTMLButtonElement;
+    const btnEl = asInstance(container.querySelector("button"), HTMLButtonElement);
     applyFluentLink(btnEl, { appearance: "subtle", inline: true });
     expect(btnEl.dataset.fluent).toBe("link");
     expect(btnEl.dataset.appearance).toBe("subtle");

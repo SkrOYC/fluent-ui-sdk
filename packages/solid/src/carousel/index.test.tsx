@@ -12,8 +12,9 @@ import {
   CarouselPrevious,
   CarouselViewport,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 const origClientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth");
 const origScrollWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollWidth");
@@ -24,7 +25,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "clientWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-viewport" || this.getAttribute("data-fluent") === "carousel-viewport") {
+      if (
+        this.getAttribute("data-slot") === "carousel-viewport" ||
+        this.getAttribute("data-fluent") === "carousel-viewport"
+      ) {
         return 300;
       }
       return origClientWidth?.get ? origClientWidth.get.call(this) : 0;
@@ -33,7 +37,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-viewport" || this.getAttribute("data-fluent") === "carousel-viewport") {
+      if (
+        this.getAttribute("data-slot") === "carousel-viewport" ||
+        this.getAttribute("data-fluent") === "carousel-viewport"
+      ) {
         return 900;
       }
       return origScrollWidth?.get ? origScrollWidth.get.call(this) : 0;
@@ -42,7 +49,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-item" || this.getAttribute("data-fluent") === "carousel-item") {
+      if (
+        this.getAttribute("data-slot") === "carousel-item" ||
+        this.getAttribute("data-fluent") === "carousel-item"
+      ) {
         return 300;
       }
       return origOffsetWidth?.get ? origOffsetWidth.get.call(this) : 0;
@@ -51,7 +61,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "offsetLeft", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-item" || this.getAttribute("data-fluent") === "carousel-item") {
+      if (
+        this.getAttribute("data-slot") === "carousel-item" ||
+        this.getAttribute("data-fluent") === "carousel-item"
+      ) {
         const siblings = Array.from(this.parentElement?.children ?? []);
         return Math.max(0, siblings.indexOf(this)) * 300;
       }
@@ -108,16 +121,19 @@ describe("Fluent Solid Carousel", () => {
     );
     flush();
 
-    const region = root.querySelector('[role="region"]') as HTMLElement;
+    const region = asInstance(root.querySelector('[role="region"]'), HTMLElement);
     expect(region).not.toBeNull();
     expect(region.getAttribute("data-fluent")).toBe("carousel");
     expect(region.getAttribute("data-appearance")).toBe("elevated");
 
-    const nextBtn = root.querySelector('[data-fluent="carousel-next"]') as HTMLButtonElement;
+    const nextBtn = asInstance(
+      root.querySelector('[data-fluent="carousel-next"]'),
+      HTMLButtonElement,
+    );
     nextBtn.click();
     flush();
 
-    const page2Tab = root.querySelector('[aria-label="Page 2"]') as HTMLElement;
+    const page2Tab = asInstance(root.querySelector('[aria-label="Page 2"]'), HTMLElement);
     expect(page2Tab.getAttribute("aria-selected")).toBe("true");
 
     const agent = createAgent();
@@ -127,7 +143,7 @@ describe("Fluent Solid Carousel", () => {
     expect(res.ok).toBe(true);
     flush();
 
-    const page3Tab = root.querySelector('[aria-label="Page 3"]') as HTMLElement;
+    const page3Tab = asInstance(root.querySelector('[aria-label="Page 3"]'), HTMLElement);
     expect(page3Tab.getAttribute("aria-selected")).toBe("true");
   });
 });

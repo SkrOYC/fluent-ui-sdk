@@ -15,7 +15,10 @@ import {
   SelectValue as UiSelectValue,
 } from "@ui-sdk/vue/select";
 
-export { Select as Dropdown, createSelectController as createDropdownController } from "@ui-sdk/vue/select";
+export {
+  Select as Dropdown,
+  createSelectController as createDropdownController,
+} from "@ui-sdk/vue/select";
 
 export type DropdownAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type DropdownSize = "small" | "medium" | "large";
@@ -61,13 +64,37 @@ export const DropdownTrigger = defineComponent({
 });
 
 export const DropdownValue = wrapSimple("FluentDropdownValue", UiSelectValue, "dropdown-value");
-export const DropdownContent = wrapSimple("FluentDropdownContent", UiSelectContent, "dropdown-content");
+export const DropdownContent = wrapSimple(
+  "FluentDropdownContent",
+  UiSelectContent,
+  "dropdown-content",
+);
 export const DropdownList = wrapSimple("FluentDropdownList", UiSelectList, "dropdown-list");
 export const DropdownOption = wrapSimple("FluentDropdownOption", UiSelectItem, "dropdown-option");
-export const DropdownOptionText = wrapSimple("FluentDropdownOptionText", UiSelectItemText, "dropdown-option-text");
-export const DropdownOptionIndicator = wrapSimple("FluentDropdownOptionIndicator", UiSelectItemIndicator, "dropdown-option-indicator");
-export const DropdownOptionGroup = wrapSimple("FluentDropdownOptionGroup", UiSelectGroup, "dropdown-option-group");
-export const DropdownOptionGroupLabel = wrapSimple("FluentDropdownOptionGroupLabel", UiSelectGroupLabel, "dropdown-option-group-label");
-export const DropdownSeparator = wrapSimple("FluentDropdownSeparator", UiSelectSeparator, "dropdown-separator");
+export const DropdownOptionText = wrapSimple(
+  "FluentDropdownOptionText",
+  UiSelectItemText,
+  "dropdown-option-text",
+);
+export const DropdownOptionIndicator = wrapSimple(
+  "FluentDropdownOptionIndicator",
+  UiSelectItemIndicator,
+  "dropdown-option-indicator",
+);
+export const DropdownOptionGroup = wrapSimple(
+  "FluentDropdownOptionGroup",
+  UiSelectGroup,
+  "dropdown-option-group",
+);
+export const DropdownOptionGroupLabel = wrapSimple(
+  "FluentDropdownOptionGroupLabel",
+  UiSelectGroupLabel,
+  "dropdown-option-group-label",
+);
+export const DropdownSeparator = wrapSimple(
+  "FluentDropdownSeparator",
+  UiSelectSeparator,
+  "dropdown-separator",
+);
 export const DropdownClear = wrapSimple("FluentDropdownClear", UiSelectClear, "dropdown-clear");
 export const DropdownEmpty = wrapSimple("FluentDropdownEmpty", UiSelectEmpty, "dropdown-empty");

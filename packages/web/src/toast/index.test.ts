@@ -9,15 +9,9 @@ import {
   applyFluentToastTitle,
   createToaster,
 } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
 
@@ -32,10 +26,8 @@ describe("Web Components Toast", () => {
     const toaster = createToaster();
     let undone = false;
 
-    const region = document.createElement("ui-toast-region") as HTMLElement & {
-      toaster: typeof toaster;
-    };
-    region.toaster = toaster;
+    const region = document.createElement("ui-toast-region");
+    Reflect.set(region, "toaster", toaster);
     region.setAttribute("side", "bottom");
     region.setAttribute("align", "end");
     region.setAttribute("aria-label", "Notifications");

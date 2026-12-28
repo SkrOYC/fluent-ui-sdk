@@ -27,8 +27,18 @@
   }
 
   /* Appearance: outline (default) */
-  [data-fluent="textarea"]:not([data-appearance]):hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]),
-  [data-fluent="textarea"][data-appearance="outline"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+  [data-fluent="textarea"]:not([data-appearance]):hover:not(
+      :disabled,
+      [data-disabled],
+      [data-invalid],
+      [aria-invalid="true"]
+    ),
+  [data-fluent="textarea"][data-appearance="outline"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [data-invalid],
+      [aria-invalid="true"]
+    ) {
     border-color: var(--colorNeutralStroke1Hover);
     border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
   }
@@ -39,7 +49,12 @@
     border-color: transparent;
   }
 
-  [data-fluent="textarea"][data-appearance="filled-darker"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+  [data-fluent="textarea"][data-appearance="filled-darker"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [data-invalid],
+      [aria-invalid="true"]
+    ) {
     border-color: var(--colorNeutralStroke1Hover);
   }
 
@@ -49,7 +64,12 @@
     border-color: transparent;
   }
 
-  [data-fluent="textarea"][data-appearance="filled-lighter"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+  [data-fluent="textarea"][data-appearance="filled-lighter"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [data-invalid],
+      [aria-invalid="true"]
+    ) {
     border-color: var(--colorNeutralStroke1Hover);
   }
 
@@ -60,7 +80,12 @@
     box-shadow: var(--shadow2);
   }
 
-  [data-fluent="textarea"][data-appearance="filled-darker-shadow"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+  [data-fluent="textarea"][data-appearance="filled-darker-shadow"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [data-invalid],
+      [aria-invalid="true"]
+    ) {
     border-color: var(--colorNeutralStroke1Hover);
   }
 
@@ -71,7 +96,12 @@
     box-shadow: var(--shadow2);
   }
 
-  [data-fluent="textarea"][data-appearance="filled-lighter-shadow"]:hover:not(:disabled, [data-disabled], [data-invalid], [aria-invalid="true"]) {
+  [data-fluent="textarea"][data-appearance="filled-lighter-shadow"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [data-invalid],
+      [aria-invalid="true"]
+    ) {
     border-color: var(--colorNeutralStroke1Hover);
   }
 

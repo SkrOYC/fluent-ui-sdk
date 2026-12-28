@@ -9,7 +9,4 @@
   let { class: className = "", ...rest }: Props = $props();
 </script>
 
-<UiTreeGroup
-  {...rest}
-  class={className ? `fluent-tree-group ${className}` : "fluent-tree-group"}
-/>
+<UiTreeGroup {...rest} class={className ? `fluent-tree-group ${className}` : "fluent-tree-group"} />

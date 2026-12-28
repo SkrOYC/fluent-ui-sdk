@@ -18,14 +18,7 @@ export type TabsSize = "small" | "medium" | "large";
   hostDirectives: [
     {
       directive: UiTabs,
-      inputs: [
-        "value",
-        "defaultValue",
-        "orientation",
-        "activation",
-        "loop",
-        "hiddenUntilFound",
-      ],
+      inputs: ["value", "defaultValue", "orientation", "activation", "loop", "hiddenUntilFound"],
       outputs: ["valueChange", "beforeValueChange"],
     },
   ],

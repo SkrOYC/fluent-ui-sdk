@@ -56,8 +56,7 @@ export class Dialog {
       }
       const resolvedModal = this.uiDialog.modal() ?? mt !== "non-modal";
       const resolvedDismissible = this.uiDialog.dismissible() ?? mt !== "alert";
-      const resolvedCloseOnOutsidePress =
-        this.uiDialog.closeOnOutsidePress() ?? mt === "modal";
+      const resolvedCloseOnOutsidePress = this.uiDialog.closeOnOutsidePress() ?? mt === "modal";
 
       this.uiDialog.handle.instance.setOptions({
         id: "",
@@ -68,8 +67,12 @@ export class Dialog {
         ...((v) => (v !== undefined ? { presentation: v } : {}))(this.uiDialog.presentation()),
         dismissible: resolvedDismissible,
         ...((v) => (v !== undefined ? { debug: v } : {}))(this.uiDialog.debug()),
-        ...((v) => (v !== undefined ? { persistentElements: v } : {}))(this.uiDialog.persistentElements()),
-        ...((v) => (v !== undefined ? { pendingAnnouncement: v } : {}))(this.uiDialog.pendingAnnouncement()),
+        ...((v) => (v !== undefined ? { persistentElements: v } : {}))(
+          this.uiDialog.persistentElements(),
+        ),
+        ...((v) => (v !== undefined ? { pendingAnnouncement: v } : {}))(
+          this.uiDialog.pendingAnnouncement(),
+        ),
         ...((v) => (v !== undefined ? { controller: v } : {}))(this.uiDialog.controller()),
         onOpenChange: (open, details) => {
           this.uiDialog.beforeOpenChange.emit({ ...details, value: open });

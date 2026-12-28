@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -28,7 +29,7 @@ describe("@fluent-ui-sdk/web Badge", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const badgeEl = container.querySelector("fluent-badge") as HTMLElement;
+    const badgeEl = asInstance(container.querySelector("fluent-badge"), HTMLElement);
     expect(badgeEl.dataset.fluent).toBe("badge");
     expect(badgeEl.dataset.appearance).toBe("tint");
     expect(badgeEl.dataset.color).toBe("success");

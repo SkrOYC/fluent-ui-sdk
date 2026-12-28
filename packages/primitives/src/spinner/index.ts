@@ -1,6 +1,6 @@
-import { definePrimitive } from "@ui-sdk/core"
+import { definePrimitive } from "@ui-sdk/core";
 
-export type SpinnerAppearance = "primary" | "inverted"
+export type SpinnerAppearance = "primary" | "inverted";
 export type SpinnerSize =
   | "extra-tiny"
   | "tiny"
@@ -9,21 +9,21 @@ export type SpinnerSize =
   | "medium"
   | "large"
   | "extra-large"
-  | "huge"
-export type SpinnerLabelPosition = "before" | "after" | "above" | "below"
+  | "huge";
+export type SpinnerLabelPosition = "before" | "after" | "above" | "below";
 
 export interface SpinnerOptions {
-  appearance?: SpinnerAppearance | undefined
-  size?: SpinnerSize | undefined
-  labelPosition?: SpinnerLabelPosition | undefined
-  labeled?: boolean | undefined
+  appearance?: SpinnerAppearance | undefined;
+  size?: SpinnerSize | undefined;
+  labelPosition?: SpinnerLabelPosition | undefined;
+  labeled?: boolean | undefined;
 }
 
 export interface SpinnerState {
-  appearance: SpinnerAppearance
-  size: SpinnerSize
-  labelPosition: SpinnerLabelPosition
-  hasLabel: boolean
+  appearance: SpinnerAppearance;
+  size: SpinnerSize;
+  labelPosition: SpinnerLabelPosition;
+  hasLabel: boolean;
 }
 
 export const spinner = definePrimitive({
@@ -42,20 +42,20 @@ export const spinner = definePrimitive({
     hasLabel: options.labeled ?? false,
   }),
   sync: (options): Partial<SpinnerState> => {
-    const next: Partial<SpinnerState> = {}
+    const next: Partial<SpinnerState> = {};
     if (options.appearance !== undefined) {
-      next.appearance = options.appearance
+      next.appearance = options.appearance;
     }
     if (options.size !== undefined) {
-      next.size = options.size
+      next.size = options.size;
     }
     if (options.labelPosition !== undefined) {
-      next.labelPosition = options.labelPosition
+      next.labelPosition = options.labelPosition;
     }
     if (options.labeled !== undefined) {
-      next.hasLabel = options.labeled
+      next.hasLabel = options.labeled;
     }
-    return next
+    return next;
   },
   api: () => ({}),
   slots: (slot) => ({
@@ -81,10 +81,10 @@ export const spinner = definePrimitive({
         "data-fluent": "spinner-label",
       }),
       bind: (_el, { store }) => {
-        store.set({ hasLabel: true })
+        store.set({ hasLabel: true });
         return () => {
-          store.set({ hasLabel: false })
-        }
+          store.set({ hasLabel: false });
+        };
       },
     }),
   }),
@@ -92,4 +92,4 @@ export const spinner = definePrimitive({
     actions: [],
     shown: () => true,
   },
-})
+});

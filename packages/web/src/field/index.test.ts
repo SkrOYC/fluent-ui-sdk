@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import "../input/index.js";
 import { createAgent } from "../agent/index.js";
 import { applyFluentField } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -31,8 +32,8 @@ describe("@fluent-ui-sdk/web Field", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const fieldEl = container.querySelector("ui-field") as HTMLElement;
-    const input = container.querySelector("input") as HTMLInputElement;
+    const fieldEl = asInstance(container.querySelector("ui-field"), HTMLElement);
+    const input = asInstance(container.querySelector("input"), HTMLInputElement);
     applyFluentField(fieldEl, {
       orientation: "horizontal",
       size: "large",

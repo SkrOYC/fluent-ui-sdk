@@ -3,8 +3,9 @@ import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { afterEach, describe, expect, it } from "vitest";
 import { TimePicker } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 let container: HTMLDivElement | undefined;
@@ -35,11 +36,14 @@ describe("@fluent-ui-sdk/solid/time-picker", () => {
     );
     flush();
 
-    const root = container.querySelector('[data-fluent="time-picker"]') as HTMLElement;
+    const root = asInstance(container.querySelector('[data-fluent="time-picker"]'), HTMLElement);
     expect(root.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root.getAttribute("data-size")).toBe("large");
 
-    const hidden = root.querySelector('input[type="hidden"][name="meeting"]') as HTMLInputElement;
+    const hidden = asInstance(
+      root.querySelector('input[type="hidden"][name="meeting"]'),
+      HTMLInputElement,
+    );
     expect(hidden.value).toBe("09:30");
 
     const agent = createAgent();

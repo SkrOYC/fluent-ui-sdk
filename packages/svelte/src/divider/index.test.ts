@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import DividerFixture from "../../test/divider/DividerFixture.svelte";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -15,7 +16,7 @@ describe("@fluent-ui-sdk/svelte Divider", () => {
     const sep = screen.getByRole("separator");
     expect(sep.getAttribute("aria-orientation")).toBe("vertical");
 
-    const dividerEl = container.querySelector('[data-fluent="divider"]') as HTMLElement;
+    const dividerEl = asInstance(container.querySelector('[data-fluent="divider"]'), HTMLElement);
     expect(dividerEl.dataset.appearance).toBe("brand");
     expect(dividerEl.dataset.alignContent).toBe("start");
     expect(dividerEl.dataset.inset).toBe("true");

@@ -2,20 +2,10 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { checkServer, mount } from "@ui-sdk/core/testing";
 import * as fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  overflow,
-  type OverflowAxis,
-  type OverflowDirection,
-} from "./index.js";
+import { overflow, type OverflowAxis, type OverflowDirection } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 const MARKUP = `
   <root>
@@ -45,17 +35,13 @@ describe("overflow primitive", () => {
 
     try {
       const root = view.root;
-      const items = root.querySelectorAll<HTMLElement>(
-        '[data-fluent="overflow-item"]',
-      );
+      const items = root.querySelectorAll<HTMLElement>('[data-fluent="overflow-item"]');
       const itemB = must(items[1]);
       const itemPinned = must(items[2]);
-      const divider = must(root.querySelector<HTMLElement>(
-        '[data-fluent="overflow-divider"]',
-      ));
-      const trigger = must(root.querySelector<HTMLElement>(
-        '[data-fluent="overflow-menu-trigger"]',
-      ));
+      const divider = must(root.querySelector<HTMLElement>('[data-fluent="overflow-divider"]'));
+      const trigger = must(
+        root.querySelector<HTMLElement>('[data-fluent="overflow-menu-trigger"]'),
+      );
 
       expect(root.getAttribute("data-fluent")).toBe("overflow");
       expect(root.getAttribute("data-overflow-count")).toBe("0");
@@ -93,12 +79,10 @@ describe("overflow primitive", () => {
 
     try {
       const root = view.root;
-      const itemB = must(root.querySelectorAll<HTMLElement>(
-        '[data-fluent="overflow-item"]',
-      )[1]);
-      const trigger = must(root.querySelector<HTMLElement>(
-        '[data-fluent="overflow-menu-trigger"]',
-      ));
+      const itemB = must(root.querySelectorAll<HTMLElement>('[data-fluent="overflow-item"]')[1]);
+      const trigger = must(
+        root.querySelector<HTMLElement>('[data-fluent="overflow-menu-trigger"]'),
+      );
 
       const agent = createAgent();
       const res = await agent.act({
@@ -131,12 +115,12 @@ describe("overflow primitive", () => {
     );
   });
 
-  it("preserves deduplicated overflow invariants across arbitrary action sequences", () => {
+  it("preserves deduplicated overflow invariants across arbitrary action sequences", async () => {
     const axes: OverflowAxis[] = ["horizontal", "vertical"];
     const directions: OverflowDirection[] = ["end", "start"];
     const ids = ["copy", "export", "c", "d"] as const;
 
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.constantFrom(...axes),
         fc.constantFrom(...directions),
@@ -155,16 +139,12 @@ describe("overflow primitive", () => {
           { maxLength: 15 },
         ),
         (overflowAxis, overflowDirection, actions) => {
-          const view = mount(
-            overflow,
-            { overflowAxis, overflowDirection },
-            MARKUP,
-          );
+          const view = mount(overflow, { overflowAxis, overflowDirection }, MARKUP);
           try {
             const root = view.root;
-            const trigger = must(root.querySelector<HTMLElement>(
-              '[data-fluent="overflow-menu-trigger"]',
-            ));
+            const trigger = must(
+              root.querySelector<HTMLElement>('[data-fluent="overflow-menu-trigger"]'),
+            );
 
             const model = new Set<string>();
             for (const action of actions) {
@@ -182,9 +162,7 @@ describe("overflow primitive", () => {
               const actual = view.state.overflowingIds;
               expect(new Set(actual).size).toBe(actual.length);
               expect(actual.length).toBe(model.size);
-              expect(root.getAttribute("data-overflow-count")).toBe(
-                String(model.size),
-              );
+              expect(root.getAttribute("data-overflow-count")).toBe(String(model.size));
               expect(trigger.hasAttribute("hidden")).toBe(model.size === 0);
             }
           } finally {

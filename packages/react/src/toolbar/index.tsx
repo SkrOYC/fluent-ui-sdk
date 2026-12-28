@@ -23,6 +23,19 @@ import {
   type ToolbarState,
 } from "@ui-sdk/react/toolbar";
 
+function mergeClass<S>(
+  base: string,
+  cls: string | ((state: S) => string | undefined) | undefined,
+): string | ((state: S) => string) {
+  if (typeof cls === "function") {
+    return (state: S) => {
+      const extra = cls(state);
+      return extra ? `${base} ${extra}` : base;
+    };
+  }
+  return cls ? `${base} ${cls}` : base;
+}
+
 export type FluentToolbarSize = "small" | "medium" | "large";
 export type FluentToolbarButtonAppearance = "primary" | "subtle" | "transparent";
 
@@ -35,7 +48,7 @@ export function Toolbar({ size = "medium", className, ...props }: ToolbarProps) 
     <UiToolbar
       data-fluent="toolbar"
       data-size={size}
-      className={className ? `fluent-toolbar ${className}` : "fluent-toolbar"}
+      className={mergeClass("fluent-toolbar", className)}
       {...props}
     />
   );
@@ -50,7 +63,7 @@ export function ToolbarButton({ appearance = "subtle", className, ...props }: To
     <UiToolbarButton
       data-fluent="toolbar-button"
       data-appearance={appearance}
-      className={className ? `fluent-toolbar-button ${className}` : "fluent-toolbar-button"}
+      className={mergeClass("fluent-toolbar-button", className)}
       {...props}
     />
   );
@@ -62,7 +75,7 @@ export function ToolbarLink({ className, ...props }: ToolbarLinkProps) {
   return (
     <UiToolbarLink
       data-fluent="toolbar-link"
-      className={className ? `fluent-toolbar-link ${className}` : "fluent-toolbar-link"}
+      className={mergeClass("fluent-toolbar-link", className)}
       {...props}
     />
   );
@@ -74,7 +87,7 @@ export function ToolbarInput({ className, ...props }: ToolbarInputProps) {
   return (
     <UiToolbarInput
       data-fluent="toolbar-input"
-      className={className ? `fluent-toolbar-input ${className}` : "fluent-toolbar-input"}
+      className={mergeClass("fluent-toolbar-input", className)}
       {...props}
     />
   );
@@ -86,7 +99,7 @@ export function ToolbarGroup({ className, ...props }: ToolbarGroupProps) {
   return (
     <UiToolbarGroup
       data-fluent="toolbar-group"
-      className={className ? `fluent-toolbar-group ${className}` : "fluent-toolbar-group"}
+      className={mergeClass("fluent-toolbar-group", className)}
       {...props}
     />
   );
@@ -98,7 +111,7 @@ export function ToolbarDivider({ className, ...props }: ToolbarDividerProps) {
   return (
     <UiToolbarSeparator
       data-fluent="toolbar-divider"
-      className={className ? `fluent-toolbar-divider ${className}` : "fluent-toolbar-divider"}
+      className={mergeClass("fluent-toolbar-divider", className)}
       {...props}
     />
   );

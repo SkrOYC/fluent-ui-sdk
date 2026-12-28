@@ -2,6 +2,7 @@ import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { Badge, BadgeIcon, type BadgeAppearance, type BadgeColor } from "../../dist/badge/index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -18,7 +19,14 @@ describe("@fluent-ui-sdk/angular Badge", () => {
       standalone: true,
       imports: [Badge, BadgeIcon],
       template: `
-        <span fluentBadge [appearance]="appearance()" [color]="color()" shape="rounded" size="large" iconPosition="after">
+        <span
+          fluentBadge
+          [appearance]="appearance()"
+          [color]="color()"
+          shape="rounded"
+          size="large"
+          iconPosition="after"
+        >
           <span fluentBadgeIcon>*</span>
           Active
         </span>
@@ -32,7 +40,10 @@ describe("@fluent-ui-sdk/angular Badge", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const badgeEl = fixture.nativeElement.querySelector('[data-fluent="badge"]') as HTMLElement;
+    const badgeEl = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="badge"]'),
+      HTMLElement,
+    );
     expect(badgeEl.dataset.appearance).toBe("tint");
     expect(badgeEl.dataset.color).toBe("success");
     expect(badgeEl.dataset.shape).toBe("rounded");

@@ -37,8 +37,7 @@ export const TooltipArrow = defineComponent({
   name: "FluentTooltipArrow",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiTooltipArrow, { ...attrs, "data-fluent": "tooltip-arrow" }, slots);
+    return () => h(UiTooltipArrow, { ...attrs, "data-fluent": "tooltip-arrow" }, slots);
   },
 });
 
@@ -46,12 +45,7 @@ export const TooltipShortcut = defineComponent({
   name: "FluentTooltipShortcut",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(
-        UiTooltipShortcut,
-        { ...attrs, "data-fluent": "tooltip-shortcut" },
-        slots,
-      );
+    return () => h(UiTooltipShortcut, { ...attrs, "data-fluent": "tooltip-shortcut" }, slots);
   },
 });
 

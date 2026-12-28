@@ -9,15 +9,9 @@ import {
   applyFluentTeachingPopoverSurface,
   applyFluentTeachingPopoverTitle,
 } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -56,9 +50,7 @@ describe("Web TeachingPopover", () => {
     const arrow = must(container.querySelector<HTMLElement>("ui-popover-arrow"));
     const header = must(container.querySelector<HTMLElement>(".header"));
     const title = must(container.querySelector<HTMLElement>("ui-popover-title"));
-    const body = must(container.querySelector<HTMLElement>(
-      "ui-popover-description",
-    ));
+    const body = must(container.querySelector<HTMLElement>("ui-popover-description"));
     const footer = must(container.querySelector<HTMLElement>(".footer"));
     const closeEl = must(container.querySelector<HTMLElement>("ui-popover-close"));
 
@@ -79,9 +71,7 @@ describe("Web TeachingPopover", () => {
     });
     expect(res.ok, res.error?.message).toBe(true);
 
-    expect(surface.getAttribute("data-fluent")).toBe(
-      "teaching-popover-surface",
-    );
+    expect(surface.getAttribute("data-fluent")).toBe("teaching-popover-surface");
     expect(surface.getAttribute("data-appearance")).toBe("brand");
     expect(surface.getAttribute("data-size")).toBe("large");
     expect(surface.hasAttribute("data-open")).toBe(true);

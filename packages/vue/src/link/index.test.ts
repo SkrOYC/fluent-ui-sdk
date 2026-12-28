@@ -3,6 +3,7 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h } from "vue";
 import { Link } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -32,7 +33,7 @@ describe("@fluent-ui-sdk/vue Link", () => {
     app.mount(root);
     cleanupApp = () => app.unmount();
 
-    const linkEl = root.querySelector('[data-fluent="link"]') as HTMLElement;
+    const linkEl = asInstance(root.querySelector('[data-fluent="link"]'), HTMLElement);
     expect(linkEl.dataset.appearance).toBe("subtle");
     expect(linkEl.dataset.inline).toBe("true");
 

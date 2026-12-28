@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createApp, h } from "vue";
 import { Divider } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -33,7 +34,7 @@ describe("@fluent-ui-sdk/vue Divider", () => {
     app.mount(root);
     cleanupApp = () => app.unmount();
 
-    const dividerEl = root.querySelector('[data-fluent="divider"]') as HTMLElement;
+    const dividerEl = asInstance(root.querySelector('[data-fluent="divider"]'), HTMLElement);
     expect(dividerEl.getAttribute("role")).toBe("separator");
     expect(dividerEl.getAttribute("aria-orientation")).toBe("vertical");
     expect(dividerEl.dataset.appearance).toBe("brand");

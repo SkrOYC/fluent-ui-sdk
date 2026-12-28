@@ -6,6 +6,7 @@ import {
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Avatar, AvatarFallback, AvatarImage } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -31,7 +32,7 @@ describe("@fluent-ui-sdk/react Avatar", () => {
     const imgs = screen.getAllByRole("img", { name: "Ada Lovelace" });
     expect(imgs.length).toBeGreaterThanOrEqual(1);
 
-    const avatarEl = container.querySelector('[data-fluent="avatar"]') as HTMLElement;
+    const avatarEl = asInstance(container.querySelector('[data-fluent="avatar"]'), HTMLElement);
     expect(avatarEl.dataset.shape).toBe("square");
     expect(avatarEl.dataset.size).toBe("48");
     expect(avatarEl.dataset.color).toBe("brand");

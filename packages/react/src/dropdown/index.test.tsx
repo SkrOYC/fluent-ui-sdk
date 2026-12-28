@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, fireEvent } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/core/agent";
+import { asInstance } from "../../test/dom.js";
 import {
   Dropdown,
   DropdownLabel,
@@ -12,7 +13,7 @@ import {
   DropdownOptionText,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/react/dropdown", () => {
   it("renders Fluent data attributes and selects an option via click and agent", async () => {
@@ -39,12 +40,12 @@ describe("@fluent-ui-sdk/react/dropdown", () => {
     expect(trigger?.getAttribute("data-appearance")).toBe("filled-lighter");
     expect(trigger?.getAttribute("data-size")).toBe("large");
 
-    fireEvent.click(trigger as HTMLElement);
-    const dogOption = Array.from(document.querySelectorAll('[data-fluent="dropdown-option"]')).find((el) =>
-      el.textContent?.includes("Dog"),
+    fireEvent.click(asInstance(trigger, HTMLElement));
+    const dogOption = Array.from(document.querySelectorAll('[data-fluent="dropdown-option"]')).find(
+      (el) => el.textContent?.includes("Dog"),
     );
     expect(dogOption).not.toBeUndefined();
-    fireEvent.click(dogOption as HTMLElement);
+    fireEvent.click(asInstance(dogOption, HTMLElement));
     expect(trigger?.textContent).toContain("Dog");
 
     const agent = createAgent();

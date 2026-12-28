@@ -75,13 +75,7 @@ export function DrawerClose(props: DrawerCloseProps) {
   return <UiDrawerClose {...props} data-fluent="drawer-close" />;
 }
 
-export {
-  DrawerOutlet,
-  DrawerShortcut,
-  DrawerTrigger,
-  createDrawerController,
-  sheetPhysics,
-};
+export { DrawerOutlet, DrawerShortcut, DrawerTrigger, createDrawerController, sheetPhysics };
 export type {
   DrawerApi,
   DrawerBackdropState,

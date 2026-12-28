@@ -1,32 +1,27 @@
-import { Component } from "@angular/core"
-import { TestBed } from "@angular/core/testing"
-import { afterEach, describe, expect, it } from "vitest"
-import { createAgent } from "../../dist/agent/index.js"
+import { Component } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { afterEach, describe, expect, it } from "vitest";
+import { createAgent } from "../../dist/agent/index.js";
 import {
   MessageBar,
   MessageBarActions,
   MessageBarBody,
   MessageBarDismiss,
   MessageBarTitle,
-} from "../../dist/message-bar/index.js"
+} from "../../dist/message-bar/index.js";
+import { asInstance } from "../../test/dom.js";
 
-;(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
-  TestBed.resetTestingModule()
-})
+  TestBed.resetTestingModule();
+});
 
 describe("@fluent-ui-sdk/angular MessageBar", () => {
   it("renders intent semantics and dismisses via agent action", async () => {
     @Component({
       standalone: true,
-      imports: [
-        MessageBar,
-        MessageBarBody,
-        MessageBarTitle,
-        MessageBarActions,
-        MessageBarDismiss,
-      ],
+      imports: [MessageBar, MessageBarBody, MessageBarTitle, MessageBarActions, MessageBarDismiss],
       template: `
         <div fluentMessageBar intent="error" aria-label="Sync error">
           <div fluentMessageBarBody>
@@ -41,18 +36,18 @@ describe("@fluent-ui-sdk/angular MessageBar", () => {
     })
     class Host {}
 
-    const fixture = TestBed.createComponent(Host)
-    fixture.detectChanges()
-    const agent = createAgent()
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const agent = createAgent();
 
-    const alert = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement
-    expect(alert.getAttribute("data-intent")).toBe("error")
+    const alert = asInstance(fixture.nativeElement.querySelector('[role="alert"]'), HTMLElement);
+    expect(alert.getAttribute("data-intent")).toBe("error");
 
     const result = await agent.act({
       steps: [{ ref: "Sync error", action: "dismiss" }],
-    })
-    fixture.detectChanges()
-    expect(result.ok, result.error?.message).toBe(true)
-    expect(alert.hasAttribute("data-dismissed")).toBe(true)
-  })
-})
+    });
+    fixture.detectChanges();
+    expect(result.ok, result.error?.message).toBe(true);
+    expect(alert.hasAttribute("data-dismissed")).toBe(true);
+  });
+});

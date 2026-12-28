@@ -57,8 +57,7 @@ export const DrawerBackdrop = defineComponent({
   name: "FluentDrawerBackdrop",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDrawerBackdrop, { ...attrs, "data-fluent": "drawer-backdrop" }, slots);
+    return () => h(UiDrawerBackdrop, { ...attrs, "data-fluent": "drawer-backdrop" }, slots);
   },
 });
 
@@ -94,8 +93,7 @@ export const DrawerHandle = defineComponent({
   name: "FluentDrawerHandle",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDrawerHandle, { ...attrs, "data-fluent": "drawer-handle" }, slots);
+    return () => h(UiDrawerHandle, { ...attrs, "data-fluent": "drawer-handle" }, slots);
   },
 });
 
@@ -103,8 +101,7 @@ export const DrawerTitle = defineComponent({
   name: "FluentDrawerTitle",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDrawerTitle, { ...attrs, "data-fluent": "drawer-title" }, slots);
+    return () => h(UiDrawerTitle, { ...attrs, "data-fluent": "drawer-title" }, slots);
   },
 });
 
@@ -112,12 +109,7 @@ export const DrawerDescription = defineComponent({
   name: "FluentDrawerDescription",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(
-        UiDrawerDescription,
-        { ...attrs, "data-fluent": "drawer-description" },
-        slots,
-      );
+    return () => h(UiDrawerDescription, { ...attrs, "data-fluent": "drawer-description" }, slots);
   },
 });
 
@@ -125,18 +117,11 @@ export const DrawerClose = defineComponent({
   name: "FluentDrawerClose",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDrawerClose, { ...attrs, "data-fluent": "drawer-close" }, slots);
+    return () => h(UiDrawerClose, { ...attrs, "data-fluent": "drawer-close" }, slots);
   },
 });
 
-export {
-  DrawerOutlet,
-  DrawerShortcut,
-  DrawerTrigger,
-  createDrawerController,
-  sheetPhysics,
-};
+export { DrawerOutlet, DrawerShortcut, DrawerTrigger, createDrawerController, sheetPhysics };
 export type {
   DrawerApi,
   DrawerBackdropState,

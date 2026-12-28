@@ -10,9 +10,4 @@
   let { appearance, size, ...rest }: Props = $props();
 </script>
 
-<UiTabsList
-  {...rest}
-  data-fluent="tabs-list"
-  data-appearance={appearance}
-  data-size={size}
-/>
+<UiTabsList {...rest} data-fluent="tabs-list" data-appearance={appearance} data-size={size} />

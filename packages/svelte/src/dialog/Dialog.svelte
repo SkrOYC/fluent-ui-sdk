@@ -21,9 +21,7 @@
 
   const resolvedModal = $derived(modal ?? modalType !== "non-modal");
   const resolvedDismissible = $derived(dismissible ?? modalType !== "alert");
-  const resolvedCloseOnOutsidePress = $derived(
-    closeOnOutsidePress ?? modalType === "modal",
-  );
+  const resolvedCloseOnOutsidePress = $derived(closeOnOutsidePress ?? modalType === "modal");
 </script>
 
 <UiDialog

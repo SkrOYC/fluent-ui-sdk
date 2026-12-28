@@ -34,8 +34,7 @@
     background-color: var(--colorNeutralStroke2);
   }
 
-  [data-fluent="overflow"][data-overflow-axis="vertical"]
-    [data-fluent="overflow-divider"] {
+  [data-fluent="overflow"][data-overflow-axis="vertical"] [data-fluent="overflow-divider"] {
     width: 100%;
     height: 1px;
     margin: var(--spacingVerticalXXS) 0;
@@ -64,16 +63,12 @@
     display: none;
   }
 
-  [data-fluent="overflow-menu-trigger"]:hover:not(:disabled):not(
-      [aria-disabled="true"]
-    ) {
+  [data-fluent="overflow-menu-trigger"]:hover:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--colorNeutralBackground1Hover);
     border-color: var(--colorNeutralStroke1Hover);
   }
 
-  [data-fluent="overflow-menu-trigger"]:active:not(:disabled):not(
-      [aria-disabled="true"]
-    ) {
+  [data-fluent="overflow-menu-trigger"]:active:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--colorNeutralBackground1Pressed);
     border-color: var(--colorNeutralStroke1Pressed);
   }

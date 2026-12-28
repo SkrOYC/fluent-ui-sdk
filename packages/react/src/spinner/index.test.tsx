@@ -6,6 +6,7 @@ import {
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Spinner, SpinnerLabel, SpinnerTrack } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -31,13 +32,13 @@ describe("@fluent-ui-sdk/react Spinner", () => {
     const spinners = screen.getAllByRole("progressbar", { name: "Loading data" });
     expect(spinners.length).toBe(2);
 
-    const spinnerEl = container.querySelector('[data-fluent="spinner"]') as HTMLElement;
+    const spinnerEl = asInstance(container.querySelector('[data-fluent="spinner"]'), HTMLElement);
     expect(spinnerEl.dataset.appearance).toBe("inverted");
     expect(spinnerEl.dataset.size).toBe("large");
     expect(spinnerEl.dataset.labelPosition).toBe("below");
-    expect(spinnerEl.querySelector('[data-fluent="spinner-track"]')?.getAttribute("aria-hidden")).toBe(
-      "true",
-    );
+    expect(
+      spinnerEl.querySelector('[data-fluent="spinner-track"]')?.getAttribute("aria-hidden"),
+    ).toBe("true");
 
     rerender(
       <div>
@@ -62,7 +63,7 @@ describe("@fluent-ui-sdk/react Spinner", () => {
         <SpinnerTrack />
       </Spinner>,
     );
-    const spinnerEl = container.querySelector('[data-fluent="spinner"]') as HTMLElement;
+    const spinnerEl = asInstance(container.querySelector('[data-fluent="spinner"]'), HTMLElement);
     expect(spinnerEl.getAttribute("role")).toBe("progressbar");
     expect(spinnerEl.getAttribute("aria-labelledby")).toBeNull();
   });

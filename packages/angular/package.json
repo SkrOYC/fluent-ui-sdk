@@ -176,14 +176,16 @@
       "default": "./dist/overflow/index.js"
     }
   },
+  "scripts": {
+    "build": "ngc -p tsconfig.json",
+    "typecheck": "ngc --noEmit -p tsconfig.typecheck.json",
+    "test": "vitest run"
+  },
   "dependencies": {
     "@fluent-ui-sdk/primitives": "workspace:*",
     "@fluent-ui-sdk/styles": "workspace:*",
     "@ui-sdk/angular": "0.1.0-beta.26",
     "@ui-sdk/core": "0.1.0-beta.26"
-  },
-  "peerDependencies": {
-    "@angular/core": "^21.0.0 || ^22.0.0"
   },
   "devDependencies": {
     "@angular/common": "22.3.4",
@@ -193,9 +195,7 @@
     "@angular/platform-browser": "22.3.4",
     "rxjs": "^7.8.2"
   },
-  "scripts": {
-    "build": "ngc -p tsconfig.json",
-    "typecheck": "ngc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+  "peerDependencies": {
+    "@angular/core": "^21.0.0 || ^22.0.0"
   }
 }

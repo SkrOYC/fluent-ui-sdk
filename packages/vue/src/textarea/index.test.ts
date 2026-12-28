@@ -4,6 +4,7 @@ import { within } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { createAgent } from "../agent/index.js";
 import { Textarea } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -39,7 +40,7 @@ describe("@fluent-ui-sdk/vue Textarea", () => {
     cleanupApp = () => app.unmount();
 
     const screen = within(root);
-    const ta = screen.getByRole("textbox", { name: "Feedback" }) as HTMLTextAreaElement;
+    const ta = asInstance(screen.getByRole("textbox", { name: "Feedback" }), HTMLTextAreaElement);
     expect(ta.dataset.fluent).toBe("textarea");
     expect(ta.dataset.appearance).toBe("filled-lighter-shadow");
     expect(ta.dataset.size).toBe("small");

@@ -1,4 +1,9 @@
-export { Combobox, ComboboxItems, ComboboxValue, createComboboxController } from "@ui-sdk/svelte/combobox";
+export {
+  Combobox,
+  ComboboxItems,
+  ComboboxValue,
+  createComboboxController,
+} from "@ui-sdk/svelte/combobox";
 export { default as ComboboxInput } from "./ComboboxInput.svelte";
 export { default as ComboboxLabel } from "./ComboboxLabel.svelte";
 export { default as ComboboxTrigger } from "./ComboboxTrigger.svelte";

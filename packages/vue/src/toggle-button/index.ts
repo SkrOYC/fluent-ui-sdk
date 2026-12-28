@@ -1,18 +1,9 @@
-import {
-  Toggle as UiToggle,
-  ToggleGroup,
-  ToggleIcon,
-} from "@ui-sdk/vue/toggle"
-import { defineComponent, h, type PropType } from "vue"
+import { Toggle as UiToggle, ToggleGroup, ToggleIcon } from "@ui-sdk/vue/toggle";
+import { defineComponent, h, type PropType } from "vue";
 
-export type ToggleButtonAppearance =
-  | "secondary"
-  | "primary"
-  | "outline"
-  | "subtle"
-  | "transparent"
-export type ToggleButtonSize = "small" | "medium" | "large"
-export type ToggleButtonShape = "rounded" | "circular" | "square"
+export type ToggleButtonAppearance = "secondary" | "primary" | "outline" | "subtle" | "transparent";
+export type ToggleButtonSize = "small" | "medium" | "large";
+export type ToggleButtonShape = "rounded" | "circular" | "square";
 
 export const ToggleButton = defineComponent({
   name: "FluentToggleButton",
@@ -46,9 +37,9 @@ export const ToggleButton = defineComponent({
           "data-shape": props.shape,
           "data-icon-only": props.iconOnly ? "true" : undefined,
         },
-        slots
-      )
+        slots,
+      );
   },
-})
+});
 
-export { ToggleGroup, ToggleIcon }
+export { ToggleGroup, ToggleIcon };

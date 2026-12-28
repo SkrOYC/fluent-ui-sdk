@@ -2,8 +2,9 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import TimePickerFixture from "../../test/time-picker/TimePickerFixture.svelte";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -11,7 +12,7 @@ afterEach(() => {
 
 function readSegmentValues(root: HTMLElement): string[] {
   return Array.from(root.querySelectorAll("input:not([type='hidden'])")).map(
-    (el) => (el as HTMLInputElement).value,
+    (el) => asInstance(el, HTMLInputElement).value,
   );
 }
 
@@ -19,7 +20,7 @@ describe("@fluent-ui-sdk/svelte/time-picker", () => {
   it("renders Fluent time-picker attributes and updates time via agent", async () => {
     render(TimePickerFixture);
 
-    const root = document.querySelector('[data-fluent="time-picker"]') as HTMLElement;
+    const root = asInstance(document.querySelector('[data-fluent="time-picker"]'), HTMLElement);
     expect(root.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root.getAttribute("data-size")).toBe("large");
     expect(readSegmentValues(root)).toContain("30");

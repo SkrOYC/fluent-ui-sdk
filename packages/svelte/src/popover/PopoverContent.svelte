@@ -8,12 +8,7 @@
     children?: Snippet;
   };
 
-  let {
-    appearance = "default",
-    size = "medium",
-    children,
-    ...rest
-  }: Props = $props();
+  let { appearance = "default", size = "medium", children, ...rest }: Props = $props();
 </script>
 
 <UiPopoverContent

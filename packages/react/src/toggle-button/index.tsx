@@ -1,27 +1,18 @@
-"use client"
+"use client";
 
-import type { ComponentProps } from "react"
-import {
-  Toggle as UiToggle,
-  ToggleGroup,
-  ToggleIcon,
-} from "@ui-sdk/react/toggle"
+import type { ComponentProps } from "react";
+import { Toggle as UiToggle, ToggleGroup, ToggleIcon } from "@ui-sdk/react/toggle";
 
-export type ToggleButtonAppearance =
-  | "secondary"
-  | "primary"
-  | "outline"
-  | "subtle"
-  | "transparent"
-export type ToggleButtonSize = "small" | "medium" | "large"
-export type ToggleButtonShape = "rounded" | "circular" | "square"
+export type ToggleButtonAppearance = "secondary" | "primary" | "outline" | "subtle" | "transparent";
+export type ToggleButtonSize = "small" | "medium" | "large";
+export type ToggleButtonShape = "rounded" | "circular" | "square";
 
 export type ToggleButtonProps = ComponentProps<typeof UiToggle> & {
-  appearance?: ToggleButtonAppearance
-  size?: ToggleButtonSize
-  shape?: ToggleButtonShape
-  iconOnly?: boolean
-}
+  appearance?: ToggleButtonAppearance;
+  size?: ToggleButtonSize;
+  shape?: ToggleButtonShape;
+  iconOnly?: boolean;
+};
 
 export function ToggleButton({
   appearance = "secondary",
@@ -39,7 +30,7 @@ export function ToggleButton({
       data-icon-only={iconOnly ? "true" : undefined}
       {...rest}
     />
-  )
+  );
 }
 
-export { ToggleGroup, ToggleIcon }
+export { ToggleGroup, ToggleIcon };

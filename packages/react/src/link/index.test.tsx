@@ -1,8 +1,4 @@
-import {
-  FluentProvider,
-  Link as UpstreamLink,
-  webLightTheme,
-} from "@fluentui/react-components";
+import { FluentProvider, Link as UpstreamLink, webLightTheme } from "@fluentui/react-components";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createAgent } from "@ui-sdk/core/agent";

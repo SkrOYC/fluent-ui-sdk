@@ -1,23 +1,21 @@
-import { existsSync, readFileSync } from "node:fs"
-import { join, resolve } from "node:path"
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 
-const ROOT = resolve(import.meta.dirname, "../../..")
-const manifestPath = join(ROOT, "packages/parity-spec/manifest.json")
-const manifest = JSON.parse(readFileSync(manifestPath, "utf8"))
+const ROOT = resolve(import.meta.dirname, "../../..");
+const manifestPath = join(ROOT, "packages/parity-spec/manifest.json");
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
-const errors = []
+const errors = [];
 if (typeof manifest.version !== "string" || !/^\d+\.\d+\.\d+$/.test(manifest.version)) {
-  errors.push('packages/parity-spec/manifest.json must declare a semver "version" string.')
+  errors.push('packages/parity-spec/manifest.json must declare a semver "version" string.');
 }
 
-const implemented = manifest.components.filter((c) => c.status === "implemented")
+const implemented = manifest.components.filter((c) => c.status === "implemented");
 
-const stylesPkg = JSON.parse(
-  readFileSync(join(ROOT, "packages/styles/package.json"), "utf8")
-)
+const stylesPkg = JSON.parse(readFileSync(join(ROOT, "packages/styles/package.json"), "utf8"));
 const primitivesPkg = JSON.parse(
-  readFileSync(join(ROOT, "packages/primitives/package.json"), "utf8")
-)
+  readFileSync(join(ROOT, "packages/primitives/package.json"), "utf8"),
+);
 
 const testExtByFw = {
   react: "index.test.tsx",
@@ -26,13 +24,13 @@ const testExtByFw = {
   vue: "index.test.ts",
   web: "index.test.ts",
   angular: "index.test.ts",
-}
+};
 
 for (const comp of implemented) {
-  const exportKey = `./${comp.id}`
+  const exportKey = `./${comp.id}`;
 
   if (typeof comp.ssr !== "boolean") {
-    errors.push(`Component "${comp.id}" is missing boolean "ssr" expectation in manifest.json.`)
+    errors.push(`Component "${comp.id}" is missing boolean "ssr" expectation in manifest.json.`);
   }
   if (
     !comp.agent ||
@@ -40,65 +38,65 @@ for (const comp of implemented) {
     !["interactive", "read-only"].includes(comp.agent.mode)
   ) {
     errors.push(
-      `Component "${comp.id}" is missing valid "agent": { supported, mode } metadata in manifest.json.`
-    )
+      `Component "${comp.id}" is missing valid "agent": { supported, mode } metadata in manifest.json.`,
+    );
   }
 
   for (const fw of manifest.frameworks) {
-    const pkgPath = join(ROOT, "packages", fw, "package.json")
+    const pkgPath = join(ROOT, "packages", fw, "package.json");
     if (!existsSync(pkgPath)) {
-      errors.push(`Missing framework package: packages/${fw}/package.json`)
-      continue
+      errors.push(`Missing framework package: packages/${fw}/package.json`);
+      continue;
     }
-    const pkg = JSON.parse(readFileSync(pkgPath, "utf8"))
+    const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
     if (!pkg.exports || !pkg.exports[exportKey]) {
       errors.push(
-        `packages/${fw}/package.json is missing export "${exportKey}" required by parity-spec for ${comp.upstreamName}.`
-      )
+        `packages/${fw}/package.json is missing export "${exportKey}" required by parity-spec for ${comp.upstreamName}.`,
+      );
     }
     if (!pkg.exports || !pkg.exports["./agent"]) {
-      errors.push(`packages/${fw}/package.json is missing "./agent" export.`)
+      errors.push(`packages/${fw}/package.json is missing "./agent" export.`);
     }
 
-    const testFile = join(ROOT, "packages", fw, "src", comp.id, testExtByFw[fw])
+    const testFile = join(ROOT, "packages", fw, "src", comp.id, testExtByFw[fw]);
     if (!existsSync(testFile)) {
       errors.push(
-        `Missing dedicated component test file: packages/${fw}/src/${comp.id}/${testExtByFw[fw]}`
-      )
+        `Missing dedicated component test file: packages/${fw}/src/${comp.id}/${testExtByFw[fw]}`,
+      );
     }
   }
 
   if (comp.cssFile) {
-    const cssExport = `./${comp.cssFile}`
+    const cssExport = `./${comp.cssFile}`;
     if (!stylesPkg.exports?.[cssExport]) {
       errors.push(
-        `packages/styles/package.json is missing export "${cssExport}" for ${comp.upstreamName}.`
-      )
+        `packages/styles/package.json is missing export "${cssExport}" for ${comp.upstreamName}.`,
+      );
     }
-    const cssFullPath = join(ROOT, "packages/styles/src/components", comp.cssFile)
+    const cssFullPath = join(ROOT, "packages/styles/src/components", comp.cssFile);
     if (!existsSync(cssFullPath)) {
-      errors.push(`Missing CSS file: packages/styles/src/components/${comp.cssFile}`)
+      errors.push(`Missing CSS file: packages/styles/src/components/${comp.cssFile}`);
     }
   }
 
   if (comp.strategy === "custom-primitive") {
-    const primKey = `./${comp.primitiveEntry ?? comp.id}`
+    const primKey = `./${comp.primitiveEntry ?? comp.id}`;
     if (!primitivesPkg.exports?.[primKey]) {
       errors.push(
-        `packages/primitives/package.json is missing export "${primKey}" for custom primitive ${comp.upstreamName}.`
-      )
+        `packages/primitives/package.json is missing export "${primKey}" for custom primitive ${comp.upstreamName}.`,
+      );
     }
   }
 }
 
 if (errors.length > 0) {
-  console.error("Cross-framework parity check failed:\n")
+  console.error("Cross-framework parity check failed:\n");
   for (const err of errors) {
-    console.error(`  - ${err}`)
+    console.error(`  - ${err}`);
   }
-  process.exit(1)
+  process.exit(1);
 }
 
 console.log(
-  `Parity check passed (manifest v${manifest.version}): ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}) with dedicated per-component tests.`
-)
+  `Parity check passed (manifest v${manifest.version}): ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}) with dedicated per-component tests.`,
+);

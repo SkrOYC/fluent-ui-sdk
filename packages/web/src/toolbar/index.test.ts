@@ -1,8 +1,9 @@
 import { describe, expect, it, afterEach, vi } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { defineFluentToolbarElements } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -31,12 +32,12 @@ describe("Fluent Web Toolbar", () => {
     `;
     await Promise.resolve();
 
-    const toolbar = document.querySelector("ui-toolbar") as HTMLElement;
+    const toolbar = asInstance(document.querySelector("ui-toolbar"), HTMLElement);
     expect(toolbar.getAttribute("role")).toBe("toolbar");
     expect(toolbar.getAttribute("data-fluent")).toBe("toolbar");
     expect(toolbar.getAttribute("data-size")).toBe("small");
 
-    const boldBtn = document.getElementById("bold") as HTMLButtonElement;
+    const boldBtn = asInstance(document.getElementById("bold"), HTMLButtonElement);
     boldBtn.addEventListener("click", onBold);
     boldBtn.click();
     expect(onBold).toHaveBeenCalledTimes(1);

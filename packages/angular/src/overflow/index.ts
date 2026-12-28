@@ -1,11 +1,4 @@
-import {
-  booleanAttribute,
-  Directive,
-  inject,
-  input,
-  numberAttribute,
-  output,
-} from "@angular/core";
+import { booleanAttribute, Directive, inject, input, numberAttribute, output } from "@angular/core";
 import type { ChangeDetails } from "@ui-sdk/core";
 import {
   overflow,
@@ -26,9 +19,7 @@ export class Overflow {
   readonly minimumVisible = input(0, { transform: numberAttribute });
   readonly padding = input(10, { transform: numberAttribute });
   readonly overflowingIds = input<readonly string[] | undefined>(undefined);
-  readonly defaultOverflowingIds = input<readonly string[] | undefined>(
-    undefined,
-  );
+  readonly defaultOverflowingIds = input<readonly string[] | undefined>(undefined);
   readonly label = input<string>("Overflow container");
 
   readonly overflowingIdsChange = output<{
@@ -44,8 +35,7 @@ export class Overflow {
     overflowingIds: this.overflowingIds(),
     defaultOverflowingIds: this.defaultOverflowingIds(),
     label: this.label(),
-    onOverflowingIdsChange: (ids, details) =>
-      this.overflowingIdsChange.emit({ ids, details }),
+    onOverflowingIdsChange: (ids, details) => this.overflowingIdsChange.emit({ ids, details }),
   }));
 
   readonly state = usePart(this.handle, "root").state;
@@ -60,9 +50,7 @@ export class OverflowItem {
   readonly value = input<string | undefined>(undefined);
   readonly priority = input<number | undefined, unknown>(undefined, {
     transform: (val: unknown) =>
-      val === undefined || val === null || val === ""
-        ? undefined
-        : numberAttribute(val),
+      val === undefined || val === null || val === "" ? undefined : numberAttribute(val),
   });
   readonly groupId = input<string | undefined>(undefined);
   readonly pinned = input(false, { transform: booleanAttribute });

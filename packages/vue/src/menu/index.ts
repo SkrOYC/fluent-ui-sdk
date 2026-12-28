@@ -34,8 +34,7 @@ export const MenuSubContent = defineComponent({
   name: "FluentMenuSubContent",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiMenuSubContent, { ...attrs, "data-fluent": "menu-sub-content" }, slots);
+    return () => h(UiMenuSubContent, { ...attrs, "data-fluent": "menu-sub-content" }, slots);
   },
 });
 
@@ -77,11 +76,7 @@ export const MenuRadioItem = defineComponent({
   },
   setup(props, { attrs, slots }) {
     return () =>
-      h(
-        UiMenuRadioItem,
-        { ...attrs, value: props.value, "data-fluent": "menu-radio-item" },
-        slots,
-      );
+      h(UiMenuRadioItem, { ...attrs, value: props.value, "data-fluent": "menu-radio-item" }, slots);
   },
 });
 
@@ -89,8 +84,7 @@ export const MenuSubTrigger = defineComponent({
   name: "FluentMenuSubTrigger",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiMenuSubTrigger, { ...attrs, "data-fluent": "menu-sub-trigger" }, slots);
+    return () => h(UiMenuSubTrigger, { ...attrs, "data-fluent": "menu-sub-trigger" }, slots);
   },
 });
 
@@ -106,8 +100,7 @@ export const MenuGroupLabel = defineComponent({
   name: "FluentMenuGroupLabel",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiMenuGroupLabel, { ...attrs, "data-fluent": "menu-group-label" }, slots);
+    return () => h(UiMenuGroupLabel, { ...attrs, "data-fluent": "menu-group-label" }, slots);
   },
 });
 
@@ -115,8 +108,7 @@ export const MenuSeparator = defineComponent({
   name: "FluentMenuSeparator",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiMenuSeparator, { ...attrs, "data-fluent": "menu-separator" }, slots);
+    return () => h(UiMenuSeparator, { ...attrs, "data-fluent": "menu-separator" }, slots);
   },
 });
 
@@ -124,8 +116,7 @@ export const MenuShortcut = defineComponent({
   name: "FluentMenuShortcut",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiMenuShortcut, { ...attrs, "data-fluent": "menu-shortcut" }, slots);
+    return () => h(UiMenuShortcut, { ...attrs, "data-fluent": "menu-shortcut" }, slots);
   },
 });
 
@@ -133,12 +124,7 @@ export const MenuItemIndicator = defineComponent({
   name: "FluentMenuItemIndicator",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(
-        UiMenuItemIndicator,
-        { ...attrs, "data-fluent": "menu-item-indicator" },
-        slots,
-      );
+    return () => h(UiMenuItemIndicator, { ...attrs, "data-fluent": "menu-item-indicator" }, slots);
   },
 });
 
@@ -146,8 +132,7 @@ export const MenuItemIcon = defineComponent({
   name: "FluentMenuItemIcon",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiMenuItemIcon, { ...attrs, "data-fluent": "menu-item-icon" }, slots);
+    return () => h(UiMenuItemIcon, { ...attrs, "data-fluent": "menu-item-icon" }, slots);
   },
 });
 

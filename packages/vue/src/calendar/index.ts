@@ -91,7 +91,11 @@ export const CalendarWeekday = defineComponent({
   },
   setup(props, { attrs, slots }) {
     return () =>
-      h(UiCalendarWeekday, { ...attrs, index: props.index, "data-fluent": "calendar-weekday" }, slots);
+      h(
+        UiCalendarWeekday,
+        { ...attrs, index: props.index, "data-fluent": "calendar-weekday" },
+        slots,
+      );
   },
 });
 

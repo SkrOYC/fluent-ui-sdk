@@ -1,13 +1,13 @@
-import { badge } from "@fluent-ui-sdk/primitives/badge"
-import { createParts } from "@ui-sdk/web"
+import { badge } from "@fluent-ui-sdk/primitives/badge";
+import { createParts } from "@ui-sdk/web";
 
 const parts = createParts(badge, {
   root: "fluent-badge",
   icon: "fluent-badge-icon",
-})
+});
 
-export const Badge = parts.Root
-export const BadgeIcon = parts.Icon
+export const Badge = parts.Root;
+export const BadgeIcon = parts.Icon;
 
 export type {
   BadgeAppearance,
@@ -16,4 +16,4 @@ export type {
   BadgeOptions,
   BadgeShape,
   BadgeSize,
-} from "@fluent-ui-sdk/primitives/badge"
+} from "@fluent-ui-sdk/primitives/badge";

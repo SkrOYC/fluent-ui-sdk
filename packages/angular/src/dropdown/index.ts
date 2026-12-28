@@ -20,10 +20,7 @@ import {
 export type DropdownAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type DropdownSize = "small" | "medium" | "large";
 
-export {
-  UiSelect as Dropdown,
-  createSelectController as createDropdownController,
-};
+export { UiSelect as Dropdown, createSelectController as createDropdownController };
 
 @Directive({
   selector: "[fluentDropdownLabel]",
@@ -56,7 +53,9 @@ export class DropdownTrigger {
 @Directive({
   selector: "[fluentDropdownValue]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectValue, inputs: ["placeholder", "maxLabels", "getMoreLabel"] }],
+  hostDirectives: [
+    { directive: UiSelectValue, inputs: ["placeholder", "maxLabels", "getMoreLabel"] },
+  ],
   host: { "[attr.data-fluent]": "'dropdown-value'" },
 })
 export class DropdownValue {}

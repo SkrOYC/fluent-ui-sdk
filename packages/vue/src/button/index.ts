@@ -1,14 +1,9 @@
-import { Button as UiButton } from "@ui-sdk/vue/button"
-import { defineComponent, h, type PropType } from "vue"
+import { Button as UiButton } from "@ui-sdk/vue/button";
+import { defineComponent, h, type PropType } from "vue";
 
-export type ButtonAppearance =
-  | "secondary"
-  | "primary"
-  | "outline"
-  | "subtle"
-  | "transparent"
-export type ButtonSize = "small" | "medium" | "large"
-export type ButtonShape = "rounded" | "circular" | "square"
+export type ButtonAppearance = "secondary" | "primary" | "outline" | "subtle" | "transparent";
+export type ButtonSize = "small" | "medium" | "large";
+export type ButtonShape = "rounded" | "circular" | "square";
 
 export const Button = defineComponent({
   name: "FluentButton",
@@ -42,7 +37,7 @@ export const Button = defineComponent({
           "data-shape": props.shape,
           "data-icon-only": props.iconOnly ? "true" : undefined,
         },
-        slots
-      )
+        slots,
+      );
   },
-})
+});

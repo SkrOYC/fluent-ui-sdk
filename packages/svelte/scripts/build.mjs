@@ -186,57 +186,59 @@ async function main() {
   const builtSvelteChecks = [];
   const createPartsDtsFiles = [];
 
-  for (const fullPath of files) {
-    const relPath = path.relative(srcDir, fullPath).replaceAll("\\", "/");
-    if (isExcluded(relPath)) continue;
+  await Promise.all(
+    files.map(async (fullPath) => {
+      const relPath = path.relative(srcDir, fullPath).replaceAll("\\", "/");
+      if (isExcluded(relPath)) return;
 
-    const source = fs.readFileSync(fullPath, "utf8");
-    const outBase = path.join(distDir, relPath);
-    fs.mkdirSync(path.dirname(outBase), { recursive: true });
+      const source = fs.readFileSync(fullPath, "utf8");
+      const outBase = path.join(distDir, relPath);
+      fs.mkdirSync(path.dirname(outBase), { recursive: true });
 
-    if (relPath.endsWith(".svelte")) {
-      const expectedValueImports = extractValueImportSpecifiers(source);
-      const processed = await preprocess(
-        source,
-        {
-          script({ content, attributes }) {
-            if (attributes.lang !== "ts") return { code: content };
-            const out = ts.transpileModule(content, {
-              compilerOptions: {
-                module: ts.ModuleKind.ESNext,
-                target: ts.ScriptTarget.ESNext,
-                verbatimModuleSyntax: true,
-              },
-            });
-            return { code: out.outputText };
+      if (relPath.endsWith(".svelte")) {
+        const expectedValueImports = extractValueImportSpecifiers(source);
+        const processed = await preprocess(
+          source,
+          {
+            script({ content, attributes }) {
+              if (attributes.lang !== "ts") return { code: content };
+              const out = ts.transpileModule(content, {
+                compilerOptions: {
+                  module: ts.ModuleKind.ESNext,
+                  target: ts.ScriptTarget.ESNext,
+                  verbatimModuleSyntax: true,
+                },
+              });
+              return { code: out.outputText };
+            },
           },
-        },
-        { filename: fullPath },
-      );
-      const cleanedCode = processed.code.replace(
-        /<script([^>]*?)\s+lang=(["'])ts\2([^>]*)>/g,
-        "<script$1$3>",
-      );
-      fs.writeFileSync(outBase, cleanedCode);
-      fs.writeFileSync(`${outBase}.d.ts`, buildSvelteDeclaration(source));
-      builtSvelteChecks.push({ relPath, outBase, cleanedCode, expectedValueImports });
-    } else if (relPath.endsWith(".ts")) {
-      const transpiled = ts.transpileModule(source, {
-        compilerOptions: {
-          module: ts.ModuleKind.ESNext,
-          target: ts.ScriptTarget.ESNext,
-          verbatimModuleSyntax: true,
-        },
-      });
-      const jsOut = outBase.replace(/\.ts$/, ".js");
-      const dtsOut = outBase.replace(/\.ts$/, ".d.ts");
-      fs.writeFileSync(jsOut, transpiled.outputText);
-      fs.writeFileSync(dtsOut, buildTsDeclaration(source, relPath));
-      if (source.includes("createParts(")) {
-        createPartsDtsFiles.push(dtsOut);
+          { filename: fullPath },
+        );
+        const cleanedCode = processed.code.replace(
+          /<script([^>]*?)\s+lang=(["'])ts\2([^>]*)>/g,
+          "<script$1$3>",
+        );
+        fs.writeFileSync(outBase, cleanedCode);
+        fs.writeFileSync(`${outBase}.d.ts`, buildSvelteDeclaration(source));
+        builtSvelteChecks.push({ relPath, outBase, cleanedCode, expectedValueImports });
+      } else if (relPath.endsWith(".ts")) {
+        const transpiled = ts.transpileModule(source, {
+          compilerOptions: {
+            module: ts.ModuleKind.ESNext,
+            target: ts.ScriptTarget.ESNext,
+            verbatimModuleSyntax: true,
+          },
+        });
+        const jsOut = outBase.replace(/\.ts$/, ".js");
+        const dtsOut = outBase.replace(/\.ts$/, ".d.ts");
+        fs.writeFileSync(jsOut, transpiled.outputText);
+        fs.writeFileSync(dtsOut, buildTsDeclaration(source, relPath));
+        if (source.includes("createParts(")) {
+          createPartsDtsFiles.push(dtsOut);
+        }
       }
-    }
-  }
+    }),
+  );
 
   // Post-build verification 1: every built .svelte file retains value imports & compiles cleanly
   const buildErrors = [];
@@ -274,7 +276,12 @@ async function main() {
     )) {
       const names = m[1]
         .split(",")
-        .map((s) => s.trim().split(/\s+as\s+/)[0]?.trim())
+        .map((s) =>
+          s
+            .trim()
+            .split(/\s+as\s+/)[0]
+            ?.trim(),
+        )
         .filter(Boolean);
       const targetDtsPath = path.resolve(path.dirname(fullPath), `${m[2]}.d.ts`);
       if (!fs.existsSync(targetDtsPath)) {

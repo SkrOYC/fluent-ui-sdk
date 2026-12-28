@@ -9,8 +9,9 @@ import {
   SliderTrack,
   SliderValue,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -20,7 +21,14 @@ describe("@fluent-ui-sdk/react/slider", () => {
   it("renders Fluent slider attributes and updates value via agent", async () => {
     const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
-      <Slider size="small" defaultValue={25} min={0} max={100} step={5} onValueChange={onValueChange}>
+      <Slider
+        size="small"
+        defaultValue={25}
+        min={0}
+        max={100}
+        step={5}
+        onValueChange={onValueChange}
+      >
         <SliderControl>
           <SliderTrack>
             <SliderIndicator />
@@ -37,7 +45,7 @@ describe("@fluent-ui-sdk/react/slider", () => {
     expect(document.querySelector('[data-fluent="slider-indicator"]')).not.toBeNull();
     expect(document.querySelector('[data-fluent="slider-thumb"]')).not.toBeNull();
 
-    const input = screen.getByRole("slider", { name: "Volume" }) as HTMLInputElement;
+    const input = asInstance(screen.getByRole("slider", { name: "Volume" }), HTMLInputElement);
     expect(input.value).toBe("25");
 
     const agent = createAgent();

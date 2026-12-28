@@ -3,8 +3,9 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { describe, expect, it } from "vitest";
 import { Rating, RatingItem } from "../../dist/rating/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/angular/rating", () => {
   it("renders Fluent rating attributes and updates value via agent", async () => {
@@ -32,7 +33,10 @@ describe("@fluent-ui-sdk/angular/rating", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector('[data-fluent="rating"]') as HTMLElement;
+    const root = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="rating"]'),
+      HTMLElement,
+    );
     expect(root.getAttribute("data-size")).toBe("large");
     expect(root.getAttribute("data-color")).toBe("marigold");
     expect(root.querySelectorAll('[data-slot="rating-item"]').length).toBe(5);

@@ -10,6 +10,7 @@ import {
   applyFluentDialogDescription,
   applyFluentDialogTitle,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -44,12 +45,12 @@ describe("@fluent-ui-sdk/web Dialog", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const root = container.querySelector("ui-dialog") as HTMLElement;
-    const backdrop = container.querySelector("ui-dialog-backdrop") as HTMLElement;
-    const content = container.querySelector("ui-dialog-content") as HTMLElement;
-    const title = container.querySelector("ui-dialog-title") as HTMLElement;
-    const desc = container.querySelector("ui-dialog-description") as HTMLElement;
-    const close = container.querySelector("ui-dialog-close") as HTMLElement;
+    const root = asInstance(container.querySelector("ui-dialog"), HTMLElement);
+    const backdrop = asInstance(container.querySelector("ui-dialog-backdrop"), HTMLElement);
+    const content = asInstance(container.querySelector("ui-dialog-content"), HTMLElement);
+    const title = asInstance(container.querySelector("ui-dialog-title"), HTMLElement);
+    const desc = asInstance(container.querySelector("ui-dialog-description"), HTMLElement);
+    const close = asInstance(container.querySelector("ui-dialog-close"), HTMLElement);
 
     applyFluentDialog(root, { modalType: "modal" });
     applyFluentDialogBackdrop(backdrop);

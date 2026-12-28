@@ -8,6 +8,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
 import { Textarea } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -34,7 +35,10 @@ describe("@fluent-ui-sdk/react Textarea", () => {
     );
 
     const upstream = screen.getByRole("textbox", { name: "Upstream notes" });
-    const ta = screen.getByRole("textbox", { name: "Release notes" }) as HTMLTextAreaElement;
+    const ta = asInstance(
+      screen.getByRole("textbox", { name: "Release notes" }),
+      HTMLTextAreaElement,
+    );
 
     expect(ta.tagName).toBe(upstream.tagName);
     expect(ta.dataset.fluent).toBe("textarea");

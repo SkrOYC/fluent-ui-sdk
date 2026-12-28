@@ -29,11 +29,7 @@ import {
 export type SelectAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type SelectSize = "small" | "medium" | "large";
 
-export {
-  UiSelect as Select,
-  SelectItems,
-  createSelectController,
-};
+export { UiSelect as Select, SelectItems, createSelectController };
 
 @Directive({
   selector: "[fluentSelectLabel]",
@@ -66,7 +62,9 @@ export class SelectTrigger {
 @Directive({
   selector: "[fluentSelectValue]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectValue, inputs: ["placeholder", "maxLabels", "getMoreLabel"] }],
+  hostDirectives: [
+    { directive: UiSelectValue, inputs: ["placeholder", "maxLabels", "getMoreLabel"] },
+  ],
   host: { "[attr.data-fluent]": "'select-value'" },
 })
 export class SelectValue {}

@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import PopoverFixture from "../../test/popover/PopoverFixture.svelte";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -23,15 +23,11 @@ describe("Svelte Popover", () => {
 
     await fireEvent.click(trigger);
 
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="popover-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="popover-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("data-appearance")).toBe("brand");
     expect(content?.getAttribute("data-size")).toBe("large");
-    expect(
-      content?.querySelector('[data-fluent="popover-arrow"]'),
-    ).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="popover-arrow"]')).not.toBeNull();
 
     const closeBtn = screen.getByRole("button", {
       name: "Close",
@@ -50,9 +46,7 @@ describe("Svelte Popover", () => {
     });
     expect(res.ok, res.error?.message).toBe(true);
 
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="popover-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="popover-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("data-appearance")).toBe("inverted");
     expect(content?.getAttribute("data-size")).toBe("small");

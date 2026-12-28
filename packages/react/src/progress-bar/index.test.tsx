@@ -6,6 +6,7 @@ import {
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ProgressBar } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -42,13 +43,13 @@ describe("@fluent-ui-sdk/react ProgressBar", () => {
 
     const fluentBars = container.querySelectorAll('[data-fluent="progress-bar"]');
     expect(fluentBars.length).toBe(2);
-    const detBar = fluentBars[0] as HTMLElement;
+    const detBar = asInstance(fluentBars[0], HTMLElement);
     expect(detBar.dataset.shape).toBe("square");
     expect(detBar.dataset.thickness).toBe("large");
     expect(detBar.dataset.color).toBe("success");
     expect(detBar.hasAttribute("data-progressing")).toBe(true);
 
-    const indBar = fluentBars[1] as HTMLElement;
+    const indBar = asInstance(fluentBars[1], HTMLElement);
     expect(indBar.hasAttribute("data-indeterminate")).toBe(true);
   });
 });

@@ -11,7 +11,13 @@
   } from "../../src/../src/select/index.js";
 </script>
 
-<Select defaultValue="red" items={[{ value: "red", label: "Red" }, { value: "blue", label: "Blue" }]}>
+<Select
+  defaultValue="red"
+  items={[
+    { value: "red", label: "Red" },
+    { value: "blue", label: "Blue" },
+  ]}
+>
   <SelectLabel>Color</SelectLabel>
   <SelectTrigger appearance="filled-darker" size="large">
     <SelectValue placeholder="Choose" />

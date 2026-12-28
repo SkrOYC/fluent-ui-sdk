@@ -18,11 +18,7 @@ export type SpinButtonProps = ComponentProps<typeof UiNumberInput> & {
   size?: SpinButtonSize;
 };
 
-export function SpinButton({
-  appearance = "outline",
-  size = "medium",
-  ...props
-}: SpinButtonProps) {
+export function SpinButton({ appearance = "outline", size = "medium", ...props }: SpinButtonProps) {
   return (
     <UiNumberInput
       data-fluent="spin-button"

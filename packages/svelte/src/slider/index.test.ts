@@ -2,8 +2,9 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import SliderFixture from "../../test/slider/SliderFixture.svelte";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -20,7 +21,7 @@ describe("@fluent-ui-sdk/svelte/slider", () => {
     expect(document.querySelector('[data-fluent="slider-indicator"]')).not.toBeNull();
     expect(document.querySelector('[data-fluent="slider-thumb"]')).not.toBeNull();
 
-    const input = screen.getByRole("slider", { name: "Volume" }) as HTMLInputElement;
+    const input = asInstance(screen.getByRole("slider", { name: "Volume" }), HTMLInputElement);
     expect(input.value).toBe("25");
 
     const agent = createAgent();

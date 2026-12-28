@@ -1,5 +1,5 @@
-import { messageBar } from "@fluent-ui-sdk/primitives/message-bar"
-import { createParts, wrappedButton } from "@ui-sdk/web"
+import { messageBar } from "@fluent-ui-sdk/primitives/message-bar";
+import { createParts, wrappedButton } from "@ui-sdk/web";
 
 const parts = createParts(messageBar, {
   root: "fluent-message-bar",
@@ -11,13 +11,13 @@ const parts = createParts(messageBar, {
     target: wrappedButton,
     display: "contents",
   },
-})
+});
 
-export const MessageBar = parts.Root
-export const MessageBarBody = parts.Body
-export const MessageBarTitle = parts.Title
-export const MessageBarActions = parts.Actions
-export const MessageBarDismiss = parts.Dismiss
+export const MessageBar = parts.Root;
+export const MessageBarBody = parts.Body;
+export const MessageBarTitle = parts.Title;
+export const MessageBarActions = parts.Actions;
+export const MessageBarDismiss = parts.Dismiss;
 
 export type {
   MessageBarChangeReason,
@@ -26,4 +26,4 @@ export type {
   MessageBarOptions,
   MessageBarPoliteness,
   MessageBarShape,
-} from "@fluent-ui-sdk/primitives/message-bar"
+} from "@fluent-ui-sdk/primitives/message-bar";

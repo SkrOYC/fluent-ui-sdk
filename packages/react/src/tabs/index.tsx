@@ -17,19 +17,8 @@ export type TabsProps = ComponentProps<typeof UiTabs> & {
   size?: TabsSize;
 };
 
-export function Tabs({
-  appearance = "transparent",
-  size = "medium",
-  ...rest
-}: TabsProps) {
-  return (
-    <UiTabs
-      {...rest}
-      data-fluent="tabs"
-      data-appearance={appearance}
-      data-size={size}
-    />
-  );
+export function Tabs({ appearance = "transparent", size = "medium", ...rest }: TabsProps) {
+  return <UiTabs {...rest} data-fluent="tabs" data-appearance={appearance} data-size={size} />;
 }
 
 export type TabsListProps = ComponentProps<typeof UiTabsList> & {
@@ -39,12 +28,7 @@ export type TabsListProps = ComponentProps<typeof UiTabsList> & {
 
 export function TabsList({ appearance, size, ...rest }: TabsListProps) {
   return (
-    <UiTabsList
-      {...rest}
-      data-fluent="tabs-list"
-      data-appearance={appearance}
-      data-size={size}
-    />
+    <UiTabsList {...rest} data-fluent="tabs-list" data-appearance={appearance} data-size={size} />
   );
 }
 

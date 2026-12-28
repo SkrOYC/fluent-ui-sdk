@@ -4,6 +4,7 @@ import { createApp, h } from "vue";
 import { createAgent } from "../agent/index.js";
 import { Input } from "../input/index.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -28,23 +29,19 @@ describe("@fluent-ui-sdk/vue Field", () => {
 
     const app = createApp({
       render: () =>
-        h(
-          Field,
-          { orientation: "horizontal", size: "small", validationState: "warning" },
-          () => [
-            h(FieldLabel, () => "Work email"),
-            h(Input),
-            h(FieldDescription, () => "Company domain"),
-            h(FieldError, () => "Invalid email"),
-          ],
-        ),
+        h(Field, { orientation: "horizontal", size: "small", validationState: "warning" }, () => [
+          h(FieldLabel, () => "Work email"),
+          h(Input),
+          h(FieldDescription, () => "Company domain"),
+          h(FieldError, () => "Invalid email"),
+        ]),
     });
     app.mount(root);
     cleanupApp = () => app.unmount();
 
     const screen = within(root);
-    const input = screen.getByRole("textbox", { name: "Work email" }) as HTMLInputElement;
-    const fieldEl = input.closest('[data-fluent="field"]') as HTMLElement;
+    const input = asInstance(screen.getByRole("textbox", { name: "Work email" }), HTMLInputElement);
+    const fieldEl = asInstance(input.closest('[data-fluent="field"]'), HTMLElement);
 
     expect(fieldEl.dataset.orientation).toBe("horizontal");
     expect(fieldEl.dataset.size).toBe("small");

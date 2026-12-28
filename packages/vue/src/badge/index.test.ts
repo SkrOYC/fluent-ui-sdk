@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createApp, h, nextTick, ref } from "vue";
 import { Badge, BadgeIcon, type BadgeAppearance, type BadgeColor } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -42,7 +43,7 @@ describe("@fluent-ui-sdk/vue Badge", () => {
     app.mount(root);
     cleanupApp = () => app.unmount();
 
-    const badgeEl = root.querySelector('[data-fluent="badge"]') as HTMLElement;
+    const badgeEl = asInstance(root.querySelector('[data-fluent="badge"]'), HTMLElement);
     expect(badgeEl.dataset.appearance).toBe("tint");
     expect(badgeEl.dataset.color).toBe("success");
     expect(badgeEl.dataset.shape).toBe("rounded");

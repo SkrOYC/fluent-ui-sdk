@@ -18,7 +18,7 @@ import {
   PopoverTrigger,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -62,9 +62,7 @@ describe("React Popover", () => {
 
     fireEvent.click(trigger);
 
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="popover-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="popover-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("role")).toBe(upstream.getAttribute("role"));
     expect(content?.getAttribute("data-appearance")).toBe("brand");
@@ -99,9 +97,7 @@ describe("React Popover", () => {
     });
     expect(res.ok, res.error?.message).toBe(true);
 
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="popover-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="popover-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("data-appearance")).toBe("inverted");
     expect(content?.getAttribute("data-size")).toBe("small");

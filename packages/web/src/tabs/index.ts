@@ -31,19 +31,13 @@ export interface FluentTabsOptions {
   size?: TabsSize;
 }
 
-export function applyFluentTabs(
-  element: HTMLElement,
-  options: FluentTabsOptions = {},
-): void {
+export function applyFluentTabs(element: HTMLElement, options: FluentTabsOptions = {}): void {
   element.setAttribute("data-fluent", "tabs");
   element.setAttribute("data-appearance", options.appearance ?? "transparent");
   element.setAttribute("data-size", options.size ?? "medium");
 }
 
-export function applyFluentTabsList(
-  element: HTMLElement,
-  options: FluentTabsOptions = {},
-): void {
+export function applyFluentTabsList(element: HTMLElement, options: FluentTabsOptions = {}): void {
   element.setAttribute("data-fluent", "tabs-list");
   if (options.appearance !== undefined) {
     element.setAttribute("data-appearance", options.appearance);

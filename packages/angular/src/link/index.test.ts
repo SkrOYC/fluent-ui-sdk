@@ -3,6 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Link } from "../../dist/link/index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -20,7 +21,9 @@ describe("@fluent-ui-sdk/angular Link", () => {
     @Component({
       standalone: true,
       imports: [Link],
-      template: `<button fluentLink appearance="subtle" [inline]="true" (action)="handleAction()">Learn more</button>`,
+      template: `<button fluentLink appearance="subtle" [inline]="true" (action)="handleAction()">
+        Learn more
+      </button>`,
     })
     class Host {
       handleAction() {
@@ -31,7 +34,10 @@ describe("@fluent-ui-sdk/angular Link", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const linkEl = fixture.nativeElement.querySelector('[data-fluent="link"]') as HTMLElement;
+    const linkEl = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="link"]'),
+      HTMLElement,
+    );
     expect(linkEl.dataset.appearance).toBe("subtle");
     expect(linkEl.dataset.inline).toBe("true");
 

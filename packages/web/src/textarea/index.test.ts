@@ -1,17 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { applyFluentTextarea } from "./index.js";
-
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
+import { must } from "../../test/dom.js";
 
 describe("@fluent-ui-sdk/web Textarea", () => {
   it("registers ui-textarea, applies Fluent attributes, and responds to agent setValue", async () => {
-    (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+    globalThis.__UI_SDK_STRICT__ = true;
     expect(customElements.get("ui-textarea")).toBeDefined();
 
     const container = document.createElement("div");

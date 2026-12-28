@@ -1,13 +1,14 @@
-import { Component } from "@angular/core"
-import { TestBed } from "@angular/core/testing"
-import { afterEach, describe, expect, it } from "vitest"
-import { Button } from "../../dist/button/index.js"
+import { Component } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { afterEach, describe, expect, it } from "vitest";
+import { Button } from "../../dist/button/index.js";
+import { asInstance } from "../../test/dom.js";
 
-;(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
-  TestBed.resetTestingModule()
-})
+  TestBed.resetTestingModule();
+});
 
 describe("@fluent-ui-sdk/angular Button", () => {
   it("renders Fluent Button with variants and click handling", () => {
@@ -27,21 +28,22 @@ describe("@fluent-ui-sdk/angular Button", () => {
       `,
     })
     class Host {
-      saved = 0
+      saved = 0;
     }
 
-    const fixture = TestBed.createComponent(Host)
-    fixture.detectChanges()
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
 
-    const button = fixture.nativeElement.querySelector(
-      'button[data-fluent="button"]'
-    ) as HTMLButtonElement
-    expect(button.getAttribute("data-appearance")).toBe("primary")
-    expect(button.getAttribute("data-size")).toBe("large")
-    expect(button.getAttribute("data-shape")).toBe("circular")
+    const button = asInstance(
+      fixture.nativeElement.querySelector('button[data-fluent="button"]'),
+      HTMLButtonElement,
+    );
+    expect(button.getAttribute("data-appearance")).toBe("primary");
+    expect(button.getAttribute("data-size")).toBe("large");
+    expect(button.getAttribute("data-shape")).toBe("circular");
 
-    button.click()
-    fixture.detectChanges()
-    expect(fixture.componentInstance.saved).toBe(1)
-  })
-})
+    button.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.saved).toBe(1);
+  });
+});

@@ -16,9 +16,7 @@ export type TeachingPopoverAppearance = "default" | "brand";
 export type TeachingPopoverSize = "small" | "medium" | "large";
 export type TeachingPopoverFooterLayout = "horizontal" | "vertical";
 
-export type TeachingPopoverSurfaceProps = ComponentProps<
-  typeof UiPopoverContent
-> & {
+export type TeachingPopoverSurfaceProps = ComponentProps<typeof UiPopoverContent> & {
   appearance?: TeachingPopoverAppearance;
   size?: TeachingPopoverSize;
 };
@@ -44,13 +42,9 @@ export function TeachingPopoverTitle(props: TeachingPopoverTitleProps) {
   return <UiPopoverTitle {...props} data-fluent="teaching-popover-title" />;
 }
 
-export type TeachingPopoverBodyProps = ComponentProps<
-  typeof UiPopoverDescription
->;
+export type TeachingPopoverBodyProps = ComponentProps<typeof UiPopoverDescription>;
 export function TeachingPopoverBody(props: TeachingPopoverBodyProps) {
-  return (
-    <UiPopoverDescription {...props} data-fluent="teaching-popover-body" />
-  );
+  return <UiPopoverDescription {...props} data-fluent="teaching-popover-body" />;
 }
 
 export type TeachingPopoverFooterProps = JSX.HTMLAttributes<HTMLDivElement> & {

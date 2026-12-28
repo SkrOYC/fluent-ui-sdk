@@ -10,23 +10,12 @@ import type * as React from "react";
 
 export type TooltipAppearance = "normal" | "inverted";
 
-export type TooltipContentProps = React.ComponentProps<
-  typeof UiTooltipContent
-> & {
+export type TooltipContentProps = React.ComponentProps<typeof UiTooltipContent> & {
   appearance?: TooltipAppearance;
 };
 
-export function TooltipContent({
-  appearance = "normal",
-  ...props
-}: TooltipContentProps) {
-  return (
-    <UiTooltipContent
-      {...props}
-      data-fluent="tooltip-content"
-      data-appearance={appearance}
-    />
-  );
+export function TooltipContent({ appearance = "normal", ...props }: TooltipContentProps) {
+  return <UiTooltipContent {...props} data-fluent="tooltip-content" data-appearance={appearance} />;
 }
 
 export type TooltipArrowProps = React.ComponentProps<typeof UiTooltipArrow>;
@@ -34,9 +23,7 @@ export function TooltipArrow(props: TooltipArrowProps) {
   return <UiTooltipArrow {...props} data-fluent="tooltip-arrow" />;
 }
 
-export type TooltipShortcutProps = React.ComponentProps<
-  typeof UiTooltipShortcut
->;
+export type TooltipShortcutProps = React.ComponentProps<typeof UiTooltipShortcut>;
 export function TooltipShortcut(props: TooltipShortcutProps) {
   return <UiTooltipShortcut {...props} data-fluent="tooltip-shortcut" />;
 }

@@ -33,8 +33,7 @@
     pointer-events: none;
   }
 
-  [data-fluent="tooltip-content"][data-appearance="inverted"]
-    [data-fluent="tooltip-arrow"] {
+  [data-fluent="tooltip-content"][data-appearance="inverted"] [data-fluent="tooltip-arrow"] {
     background-color: var(--colorNeutralBackgroundInverted);
   }
 
@@ -45,8 +44,7 @@
     color: var(--colorNeutralForeground3);
   }
 
-  [data-fluent="tooltip-content"][data-appearance="inverted"]
-    [data-fluent="tooltip-shortcut"] {
+  [data-fluent="tooltip-content"][data-appearance="inverted"] [data-fluent="tooltip-shortcut"] {
     color: inherit;
     opacity: 0.8;
   }

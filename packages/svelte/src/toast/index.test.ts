@@ -4,14 +4,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import ToastFixture from "../../test/toast/ToastFixture.svelte";
 import { createToaster } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let target: HTMLDivElement | null = null;
 let instance: Record<string, unknown> | null = null;
 
-afterEach(() => {
+afterEach(async () => {
   if (instance) {
-    unmount(instance);
+    await unmount(instance);
     instance = null;
   }
   target?.remove();

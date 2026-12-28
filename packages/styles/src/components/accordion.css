@@ -61,7 +61,8 @@
     line-height: var(--lineHeightBase500);
   }
 
-  [data-fluent="accordion-header"][data-expand-icon-position="end"] [data-fluent="accordion-trigger"],
+  [data-fluent="accordion-header"][data-expand-icon-position="end"]
+    [data-fluent="accordion-trigger"],
   [data-fluent="accordion"][data-expand-icon-position="end"] [data-fluent="accordion-trigger"] {
     justify-content: space-between;
   }

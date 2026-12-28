@@ -6,8 +6,8 @@
   export type TagPickerTagShape = "rounded" | "circular";
 
   let {
-    appearance = "filled" as TagPickerTagAppearance,
-    shape = "rounded" as TagPickerTagShape,
+    appearance = "filled",
+    shape = "rounded",
     ...rest
   }: ComponentProps<typeof UiTokenInputToken> & {
     appearance?: TagPickerTagAppearance;

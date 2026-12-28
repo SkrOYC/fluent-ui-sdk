@@ -5,7 +5,7 @@
     MessageBarBody,
     MessageBarDismiss,
     MessageBarTitle,
-  } from "../src/message-bar/index.js"
+  } from "../src/message-bar/index.js";
 </script>
 
 <MessageBar intent="warning" aria-label="Storage warning">
