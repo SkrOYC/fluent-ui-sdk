@@ -548,7 +548,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "select",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "combobox",
@@ -556,7 +556,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "combobox",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "dropdown",
@@ -564,7 +564,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "select",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slider",
@@ -572,7 +572,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "slider",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "spin-button",
@@ -580,7 +580,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "number-input",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rating",
@@ -588,7 +588,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "rating",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "calendar",

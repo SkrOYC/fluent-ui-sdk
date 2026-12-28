@@ -112,6 +112,36 @@
       "types": "./src/breadcrumb/index.tsx",
       "solid": "./src/breadcrumb/index.tsx",
       "default": "./src/breadcrumb/index.tsx"
+    },
+    "./select": {
+      "types": "./src/select/index.tsx",
+      "solid": "./src/select/index.tsx",
+      "default": "./src/select/index.tsx"
+    },
+    "./dropdown": {
+      "types": "./src/dropdown/index.tsx",
+      "solid": "./src/dropdown/index.tsx",
+      "default": "./src/dropdown/index.tsx"
+    },
+    "./combobox": {
+      "types": "./src/combobox/index.tsx",
+      "solid": "./src/combobox/index.tsx",
+      "default": "./src/combobox/index.tsx"
+    },
+    "./slider": {
+      "types": "./src/slider/index.tsx",
+      "solid": "./src/slider/index.tsx",
+      "default": "./src/slider/index.tsx"
+    },
+    "./spin-button": {
+      "types": "./src/spin-button/index.tsx",
+      "solid": "./src/spin-button/index.tsx",
+      "default": "./src/spin-button/index.tsx"
+    },
+    "./rating": {
+      "types": "./src/rating/index.tsx",
+      "solid": "./src/rating/index.tsx",
+      "default": "./src/rating/index.tsx"
     }
   },
   "dependencies": {

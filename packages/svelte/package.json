@@ -127,6 +127,36 @@
       "svelte": "./src/breadcrumb/index.ts",
       "types": "./src/breadcrumb/index.ts",
       "default": "./src/breadcrumb/index.ts"
+    },
+    "./select": {
+      "svelte": "./src/select/index.ts",
+      "types": "./src/select/index.ts",
+      "default": "./src/select/index.ts"
+    },
+    "./dropdown": {
+      "svelte": "./src/dropdown/index.ts",
+      "types": "./src/dropdown/index.ts",
+      "default": "./src/dropdown/index.ts"
+    },
+    "./combobox": {
+      "svelte": "./src/combobox/index.ts",
+      "types": "./src/combobox/index.ts",
+      "default": "./src/combobox/index.ts"
+    },
+    "./slider": {
+      "svelte": "./src/slider/index.ts",
+      "types": "./src/slider/index.ts",
+      "default": "./src/slider/index.ts"
+    },
+    "./spin-button": {
+      "svelte": "./src/spin-button/index.ts",
+      "types": "./src/spin-button/index.ts",
+      "default": "./src/spin-button/index.ts"
+    },
+    "./rating": {
+      "svelte": "./src/rating/index.ts",
+      "types": "./src/rating/index.ts",
+      "default": "./src/rating/index.ts"
     }
   },
   "dependencies": {
