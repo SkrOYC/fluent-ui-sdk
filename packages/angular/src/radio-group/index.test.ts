@@ -4,6 +4,12 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../../dist/agent/index.js";
 import { Radio, RadioGroup, RadioIndicator } from "../../dist/radio-group/index.js";
 
+
+declare global {
+  var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
 afterEach(() => {
   TestBed.resetTestingModule();
 });

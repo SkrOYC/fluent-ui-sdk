@@ -301,7 +301,21 @@
       "strategy": "wrap",
       "uiSdkEntry": "separator",
       "status": "implemented",
-      "cssFile": "divider.css"
+      "cssFile": "divider.css",
+      "variants": [
+        "appearance",
+        "alignContent",
+        "inset",
+        "vertical"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "progress-bar",
@@ -310,7 +324,20 @@
       "strategy": "wrap",
       "uiSdkEntry": "progress",
       "status": "implemented",
-      "cssFile": "progress-bar.css"
+      "cssFile": "progress-bar.css",
+      "variants": [
+        "shape",
+        "thickness",
+        "color"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "badge",

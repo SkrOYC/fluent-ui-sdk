@@ -5,6 +5,12 @@ import { createAgent } from "../../dist/agent/index.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "../../dist/field/index.js";
 import { Input } from "../../dist/input/index.js";
 
+
+declare global {
+  var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
 afterEach(() => {
   TestBed.resetTestingModule();
 });

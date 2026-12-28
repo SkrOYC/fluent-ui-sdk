@@ -16,12 +16,12 @@ export type AvatarProps = ComponentProps<typeof UiAvatar> & {
 export function Avatar(props: AvatarProps) {
   return (
     <UiAvatar
+      {...props}
       data-fluent="avatar"
       data-shape={props.shape ?? "circular"}
       data-size={String(props.size ?? 32)}
       data-color={props.color ?? "neutral"}
       data-active={props.active ?? "unset"}
-      {...props}
     />
   );
 }

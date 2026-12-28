@@ -7,6 +7,11 @@ import {
   ProgressTrack,
 } from "../../dist/progress-bar/index.js";
 
+declare global {
+  var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
 afterEach(() => {
   TestBed.resetTestingModule();
 });
@@ -26,8 +31,8 @@ describe("@fluent-ui-sdk/angular ProgressBar", () => {
           color="success"
           aria-label="Upload progress"
         >
-          <div uiProgressTrack data-fluent="progress-bar-track">
-            <div uiProgressIndicator data-fluent="progress-bar-indicator"></div>
+          <div fluentProgressTrack>
+            <div fluentProgressIndicator></div>
           </div>
         </div>
       `,
@@ -43,5 +48,7 @@ describe("@fluent-ui-sdk/angular ProgressBar", () => {
     expect(barEl.dataset.shape).toBe("square");
     expect(barEl.dataset.thickness).toBe("large");
     expect(barEl.dataset.color).toBe("success");
+    expect(barEl.querySelector('[data-fluent="progress-bar-track"]')).not.toBeNull();
+    expect(barEl.querySelector('[data-fluent="progress-bar-indicator"]')).not.toBeNull();
   });
 });

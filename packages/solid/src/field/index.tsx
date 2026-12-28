@@ -23,11 +23,11 @@ export type FieldProps = ComponentProps<typeof UiField> & {
 export function Field(props: FieldProps) {
   return (
     <UiField
+      {...props}
       data-fluent="field"
       data-orientation={props.orientation ?? "vertical"}
       data-size={props.size ?? "medium"}
       data-validation-state={props.validationState ?? "none"}
-      {...props}
     />
   );
 }

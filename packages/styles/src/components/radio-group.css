@@ -40,18 +40,18 @@
       background-color var(--durationFaster) var(--curveEasyEase);
   }
 
-  [data-fluent="radio"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]),
-  [data-fluent="radio-group"] [data-slot="radio"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  [data-fluent="radio"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]),
+  [data-fluent="radio-group"]:not([data-invalid]) [data-slot="radio"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
     border-color: var(--colorNeutralStrokeAccessibleHover);
   }
 
-  [data-fluent="radio"][data-checked]:not(:disabled, [data-disabled], [aria-disabled="true"]),
-  [data-fluent="radio-group"] [data-slot="radio"][data-checked]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  [data-fluent="radio"][data-checked]:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]),
+  [data-fluent="radio-group"]:not([data-invalid]) [data-slot="radio"][data-checked]:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
     border-color: var(--colorCompoundBrandStroke);
   }
 
-  [data-fluent="radio"][data-checked]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]),
-  [data-fluent="radio-group"] [data-slot="radio"][data-checked]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  [data-fluent="radio"][data-checked]:hover:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]),
+  [data-fluent="radio-group"]:not([data-invalid]) [data-slot="radio"][data-checked]:hover:not(:disabled, [data-disabled], [aria-disabled="true"], [data-invalid], [aria-invalid="true"]) {
     border-color: var(--colorCompoundBrandStrokeHover);
   }
 

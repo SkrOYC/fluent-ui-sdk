@@ -1,10 +1,10 @@
 import { Directive, input } from "@angular/core";
 import {
   Progress as UiProgress,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
+  ProgressIndicator as UiProgressIndicator,
+  ProgressLabel as UiProgressLabel,
+  ProgressTrack as UiProgressTrack,
+  ProgressValue as UiProgressValue,
 } from "@ui-sdk/angular/progress";
 
 export type ProgressBarShape = "rounded" | "square";
@@ -33,7 +33,45 @@ export class ProgressBar {
   readonly color = input<ProgressBarColor>("brand");
 }
 
-export { ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue };
+@Directive({
+  selector: "[fluentProgressTrack]",
+  standalone: true,
+  hostDirectives: [UiProgressTrack],
+  host: {
+    "[attr.data-fluent]": "'progress-bar-track'",
+  },
+})
+export class ProgressTrack {}
+
+@Directive({
+  selector: "[fluentProgressIndicator]",
+  standalone: true,
+  hostDirectives: [UiProgressIndicator],
+  host: {
+    "[attr.data-fluent]": "'progress-bar-indicator'",
+  },
+})
+export class ProgressIndicator {}
+
+@Directive({
+  selector: "[fluentProgressLabel]",
+  standalone: true,
+  hostDirectives: [UiProgressLabel],
+  host: {
+    "[attr.data-fluent]": "'progress-bar-label'",
+  },
+})
+export class ProgressLabel {}
+
+@Directive({
+  selector: "[fluentProgressValue]",
+  standalone: true,
+  hostDirectives: [UiProgressValue],
+  host: {
+    "[attr.data-fluent]": "'progress-bar-value'",
+  },
+})
+export class ProgressValue {}
 
 export type {
   GaugeLabelDetails,

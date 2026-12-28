@@ -3,6 +3,12 @@ import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { Divider } from "../../dist/divider/index.js";
 
+
+declare global {
+  var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
 afterEach(() => {
   TestBed.resetTestingModule();
 });

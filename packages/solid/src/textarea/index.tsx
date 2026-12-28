@@ -19,11 +19,11 @@ export type TextareaProps = ComponentProps<typeof UiTextarea> & {
 export function Textarea(props: TextareaProps) {
   return (
     <UiTextarea
+      {...props}
       data-fluent="textarea"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}
       data-resize={props.resize ?? "none"}
-      {...props}
     />
   );
 }

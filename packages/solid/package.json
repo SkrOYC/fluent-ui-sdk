@@ -32,28 +32,28 @@
       "default": "./src/switch/index.tsx"
     },
     "./textarea": {
-      "types": "./dist/textarea/index.d.ts",
-      "default": "./dist/textarea/index.js"
+      "types": "./src/textarea/index.tsx",
+      "default": "./src/textarea/index.tsx"
     },
     "./radio-group": {
-      "types": "./dist/radio-group/index.d.ts",
-      "default": "./dist/radio-group/index.js"
+      "types": "./src/radio-group/index.tsx",
+      "default": "./src/radio-group/index.tsx"
     },
     "./field": {
-      "types": "./dist/field/index.d.ts",
-      "default": "./dist/field/index.js"
+      "types": "./src/field/index.tsx",
+      "default": "./src/field/index.tsx"
     },
     "./avatar": {
-      "types": "./dist/avatar/index.d.ts",
-      "default": "./dist/avatar/index.js"
+      "types": "./src/avatar/index.tsx",
+      "default": "./src/avatar/index.tsx"
     },
     "./divider": {
-      "types": "./dist/divider/index.d.ts",
-      "default": "./dist/divider/index.js"
+      "types": "./src/divider/index.tsx",
+      "default": "./src/divider/index.tsx"
     },
     "./progress-bar": {
-      "types": "./dist/progress-bar/index.d.ts",
-      "default": "./dist/progress-bar/index.js"
+      "types": "./src/progress-bar/index.tsx",
+      "default": "./src/progress-bar/index.tsx"
     }
   },
   "dependencies": {

@@ -20,9 +20,9 @@ export function applyFluentDivider(
   } else {
     el.removeAttribute("data-inset");
   }
-  if (options.vertical === true) {
+  if (options.vertical) {
     el.setAttribute("orientation", "vertical");
-  } else if (options.vertical === false) {
+  } else {
     el.setAttribute("orientation", "horizontal");
   }
 }

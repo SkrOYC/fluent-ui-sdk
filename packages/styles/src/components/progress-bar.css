@@ -1,90 +1,93 @@
-@keyframes fluent-progress-indeterminate {
-  0% {
-    inset-inline-start: -33%;
+@layer fluent {
+  @keyframes fluent-progress-indeterminate {
+    0% {
+      inset-inline-start: -33%;
+    }
+    100% {
+      inset-inline-start: 100%;
+    }
   }
-  100% {
-    inset-inline-start: 100%;
+
+  [data-fluent="progress-bar"] {
+    --fluent-progress-indicator-color: var(--colorCompoundBrandBackground);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalXS);
+    width: 100%;
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    color: var(--colorNeutralForeground1);
   }
-}
 
-[data-fluent="progress-bar"] {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacingVerticalXS);
-  width: 100%;
-  font-family: var(--fontFamilyBase);
-  font-size: var(--fontSizeBase200);
-  line-height: var(--lineHeightBase200);
-  color: var(--colorNeutralForeground1);
-}
+  [data-fluent="progress-bar"][data-color="success"] {
+    --fluent-progress-indicator-color: var(--colorPaletteGreenBackground3);
+  }
 
-[data-fluent="progress-bar-track"] {
-  position: relative;
-  width: 100%;
-  height: 2px;
-  overflow: hidden;
-  background-color: var(--colorNeutralBackground6);
-  border-radius: var(--borderRadiusSmall);
-}
+  [data-fluent="progress-bar"][data-color="warning"] {
+    --fluent-progress-indicator-color: var(--colorPaletteDarkOrangeBackground3);
+  }
 
-[data-fluent="progress-bar"][data-thickness="large"] [data-fluent="progress-bar-track"] {
-  height: 4px;
-}
+  [data-fluent="progress-bar"][data-color="error"] {
+    --fluent-progress-indicator-color: var(--colorPaletteRedBackground3);
+  }
 
-[data-fluent="progress-bar"][data-shape="square"] [data-fluent="progress-bar-track"],
-[data-fluent="progress-bar"][data-shape="square"] [data-fluent="progress-bar-indicator"] {
-  border-radius: var(--borderRadiusNone);
-}
+  [data-fluent="progress-bar-track"] {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    overflow: hidden;
+    background-color: var(--colorNeutralBackground6);
+    border-radius: var(--borderRadiusSmall);
+  }
 
-[data-fluent="progress-bar-indicator"] {
-  position: relative;
-  height: 100%;
-  background-color: var(--colorCompoundBrandBackground);
-  border-radius: var(--borderRadiusSmall);
-  transition: width var(--durationNormal) var(--curveEasyEase);
-}
+  [data-fluent="progress-bar"][data-thickness="large"] [data-fluent="progress-bar-track"] {
+    height: 4px;
+  }
 
-[data-fluent="progress-bar"][data-color="success"] [data-fluent="progress-bar-indicator"] {
-  background-color: var(--colorPaletteGreenBackground3);
-}
+  [data-fluent="progress-bar"][data-shape="square"] [data-fluent="progress-bar-track"],
+  [data-fluent="progress-bar"][data-shape="square"] [data-fluent="progress-bar-indicator"] {
+    border-radius: var(--borderRadiusNone);
+  }
 
-[data-fluent="progress-bar"][data-color="warning"] [data-fluent="progress-bar-indicator"] {
-  background-color: var(--colorPaletteDarkOrangeBackground3);
-}
-
-[data-fluent="progress-bar"][data-color="error"] [data-fluent="progress-bar-indicator"] {
-  background-color: var(--colorPaletteRedBackground3);
-}
-
-[data-fluent="progress-bar-indicator"][data-indeterminate] {
-  position: absolute;
-  width: 33%;
-  min-width: 33%;
-  background-image: linear-gradient(
-    to right,
-    var(--colorNeutralBackground6) 0%,
-    var(--colorCompoundBrandBackground) 50%,
-    var(--colorNeutralBackground6) 100%
-  );
-  animation: fluent-progress-indeterminate 3s var(--curveLinear) infinite;
-}
-
-[data-fluent="progress-bar-label"] {
-  font-weight: var(--fontWeightRegular);
-  color: var(--colorNeutralForeground1);
-}
-
-[data-fluent="progress-bar-value"] {
-  font-size: var(--fontSizeBase200);
-  color: var(--colorNeutralForeground2);
-}
-
-@media (prefers-reduced-motion: reduce) {
   [data-fluent="progress-bar-indicator"] {
-    transition: none;
+    position: relative;
+    height: 100%;
+    background-color: var(--fluent-progress-indicator-color);
+    border-radius: var(--borderRadiusSmall);
+    transition: width var(--durationNormal) var(--curveEasyEase);
   }
 
   [data-fluent="progress-bar-indicator"][data-indeterminate] {
-    animation-duration: 6s;
+    position: absolute;
+    width: 33%;
+    min-width: 33%;
+    background-image: linear-gradient(
+      to right,
+      var(--colorNeutralBackground6) 0%,
+      var(--fluent-progress-indicator-color) 50%,
+      var(--colorNeutralBackground6) 100%
+    );
+    animation: fluent-progress-indeterminate 3s var(--curveLinear) infinite;
+  }
+
+  [data-fluent="progress-bar-label"] {
+    font-weight: var(--fontWeightRegular);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="progress-bar-value"] {
+    font-size: var(--fontSizeBase200);
+    color: var(--colorNeutralForeground2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fluent="progress-bar-indicator"] {
+      transition: none;
+    }
+
+    [data-fluent="progress-bar-indicator"][data-indeterminate] {
+      animation-duration: 6s;
+    }
   }
 }
