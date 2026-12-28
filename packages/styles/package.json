@@ -27,7 +27,8 @@
     "./menu.css": "./src/components/menu.css",
     "./tabs.css": "./src/components/tabs.css",
     "./accordion.css": "./src/components/accordion.css",
-    "./toast.css": "./src/components/toast.css"
+    "./toast.css": "./src/components/toast.css",
+    "./breadcrumb.css": "./src/components/breadcrumb.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

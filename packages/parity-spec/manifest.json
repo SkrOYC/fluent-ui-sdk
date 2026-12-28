@@ -519,7 +519,7 @@
       "upstreamName": "Breadcrumb",
       "tier": 2,
       "strategy": "custom-primitive",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "link",

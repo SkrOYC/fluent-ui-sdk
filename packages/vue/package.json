@@ -98,6 +98,10 @@
     "./toast": {
       "types": "./dist/toast/index.d.ts",
       "default": "./dist/toast/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb/index.d.ts",
+      "default": "./dist/breadcrumb/index.js"
     }
   },
   "dependencies": {

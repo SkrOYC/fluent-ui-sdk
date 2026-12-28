@@ -122,6 +122,11 @@
       "svelte": "./src/toast/index.ts",
       "types": "./src/toast/index.ts",
       "default": "./src/toast/index.ts"
+    },
+    "./breadcrumb": {
+      "svelte": "./src/breadcrumb/index.ts",
+      "types": "./src/breadcrumb/index.ts",
+      "default": "./src/breadcrumb/index.ts"
     }
   },
   "dependencies": {
