@@ -60,6 +60,7 @@ export class DatePickerTrigger {}
         "finalFocus",
         "keepMounted",
         "container",
+        "uiDatePickerContent",
       ],
     },
   ],
