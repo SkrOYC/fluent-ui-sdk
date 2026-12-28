@@ -580,7 +580,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "number-input",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rating",

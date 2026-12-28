@@ -132,6 +132,11 @@
       "types": "./src/slider/index.tsx",
       "solid": "./src/slider/index.tsx",
       "default": "./src/slider/index.tsx"
+    },
+    "./spin-button": {
+      "types": "./src/spin-button/index.tsx",
+      "solid": "./src/spin-button/index.tsx",
+      "default": "./src/spin-button/index.tsx"
     }
   },
   "dependencies": {
