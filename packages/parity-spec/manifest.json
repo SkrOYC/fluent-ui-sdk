@@ -480,7 +480,15 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "menu",
-      "status": "planned"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "tabs",
@@ -488,7 +496,7 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "tabs",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "accordion",
@@ -496,7 +504,7 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "accordion",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "toast",
@@ -504,14 +512,14 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "toast",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "breadcrumb",
       "upstreamName": "Breadcrumb",
       "tier": 2,
       "strategy": "custom-primitive",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "link",

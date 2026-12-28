@@ -1,0 +1,150 @@
+@layer fluent {
+  [data-fluent="tabs"] {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--fontFamilyBase);
+  }
+
+  [data-fluent="tabs"][data-orientation="vertical"] {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  [data-fluent="tabs-list"] {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--spacingHorizontalXXS);
+  }
+
+  [data-fluent="tabs"][data-orientation="vertical"] [data-fluent="tabs-list"],
+  [data-fluent="tabs-list"][data-orientation="vertical"] {
+    flex-direction: column;
+    gap: var(--spacingVerticalXXS);
+  }
+
+  [data-fluent="tabs-tab"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacingHorizontalSNudge);
+    box-sizing: border-box;
+    border: none;
+    border-radius: var(--borderRadiusMedium);
+    background-color: var(--colorTransparentBackground);
+    color: var(--colorNeutralForeground2);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    font-weight: var(--fontWeightRegular);
+    line-height: var(--lineHeightBase300);
+    padding: var(--spacingVerticalM) var(--spacingHorizontalMNudge);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition:
+      background-color var(--durationFaster) var(--curveEasyEase),
+      color var(--durationFaster) var(--curveEasyEase);
+  }
+
+  [data-fluent="tabs-list"][data-size="small"] [data-fluent="tabs-tab"],
+  [data-fluent="tabs"][data-size="small"] [data-fluent="tabs-tab"] {
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    padding: var(--spacingVerticalSNudge) var(--spacingHorizontalSNudge);
+  }
+
+  [data-fluent="tabs-list"][data-size="large"] [data-fluent="tabs-tab"],
+  [data-fluent="tabs"][data-size="large"] [data-fluent="tabs-tab"] {
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+    padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  }
+
+  [data-fluent="tabs-list"][data-appearance="subtle"] [data-fluent="tabs-tab"]:hover:not([data-disabled]),
+  [data-fluent="tabs"][data-appearance="subtle"] [data-fluent="tabs-tab"]:hover:not([data-disabled]) {
+    background-color: var(--colorSubtleBackgroundHover);
+    color: var(--colorNeutralForeground1Hover);
+  }
+
+  [data-fluent="tabs-list"][data-appearance="subtle"] [data-fluent="tabs-tab"]:active:not([data-disabled]),
+  [data-fluent="tabs"][data-appearance="subtle"] [data-fluent="tabs-tab"]:active:not([data-disabled]) {
+    background-color: var(--colorSubtleBackgroundPressed);
+    color: var(--colorNeutralForeground1Pressed);
+  }
+
+  [data-fluent="tabs-tab"]:hover:not([data-disabled]) {
+    color: var(--colorNeutralForeground1Hover);
+  }
+
+  [data-fluent="tabs-tab"][data-selected],
+  [data-fluent="tabs-tab"][aria-selected="true"] {
+    color: var(--colorNeutralForeground1);
+    font-weight: var(--fontWeightSemibold);
+  }
+
+  [data-fluent="tabs-tab"][data-selected]::after,
+  [data-fluent="tabs-tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: var(--spacingHorizontalMNudge);
+    right: var(--spacingHorizontalMNudge);
+    bottom: 0;
+    height: var(--strokeWidthThicker);
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorCompoundBrandStroke);
+  }
+
+  [data-fluent="tabs"][data-orientation="vertical"] [data-fluent="tabs-tab"][data-selected]::after,
+  [data-fluent="tabs"][data-orientation="vertical"] [data-fluent="tabs-tab"][aria-selected="true"]::after {
+    left: 0;
+    right: auto;
+    top: var(--spacingVerticalSNudge);
+    bottom: var(--spacingVerticalSNudge);
+    width: var(--strokeWidthThicker);
+    height: auto;
+  }
+
+  [data-fluent="tabs-tab"]:focus-visible {
+    outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    outline-offset: -2px;
+  }
+
+  [data-fluent="tabs-tab"][data-disabled],
+  [data-fluent="tabs-tab"][aria-disabled="true"] {
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+  }
+
+  [data-fluent="tabs-tab-icon"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  [data-fluent="tabs-indicator"] {
+    position: absolute;
+    background-color: var(--colorCompoundBrandStroke);
+    border-radius: var(--borderRadiusCircular);
+    pointer-events: none;
+  }
+
+  [data-fluent="tabs-panel"] {
+    padding: var(--spacingVerticalM) 0;
+    color: var(--colorNeutralForeground1);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    outline: none;
+  }
+
+  [data-fluent="tabs-panel"][hidden] {
+    display: none;
+  }
+
+  [data-fluent="tabs-panel"]:focus-visible {
+    outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+  }
+}

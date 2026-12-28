@@ -18,3 +18,8 @@
 @import "./components/drawer.css";
 @import "./components/popover.css";
 @import "./components/tooltip.css";
+@import "./components/menu.css";
+@import "./components/tabs.css";
+@import "./components/accordion.css";
+@import "./components/toast.css";
+@import "./components/breadcrumb.css";

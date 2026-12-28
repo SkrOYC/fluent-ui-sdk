@@ -87,6 +87,31 @@
       "solid": "./src/tooltip/index.tsx",
       "types": "./src/tooltip/index.tsx",
       "import": "./src/tooltip/index.tsx"
+    },
+    "./menu": {
+      "types": "./src/menu/index.tsx",
+      "solid": "./src/menu/index.tsx",
+      "default": "./src/menu/index.tsx"
+    },
+    "./tabs": {
+      "types": "./src/tabs/index.tsx",
+      "solid": "./src/tabs/index.tsx",
+      "default": "./src/tabs/index.tsx"
+    },
+    "./accordion": {
+      "types": "./src/accordion/index.tsx",
+      "solid": "./src/accordion/index.tsx",
+      "default": "./src/accordion/index.tsx"
+    },
+    "./toast": {
+      "types": "./src/toast/index.tsx",
+      "solid": "./src/toast/index.tsx",
+      "default": "./src/toast/index.tsx"
+    },
+    "./breadcrumb": {
+      "types": "./src/breadcrumb/index.tsx",
+      "solid": "./src/breadcrumb/index.tsx",
+      "default": "./src/breadcrumb/index.tsx"
     }
   },
   "dependencies": {

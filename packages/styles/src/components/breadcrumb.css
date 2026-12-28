@@ -1,0 +1,86 @@
+@layer fluent {
+  [data-fluent="breadcrumb"] {
+    display: flex;
+    align-items: center;
+    font-family: var(--fontFamilyBase);
+  }
+
+  [data-fluent="breadcrumb-list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacingHorizontalXS);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-fluent="breadcrumb-item"] {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  [data-fluent="breadcrumb-button"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalSNudge);
+    padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+    border: 0;
+    border-radius: var(--borderRadiusMedium);
+    background-color: var(--colorTransparentBackground);
+    color: var(--colorNeutralForeground2);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    font-weight: var(--fontWeightRegular);
+    line-height: var(--lineHeightBase300);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  [data-fluent="breadcrumb"][data-size="small"] [data-fluent="breadcrumb-button"] {
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    padding: var(--spacingVerticalXXS) var(--spacingHorizontalSNudge);
+  }
+
+  [data-fluent="breadcrumb"][data-size="large"] [data-fluent="breadcrumb-button"] {
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+    padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
+  }
+
+  [data-fluent="breadcrumb-button"]:hover:not([data-current]):not([data-disabled]) {
+    color: var(--colorNeutralForeground1);
+    background-color: var(--colorSubtleBackgroundHover);
+  }
+
+  [data-fluent="breadcrumb-button"]:active:not([data-current]):not([data-disabled]) {
+    color: var(--colorNeutralForeground1);
+    background-color: var(--colorSubtleBackgroundPressed);
+  }
+
+  [data-fluent="breadcrumb-button"]:focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: 1px;
+  }
+
+  [data-fluent="breadcrumb-button"][data-current] {
+    color: var(--colorNeutralForeground1);
+    font-weight: var(--fontWeightSemibold);
+    cursor: default;
+  }
+
+  [data-fluent="breadcrumb-button"][data-disabled] {
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  [data-fluent="breadcrumb-divider"] {
+    display: inline-flex;
+    align-items: center;
+    color: var(--colorNeutralForeground2);
+    font-size: var(--fontSizeBase200);
+    user-select: none;
+  }
+}

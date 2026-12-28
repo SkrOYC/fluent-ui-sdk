@@ -102,6 +102,31 @@
       "svelte": "./src/tooltip/index.ts",
       "types": "./src/tooltip/index.ts",
       "default": "./src/tooltip/index.ts"
+    },
+    "./menu": {
+      "svelte": "./src/menu/index.ts",
+      "types": "./src/menu/index.ts",
+      "default": "./src/menu/index.ts"
+    },
+    "./tabs": {
+      "svelte": "./src/tabs/index.ts",
+      "types": "./src/tabs/index.ts",
+      "default": "./src/tabs/index.ts"
+    },
+    "./accordion": {
+      "svelte": "./src/accordion/index.ts",
+      "types": "./src/accordion/index.ts",
+      "default": "./src/accordion/index.ts"
+    },
+    "./toast": {
+      "svelte": "./src/toast/index.ts",
+      "types": "./src/toast/index.ts",
+      "default": "./src/toast/index.ts"
+    },
+    "./breadcrumb": {
+      "svelte": "./src/breadcrumb/index.ts",
+      "types": "./src/breadcrumb/index.ts",
+      "default": "./src/breadcrumb/index.ts"
     }
   },
   "dependencies": {
