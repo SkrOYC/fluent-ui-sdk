@@ -217,7 +217,33 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "field",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "field.css",
+      "variants": {
+        "orientation": [
+          "vertical",
+          "horizontal"
+        ],
+        "size": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "validationState": [
+          "error",
+          "warning",
+          "success",
+          "none"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "avatar",
