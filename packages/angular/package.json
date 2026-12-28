@@ -62,6 +62,10 @@
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
       "default": "./dist/spinner/index.js"
+    },
+    "./link": {
+      "types": "./dist/link/index.d.ts",
+      "import": "./dist/link/index.js"
     }
   },
   "dependencies": {

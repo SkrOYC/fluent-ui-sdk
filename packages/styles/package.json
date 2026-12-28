@@ -18,7 +18,8 @@
     "./divider.css": "./src/components/divider.css",
     "./progress-bar.css": "./src/components/progress-bar.css",
     "./badge.css": "./src/components/badge.css",
-    "./spinner.css": "./src/components/spinner.css"
+    "./spinner.css": "./src/components/spinner.css",
+    "./link.css": "./src/components/link.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

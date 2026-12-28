@@ -77,6 +77,11 @@
       "svelte": "./src/spinner/index.ts",
       "types": "./src/spinner/index.ts",
       "default": "./src/spinner/index.ts"
+    },
+    "./link": {
+      "svelte": "./src/link/index.ts",
+      "types": "./src/link/index.ts",
+      "default": "./src/link/index.ts"
     }
   },
   "dependencies": {

@@ -460,7 +460,20 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "button",
-      "status": "planned"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      },
+      "cssFile": "link.css",
+      "variants": [
+        "appearance",
+        "inline"
+      ]
     },
     {
       "id": "select",

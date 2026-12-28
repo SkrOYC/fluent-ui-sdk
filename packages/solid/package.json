@@ -62,6 +62,10 @@
     "./spinner": {
       "types": "./src/spinner/index.tsx",
       "default": "./src/spinner/index.tsx"
+    },
+    "./link": {
+      "types": "./src/link/index.tsx",
+      "import": "./src/link/index.tsx"
     }
   },
   "dependencies": {
