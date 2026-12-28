@@ -11,6 +11,7 @@ const ADAPTER_PACKAGES = new Set([
   "web",
   "angular",
 ])
+const STRICT_TEST_PACKAGES = new Set([...ADAPTER_PACKAGES, "primitives"])
 
 const violations = []
 
@@ -46,9 +47,11 @@ for (const pkgName of readdirSync(PACKAGES_DIR)) {
   }
 
   const isAdapter = ADAPTER_PACKAGES.has(pkgName)
+  const requiresStrictTests = STRICT_TEST_PACKAGES.has(pkgName)
 
   for (const file of walk(srcDir)) {
-    const isTest = /\.(test|spec)\.(ts|tsx|js)$/.test(file) || file.endsWith("TestFixture.svelte")
+    const isTestFile = /\.(test|spec)\.(ts|tsx|js)$/.test(file)
+    const isTest = isTestFile || file.endsWith("TestFixture.svelte")
     const content = readFileSync(file, "utf8")
 
     if (/from\s+["'](?:\.\.\/){2,}packages\//.test(content)) {
@@ -86,9 +89,25 @@ for (const pkgName of readdirSync(PACKAGES_DIR)) {
       )
     }
 
+    if (!isTest && /\b(?:as\s+never|as\s+unknown\s+as)\b/.test(content)) {
+      addViolation(
+        file,
+        "no-type-escape-hatch",
+        `Do not use "as never" or "as unknown as" type casts in non-test source. Declare proper component/prop types instead.`
+      )
+    }
+
+    if (requiresStrictTests && isTestFile && !/__UI_SDK_STRICT__\s*=\s*true/.test(content)) {
+      addViolation(
+        file,
+        "require-ui-sdk-strict-in-tests",
+        `Enable "(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true" in every @ui-sdk test file.`
+      )
+    }
+
     if (isAdapter && !isTest) {
       if (
-        /role\s*=\s*["'](?:dialog|listbox|menu|tablist|switch|slider|radiogroup|toolbar|tree)["']/.test(
+        /role\s*=\s*["'](?:button|dialog|grid|listbox|menu|option|radiogroup|slider|switch|tab|tablist|toolbar|tree)["']/.test(
           content
         )
       ) {
@@ -99,11 +118,44 @@ for (const pkgName of readdirSync(PACKAGES_DIR)) {
         )
       }
 
-      if (/\b(?:onKeyDown|onkeydown|tabIndex|tabindex)\b/.test(content)) {
+      if (
+        /\b(?:onKeyDown|onkeydown|onKeyUp|onkeyup|onKeyPress|onkeypress|tabIndex|tabindex)\b/.test(
+          content
+        ) ||
+        /addEventListener\s*\(\s*["']key(?:down|up|press)["']/.test(content) ||
+        /\.focus\s*\(/.test(content)
+      ) {
         addViolation(
           file,
           "no-keyboard-logic-in-adapter",
           `Keyboard and focus handling belong in "@ui-sdk/*" or "packages/primitives", never in framework adapters.`
+        )
+      }
+
+      if (
+        /\b(?:setTimeout|setInterval|requestAnimationFrame)\s*\(/.test(content) ||
+        /\b(?:Date\.now|performance\.now)\s*\(/.test(content)
+      ) {
+        addViolation(
+          file,
+          "no-timers-or-clocks-in-adapter",
+          `Timers and clocks belong in "@ui-sdk/*" or "packages/primitives" (via injected clocks), never in framework adapters.`
+        )
+      }
+
+      if (/\bstyle\s*=\s*[{"']/.test(content)) {
+        addViolation(
+          file,
+          "no-inline-styles-in-adapter",
+          `Keep styling exclusively in "packages/styles" targeting [data-slot] and data-* attributes; do not use inline styles in adapters.`
+        )
+      }
+
+      if (/from\s+["']\.\.\/[^/"']+\/(?!index(?:\.(?:js|ts|tsx|svelte|vue))?["'])/.test(content)) {
+        addViolation(
+          file,
+          "no-sibling-private-relative-import",
+          `Import sibling components through their public entry ("../<component>/index.js"), never internal files.`
         )
       }
 

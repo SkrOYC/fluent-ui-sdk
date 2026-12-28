@@ -1,4 +1,4 @@
-import { defineComponent, h, type PropType } from "vue";
+import { type Component, defineComponent, h, type PropType } from "vue";
 import {
   SelectClear as UiSelectClear,
   SelectContent as UiSelectContent,
@@ -20,12 +20,12 @@ export { Select as Dropdown, createSelectController as createDropdownController 
 export type DropdownAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type DropdownSize = "small" | "medium" | "large";
 
-function wrapSimple(name: string, Comp: unknown, fluentTag: string) {
+function wrapSimple(name: string, Comp: Component, fluentTag: string) {
   return defineComponent({
     name,
     inheritAttrs: false,
     setup(_, { attrs, slots }) {
-      return () => h(Comp as never, { ...attrs, "data-fluent": fluentTag }, slots);
+      return () => h(Comp, { ...attrs, "data-fluent": fluentTag }, slots);
     },
   });
 }
@@ -48,7 +48,7 @@ export const DropdownTrigger = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        UiSelectTrigger as never,
+        UiSelectTrigger,
         {
           ...attrs,
           "data-fluent": "dropdown-trigger",

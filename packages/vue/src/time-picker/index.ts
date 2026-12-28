@@ -1,3 +1,4 @@
+import type { TimeInputSegmentData } from "@ui-sdk/core/time-input";
 import {
   TimeInput as UiTimeInput,
   TimeInputSegment as UiTimeInputSegment,
@@ -33,11 +34,17 @@ export const TimePicker = defineComponent({
 export const TimePickerSegment = defineComponent({
   name: "FluentTimePickerSegment",
   inheritAttrs: false,
-  setup(_, { attrs, slots }) {
+  props: {
+    segment: {
+      type: Object as PropType<TimeInputSegmentData>,
+      required: true,
+    },
+  },
+  setup(props, { attrs, slots }) {
     return () =>
       h(
-        UiTimeInputSegment as unknown as object,
-        { ...attrs, "data-fluent": "time-picker-segment" },
+        UiTimeInputSegment,
+        { ...attrs, segment: props.segment, "data-fluent": "time-picker-segment" },
         slots,
       );
   },

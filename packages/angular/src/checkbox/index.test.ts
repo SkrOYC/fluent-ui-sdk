@@ -8,6 +8,8 @@ import {
   CheckboxIndicator,
 } from "../../dist/checkbox/index.js"
 
+;(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+
 afterEach(() => {
   TestBed.resetTestingModule()
 })

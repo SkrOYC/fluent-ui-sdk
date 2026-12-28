@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it } from "vitest"
 import { createAgent } from "../../dist/agent/index.js"
 import { ToggleButton } from "../../dist/toggle-button/index.js"
 
+;(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+
 afterEach(() => {
   TestBed.resetTestingModule()
 })
