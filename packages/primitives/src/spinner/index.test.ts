@@ -1,4 +1,4 @@
-import { checkServer, mount } from "@ui-sdk/core/testing"
+import { checkServer, mount, partAttrs } from "@ui-sdk/core/testing"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import {
@@ -17,6 +17,12 @@ const MARKUP = `
   <root>
     <track></track>
     <label>Loading data</label>
+  </root>
+`
+
+const UNLABELED_MARKUP = `
+  <root>
+    <track></track>
   </root>
 `
 
@@ -39,12 +45,45 @@ describe("spinner primitive", () => {
     }
   })
 
-  it("renders cleanly on the server", () => {
-    checkServer(
+  it("omits aria-labelledby when rendered without a label slot", () => {
+    const view = mount(spinner, {}, UNLABELED_MARKUP)
+    try {
+      expect(view.root.getAttribute("role")).toBe("progressbar")
+      expect(view.root.getAttribute("aria-labelledby")).toBeNull()
+      expect(view.part("track")?.getAttribute("aria-hidden")).toBe("true")
+    } finally {
+      view.unmount()
+    }
+  })
+
+  it("reactively updates state and attributes via sync", () => {
+    const inst = spinner({})
+    try {
+      inst.setOptions({
+        appearance: "inverted",
+        size: "huge",
+        labelPosition: "above",
+        labeled: true,
+      })
+      const attrs = partAttrs(inst.part("root"))
+      expect(attrs["data-appearance"]).toBe("inverted")
+      expect(attrs["data-size"]).toBe("huge")
+      expect(attrs["data-label-position"]).toBe("above")
+      expect(attrs["aria-labelledby"]).toBe(partAttrs(inst.part("label")).id)
+    } finally {
+      inst.destroy()
+    }
+  })
+
+  it("renders cleanly on the server including SSR aria-labelledby when labeled is true", () => {
+    const html = checkServer(
       spinner,
-      { appearance: "inverted", size: "large", labelPosition: "below" },
+      { appearance: "inverted", size: "large", labelPosition: "below", labeled: true },
       MARKUP
     )
+    const labelIdMatch = html.match(/id="([^"]+-label)"/)
+    expect(labelIdMatch?.[1]).toBeTruthy()
+    expect(html).toContain(`aria-labelledby="${labelIdMatch?.[1]}"`)
   })
 
   it("reflects all variant combinations faithfully into DOM data attributes", () => {

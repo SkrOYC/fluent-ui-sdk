@@ -1,4 +1,4 @@
-import { checkServer, mount } from "@ui-sdk/core/testing"
+import { checkServer, mount, partAttrs } from "@ui-sdk/core/testing"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import {
@@ -38,12 +38,35 @@ describe("badge primitive", () => {
     }
   })
 
+  it("reactively updates state and attributes via sync", () => {
+    const inst = badge({})
+    try {
+      inst.setOptions({
+        appearance: "outline",
+        color: "warning",
+        shape: "square",
+        size: "extra-large",
+        iconPosition: "after",
+      })
+      const attrs = partAttrs(inst.part("root"))
+      expect(attrs["data-appearance"]).toBe("outline")
+      expect(attrs["data-color"]).toBe("warning")
+      expect(attrs["data-shape"]).toBe("square")
+      expect(attrs["data-size"]).toBe("extra-large")
+      expect(attrs["data-icon-position"]).toBe("after")
+    } finally {
+      inst.destroy()
+    }
+  })
+
   it("renders cleanly on the server", () => {
-    checkServer(
+    const html = checkServer(
       badge,
       { appearance: "tint", color: "success", shape: "rounded", size: "large" },
       MARKUP
     )
+    expect(html).toContain('data-appearance="tint"')
+    expect(html).toContain('data-color="success"')
   })
 
   it("reflects all variant combinations faithfully into DOM data attributes", () => {

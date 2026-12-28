@@ -111,7 +111,7 @@
 
   [data-fluent="badge"][data-color="warning"] {
     background-color: var(--colorPaletteYellowBackground3);
-    color: var(--colorNeutralForeground1);
+    color: var(--colorNeutralForeground1Static);
   }
 
   /* Appearance: outline */

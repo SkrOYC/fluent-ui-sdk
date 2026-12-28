@@ -28,6 +28,14 @@ export interface BadgeOptions {
   iconPosition?: BadgeIconPosition
 }
 
+export interface BadgeState {
+  appearance: BadgeAppearance
+  color: BadgeColor
+  shape: BadgeShape
+  size: BadgeSize
+  iconPosition: BadgeIconPosition
+}
+
 export const badge = definePrimitive({
   name: "badge",
   options: {
@@ -38,21 +46,15 @@ export const badge = definePrimitive({
     iconPosition: "string",
   },
   controlled: [],
-  state: (options: BadgeOptions) => ({
-    appearance: (options.appearance ?? "filled") as BadgeAppearance,
-    color: (options.color ?? "brand") as BadgeColor,
-    shape: (options.shape ?? "circular") as BadgeShape,
-    size: (options.size ?? "medium") as BadgeSize,
-    iconPosition: (options.iconPosition ?? "before") as BadgeIconPosition,
+  state: (options: BadgeOptions): BadgeState => ({
+    appearance: options.appearance ?? "filled",
+    color: options.color ?? "brand",
+    shape: options.shape ?? "circular",
+    size: options.size ?? "medium",
+    iconPosition: options.iconPosition ?? "before",
   }),
-  sync: (options) => {
-    const next: Partial<{
-      appearance: BadgeAppearance
-      color: BadgeColor
-      shape: BadgeShape
-      size: BadgeSize
-      iconPosition: BadgeIconPosition
-    }> = {}
+  sync: (options): Partial<BadgeState> => {
+    const next: Partial<BadgeState> = {}
     if (options.appearance !== undefined) {
       next.appearance = options.appearance
     }

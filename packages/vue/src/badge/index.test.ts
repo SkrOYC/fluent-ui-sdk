@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { createApp, h } from "vue";
-import { Badge, BadgeIcon } from "./index.js";
+import { createApp, h, nextTick, ref } from "vue";
+import { Badge, BadgeIcon, type BadgeAppearance, type BadgeColor } from "./index.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -18,15 +18,24 @@ afterEach(() => {
 });
 
 describe("@fluent-ui-sdk/vue Badge", () => {
-  it("renders Fluent Badge variants and icon slot", () => {
+  it("renders Fluent Badge variants, icon slot, and reactive updates", async () => {
     root = document.createElement("div");
     document.body.append(root);
+
+    const appearance = ref<BadgeAppearance>("tint");
+    const color = ref<BadgeColor>("success");
 
     const app = createApp({
       render: () =>
         h(
           Badge,
-          { appearance: "tint", color: "success", shape: "rounded", size: "large", iconPosition: "after" },
+          {
+            appearance: appearance.value,
+            color: color.value,
+            shape: "rounded",
+            size: "large",
+            iconPosition: "after",
+          },
           () => [h(BadgeIcon, () => "*"), "Active"],
         ),
     });
@@ -43,5 +52,11 @@ describe("@fluent-ui-sdk/vue Badge", () => {
     expect(badgeEl.querySelector('[data-fluent="badge-icon"]')?.getAttribute("aria-hidden")).toBe(
       "true",
     );
+
+    appearance.value = "outline";
+    color.value = "warning";
+    await nextTick();
+    expect(badgeEl.dataset.appearance).toBe("outline");
+    expect(badgeEl.dataset.color).toBe("warning");
   });
 });

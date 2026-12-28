@@ -10,8 +10,8 @@ globalThis.__UI_SDK_STRICT__ = true;
 afterEach(cleanup);
 
 describe("@fluent-ui-sdk/svelte Spinner", () => {
-  it("renders Fluent Spinner with progressbar role, linked label, and variants", () => {
-    const { container } = render(SpinnerFixture);
+  it("renders Fluent Spinner with progressbar role, linked label, and reactive variants", async () => {
+    const { container, rerender } = render(SpinnerFixture);
 
     const bar = screen.getByRole("progressbar", { name: "Loading data" });
     expect(bar).toBeTruthy();
@@ -23,5 +23,10 @@ describe("@fluent-ui-sdk/svelte Spinner", () => {
     expect(spinnerEl.querySelector('[data-fluent="spinner-track"]')?.getAttribute("aria-hidden")).toBe(
       "true",
     );
+
+    await rerender({ appearance: "primary", size: "small", labelPosition: "before" });
+    expect(spinnerEl.dataset.appearance).toBe("primary");
+    expect(spinnerEl.dataset.size).toBe("small");
+    expect(spinnerEl.dataset.labelPosition).toBe("before");
   });
 });

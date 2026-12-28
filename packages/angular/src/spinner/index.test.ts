@@ -1,7 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
-import { Spinner, SpinnerLabel, SpinnerTrack } from "../../dist/spinner/index.js";
+import {
+  Spinner,
+  SpinnerLabel,
+  SpinnerTrack,
+  type SpinnerAppearance,
+  type SpinnerSize,
+} from "../../dist/spinner/index.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -13,18 +19,21 @@ afterEach(() => {
 });
 
 describe("@fluent-ui-sdk/angular Spinner", () => {
-  it("renders Fluent Spinner in DOM with progressbar role, linked label, and variants", () => {
+  it("renders Fluent Spinner in DOM with progressbar role, linked label, and reactive variants", () => {
     @Component({
       standalone: true,
       imports: [Spinner, SpinnerTrack, SpinnerLabel],
       template: `
-        <div fluentSpinner appearance="inverted" size="large" labelPosition="below">
+        <div fluentSpinner [appearance]="appearance()" [size]="size()" labelPosition="below">
           <span fluentSpinnerTrack></span>
           <span fluentSpinnerLabel>Loading data</span>
         </div>
       `,
     })
-    class Host {}
+    class Host {
+      appearance = signal<SpinnerAppearance>("inverted");
+      size = signal<SpinnerSize>("large");
+    }
 
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
@@ -36,5 +45,11 @@ describe("@fluent-ui-sdk/angular Spinner", () => {
     expect(spinnerEl.dataset.appearance).toBe("inverted");
     expect(spinnerEl.dataset.size).toBe("large");
     expect(spinnerEl.dataset.labelPosition).toBe("below");
+
+    fixture.componentInstance.appearance.set("primary");
+    fixture.componentInstance.size.set("small");
+    fixture.detectChanges();
+    expect(spinnerEl.dataset.appearance).toBe("primary");
+    expect(spinnerEl.dataset.size).toBe("small");
   });
 });

@@ -38,7 +38,11 @@
   }
 
   [data-fluent="spinner"][data-appearance="inverted"] {
-    --fluent-spinner-track-color: var(--colorNeutralStrokeOnBrand2);
+    --fluent-spinner-track-color: color-mix(
+      in srgb,
+      var(--colorNeutralForegroundOnBrand) 30%,
+      transparent
+    );
     --fluent-spinner-tail-color: var(--colorNeutralForegroundOnBrand);
     color: var(--colorNeutralForegroundOnBrand);
   }

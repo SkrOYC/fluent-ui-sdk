@@ -15,8 +15,8 @@ globalThis.__UI_SDK_STRICT__ = true;
 afterEach(cleanup);
 
 describe("@fluent-ui-sdk/react Badge", () => {
-  it("renders Fluent Badge variants and icon slot alongside upstream Badge", () => {
-    const { container } = render(
+  it("renders Fluent Badge variants, icon slot, and reactive updates alongside upstream Badge", () => {
+    const { container, rerender } = render(
       <div>
         <FluentProvider theme={webLightTheme}>
           <UpstreamBadge appearance="tint" color="success" shape="rounded" size="large">
@@ -40,5 +40,24 @@ describe("@fluent-ui-sdk/react Badge", () => {
     expect(badgeEl.querySelector('[data-fluent="badge-icon"]')?.getAttribute("aria-hidden")).toBe(
       "true",
     );
+
+    rerender(
+      <div>
+        <FluentProvider theme={webLightTheme}>
+          <UpstreamBadge appearance="outline" color="warning" shape="square" size="small">
+            Active
+          </UpstreamBadge>
+        </FluentProvider>
+        <Badge appearance="outline" color="warning" shape="square" size="small" iconPosition="before">
+          <BadgeIcon>*</BadgeIcon>
+          Active
+        </Badge>
+      </div>,
+    );
+    expect(badgeEl.dataset.appearance).toBe("outline");
+    expect(badgeEl.dataset.color).toBe("warning");
+    expect(badgeEl.dataset.shape).toBe("square");
+    expect(badgeEl.dataset.size).toBe("small");
+    expect(badgeEl.dataset.iconPosition).toBe("before");
   });
 });

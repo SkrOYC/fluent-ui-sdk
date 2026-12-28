@@ -14,7 +14,7 @@ afterEach(() => {
 });
 
 describe("@fluent-ui-sdk/web Spinner", () => {
-  it("registers fluent-spinner custom elements with progressbar role and linked label", async () => {
+  it("registers fluent-spinner custom elements with progressbar role, linked label, and reactive attrs", async () => {
     expect(customElements.get("fluent-spinner")).toBeDefined();
     expect(customElements.get("fluent-spinner-track")).toBeDefined();
     expect(customElements.get("fluent-spinner-label")).toBeDefined();
@@ -36,5 +36,11 @@ describe("@fluent-ui-sdk/web Spinner", () => {
     expect(spinnerEl.dataset.appearance).toBe("inverted");
     expect(spinnerEl.dataset.size).toBe("large");
     expect(spinnerEl.dataset.labelPosition).toBe("below");
+
+    spinnerEl.setAttribute("appearance", "primary");
+    spinnerEl.setAttribute("size", "small");
+    await Promise.resolve();
+    expect(spinnerEl.dataset.appearance).toBe("primary");
+    expect(spinnerEl.dataset.size).toBe("small");
   });
 });

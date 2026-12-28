@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { createApp, h, nextTick } from "vue";
-import { Spinner, SpinnerLabel, SpinnerTrack } from "./index.js";
+import { createApp, h, nextTick, ref } from "vue";
+import { Spinner, SpinnerLabel, SpinnerTrack, type SpinnerAppearance, type SpinnerSize } from "./index.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -18,16 +18,20 @@ afterEach(() => {
 });
 
 describe("@fluent-ui-sdk/vue Spinner", () => {
-  it("renders Fluent Spinner with progressbar role, linked label, and variants", async () => {
+  it("renders Fluent Spinner with progressbar role, linked label, and reactive variants", async () => {
     root = document.createElement("div");
     document.body.append(root);
 
+    const appearance = ref<SpinnerAppearance>("inverted");
+    const size = ref<SpinnerSize>("large");
+
     const app = createApp({
       render: () =>
-        h(Spinner, { appearance: "inverted", size: "large", labelPosition: "below" }, () => [
-          h(SpinnerTrack),
-          h(SpinnerLabel, () => "Loading data"),
-        ]),
+        h(
+          Spinner,
+          { appearance: appearance.value, size: size.value, labelPosition: "below" },
+          () => [h(SpinnerTrack), h(SpinnerLabel, () => "Loading data")],
+        ),
     });
     app.mount(root);
     cleanupApp = () => app.unmount();
@@ -40,5 +44,11 @@ describe("@fluent-ui-sdk/vue Spinner", () => {
     expect(spinnerEl.dataset.appearance).toBe("inverted");
     expect(spinnerEl.dataset.size).toBe("large");
     expect(spinnerEl.dataset.labelPosition).toBe("below");
+
+    appearance.value = "primary";
+    size.value = "small";
+    await nextTick();
+    expect(spinnerEl.dataset.appearance).toBe("primary");
+    expect(spinnerEl.dataset.size).toBe("small");
   });
 });

@@ -15,11 +15,13 @@ export class Spinner {
   readonly appearance = input<SpinnerAppearance>("primary")
   readonly size = input<SpinnerSize>("medium")
   readonly labelPosition = input<SpinnerLabelPosition>("after")
+  readonly labeled = input<boolean | undefined>(undefined)
 
   readonly handle = usePrimitive(spinner, () => ({
     appearance: this.appearance(),
     size: this.size(),
     labelPosition: this.labelPosition(),
+    labeled: this.labeled(),
   }))
 
   readonly state = usePart(this.handle, "root").state

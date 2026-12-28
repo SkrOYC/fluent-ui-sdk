@@ -16,6 +16,7 @@ export interface SpinnerOptions {
   appearance?: SpinnerAppearance
   size?: SpinnerSize
   labelPosition?: SpinnerLabelPosition
+  labeled?: boolean
 }
 
 export interface SpinnerState {
@@ -31,13 +32,14 @@ export const spinner = definePrimitive({
     appearance: "string",
     size: "string",
     labelPosition: "string",
+    labeled: "boolean",
   },
   controlled: [],
   state: (options: SpinnerOptions): SpinnerState => ({
     appearance: options.appearance ?? "primary",
     size: options.size ?? "medium",
     labelPosition: options.labelPosition ?? "after",
-    hasLabel: false,
+    hasLabel: options.labeled ?? false,
   }),
   sync: (options): Partial<SpinnerState> => {
     const next: Partial<SpinnerState> = {}
@@ -49,6 +51,9 @@ export const spinner = definePrimitive({
     }
     if (options.labelPosition !== undefined) {
       next.labelPosition = options.labelPosition
+    }
+    if (options.labeled !== undefined) {
+      next.hasLabel = options.labeled
     }
     return next
   },

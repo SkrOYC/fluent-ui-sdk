@@ -1,7 +1,7 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
-import { Badge, BadgeIcon } from "../../dist/badge/index.js";
+import { Badge, BadgeIcon, type BadgeAppearance, type BadgeColor } from "../../dist/badge/index.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -13,18 +13,21 @@ afterEach(() => {
 });
 
 describe("@fluent-ui-sdk/angular Badge", () => {
-  it("renders Fluent Badge in DOM with variants and icon slot", () => {
+  it("renders Fluent Badge in DOM with variants, icon slot, and reactive updates", () => {
     @Component({
       standalone: true,
       imports: [Badge, BadgeIcon],
       template: `
-        <span fluentBadge appearance="tint" color="success" shape="rounded" size="large" iconPosition="after">
+        <span fluentBadge [appearance]="appearance()" [color]="color()" shape="rounded" size="large" iconPosition="after">
           <span fluentBadgeIcon>*</span>
           Active
         </span>
       `,
     })
-    class Host {}
+    class Host {
+      appearance = signal<BadgeAppearance>("tint");
+      color = signal<BadgeColor>("success");
+    }
 
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
@@ -39,5 +42,11 @@ describe("@fluent-ui-sdk/angular Badge", () => {
     expect(badgeEl.querySelector('[data-fluent="badge-icon"]')?.getAttribute("aria-hidden")).toBe(
       "true",
     );
+
+    fixture.componentInstance.appearance.set("outline");
+    fixture.componentInstance.color.set("warning");
+    fixture.detectChanges();
+    expect(badgeEl.dataset.appearance).toBe("outline");
+    expect(badgeEl.dataset.color).toBe("warning");
   });
 });

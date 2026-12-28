@@ -1,8 +1,32 @@
 <script lang="ts">
-  import { Badge, BadgeIcon } from "./index.js";
+  import {
+    Badge,
+    BadgeIcon,
+    type BadgeAppearance,
+    type BadgeColor,
+    type BadgeIconPosition,
+    type BadgeShape,
+    type BadgeSize,
+  } from "./index.js";
+
+  interface Props {
+    appearance?: BadgeAppearance;
+    color?: BadgeColor;
+    shape?: BadgeShape;
+    size?: BadgeSize;
+    iconPosition?: BadgeIconPosition;
+  }
+
+  let {
+    appearance = "tint",
+    color = "success",
+    shape = "rounded",
+    size = "large",
+    iconPosition = "after",
+  }: Props = $props();
 </script>
 
-<Badge appearance="tint" color="success" shape="rounded" size="large" iconPosition="after">
+<Badge {appearance} {color} {shape} {size} {iconPosition}>
   <BadgeIcon>*</BadgeIcon>
   Active
 </Badge>

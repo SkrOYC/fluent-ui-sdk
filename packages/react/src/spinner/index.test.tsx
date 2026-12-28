@@ -15,8 +15,8 @@ globalThis.__UI_SDK_STRICT__ = true;
 afterEach(cleanup);
 
 describe("@fluent-ui-sdk/react Spinner", () => {
-  it("matches upstream Spinner progressbar role and links label via aria-labelledby", () => {
-    const { container } = render(
+  it("matches upstream Spinner progressbar role, links label, and updates props reactively", () => {
+    const { container, rerender } = render(
       <div>
         <FluentProvider theme={webLightTheme}>
           <UpstreamSpinner label="Loading data" size="large" />
@@ -38,5 +38,32 @@ describe("@fluent-ui-sdk/react Spinner", () => {
     expect(spinnerEl.querySelector('[data-fluent="spinner-track"]')?.getAttribute("aria-hidden")).toBe(
       "true",
     );
+
+    rerender(
+      <div>
+        <FluentProvider theme={webLightTheme}>
+          <UpstreamSpinner label="Loading data" size="small" />
+        </FluentProvider>
+        <Spinner appearance="primary" size="small" labelPosition="before">
+          <SpinnerTrack />
+          <SpinnerLabel>Loading data</SpinnerLabel>
+        </Spinner>
+      </div>,
+    );
+
+    expect(spinnerEl.dataset.appearance).toBe("primary");
+    expect(spinnerEl.dataset.size).toBe("small");
+    expect(spinnerEl.dataset.labelPosition).toBe("before");
+  });
+
+  it("omits aria-labelledby when rendered without SpinnerLabel", () => {
+    const { container } = render(
+      <Spinner aria-label="Loading">
+        <SpinnerTrack />
+      </Spinner>,
+    );
+    const spinnerEl = container.querySelector('[data-fluent="spinner"]') as HTMLElement;
+    expect(spinnerEl.getAttribute("role")).toBe("progressbar");
+    expect(spinnerEl.getAttribute("aria-labelledby")).toBeNull();
   });
 });
