@@ -167,6 +167,11 @@
       "svelte": "./src/date-picker/index.ts",
       "types": "./src/date-picker/index.ts",
       "default": "./src/date-picker/index.ts"
+    },
+    "./time-picker": {
+      "svelte": "./src/time-picker/index.ts",
+      "types": "./src/time-picker/index.ts",
+      "default": "./src/time-picker/index.ts"
     }
   },
   "dependencies": {

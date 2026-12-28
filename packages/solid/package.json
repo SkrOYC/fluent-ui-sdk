@@ -152,6 +152,11 @@
       "types": "./src/date-picker/index.tsx",
       "solid": "./src/date-picker/index.tsx",
       "default": "./src/date-picker/index.tsx"
+    },
+    "./time-picker": {
+      "types": "./src/time-picker/index.tsx",
+      "solid": "./src/time-picker/index.tsx",
+      "default": "./src/time-picker/index.tsx"
     }
   },
   "dependencies": {

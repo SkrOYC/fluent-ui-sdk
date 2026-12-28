@@ -36,7 +36,8 @@
     "./spin-button.css": "./src/components/spin-button.css",
     "./rating.css": "./src/components/rating.css",
     "./calendar.css": "./src/components/calendar.css",
-    "./date-picker.css": "./src/components/date-picker.css"
+    "./date-picker.css": "./src/components/date-picker.css",
+    "./time-picker.css": "./src/components/time-picker.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

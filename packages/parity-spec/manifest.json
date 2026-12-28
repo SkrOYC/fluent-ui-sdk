@@ -612,7 +612,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "time-input",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "tag-picker",
