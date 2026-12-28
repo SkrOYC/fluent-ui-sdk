@@ -157,6 +157,11 @@
       "svelte": "./src/rating/index.ts",
       "types": "./src/rating/index.ts",
       "default": "./src/rating/index.ts"
+    },
+    "./calendar": {
+      "svelte": "./src/calendar/index.ts",
+      "types": "./src/calendar/index.ts",
+      "default": "./src/calendar/index.ts"
     }
   },
   "dependencies": {

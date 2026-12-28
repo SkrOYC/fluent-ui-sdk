@@ -34,7 +34,8 @@
     "./combobox.css": "./src/components/combobox.css",
     "./slider.css": "./src/components/slider.css",
     "./spin-button.css": "./src/components/spin-button.css",
-    "./rating.css": "./src/components/rating.css"
+    "./rating.css": "./src/components/rating.css",
+    "./calendar.css": "./src/components/calendar.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

@@ -596,7 +596,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "calendar",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "date-picker",

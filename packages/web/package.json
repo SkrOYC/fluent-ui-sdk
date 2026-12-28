@@ -126,6 +126,10 @@
     "./rating": {
       "types": "./dist/rating/index.d.ts",
       "default": "./dist/rating/index.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar/index.d.ts",
+      "default": "./dist/calendar/index.js"
     }
   },
   "dependencies": {
