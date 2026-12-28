@@ -62,6 +62,31 @@
     "./spinner": {
       "types": "./src/spinner/index.tsx",
       "default": "./src/spinner/index.tsx"
+    },
+    "./link": {
+      "types": "./src/link/index.tsx",
+      "solid": "./src/link/index.tsx",
+      "default": "./src/link/index.tsx"
+    },
+    "./dialog": {
+      "solid": "./src/dialog/index.tsx",
+      "types": "./src/dialog/index.tsx",
+      "default": "./src/dialog/index.tsx"
+    },
+    "./drawer": {
+      "solid": "./src/drawer/index.tsx",
+      "types": "./src/drawer/index.tsx",
+      "default": "./src/drawer/index.tsx"
+    },
+    "./popover": {
+      "solid": "./src/popover/index.tsx",
+      "types": "./src/popover/index.tsx",
+      "import": "./src/popover/index.tsx"
+    },
+    "./tooltip": {
+      "solid": "./src/tooltip/index.tsx",
+      "types": "./src/tooltip/index.tsx",
+      "import": "./src/tooltip/index.tsx"
     }
   },
   "dependencies": {

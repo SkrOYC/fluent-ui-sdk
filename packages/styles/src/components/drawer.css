@@ -1,0 +1,151 @@
+@layer fluent {
+  [data-fluent="drawer-backdrop"]:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    background-color: var(--colorBackgroundOverlay);
+    z-index: 1000000;
+  }
+
+  [data-fluent="drawer-content"]:not([hidden]) {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalM);
+    width: 320px;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    padding: 24px;
+    background-color: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    box-shadow: var(--shadow64);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    font-weight: var(--fontWeightRegular);
+    overflow-y: auto;
+    outline: none;
+  }
+
+  [data-fluent="drawer-content"][data-size="small"] {
+    width: 320px;
+  }
+
+  [data-fluent="drawer-content"][data-size="medium"] {
+    width: 592px;
+  }
+
+  [data-fluent="drawer-content"][data-size="large"] {
+    width: 940px;
+  }
+
+  [data-fluent="drawer-content"][data-size="full"] {
+    width: 100vw;
+  }
+
+  [data-fluent="drawer-content"][data-side="bottom"] {
+    width: 100vw;
+    height: 320px;
+    border-top-left-radius: var(--borderRadiusXLarge);
+    border-top-right-radius: var(--borderRadiusXLarge);
+  }
+
+  [data-fluent="drawer-content"][data-side="bottom"][data-size="medium"] {
+    height: 592px;
+  }
+
+  [data-fluent="drawer-content"][data-side="bottom"][data-size="large"] {
+    height: 940px;
+  }
+
+  [data-fluent="drawer-content"][data-side="bottom"][data-size="full"] {
+    height: 100vh;
+  }
+
+  [data-fluent="drawer-content"][data-separator="true"] {
+    border-right: 1px solid var(--colorNeutralStroke1);
+  }
+
+  [data-fluent="drawer-content"][data-side="right"][data-separator="true"],
+  [data-fluent="drawer-content"][data-side="end"][data-separator="true"] {
+    border-right: none;
+    border-left: 1px solid var(--colorNeutralStroke1);
+  }
+
+  [data-fluent="drawer-content"][data-side="bottom"][data-separator="true"] {
+    border-right: none;
+    border-left: none;
+    border-top: 1px solid var(--colorNeutralStroke1);
+  }
+
+  [data-fluent="drawer-content"]:focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: -2px;
+  }
+
+  [data-fluent="drawer-handle"] {
+    align-self: center;
+    width: 36px;
+    height: 4px;
+    padding: 0;
+    border: none;
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorNeutralStroke1);
+    cursor: grab;
+  }
+
+  [data-fluent="drawer-handle"]:focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+  }
+
+  [data-fluent="drawer-title"] {
+    margin: 0;
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase500);
+    line-height: var(--lineHeightBase500);
+    font-weight: var(--fontWeightSemibold);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="drawer-description"] {
+    margin: 0;
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    font-weight: var(--fontWeightRegular);
+    color: var(--colorNeutralForeground2);
+  }
+
+  [data-fluent="drawer-close"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 5px 12px;
+    border: 1px solid var(--colorTransparentStroke);
+    border-radius: var(--borderRadiusMedium);
+    background-color: transparent;
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    font-weight: var(--fontWeightSemibold);
+    cursor: pointer;
+  }
+
+  [data-fluent="drawer-close"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--colorNeutralBackground1Hover);
+  }
+
+  [data-fluent="drawer-close"]:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--colorNeutralBackground1Pressed);
+  }
+
+  [data-fluent="drawer-close"]:focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: 1px;
+  }
+}

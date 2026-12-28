@@ -389,7 +389,21 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "dialog",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "dialog.css",
+      "variants": [
+        "modal",
+        "non-modal",
+        "alert"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "drawer",
@@ -397,7 +411,27 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "drawer",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "drawer.css",
+      "variants": [
+        "overlay",
+        "inline",
+        "start",
+        "end",
+        "bottom",
+        "small",
+        "medium",
+        "large",
+        "full"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "popover",
@@ -405,7 +439,20 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "popover",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "popover.css",
+      "variants": [
+        "appearance",
+        "size"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "tooltip",
@@ -413,7 +460,19 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "tooltip",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "tooltip.css",
+      "variants": [
+        "appearance"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "menu",
@@ -460,7 +519,20 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "button",
-      "status": "planned"
+      "status": "implemented",
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      },
+      "cssFile": "link.css",
+      "variants": [
+        "appearance",
+        "inline"
+      ]
     },
     {
       "id": "select",

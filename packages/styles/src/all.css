@@ -13,3 +13,8 @@
 @import "./components/progress-bar.css";
 @import "./components/badge.css";
 @import "./components/spinner.css";
+@import "./components/link.css";
+@import "./components/dialog.css";
+@import "./components/drawer.css";
+@import "./components/popover.css";
+@import "./components/tooltip.css";

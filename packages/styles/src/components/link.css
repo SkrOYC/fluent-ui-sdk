@@ -1,0 +1,58 @@
+@layer fluent {
+  [data-fluent="link"] {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    font-family: var(--fontFamilyBase);
+    font-size: inherit;
+    font-weight: var(--fontWeightRegular);
+    line-height: inherit;
+    color: var(--colorBrandForegroundLink);
+    text-decoration: none;
+    text-align: inherit;
+    cursor: pointer;
+    user-select: text;
+    border-radius: var(--borderRadiusSmall);
+  }
+
+  [data-fluent="link"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--colorBrandForegroundLinkHover);
+    text-decoration: underline;
+  }
+
+  [data-fluent="link"]:active:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--colorBrandForegroundLinkPressed);
+    text-decoration: underline;
+  }
+
+  [data-fluent="link"][data-inline="true"] {
+    text-decoration: underline;
+  }
+
+  [data-fluent="link"][data-appearance="subtle"] {
+    color: var(--colorNeutralForeground2Link);
+  }
+
+  [data-fluent="link"][data-appearance="subtle"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--colorNeutralForeground2LinkHover);
+  }
+
+  [data-fluent="link"][data-appearance="subtle"]:active:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--colorNeutralForeground2LinkPressed);
+  }
+
+  [data-fluent="link"]:focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+    text-decoration: underline;
+  }
+
+  [data-fluent="link"]:disabled,
+  [data-fluent="link"][aria-disabled="true"] {
+    color: var(--colorNeutralForegroundDisabled);
+    text-decoration: none;
+    cursor: not-allowed;
+  }
+}
