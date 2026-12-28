@@ -99,7 +99,21 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "input",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "input.css",
+      "variants": {
+        "appearance": [
+          "outline",
+          "underline",
+          "filled-darker",
+          "filled-lighter"
+        ],
+        "size": [
+          "small",
+          "medium",
+          "large"
+        ]
+      }
     },
     {
       "id": "textarea",

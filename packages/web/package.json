@@ -18,6 +18,10 @@
     "./toggle-button": {
       "types": "./dist/toggle-button/index.d.ts",
       "default": "./dist/toggle-button/index.js"
+    },
+    "./input": {
+      "types": "./dist/input/index.d.ts",
+      "default": "./dist/input/index.js"
     }
   },
   "dependencies": {

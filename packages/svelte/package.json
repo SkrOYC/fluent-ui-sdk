@@ -22,6 +22,11 @@
       "svelte": "./src/toggle-button/index.ts",
       "types": "./src/toggle-button/index.ts",
       "default": "./src/toggle-button/index.ts"
+    },
+    "./input": {
+      "svelte": "./src/input/index.ts",
+      "types": "./src/input/index.ts",
+      "default": "./src/input/index.ts"
     }
   },
   "dependencies": {

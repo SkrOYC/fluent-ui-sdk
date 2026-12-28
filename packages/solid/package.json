@@ -18,6 +18,10 @@
     "./toggle-button": {
       "types": "./src/toggle-button/index.tsx",
       "default": "./src/toggle-button/index.tsx"
+    },
+    "./input": {
+      "types": "./src/input/index.tsx",
+      "default": "./src/input/index.tsx"
     }
   },
   "dependencies": {
