@@ -107,6 +107,11 @@
       "svelte": "./src/menu/index.ts",
       "types": "./src/menu/index.ts",
       "default": "./src/menu/index.ts"
+    },
+    "./tabs": {
+      "svelte": "./src/tabs/index.ts",
+      "types": "./src/tabs/index.ts",
+      "default": "./src/tabs/index.ts"
     }
   },
   "dependencies": {

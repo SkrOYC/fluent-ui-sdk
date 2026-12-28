@@ -496,7 +496,7 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "tabs",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "accordion",

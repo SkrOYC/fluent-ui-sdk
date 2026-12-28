@@ -92,6 +92,11 @@
       "types": "./src/menu/index.tsx",
       "solid": "./src/menu/index.tsx",
       "default": "./src/menu/index.tsx"
+    },
+    "./tabs": {
+      "types": "./src/tabs/index.tsx",
+      "solid": "./src/tabs/index.tsx",
+      "default": "./src/tabs/index.tsx"
     }
   },
   "dependencies": {
