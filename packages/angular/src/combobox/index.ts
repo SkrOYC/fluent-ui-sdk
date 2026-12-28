@@ -72,7 +72,7 @@ export class ComboboxTrigger {}
 @Directive({
   selector: "[fluentComboboxValue]",
   standalone: true,
-  hostDirectives: [{ directive: UiComboboxValue }],
+  hostDirectives: [{ directive: UiComboboxValue, inputs: ["maxLabels", "getMoreLabel"] }],
   host: { "[attr.data-fluent]": "'combobox-value'" },
 })
 export class ComboboxValue {}
@@ -91,7 +91,17 @@ export class ComboboxValueIcon {}
   hostDirectives: [
     {
       directive: UiComboboxContent,
-      inputs: ["side", "align", "sideOffset", "alignOffset", "keepMounted"],
+      inputs: [
+        "side",
+        "align",
+        "sideOffset",
+        "alignOffset",
+        "collisionPadding",
+        "arrowPadding",
+        "anchor",
+        "container",
+        "keepMounted",
+      ],
     },
   ],
   host: { "[attr.data-fluent]": "'combobox-content'" },
@@ -130,7 +140,7 @@ export class ComboboxItemText {}
 @Directive({
   selector: "[fluentComboboxItemIndicator]",
   standalone: true,
-  hostDirectives: [{ directive: UiComboboxItemIndicator }],
+  hostDirectives: [{ directive: UiComboboxItemIndicator, inputs: ["keepMounted"] }],
   host: { "[attr.data-fluent]": "'combobox-item-indicator'" },
 })
 export class ComboboxItemIndicator {}
@@ -138,7 +148,7 @@ export class ComboboxItemIndicator {}
 @Directive({
   selector: "[fluentComboboxItemIcon]",
   standalone: true,
-  hostDirectives: [{ directive: UiComboboxItemIcon }],
+  hostDirectives: [{ directive: UiComboboxItemIcon, inputs: ["mirror"] }],
   host: { "[attr.data-fluent]": "'combobox-item-icon'" },
 })
 export class ComboboxItemIcon {}
@@ -170,7 +180,7 @@ export class ComboboxSeparator {}
 @Directive({
   selector: "[fluentComboboxClear]",
   standalone: true,
-  hostDirectives: [{ directive: UiComboboxClear }],
+  hostDirectives: [{ directive: UiComboboxClear, inputs: ["keepMounted"] }],
   host: { "[attr.data-fluent]": "'combobox-clear'" },
 })
 export class ComboboxClear {}
@@ -186,7 +196,7 @@ export class ComboboxEmpty {}
 @Directive({
   selector: "[fluentComboboxCreate]",
   standalone: true,
-  hostDirectives: [{ directive: UiComboboxCreate }],
+  hostDirectives: [{ directive: UiComboboxCreate, inputs: ["minLength"] }],
   host: { "[attr.data-fluent]": "'combobox-create'" },
 })
 export class ComboboxCreate {}

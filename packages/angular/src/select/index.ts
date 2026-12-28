@@ -66,7 +66,7 @@ export class SelectTrigger {
 @Directive({
   selector: "[fluentSelectValue]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectValue, inputs: ["placeholder"] }],
+  hostDirectives: [{ directive: UiSelectValue, inputs: ["placeholder", "maxLabels", "getMoreLabel"] }],
   host: { "[attr.data-fluent]": "'select-value'" },
 })
 export class SelectValue {}
@@ -85,7 +85,20 @@ export class SelectValueIcon {}
   hostDirectives: [
     {
       directive: UiSelectContent,
-      inputs: ["side", "align", "sideOffset", "alignOffset", "keepMounted"],
+      inputs: [
+        "side",
+        "align",
+        "sideOffset",
+        "alignOffset",
+        "collisionPadding",
+        "arrowPadding",
+        "anchor",
+        "alignItemWithTrigger",
+        "initialFocus",
+        "finalFocus",
+        "container",
+        "keepMounted",
+      ],
     },
   ],
   host: { "[attr.data-fluent]": "'select-content'" },
@@ -124,7 +137,7 @@ export class SelectItemText {}
 @Directive({
   selector: "[fluentSelectItemIndicator]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectItemIndicator }],
+  hostDirectives: [{ directive: UiSelectItemIndicator, inputs: ["keepMounted"] }],
   host: { "[attr.data-fluent]": "'select-item-indicator'" },
 })
 export class SelectItemIndicator {}
@@ -132,7 +145,7 @@ export class SelectItemIndicator {}
 @Directive({
   selector: "[fluentSelectItemIcon]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectItemIcon }],
+  hostDirectives: [{ directive: UiSelectItemIcon, inputs: ["mirror"] }],
   host: { "[attr.data-fluent]": "'select-item-icon'" },
 })
 export class SelectItemIcon {}
@@ -164,7 +177,7 @@ export class SelectSeparator {}
 @Directive({
   selector: "[fluentSelectClear]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectClear }],
+  hostDirectives: [{ directive: UiSelectClear, inputs: ["keepMounted"] }],
   host: { "[attr.data-fluent]": "'select-clear'" },
 })
 export class SelectClear {}

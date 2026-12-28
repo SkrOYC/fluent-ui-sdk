@@ -56,7 +56,7 @@ export class DropdownTrigger {
 @Directive({
   selector: "[fluentDropdownValue]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectValue, inputs: ["placeholder"] }],
+  hostDirectives: [{ directive: UiSelectValue, inputs: ["placeholder", "maxLabels", "getMoreLabel"] }],
   host: { "[attr.data-fluent]": "'dropdown-value'" },
 })
 export class DropdownValue {}
@@ -67,7 +67,20 @@ export class DropdownValue {}
   hostDirectives: [
     {
       directive: UiSelectContent,
-      inputs: ["side", "align", "sideOffset", "alignOffset", "keepMounted"],
+      inputs: [
+        "side",
+        "align",
+        "sideOffset",
+        "alignOffset",
+        "collisionPadding",
+        "arrowPadding",
+        "anchor",
+        "alignItemWithTrigger",
+        "initialFocus",
+        "finalFocus",
+        "container",
+        "keepMounted",
+      ],
     },
   ],
   host: { "[attr.data-fluent]": "'dropdown-content'" },
@@ -106,7 +119,7 @@ export class DropdownOptionText {}
 @Directive({
   selector: "[fluentDropdownOptionIndicator]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectItemIndicator }],
+  hostDirectives: [{ directive: UiSelectItemIndicator, inputs: ["keepMounted"] }],
   host: { "[attr.data-fluent]": "'dropdown-option-indicator'" },
 })
 export class DropdownOptionIndicator {}
@@ -138,7 +151,7 @@ export class DropdownSeparator {}
 @Directive({
   selector: "[fluentDropdownClear]",
   standalone: true,
-  hostDirectives: [{ directive: UiSelectClear }],
+  hostDirectives: [{ directive: UiSelectClear, inputs: ["keepMounted"] }],
   host: { "[attr.data-fluent]": "'dropdown-clear'" },
 })
 export class DropdownClear {}
