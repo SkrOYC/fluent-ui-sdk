@@ -4,5 +4,5 @@
     "noEmit": true,
     "exactOptionalPropertyTypes": false
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte"]
+  "include": ["src/**/*.ts", "src/**/*.svelte", "test/**/*.svelte"]
 }

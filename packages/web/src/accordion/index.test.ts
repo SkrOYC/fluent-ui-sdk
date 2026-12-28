@@ -8,6 +8,13 @@ import {
   applyFluentAccordionTrigger,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
@@ -39,7 +46,7 @@ describe("Web Components Accordion", () => {
     document.body.appendChild(container);
     await Promise.resolve();
 
-    const root = container.querySelector<HTMLElement>("ui-accordion")!;
+    const root = must(container.querySelector<HTMLElement>("ui-accordion"));
     applyFluentAccordion(root, { size: "large", expandIconPosition: "end" });
     for (const el of container.querySelectorAll<HTMLElement>("ui-accordion-item")) {
       applyFluentAccordionItem(el);

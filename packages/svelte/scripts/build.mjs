@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { preprocess } from "svelte/compiler";
+import { compile, preprocess } from "svelte/compiler";
 import ts from "typescript";
 
 const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,18 +26,68 @@ function isExcluded(relPath) {
   return relPath.endsWith(".test.ts") || relPath.endsWith("Fixture.svelte");
 }
 
-function buildSvelteDeclaration(source) {
-  const lines = ['import type { Component } from "svelte";'];
-  const typeExportRe =
-    /^export\s+(?:type|interface)\s+[^\n;]+(?:\{[\s\S]*?\}|[\s\S]*?;)/gm;
+function extractValueImportSpecifiers(source) {
+  const specs = new Set();
   const scriptMatches = [...source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
   for (const match of scriptMatches) {
     const body = match[1] ?? "";
-    for (const typeMatch of body.matchAll(typeExportRe)) {
-      lines.push(typeMatch[0].trim());
+    const sf = ts.createSourceFile("temp.ts", body, ts.ScriptTarget.ESNext, true);
+    for (const stmt of sf.statements) {
+      if (ts.isImportDeclaration(stmt) && !stmt.importClause?.isTypeOnly) {
+        if (ts.isStringLiteral(stmt.moduleSpecifier)) {
+          const clause = stmt.importClause;
+          const hasValueBinding =
+            Boolean(clause?.name) ||
+            (clause?.namedBindings &&
+              (ts.isNamespaceImport(clause.namedBindings) ||
+                clause.namedBindings.elements.some((el) => !el.isTypeOnly)));
+          if (hasValueBinding) {
+            specs.add(stmt.moduleSpecifier.text);
+          }
+        }
+      }
     }
   }
-  lines.push("declare const component: Component<Record<string, unknown>>;");
+  return specs;
+}
+
+function buildSvelteDeclaration(source) {
+  const lines = ['import type { Component } from "svelte";'];
+  const scriptMatches = [...source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
+  let propsTypeExpr = "Record<string, unknown>";
+
+  for (const match of scriptMatches) {
+    const body = match[1] ?? "";
+    const sf = ts.createSourceFile("temp.ts", body, ts.ScriptTarget.ESNext, true);
+    for (const stmt of sf.statements) {
+      const text = stmt.getText(sf).trim();
+      if (ts.isImportDeclaration(stmt)) {
+        if (stmt.importClause?.isTypeOnly) {
+          lines.push(text);
+        } else if (
+          stmt.importClause &&
+          ts.isStringLiteral(stmt.moduleSpecifier) &&
+          text.includes("@ui-sdk/svelte")
+        ) {
+          // Keep component type imports so ComponentProps<typeof Ui...> resolves
+          lines.push(text.replace(/^import\s+/, "import type "));
+        }
+      } else if (ts.isTypeAliasDeclaration(stmt) || ts.isInterfaceDeclaration(stmt)) {
+        lines.push(text);
+        if (stmt.name.text === "Props") {
+          propsTypeExpr = "Props";
+        }
+      } else if (ts.isVariableStatement(stmt)) {
+        for (const decl of stmt.declarationList.declarations) {
+          if (decl.initializer?.getText(sf).includes("$props(") && decl.type) {
+            propsTypeExpr = decl.type.getText(sf).trim();
+          }
+        }
+      }
+    }
+  }
+
+  lines.push(`declare const component: Component<${propsTypeExpr}>;`);
   lines.push("export default component;");
   return `${lines.join("\n")}\n`;
 }
@@ -68,6 +118,8 @@ async function main() {
   fs.mkdirSync(distDir, { recursive: true });
 
   const files = walk(srcDir);
+  const builtSvelteChecks = [];
+
   for (const fullPath of files) {
     const relPath = path.relative(srcDir, fullPath).replaceAll("\\", "/");
     if (isExcluded(relPath)) continue;
@@ -77,6 +129,7 @@ async function main() {
     fs.mkdirSync(path.dirname(outBase), { recursive: true });
 
     if (relPath.endsWith(".svelte")) {
+      const expectedValueImports = extractValueImportSpecifiers(source);
       const processed = await preprocess(
         source,
         {
@@ -86,7 +139,7 @@ async function main() {
               compilerOptions: {
                 module: ts.ModuleKind.ESNext,
                 target: ts.ScriptTarget.ESNext,
-                verbatimModuleSyntax: false,
+                verbatimModuleSyntax: true,
               },
             });
             return { code: out.outputText };
@@ -100,12 +153,13 @@ async function main() {
       );
       fs.writeFileSync(outBase, cleanedCode);
       fs.writeFileSync(`${outBase}.d.ts`, buildSvelteDeclaration(source));
+      builtSvelteChecks.push({ relPath, outBase, cleanedCode, expectedValueImports });
     } else if (relPath.endsWith(".ts")) {
       const transpiled = ts.transpileModule(source, {
         compilerOptions: {
           module: ts.ModuleKind.ESNext,
           target: ts.ScriptTarget.ESNext,
-          verbatimModuleSyntax: false,
+          verbatimModuleSyntax: true,
         },
       });
       const jsOut = outBase.replace(/\.ts$/, ".js");
@@ -115,19 +169,65 @@ async function main() {
     }
   }
 
-  // Verify every package.json export target exists in dist/
+  // Post-build verification 1: every built .svelte file retains value imports & compiles cleanly
+  const buildErrors = [];
+  for (const item of builtSvelteChecks) {
+    const actualImports = extractValueImportSpecifiers(item.cleanedCode);
+    for (const expected of item.expectedValueImports) {
+      if (!actualImports.has(expected)) {
+        buildErrors.push(
+          `dist/${item.relPath}: value import "${expected}" was stripped during build.`,
+        );
+      }
+    }
+    try {
+      compile(item.cleanedCode, { generate: "client", filename: item.outBase });
+    } catch (err) {
+      buildErrors.push(`dist/${item.relPath}: svelte/compiler failed: ${String(err)}`);
+    }
+  }
+
+  // Post-build verification 2: every re-exported type in dist/*/index.d.ts exists in target .svelte.d.ts
+  for (const fullPath of walk(distDir)) {
+    if (!fullPath.endsWith("/index.d.ts")) continue;
+    const dts = fs.readFileSync(fullPath, "utf8");
+    for (const m of dts.matchAll(
+      /export\s+type\s*\{([^}]+)\}\s*from\s*["'](\.\/[^"']+\.svelte)["']/g,
+    )) {
+      const names = m[1]
+        .split(",")
+        .map((s) => s.trim().split(/\s+as\s+/)[0]?.trim())
+        .filter(Boolean);
+      const targetDtsPath = path.resolve(path.dirname(fullPath), `${m[2]}.d.ts`);
+      if (!fs.existsSync(targetDtsPath)) {
+        buildErrors.push(`${path.relative(pkgRoot, fullPath)}: missing ${m[2]}.d.ts`);
+        continue;
+      }
+      const targetDts = fs.readFileSync(targetDtsPath, "utf8");
+      for (const name of names) {
+        const declRe = new RegExp(`\\bexport\\s+(?:type|interface)\\s+${name}\\b`);
+        if (!declRe.test(targetDts)) {
+          buildErrors.push(
+            `${path.relative(pkgRoot, fullPath)}: re-exported type "${name}" not found in ${m[2]}.d.ts`,
+          );
+        }
+      }
+    }
+  }
+
+  // Post-build verification 3: every package.json export target exists in dist/
   const pkg = JSON.parse(fs.readFileSync(path.join(pkgRoot, "package.json"), "utf8"));
-  const missing = [];
   for (const [subpath, conds] of Object.entries(pkg.exports ?? {})) {
     for (const [cond, target] of Object.entries(conds)) {
       const resolved = path.join(pkgRoot, target);
       if (!fs.existsSync(resolved)) {
-        missing.push(`${subpath} (${cond}) -> ${target}`);
+        buildErrors.push(`Missing export target: ${subpath} (${cond}) -> ${target}`);
       }
     }
   }
-  if (missing.length > 0) {
-    console.error("Missing built Svelte export targets:\n" + missing.join("\n"));
+
+  if (buildErrors.length > 0) {
+    console.error("Svelte dist build verification failed:\n" + buildErrors.join("\n"));
     process.exit(1);
   }
 

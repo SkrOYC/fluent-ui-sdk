@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest"
 import "./index.js"
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
 
 let container: HTMLDivElement | null = null
@@ -29,9 +36,9 @@ describe("Web Components Breadcrumb", () => {
     document.body.appendChild(container)
     await Promise.resolve()
 
-    const root = container.querySelector("fluent-breadcrumb")!
+    const root = must(container.querySelector("fluent-breadcrumb"))
     const buttons = container.querySelectorAll("fluent-breadcrumb-button")
-    const divider = container.querySelector("fluent-breadcrumb-divider")!
+    const divider = must(container.querySelector("fluent-breadcrumb-divider"))
 
     expect(root.getAttribute("aria-label")).toBe("Path")
     expect(root.getAttribute("data-size")).toBe("large")

@@ -202,8 +202,9 @@ export const overflow = definePrimitive({
       attrs: (state, { props }) => {
         const isOverflowing =
           !props.pinned &&
-          Boolean(props.value) &&
-          state.overflowingIds.includes(props.value!);
+          props.value !== undefined &&
+          props.value !== "" &&
+          state.overflowingIds.includes(props.value);
         return {
           "data-fluent": "overflow-item",
           "data-overflowing": isOverflowing ? "" : undefined,

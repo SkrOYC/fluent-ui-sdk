@@ -14,6 +14,13 @@ import {
   OverflowMenuTrigger,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -55,9 +62,9 @@ describe("React Overflow", () => {
       </div>,
     );
 
-    const root = document.querySelector<HTMLElement>(
+    const root = must(document.querySelector<HTMLElement>(
       '[data-fluent="overflow"]',
-    )!;
+    ));
     expect(root.getAttribute("data-overflow-axis")).toBe("horizontal");
     expect(root.getAttribute("data-overflow-count")).toBe("1");
     expect(root.hasAttribute("data-has-overflow")).toBe(true);
@@ -69,9 +76,9 @@ describe("React Overflow", () => {
     expect(items[1]?.hasAttribute("hidden")).toBe(true);
     expect(items[2]?.hasAttribute("hidden")).toBe(false);
 
-    const trigger = root.querySelector<HTMLElement>(
+    const trigger = must(root.querySelector<HTMLElement>(
       '[data-fluent="overflow-menu-trigger"]',
-    )!;
+    ));
     expect(trigger.hasAttribute("hidden")).toBe(false);
     expect(trigger.getAttribute("data-overflow-count")).toBe("1");
 

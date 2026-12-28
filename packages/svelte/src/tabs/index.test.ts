@@ -1,7 +1,14 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
-import TabsFixture from "./TabsFixture.svelte";
+import TabsFixture from "../../test/tabs/TabsFixture.svelte";
+
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
@@ -11,7 +18,7 @@ describe("Svelte Tabs", () => {
   it("switches tabs with bind:value, applies Fluent attributes, and supports agent press", async () => {
     render(TabsFixture);
 
-    const root = document.querySelector<HTMLElement>('[data-fluent="tabs"]')!;
+    const root = must(document.querySelector<HTMLElement>('[data-fluent="tabs"]'));
     expect(root.getAttribute("data-appearance")).toBe("subtle");
     expect(root.getAttribute("data-size")).toBe("large");
 

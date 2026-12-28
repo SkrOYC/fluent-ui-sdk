@@ -2,6 +2,13 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
@@ -26,16 +33,16 @@ describe("Web Overflow", () => {
     document.body.appendChild(container);
     await Promise.resolve();
 
-    const root = container.querySelector<HTMLElement>("fluent-overflow")!;
+    const root = must(container.querySelector<HTMLElement>("fluent-overflow"));
     expect(root.getAttribute("data-fluent")).toBe("overflow");
     expect(root.getAttribute("data-overflow-count")).toBe("1");
 
     const items = root.querySelectorAll<HTMLElement>("fluent-overflow-item");
     expect(items[1]?.hasAttribute("hidden")).toBe(true);
 
-    const trigger = root.querySelector<HTMLElement>(
+    const trigger = must(root.querySelector<HTMLElement>(
       "fluent-overflow-menu-trigger",
-    )!;
+    ));
     expect(trigger.hasAttribute("hidden")).toBe(false);
 
     const agent = createAgent();

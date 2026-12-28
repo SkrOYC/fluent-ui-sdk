@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import LinkFixture from "./LinkFixture.svelte";
+import LinkFixture from "../../test/link/LinkFixture.svelte";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;

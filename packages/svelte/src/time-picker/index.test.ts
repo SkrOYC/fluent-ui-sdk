@@ -1,7 +1,7 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
-import TimePickerFixture from "./TimePickerFixture.svelte";
+import TimePickerFixture from "../../test/time-picker/TimePickerFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 

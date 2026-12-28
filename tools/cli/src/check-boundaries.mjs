@@ -51,7 +51,14 @@ for (const pkgName of readdirSync(PACKAGES_DIR)) {
 
   for (const file of walk(srcDir)) {
     const isTestFile = /\.(test|spec)\.(ts|tsx|js)$/.test(file)
-    const isTest = isTestFile || file.endsWith("TestFixture.svelte")
+    const isTest = isTestFile
+    if (file.endsWith("Fixture.svelte")) {
+      addViolation(
+        file,
+        "no-test-fixture-in-src",
+        `Test fixture .svelte files must live under packages/<fw>/test/, not packages/<fw>/src/. Move this fixture into packages/svelte/test/ and update the test import.`
+      )
+    }
     const content = readFileSync(file, "utf8")
 
     if (/from\s+["'](?:\.\.\/){2,}packages\//.test(content)) {

@@ -9,6 +9,13 @@ import {
   BreadcrumbList,
 } from "../../dist/breadcrumb/index.js"
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
 
 describe("Angular Breadcrumb", () => {
@@ -42,7 +49,7 @@ describe("Angular Breadcrumb", () => {
     fixture.detectChanges()
 
     const host = fixture.nativeElement as HTMLElement
-    const nav = host.querySelector("nav")!
+    const nav = must(host.querySelector("nav"))
     const buttons = host.querySelectorAll("button")
     expect(nav.getAttribute("aria-label")).toBe("Path")
     expect(nav.getAttribute("data-size")).toBe("large")

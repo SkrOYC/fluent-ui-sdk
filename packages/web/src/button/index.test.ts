@@ -4,6 +4,13 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { createAgent } from "../agent/index.js"
 import { applyFluentButton } from "./index.js"
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
 }
@@ -26,8 +33,8 @@ describe("@fluent-ui-sdk/web Button", () => {
     document.body.append(container)
     await Promise.resolve()
 
-    const uiBtn = container.querySelector("ui-button")!
-    const nativeBtn = uiBtn.querySelector("button")!
+    const uiBtn = must(container.querySelector("ui-button"))
+    const nativeBtn = must(uiBtn.querySelector("button"))
     applyFluentButton(nativeBtn, {
       appearance: "primary",
       size: "large",

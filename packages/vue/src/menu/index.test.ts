@@ -13,6 +13,13 @@ import {
   MenuTrigger,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -79,7 +86,7 @@ describe("Vue Menu", () => {
     unmountApp = () => app.unmount();
     await nextTick();
 
-    const trigger = container.querySelector<HTMLButtonElement>("button")!;
+    const trigger = must(container.querySelector<HTMLButtonElement>("button"));
     trigger.click();
     await nextTick();
 

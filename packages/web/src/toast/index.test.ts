@@ -10,6 +10,13 @@ import {
   createToaster,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
@@ -52,7 +59,7 @@ describe("Web Components Toast", () => {
     });
     await Promise.resolve();
 
-    const toastEl = region.querySelector<HTMLElement>("ui-toast")!;
+    const toastEl = must(region.querySelector<HTMLElement>("ui-toast"));
     expect(toastEl).toBeTruthy();
     applyFluentToast(toastEl, { appearance: "inverted", intent: "success" });
     const titleEl = toastEl.querySelector<HTMLElement>("ui-toast-title");

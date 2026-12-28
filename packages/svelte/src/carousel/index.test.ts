@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
-import CarouselFixture from "./CarouselFixture.svelte";
+import CarouselFixture from "../../test/carousel/CarouselFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 

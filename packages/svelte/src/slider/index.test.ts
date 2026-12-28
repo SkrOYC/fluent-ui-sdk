@@ -1,7 +1,7 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import SliderFixture from "./SliderFixture.svelte";
+import SliderFixture from "../../test/slider/SliderFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 

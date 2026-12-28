@@ -1,7 +1,14 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
-import AccordionFixture from "./AccordionFixture.svelte";
+import AccordionFixture from "../../test/accordion/AccordionFixture.svelte";
+
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
@@ -11,7 +18,7 @@ describe("Svelte Accordion", () => {
   it("expands and collapses items with bind:value, applies Fluent attributes, and supports agent press", async () => {
     render(AccordionFixture);
 
-    const root = document.querySelector<HTMLElement>('[data-fluent="accordion"]')!;
+    const root = must(document.querySelector<HTMLElement>('[data-fluent="accordion"]'));
     expect(root.getAttribute("data-size")).toBe("large");
     expect(root.getAttribute("data-expand-icon-position")).toBe("end");
 

@@ -1,7 +1,7 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, describe, expect, it } from "vitest";
-import ToastFixture from "./ToastFixture.svelte";
+import ToastFixture from "../../test/toast/ToastFixture.svelte";
 import { createToaster } from "./index.js";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;

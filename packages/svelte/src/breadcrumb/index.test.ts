@@ -1,6 +1,13 @@
 import { flushSync, mount, unmount } from "svelte"
 import { afterEach, describe, expect, it } from "vitest"
-import BreadcrumbFixture from "./BreadcrumbFixture.svelte"
+import BreadcrumbFixture from "../../test/breadcrumb/BreadcrumbFixture.svelte"
+
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
 
@@ -24,7 +31,7 @@ describe("Svelte Breadcrumb", () => {
     instance = mount(BreadcrumbFixture, { target })
     flushSync()
 
-    const nav = target.querySelector("nav")!
+    const nav = must(target.querySelector("nav"))
     const buttons = target.querySelectorAll("button")
     expect(nav.getAttribute("aria-label")).toBe("Path")
     expect(nav.getAttribute("data-size")).toBe("large")

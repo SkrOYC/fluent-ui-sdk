@@ -4,6 +4,13 @@ import { afterEach, describe, expect, it } from "vitest"
 import { createAgent } from "../agent/index.js"
 import { applyFluentInput } from "./index.js"
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
 }
@@ -30,7 +37,7 @@ describe("@fluent-ui-sdk/web Input", () => {
     document.body.append(container)
     await Promise.resolve()
 
-    const nativeInput = container.querySelector("input")!
+    const nativeInput = must(container.querySelector("input"))
     applyFluentInput(nativeInput, { appearance: "underline", size: "small" })
 
     const screen = within(container)

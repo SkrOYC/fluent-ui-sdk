@@ -1,6 +1,6 @@
 import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
-import BadgeFixture from "./BadgeFixture.svelte";
+import BadgeFixture from "../../test/badge/BadgeFixture.svelte";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;

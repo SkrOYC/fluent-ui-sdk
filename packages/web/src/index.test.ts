@@ -6,6 +6,13 @@ import { applyFluentButton } from "./button/index.js"
 import "./message-bar/index.js"
 import { applyFluentToggleButton } from "./toggle-button/index.js"
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
 }
@@ -49,8 +56,8 @@ describe("@fluent-ui-sdk/web", () => {
     document.body.append(container)
     await Promise.resolve()
 
-    const uiBtn = container.querySelector("ui-button")!
-    const nativeBtn = uiBtn.querySelector("button")!
+    const uiBtn = must(container.querySelector("ui-button"))
+    const nativeBtn = must(uiBtn.querySelector("button"))
     applyFluentButton(nativeBtn, {
       appearance: "primary",
       size: "large",
@@ -58,8 +65,8 @@ describe("@fluent-ui-sdk/web", () => {
     })
     uiBtn.addEventListener("action", onSave)
 
-    const uiToggle = container.querySelector("ui-toggle")!
-    const nativeToggle = uiToggle.querySelector("button")!
+    const uiToggle = must(container.querySelector("ui-toggle"))
+    const nativeToggle = must(uiToggle.querySelector("button"))
     applyFluentToggleButton(nativeToggle, {
       appearance: "subtle",
       size: "small",
