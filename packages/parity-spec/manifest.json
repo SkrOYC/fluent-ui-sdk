@@ -652,7 +652,7 @@
       "tier": 4,
       "strategy": "wrap",
       "uiSdkEntry": "carousel",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "data-grid",

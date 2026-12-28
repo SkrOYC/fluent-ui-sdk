@@ -177,6 +177,11 @@
       "types": "./src/toolbar/index.tsx",
       "solid": "./src/toolbar/index.tsx",
       "default": "./src/toolbar/index.tsx"
+    },
+    "./carousel": {
+      "types": "./src/carousel/index.tsx",
+      "solid": "./src/carousel/index.tsx",
+      "default": "./src/carousel/index.tsx"
     }
   },
   "dependencies": {

@@ -192,6 +192,11 @@
       "svelte": "./src/toolbar/index.ts",
       "types": "./src/toolbar/index.ts",
       "default": "./src/toolbar/index.ts"
+    },
+    "./carousel": {
+      "svelte": "./src/carousel/index.ts",
+      "types": "./src/carousel/index.ts",
+      "default": "./src/carousel/index.ts"
     }
   },
   "dependencies": {
