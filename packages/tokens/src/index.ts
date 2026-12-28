@@ -1,0 +1,70 @@
+import {
+  teamsHighContrastTheme,
+  webDarkTheme,
+  webLightTheme,
+  type Theme,
+} from "@fluentui/react-components"
+
+export type FluentThemeName = "light" | "dark" | "high-contrast"
+
+export const fluentThemes: Record<FluentThemeName, Theme> = {
+  light: webLightTheme,
+  dark: webDarkTheme,
+  "high-contrast": teamsHighContrastTheme,
+}
+
+export function themeToCssVars(theme: Theme): string[] {
+  return Object.entries(theme).map(([key, value]) => `  --${key}: ${value};`)
+}
+
+export function buildUiSdkBridge(theme: Theme): string[] {
+  return [
+    `  --ui-background: ${theme.colorNeutralBackground1};`,
+    `  --ui-foreground: ${theme.colorNeutralForeground1};`,
+    `  --ui-muted: ${theme.colorNeutralBackground2};`,
+    `  --ui-muted-foreground: ${theme.colorNeutralForeground2};`,
+    `  --ui-border: ${theme.colorNeutralStroke1};`,
+    `  --ui-input: ${theme.colorNeutralStroke1};`,
+    `  --ui-primary: ${theme.colorBrandBackground};`,
+    `  --ui-primary-foreground: ${theme.colorNeutralForegroundOnBrand};`,
+    `  --ui-destructive: ${theme.colorStatusDangerBackground3};`,
+    `  --ui-ring: ${theme.colorStrokeFocus2};`,
+    `  --ui-ring-border: ${theme.colorStrokeFocus1};`,
+    `  --ui-radius: ${theme.borderRadiusMedium};`,
+    `  --ui-font-sans: ${theme.fontFamilyBase};`,
+    `  --ui-font-mono: ${theme.fontFamilyMonospace};`,
+  ]
+}
+
+export function generateTokensCss(): string {
+  const lightVars = [
+    ...themeToCssVars(webLightTheme),
+    ...buildUiSdkBridge(webLightTheme),
+  ].join("\n")
+  const darkVars = [
+    ...themeToCssVars(webDarkTheme),
+    ...buildUiSdkBridge(webDarkTheme),
+  ].join("\n")
+  const hcVars = [
+    ...themeToCssVars(teamsHighContrastTheme),
+    ...buildUiSdkBridge(teamsHighContrastTheme),
+  ].join("\n")
+
+  return [
+    "@layer fluent-tokens {",
+    '  :root, [data-fluent-theme="light"] {',
+    "    color-scheme: light;",
+    lightVars,
+    "  }",
+    '  [data-fluent-theme="dark"] {',
+    "    color-scheme: dark;",
+    darkVars,
+    "  }",
+    '  [data-fluent-theme="high-contrast"] {',
+    "    color-scheme: dark;",
+    hcVars,
+    "  }",
+    "}",
+    "",
+  ].join("\n")
+}

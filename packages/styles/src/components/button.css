@@ -1,0 +1,126 @@
+@layer fluent {
+  [data-fluent="button"][data-slot="button"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacingHorizontalSNudge, 6px);
+    min-width: 96px;
+    min-height: 32px;
+    padding: 5px var(--spacingHorizontalM, 12px);
+    border: var(--strokeWidthThin, 1px) solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusMedium, 4px);
+    background-color: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300, 14px);
+    font-weight: var(--fontWeightSemibold, 600);
+    line-height: var(--lineHeightBase300, 20px);
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    transition:
+      background-color var(--durationFaster, 100ms) var(--curveEasyEase, ease),
+      border-color var(--durationFaster, 100ms) var(--curveEasyEase, ease),
+      color var(--durationFaster, 100ms) var(--curveEasyEase, ease);
+  }
+
+  [data-fluent="button"][data-slot="button"]:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--colorNeutralBackground1Hover);
+    border-color: var(--colorNeutralStroke1Hover);
+    color: var(--colorNeutralForeground1Hover);
+  }
+
+  [data-fluent="button"][data-slot="button"]:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--colorNeutralBackground1Pressed);
+    border-color: var(--colorNeutralStroke1Pressed);
+    color: var(--colorNeutralForeground1Pressed);
+  }
+
+  [data-fluent="button"][data-slot="button"]:focus-visible {
+    outline: var(--strokeWidthThick, 2px) solid var(--colorStrokeFocus2);
+    outline-offset: 1px;
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="primary"] {
+    background-color: var(--colorBrandBackground);
+    border-color: transparent;
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="primary"]:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--colorBrandBackgroundHover);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="primary"]:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--colorBrandBackgroundPressed);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="outline"] {
+    background-color: var(--colorTransparentBackground);
+    border-color: var(--colorNeutralStroke1);
+    color: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="subtle"] {
+    background-color: var(--colorSubtleBackground);
+    border-color: transparent;
+    color: var(--colorNeutralForeground2);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="subtle"]:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--colorSubtleBackgroundHover);
+    color: var(--colorNeutralForeground2Hover);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="transparent"] {
+    background-color: var(--colorTransparentBackground);
+    border-color: transparent;
+    color: var(--colorNeutralForeground2);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-appearance="transparent"]:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--colorNeutralForeground2BrandHover);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-size="small"] {
+    min-width: 64px;
+    min-height: 24px;
+    padding: 3px var(--spacingHorizontalS, 8px);
+    font-size: var(--fontSizeBase200, 12px);
+    line-height: var(--lineHeightBase200, 16px);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-size="large"] {
+    min-width: 96px;
+    min-height: 40px;
+    padding: 8px var(--spacingHorizontalL, 16px);
+    font-size: var(--fontSizeBase400, 16px);
+    line-height: var(--lineHeightBase400, 22px);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-shape="circular"] {
+    border-radius: var(--borderRadiusCircular, 10000px);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-shape="square"] {
+    border-radius: var(--borderRadiusNone, 0px);
+  }
+
+  [data-fluent="button"][data-slot="button"][data-icon-only="true"] {
+    min-width: 32px;
+    padding-inline: 5px;
+  }
+
+  [data-fluent="button"][data-slot="button"]:disabled,
+  [data-fluent="button"][data-slot="button"][aria-disabled="true"] {
+    background-color: var(--colorNeutralBackgroundDisabled);
+    border-color: var(--colorNeutralStrokeDisabled);
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+  }
+
+  [data-fluent="button"][data-slot="button"]:not([data-pending]) [data-show="pending"],
+  [data-fluent="button"][data-slot="button"][data-pending] [data-show="idle"] {
+    display: none;
+  }
+}

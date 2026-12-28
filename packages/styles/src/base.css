@@ -1,0 +1,9 @@
+@import "@ui-sdk/core/layer.css";
+@import "@fluent-ui-sdk/tokens/tokens.css";
+
+@layer fluent-base {
+  [data-fluent] {
+    font-family: var(--fontFamilyBase);
+    box-sizing: border-box;
+  }
+}

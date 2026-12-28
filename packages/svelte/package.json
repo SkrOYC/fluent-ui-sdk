@@ -1,0 +1,44 @@
+{
+  "name": "@fluent-ui-sdk/svelte",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./button": {
+      "svelte": "./src/button/index.ts",
+      "types": "./src/button/index.ts",
+      "default": "./src/button/index.ts"
+    },
+    "./message-bar": {
+      "svelte": "./src/message-bar/index.ts",
+      "types": "./src/message-bar/index.ts",
+      "default": "./src/message-bar/index.ts"
+    },
+    "./agent": {
+      "svelte": "./src/agent/index.ts",
+      "types": "./src/agent/index.ts",
+      "default": "./src/agent/index.ts"
+    }
+  },
+  "dependencies": {
+    "@fluent-ui-sdk/primitives": "workspace:*",
+    "@fluent-ui-sdk/styles": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/svelte": "0.1.0-beta.26"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.33"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/svelte": "^5.3.1",
+    "@testing-library/user-event": "^14.6.1",
+    "svelte": "5.63.0",
+    "svelte-check": "4.8.2"
+  },
+  "scripts": {
+    "build": "svelte-check --tsconfig ./tsconfig.json",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  }
+}

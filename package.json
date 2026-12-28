@@ -1,0 +1,32 @@
+{
+  "name": "fluent-ui-sdk",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint:oxlint": "oxlint --config oxlint.json packages tools",
+    "lint:boundaries": "node tools/cli/src/check-boundaries.mjs",
+    "lint": "pnpm run lint:oxlint && pnpm run lint:boundaries",
+    "parity": "node tools/cli/src/check-parity.mjs",
+    "verify": "node tools/cli/src/cli.mjs verify",
+    "prove": "node tools/cli/src/cli.mjs prove"
+  },
+  "devDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@fluentui/react-components": "9.75.3",
+    "fast-check": "5.0.1",
+    "jsdom": "31.3.0",
+    "oxlint": "1.100.0",
+    "turbo": "2.11.17",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

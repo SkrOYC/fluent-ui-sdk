@@ -1,0 +1,19 @@
+{
+  "name": "@fluent-ui-sdk/primitives",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./message-bar": {
+      "types": "./dist/message-bar/index.d.ts",
+      "default": "./dist/message-bar/index.js"
+    }
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

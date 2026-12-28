@@ -1,0 +1,20 @@
+{
+  "name": "@fluent-ui-sdk/styles",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./base.css": "./src/base.css",
+    "./button.css": "./src/components/button.css",
+    "./message-bar.css": "./src/components/message-bar.css",
+    "./all.css": "./src/all.css"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@fluent-ui-sdk/tokens": "workspace:*"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('@fluent-ui-sdk/styles ready')\"",
+    "typecheck": "node -e \"process.exit(0)\"",
+    "test": "node -e \"process.exit(0)\""
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@fluent-ui-sdk/solid",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./button": {
+      "types": "./src/button/index.tsx",
+      "default": "./src/button/index.tsx"
+    },
+    "./message-bar": {
+      "types": "./src/message-bar/index.tsx",
+      "default": "./src/message-bar/index.tsx"
+    },
+    "./agent": {
+      "types": "./src/agent/index.ts",
+      "default": "./src/agent/index.ts"
+    }
+  },
+  "dependencies": {
+    "@fluent-ui-sdk/primitives": "workspace:*",
+    "@fluent-ui-sdk/styles": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/solid": "0.1.0-beta.26"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "@solidjs/compiler": "2.0.5",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.6",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/user-event": "^14.6.1",
+    "solid-js": "2.0.6"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

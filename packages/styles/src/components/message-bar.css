@@ -1,0 +1,83 @@
+@layer fluent {
+  [data-slot="message-bar"] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--spacingHorizontalS, 8px);
+    min-height: 36px;
+    padding: var(--spacingVerticalSNudge, 6px) var(--spacingHorizontalM, 12px);
+    border: var(--strokeWidthThin, 1px) solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusMedium, 4px);
+    background-color: var(--colorNeutralBackground3);
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase200, 12px);
+    line-height: var(--lineHeightBase200, 16px);
+  }
+
+  [data-slot="message-bar"][data-dismissed] {
+    display: none;
+  }
+
+  [data-slot="message-bar"][data-shape="square"] {
+    border-radius: var(--borderRadiusNone, 0px);
+  }
+
+  [data-slot="message-bar"][data-layout="multiline"] {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    padding-block: var(--spacingVerticalS, 8px);
+  }
+
+  [data-slot="message-bar"][data-intent="warning"] {
+    background-color: var(--colorStatusWarningBackground1);
+    border-color: var(--colorStatusWarningBorder1);
+  }
+
+  [data-slot="message-bar"][data-intent="error"] {
+    background-color: var(--colorStatusDangerBackground1);
+    border-color: var(--colorStatusDangerBorder1);
+  }
+
+  [data-slot="message-bar"][data-intent="success"] {
+    background-color: var(--colorStatusSuccessBackground1);
+    border-color: var(--colorStatusSuccessBorder1);
+  }
+
+  [data-slot="message-bar-title"] {
+    font-weight: var(--fontWeightSemibold, 600);
+    margin-inline-end: var(--spacingHorizontalXS, 4px);
+  }
+
+  [data-slot="message-bar-body"] {
+    min-width: 0;
+  }
+
+  [data-slot="message-bar-actions"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXS, 4px);
+  }
+
+  [data-slot="message-bar-dismiss"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    border: 0;
+    border-radius: var(--borderRadiusSmall, 2px);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  [data-slot="message-bar-dismiss"]:hover {
+    background-color: var(--colorSubtleBackgroundHover);
+  }
+
+  [data-slot="message-bar-dismiss"]:focus-visible {
+    outline: var(--strokeWidthThick, 2px) solid var(--colorStrokeFocus2);
+    outline-offset: 1px;
+  }
+}

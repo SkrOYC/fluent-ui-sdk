@@ -1,0 +1,31 @@
+<script lang="ts">
+  import { Button } from "./button/index.js"
+  import {
+    MessageBar,
+    MessageBarActions,
+    MessageBarBody,
+    MessageBarDismiss,
+    MessageBarTitle,
+  } from "./message-bar/index.js"
+
+  interface Props {
+    onSave?: () => void
+  }
+
+  let { onSave }: Props = $props()
+</script>
+
+<div>
+  <Button appearance="primary" size="large" shape="circular" onclick={onSave}>
+    Save document
+  </Button>
+  <MessageBar intent="warning" aria-label="Storage warning">
+    <MessageBarBody>
+      <MessageBarTitle>Storage almost full</MessageBarTitle>
+      Free up space to keep syncing.
+    </MessageBarBody>
+    <MessageBarActions>
+      <MessageBarDismiss aria-label="Dismiss warning">×</MessageBarDismiss>
+    </MessageBarActions>
+  </MessageBar>
+</div>

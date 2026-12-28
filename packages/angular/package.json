@@ -1,0 +1,41 @@
+{
+  "name": "@fluent-ui-sdk/angular",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./button": {
+      "types": "./dist/button/index.d.ts",
+      "default": "./dist/button/index.js"
+    },
+    "./message-bar": {
+      "types": "./dist/message-bar/index.d.ts",
+      "default": "./dist/message-bar/index.js"
+    },
+    "./agent": {
+      "types": "./dist/agent/index.d.ts",
+      "default": "./dist/agent/index.js"
+    }
+  },
+  "dependencies": {
+    "@fluent-ui-sdk/primitives": "workspace:*",
+    "@fluent-ui-sdk/styles": "workspace:*",
+    "@ui-sdk/angular": "0.1.0-beta.26",
+    "@ui-sdk/core": "0.1.0-beta.26"
+  },
+  "peerDependencies": {
+    "@angular/core": "^21.0.0 || ^22.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/compiler-cli": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "rxjs": "^7.8.2"
+  },
+  "scripts": {
+    "build": "ngc -p tsconfig.json",
+    "typecheck": "ngc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}
