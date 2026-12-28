@@ -27,6 +27,11 @@
       "svelte": "./src/input/index.ts",
       "types": "./src/input/index.ts",
       "default": "./src/input/index.ts"
+    },
+    "./checkbox": {
+      "svelte": "./src/checkbox/index.ts",
+      "types": "./src/checkbox/index.ts",
+      "default": "./src/checkbox/index.ts"
     }
   },
   "dependencies": {

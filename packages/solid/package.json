@@ -22,6 +22,10 @@
     "./input": {
       "types": "./src/input/index.tsx",
       "default": "./src/input/index.tsx"
+    },
+    "./checkbox": {
+      "types": "./src/checkbox/index.tsx",
+      "default": "./src/checkbox/index.tsx"
     }
   },
   "dependencies": {

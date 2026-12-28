@@ -1,0 +1,66 @@
+@layer fluent {
+  [data-fluent="checkbox"][data-slot="checkbox"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: var(--strokeWidthThin, 1px) solid var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusSmall, 2px);
+    background-color: var(--colorTransparentBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+    cursor: pointer;
+    transition:
+      background-color var(--durationFaster, 100ms) var(--curveEasyEase, ease),
+      border-color var(--durationFaster, 100ms) var(--curveEasyEase, ease);
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"][data-size="large"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"][data-shape="circular"] {
+    border-radius: var(--borderRadiusCircular, 10000px);
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"]:hover:not(:disabled):not([data-disabled]) {
+    border-color: var(--colorNeutralStrokeAccessibleHover);
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"][data-checked],
+  [data-fluent="checkbox"][data-slot="checkbox"][data-indeterminate] {
+    background-color: var(--colorCompoundBrandBackground);
+    border-color: var(--colorCompoundBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"][data-checked]:hover:not(:disabled):not([data-disabled]),
+  [data-fluent="checkbox"][data-slot="checkbox"][data-indeterminate]:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--colorCompoundBrandBackgroundHover);
+    border-color: var(--colorCompoundBrandBackgroundHover);
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"]:focus-visible {
+    outline: var(--strokeWidthThick, 2px) solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"]:disabled,
+  [data-fluent="checkbox"][data-slot="checkbox"][data-disabled] {
+    background-color: var(--colorTransparentBackground);
+    border-color: var(--colorNeutralStrokeDisabled);
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+  }
+
+  [data-fluent="checkbox"][data-slot="checkbox"] [data-slot="checkbox-indicator"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+  }
+}

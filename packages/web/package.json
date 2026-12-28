@@ -22,6 +22,10 @@
     "./input": {
       "types": "./dist/input/index.d.ts",
       "default": "./dist/input/index.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox/index.d.ts",
+      "default": "./dist/checkbox/index.js"
     }
   },
   "dependencies": {

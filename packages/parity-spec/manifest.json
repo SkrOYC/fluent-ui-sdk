@@ -129,7 +129,18 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "checkbox",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "checkbox.css",
+      "variants": {
+        "shape": [
+          "square",
+          "circular"
+        ],
+        "size": [
+          "medium",
+          "large"
+        ]
+      }
     },
     {
       "id": "switch",
