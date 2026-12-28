@@ -1,0 +1,90 @@
+@layer fluent {
+  [data-fluent="time-picker"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXXS);
+    min-height: 32px;
+    padding: 0 var(--spacingHorizontalSNudge);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    color: var(--colorNeutralForeground1);
+    background-color: var(--colorNeutralBackground1);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    border-bottom-color: var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusMedium);
+    box-sizing: border-box;
+    transition:
+      border-color var(--durationUltraFast) var(--curveEasyEase),
+      background-color var(--durationUltraFast) var(--curveEasyEase);
+  }
+
+  [data-fluent="time-picker"]:hover:not([data-disabled]) {
+    border-color: var(--colorNeutralStroke1Hover);
+    border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+  }
+
+  [data-fluent="time-picker"]:focus-within {
+    border-bottom-color: var(--colorCompoundBrandStroke);
+    outline: 2px solid transparent;
+  }
+
+  [data-fluent="time-picker"][data-invalid] {
+    border-color: var(--colorPaletteRedBorder2);
+  }
+
+  [data-fluent="time-picker"][data-disabled] {
+    color: var(--colorNeutralForegroundDisabled);
+    background-color: var(--colorNeutralBackgroundDisabled);
+    border-color: var(--colorNeutralStrokeDisabled);
+    cursor: not-allowed;
+  }
+
+  [data-fluent="time-picker"][data-size="small"] {
+    min-height: 24px;
+    padding: 0 var(--spacingHorizontalS);
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+  }
+
+  [data-fluent="time-picker"][data-size="large"] {
+    min-height: 40px;
+    padding: 0 var(--spacingHorizontalM);
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+  }
+
+  [data-fluent="time-picker"][data-appearance="underline"] {
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom-color: var(--colorNeutralStrokeAccessible);
+    border-radius: 0;
+  }
+
+  [data-fluent="time-picker"][data-appearance="filled-darker"] {
+    background-color: var(--colorNeutralBackground3);
+    border-color: transparent;
+  }
+
+  [data-fluent="time-picker"][data-appearance="filled-lighter"] {
+    background-color: var(--colorNeutralBackground1);
+    border-color: transparent;
+  }
+
+  [data-fluent="time-picker"] [data-segment],
+  [data-fluent="time-picker-segment"] {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px var(--spacingHorizontalXXS);
+    border-radius: var(--borderRadiusSmall);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+
+  [data-fluent="time-picker"] [data-segment]:focus,
+  [data-fluent="time-picker-segment"]:focus {
+    background-color: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+}

@@ -157,6 +157,36 @@
       "svelte": "./src/rating/index.ts",
       "types": "./src/rating/index.ts",
       "default": "./src/rating/index.ts"
+    },
+    "./calendar": {
+      "svelte": "./src/calendar/index.ts",
+      "types": "./src/calendar/index.ts",
+      "default": "./src/calendar/index.ts"
+    },
+    "./date-picker": {
+      "svelte": "./src/date-picker/index.ts",
+      "types": "./src/date-picker/index.ts",
+      "default": "./src/date-picker/index.ts"
+    },
+    "./time-picker": {
+      "svelte": "./src/time-picker/index.ts",
+      "types": "./src/time-picker/index.ts",
+      "default": "./src/time-picker/index.ts"
+    },
+    "./tag-picker": {
+      "svelte": "./src/tag-picker/index.ts",
+      "types": "./src/tag-picker/index.ts",
+      "default": "./src/tag-picker/index.ts"
+    },
+    "./swatch-picker": {
+      "svelte": "./src/swatch-picker/index.ts",
+      "types": "./src/swatch-picker/index.ts",
+      "default": "./src/swatch-picker/index.ts"
+    },
+    "./tree": {
+      "svelte": "./src/tree/index.ts",
+      "types": "./src/tree/index.ts",
+      "default": "./src/tree/index.ts"
     }
   },
   "dependencies": {

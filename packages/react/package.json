@@ -126,6 +126,30 @@
     "./rating": {
       "types": "./dist/rating/index.d.ts",
       "default": "./dist/rating/index.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar/index.d.ts",
+      "default": "./dist/calendar/index.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker/index.d.ts",
+      "default": "./dist/date-picker/index.js"
+    },
+    "./time-picker": {
+      "types": "./dist/time-picker/index.d.ts",
+      "default": "./dist/time-picker/index.js"
+    },
+    "./tag-picker": {
+      "types": "./dist/tag-picker/index.d.ts",
+      "default": "./dist/tag-picker/index.js"
+    },
+    "./swatch-picker": {
+      "types": "./dist/swatch-picker/index.d.ts",
+      "default": "./dist/swatch-picker/index.js"
+    },
+    "./tree": {
+      "types": "./dist/tree/index.d.ts",
+      "default": "./dist/tree/index.js"
     }
   },
   "dependencies": {

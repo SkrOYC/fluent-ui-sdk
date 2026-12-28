@@ -1,0 +1,28 @@
+import { createAgent } from "@ui-sdk/core/agent";
+import { cleanup, render } from "@testing-library/svelte";
+import { afterEach, describe, expect, it } from "vitest";
+import TagPickerFixture from "./TagPickerFixture.svelte";
+
+(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+
+afterEach(() => {
+  cleanup();
+});
+
+describe("@fluent-ui-sdk/svelte/tag-picker", () => {
+  it("renders Fluent tag-picker attributes and updates tags via agent", async () => {
+    render(TagPickerFixture);
+
+    const control = document.querySelector('[data-fluent="tag-picker-control"]') as HTMLElement;
+    expect(control.getAttribute("data-appearance")).toBe("filled-darker");
+    expect(control.getAttribute("data-size")).toBe("large");
+    expect(control.textContent).toContain("Fluent");
+
+    const agent = createAgent();
+    const res = await agent.act({
+      steps: [{ ref: "Project tags", action: "insert", args: [{ id: "t2", type: "tag", value: "design", label: "Design" }] }],
+    });
+    expect(res.ok).toBe(true);
+    expect(control.textContent).toContain("Design");
+  });
+});

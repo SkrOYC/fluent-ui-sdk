@@ -142,6 +142,36 @@
       "types": "./src/rating/index.tsx",
       "solid": "./src/rating/index.tsx",
       "default": "./src/rating/index.tsx"
+    },
+    "./calendar": {
+      "types": "./src/calendar/index.tsx",
+      "solid": "./src/calendar/index.tsx",
+      "default": "./src/calendar/index.tsx"
+    },
+    "./date-picker": {
+      "types": "./src/date-picker/index.tsx",
+      "solid": "./src/date-picker/index.tsx",
+      "default": "./src/date-picker/index.tsx"
+    },
+    "./time-picker": {
+      "types": "./src/time-picker/index.tsx",
+      "solid": "./src/time-picker/index.tsx",
+      "default": "./src/time-picker/index.tsx"
+    },
+    "./tag-picker": {
+      "types": "./src/tag-picker/index.tsx",
+      "solid": "./src/tag-picker/index.tsx",
+      "default": "./src/tag-picker/index.tsx"
+    },
+    "./swatch-picker": {
+      "types": "./src/swatch-picker/index.tsx",
+      "solid": "./src/swatch-picker/index.tsx",
+      "default": "./src/swatch-picker/index.tsx"
+    },
+    "./tree": {
+      "types": "./src/tree/index.tsx",
+      "solid": "./src/tree/index.tsx",
+      "default": "./src/tree/index.tsx"
     }
   },
   "dependencies": {

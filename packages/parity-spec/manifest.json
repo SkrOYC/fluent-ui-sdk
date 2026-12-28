@@ -596,7 +596,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "calendar",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "date-picker",
@@ -604,7 +604,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "date-picker",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "time-picker",
@@ -612,7 +612,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "time-input",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "tag-picker",
@@ -620,7 +620,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "token-input",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "swatch-picker",
@@ -628,7 +628,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "color-picker",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "tree",
@@ -636,7 +636,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "tree",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "toolbar",
