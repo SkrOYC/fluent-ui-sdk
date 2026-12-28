@@ -10,7 +10,8 @@
     "no-console": "warn",
     "no-underscore-dangle": ["warn", { "allow": ["__UI_SDK_STRICT__"] }],
     "typescript/no-explicit-any": "error",
-    "typescript/consistent-type-imports": "error"
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-extraneous-class": ["error", { "allowWithDecorator": true }]
   },
   "overrides": [
     {

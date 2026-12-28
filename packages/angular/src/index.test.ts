@@ -1,25 +1,82 @@
-import "@angular/compiler"
-import { describe, expect, it } from "vitest"
-import { createAgent } from "./agent/index.js"
-import { Button } from "./button/index.js"
+import { Component } from "@angular/core"
+import { TestBed } from "@angular/core/testing"
+import { afterEach, describe, expect, it } from "vitest"
+import { createAgent } from "../dist/agent/index.js"
+import { Button } from "../dist/button/index.js"
 import {
   MessageBar,
   MessageBarActions,
   MessageBarBody,
   MessageBarDismiss,
   MessageBarTitle,
-} from "./message-bar/index.js"
-import { ToggleButton } from "./toggle-button/index.js"
+} from "../dist/message-bar/index.js"
+
+afterEach(() => {
+  TestBed.resetTestingModule()
+})
 
 describe("@fluent-ui-sdk/angular", () => {
-  it("exports Fluent Button, ToggleButton, MessageBar directives, and agent bridge", () => {
-    expect(Button).toBeTypeOf("function")
-    expect(ToggleButton).toBeTypeOf("function")
-    expect(MessageBar).toBeTypeOf("function")
-    expect(MessageBarBody).toBeTypeOf("function")
-    expect(MessageBarTitle).toBeTypeOf("function")
-    expect(MessageBarActions).toBeTypeOf("function")
-    expect(MessageBarDismiss).toBeTypeOf("function")
-    expect(createAgent).toBeTypeOf("function")
+  it("renders Fluent Button and MessageBar in DOM with variants, interaction, and agent support", async () => {
+    @Component({
+      standalone: true,
+      imports: [
+        Button,
+        MessageBar,
+        MessageBarBody,
+        MessageBarTitle,
+        MessageBarActions,
+        MessageBarDismiss,
+      ],
+      template: `
+        <button
+          fluentButton
+          appearance="primary"
+          size="large"
+          shape="circular"
+          (click)="saved = saved + 1"
+        >
+          Save document
+        </button>
+        <div fluentMessageBar intent="error" aria-label="Sync error">
+          <div fluentMessageBarBody>
+            <span fluentMessageBarTitle>Sync failed</span>
+            Retry in a moment.
+          </div>
+          <div fluentMessageBarActions>
+            <button fluentMessageBarDismiss aria-label="Dismiss error">×</button>
+          </div>
+        </div>
+      `,
+    })
+    class Host {
+      saved = 0
+    }
+
+    const fixture = TestBed.createComponent(Host)
+    fixture.detectChanges()
+    const agent = createAgent()
+
+    const button = fixture.nativeElement.querySelector(
+      'button[data-fluent="button"]'
+    ) as HTMLButtonElement
+    expect(button.getAttribute("data-appearance")).toBe("primary")
+    expect(button.getAttribute("data-size")).toBe("large")
+    expect(button.getAttribute("data-shape")).toBe("circular")
+
+    button.click()
+    fixture.detectChanges()
+    expect(fixture.componentInstance.saved).toBe(1)
+
+    const alert = fixture.nativeElement.querySelector(
+      '[role="alert"]'
+    ) as HTMLElement
+    expect(alert.getAttribute("data-intent")).toBe("error")
+
+    const dismissResult = await agent.act({
+      steps: [{ ref: "Sync error", action: "dismiss" }],
+    })
+    fixture.detectChanges()
+    expect(dismissResult.ok, dismissResult.error?.message).toBe(true)
+    expect(alert.hasAttribute("data-dismissed")).toBe(true)
   })
 })

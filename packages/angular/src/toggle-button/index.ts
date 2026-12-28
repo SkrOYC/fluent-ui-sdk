@@ -16,7 +16,13 @@ export type ToggleButtonShape = "rounded" | "circular" | "square"
   hostDirectives: [
     {
       directive: UiToggle,
-      inputs: ["pressed", "defaultPressed", "disabled", "value"],
+      inputs: [
+        "pressed",
+        "defaultPressed",
+        "disabled",
+        "focusableWhenDisabled",
+        "value",
+      ],
       outputs: ["pressedChange", "beforePressedChange"],
     },
   ],

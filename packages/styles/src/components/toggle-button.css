@@ -23,47 +23,75 @@
       color var(--durationFaster, 100ms) var(--curveEasyEase, ease);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"]:hover:not(:disabled) {
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="secondary"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="outline"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     background-color: var(--colorNeutralBackground1Hover);
     border-color: var(--colorNeutralStroke1Hover);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"][data-pressed] {
+  [data-fluent="toggle-button"][data-slot="toggle"][data-pressed]:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="toggle-button"][data-slot="toggle"][data-mixed]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     background-color: var(--colorNeutralBackground1Selected);
     border-color: var(--colorNeutralStroke1Pressed);
     color: var(--colorNeutralForeground1);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="primary"] {
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="primary"]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     background-color: var(--colorBrandBackground);
     border-color: transparent;
     color: var(--colorNeutralForegroundOnBrand);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="primary"][data-pressed] {
-    background-color: var(--colorBrandBackgroundSelected);
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="primary"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background-color: var(--colorBrandBackgroundHover);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="outline"] {
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="primary"][data-pressed]:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="primary"][data-mixed]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background-color: var(--colorBrandBackgroundSelected);
+    border-color: transparent;
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="outline"]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     background-color: var(--colorTransparentBackground);
     border-color: var(--colorNeutralStroke1);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="subtle"] {
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="subtle"]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     background-color: var(--colorSubtleBackground);
     border-color: transparent;
     color: var(--colorNeutralForeground2);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="subtle"][data-pressed] {
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="subtle"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background-color: var(--colorSubtleBackgroundHover);
+    color: var(--colorNeutralForeground2Hover);
+  }
+
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="subtle"][data-pressed]:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="subtle"][data-mixed]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     background-color: var(--colorSubtleBackgroundSelected);
+    border-color: transparent;
     color: var(--colorNeutralForeground2Selected);
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="transparent"] {
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="transparent"]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
     background-color: var(--colorTransparentBackground);
     border-color: transparent;
     color: var(--colorNeutralForeground2);
+  }
+
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="transparent"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background-color: var(--colorTransparentBackgroundHover);
+    color: var(--colorNeutralForeground2BrandHover);
+  }
+
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="transparent"][data-pressed]:not(:disabled, [data-disabled], [aria-disabled="true"]),
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="transparent"][data-mixed]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background-color: var(--colorTransparentBackgroundSelected);
+    border-color: transparent;
+    color: var(--colorNeutralForeground2BrandSelected);
   }
 
   [data-fluent="toggle-button"][data-slot="toggle"][data-size="small"] {
@@ -82,6 +110,21 @@
     line-height: var(--lineHeightBase400, 22px);
   }
 
+  [data-fluent="toggle-button"][data-slot="toggle"][data-icon-only="true"] {
+    min-width: 32px;
+    padding: 5px;
+  }
+
+  [data-fluent="toggle-button"][data-slot="toggle"][data-icon-only="true"][data-size="small"] {
+    min-width: 24px;
+    padding: 3px;
+  }
+
+  [data-fluent="toggle-button"][data-slot="toggle"][data-icon-only="true"][data-size="large"] {
+    min-width: 40px;
+    padding: 8px;
+  }
+
   [data-fluent="toggle-button"][data-slot="toggle"][data-shape="circular"] {
     border-radius: var(--borderRadiusCircular, 10000px);
   }
@@ -95,7 +138,9 @@
     outline-offset: 1px;
   }
 
-  [data-fluent="toggle-button"][data-slot="toggle"]:disabled {
+  [data-fluent="toggle-button"][data-slot="toggle"]:disabled,
+  [data-fluent="toggle-button"][data-slot="toggle"][data-disabled],
+  [data-fluent="toggle-button"][data-slot="toggle"][aria-disabled="true"] {
     background-color: var(--colorNeutralBackgroundDisabled);
     border-color: var(--colorNeutralStrokeDisabled);
     color: var(--colorNeutralForegroundDisabled);

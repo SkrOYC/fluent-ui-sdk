@@ -22,6 +22,8 @@ export type CheckboxSize = "medium" | "large"
         "required",
         "name",
         "value",
+        "form",
+        "parent",
       ],
       outputs: ["checkedChange", "beforeCheckedChange"],
     },

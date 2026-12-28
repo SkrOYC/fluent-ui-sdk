@@ -17,6 +17,7 @@ export type SwitchLabelPosition = "after" | "before" | "above"
         "required",
         "name",
         "value",
+        "form",
       ],
       outputs: ["checkedChange", "beforeCheckedChange"],
     },
