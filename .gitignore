@@ -7,3 +7,4 @@ proof-artifacts/
 .DS_Store
 .env
 .env.*
+.vitest/
