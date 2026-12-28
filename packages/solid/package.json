@@ -117,6 +117,11 @@
       "types": "./src/select/index.tsx",
       "solid": "./src/select/index.tsx",
       "default": "./src/select/index.tsx"
+    },
+    "./dropdown": {
+      "types": "./src/dropdown/index.tsx",
+      "solid": "./src/dropdown/index.tsx",
+      "default": "./src/dropdown/index.tsx"
     }
   },
   "dependencies": {
