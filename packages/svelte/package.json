@@ -197,6 +197,11 @@
       "svelte": "./src/carousel/index.ts",
       "types": "./src/carousel/index.ts",
       "default": "./src/carousel/index.ts"
+    },
+    "./data-grid": {
+      "types": "./src/data-grid/index.ts",
+      "svelte": "./src/data-grid/index.ts",
+      "default": "./src/data-grid/index.ts"
     }
   },
   "dependencies": {

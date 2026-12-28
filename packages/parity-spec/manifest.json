@@ -659,7 +659,7 @@
       "upstreamName": "DataGrid",
       "tier": 4,
       "strategy": "custom-primitive",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "persona",

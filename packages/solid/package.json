@@ -182,6 +182,11 @@
       "types": "./src/carousel/index.tsx",
       "solid": "./src/carousel/index.tsx",
       "default": "./src/carousel/index.tsx"
+    },
+    "./data-grid": {
+      "types": "./src/data-grid/index.tsx",
+      "solid": "./src/data-grid/index.tsx",
+      "default": "./src/data-grid/index.tsx"
     }
   },
   "dependencies": {

@@ -158,6 +158,10 @@
     "./carousel": {
       "types": "./dist/carousel/index.d.ts",
       "default": "./dist/carousel/index.js"
+    },
+    "./data-grid": {
+      "types": "./dist/data-grid/index.d.ts",
+      "default": "./dist/data-grid/index.js"
     }
   },
   "dependencies": {
