@@ -57,7 +57,7 @@ describe("React Menu", () => {
   });
 
   it("opens, selects items, toggles checkbox items, and closes on Escape", async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(...args: unknown[]) => void>();
     render(
       <Menu>
         <MenuTrigger>File</MenuTrigger>

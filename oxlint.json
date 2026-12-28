@@ -1,17 +1,27 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn"],
+  "plugins": ["typescript", "unicorn", "import", "vitest", "react", "jsx-a11y", "vue"],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn"
+    "suspicious": "error"
   },
   "rules": {
     "no-debugger": "error",
-    "no-console": "warn",
-    "no-underscore-dangle": ["warn", { "allow": ["__UI_SDK_STRICT__"] }],
+    "no-console": "error",
+    "no-underscore-dangle": ["error", { "allow": ["__UI_SDK_STRICT__"] }],
     "typescript/no-explicit-any": "error",
     "typescript/consistent-type-imports": "error",
-    "typescript/no-extraneous-class": ["error", { "allowWithDecorator": true }]
+    "typescript/no-extraneous-class": ["error", { "allowWithDecorator": true }],
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+    "vitest/expect-expect": [
+      "error",
+      { "assertFunctionNames": ["expect", "fc.assert", "checkServer", "check"] }
+    ],
+    "vitest/no-focused-tests": "error",
+    "vitest/no-disabled-tests": "error",
+    "vitest/require-mock-type-parameters": "error"
   },
   "overrides": [
     {

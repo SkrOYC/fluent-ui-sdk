@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { Button } from "./button/index.js"
+  import { Button } from "../src/button/index.js"
   import {
     MessageBar,
     MessageBarActions,
     MessageBarBody,
     MessageBarDismiss,
     MessageBarTitle,
-  } from "./message-bar/index.js"
-  import { ToggleButton } from "./toggle-button/index.js"
+  } from "../src/message-bar/index.js"
+  import { ToggleButton } from "../src/toggle-button/index.js"
 
   interface Props {
     onSave?: () => void

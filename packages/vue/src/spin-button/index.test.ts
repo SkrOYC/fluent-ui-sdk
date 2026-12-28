@@ -18,7 +18,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/vue/spin-button", () => {
   it("renders Fluent spin-button attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     const Host = defineComponent({
       setup() {
         return () =>

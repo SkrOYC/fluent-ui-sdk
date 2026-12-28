@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/svelte"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { createAgent } from "./agent/index.js"
-import TestFixture from "./TestFixture.svelte"
+import TestFixture from "../test/TestFixture.svelte"
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
@@ -14,7 +14,7 @@ afterEach(cleanup)
 describe("@fluent-ui-sdk/svelte", () => {
   it("renders Fluent Button, ToggleButton, and MessageBar with variants, interactions, and agent support", async () => {
     const agent = createAgent()
-    const onSave = vi.fn()
+    const onSave = vi.fn<(...args: unknown[]) => void>()
     render(TestFixture, { props: { onSave } })
 
     const button = screen.getByRole("button", { name: "Save document" })

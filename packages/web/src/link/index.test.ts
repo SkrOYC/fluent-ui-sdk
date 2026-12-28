@@ -27,7 +27,7 @@ describe("@fluent-ui-sdk/web Link", () => {
     expect(btnEl.dataset.appearance).toBe("subtle");
     expect(btnEl.dataset.inline).toBe("true");
 
-    const onClick = vi.fn();
+    const onClick = vi.fn<(...args: unknown[]) => void>();
     btnEl.addEventListener("click", onClick);
 
     const agent = createAgent();

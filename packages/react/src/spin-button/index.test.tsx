@@ -17,7 +17,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/react/spin-button", () => {
   it("renders Fluent spin-button attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
       <SpinButton
         appearance="filled-darker"

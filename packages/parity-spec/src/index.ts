@@ -3,6 +3,12 @@ import manifest from "../manifest.json" with { type: "json" }
 export type FrameworkId = "react" | "svelte" | "vue" | "solid" | "web" | "angular"
 export type ParityStatus = "planned" | "in-progress" | "implemented"
 export type ComponentStrategy = "wrap" | "custom-primitive"
+export type AgentMode = "interactive" | "read-only"
+
+export interface AgentExpectation {
+  supported: boolean
+  mode: AgentMode
+}
 
 export interface ParityComponentSpec {
   id: string
@@ -14,9 +20,12 @@ export interface ParityComponentSpec {
   cssFile?: string
   status: ParityStatus
   variants?: Record<string, string[]>
+  agent: AgentExpectation
+  ssr: boolean
 }
 
 export interface ParityManifest {
+  version: string
   upstreamPackage: string
   upstreamVersion: string
   uiSdkVersion: string

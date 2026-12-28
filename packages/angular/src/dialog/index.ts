@@ -61,16 +61,16 @@ export class Dialog {
 
       this.uiDialog.handle.instance.setOptions({
         id: "",
-        open: this.uiDialog.open(),
-        defaultOpen: this.uiDialog.defaultOpen(),
+        ...((v) => (v !== undefined ? { open: v } : {}))(this.uiDialog.open()),
+        ...((v) => (v !== undefined ? { defaultOpen: v } : {}))(this.uiDialog.defaultOpen()),
         modal: resolvedModal,
         closeOnOutsidePress: resolvedCloseOnOutsidePress,
-        presentation: this.uiDialog.presentation(),
+        ...((v) => (v !== undefined ? { presentation: v } : {}))(this.uiDialog.presentation()),
         dismissible: resolvedDismissible,
-        debug: this.uiDialog.debug(),
-        persistentElements: this.uiDialog.persistentElements(),
-        pendingAnnouncement: this.uiDialog.pendingAnnouncement(),
-        controller: this.uiDialog.controller(),
+        ...((v) => (v !== undefined ? { debug: v } : {}))(this.uiDialog.debug()),
+        ...((v) => (v !== undefined ? { persistentElements: v } : {}))(this.uiDialog.persistentElements()),
+        ...((v) => (v !== undefined ? { pendingAnnouncement: v } : {}))(this.uiDialog.pendingAnnouncement()),
+        ...((v) => (v !== undefined ? { controller: v } : {}))(this.uiDialog.controller()),
         onOpenChange: (open, details) => {
           this.uiDialog.beforeOpenChange.emit({ ...details, value: open });
           if (!details.canceled) {

@@ -28,7 +28,7 @@ afterEach(cleanup)
 describe("@fluent-ui-sdk/react", () => {
   it("matches upstream Fluent UI v9 Button semantics and exposes agent controls", async () => {
     const agent = createAgent()
-    const onSave = vi.fn()
+    const onSave = vi.fn<(...args: unknown[]) => void>()
 
     render(
       <div>

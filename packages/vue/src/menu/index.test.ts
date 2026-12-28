@@ -37,7 +37,7 @@ afterEach(() => {
 
 describe("Vue Menu", () => {
   it("opens, selects items, applies Fluent attributes, and supports agent press", async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(...args: unknown[]) => void>();
     container = document.createElement("div");
     document.body.appendChild(container);
     const app = createApp({

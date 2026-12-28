@@ -15,7 +15,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/angular Link", () => {
   it("renders Fluent Link in DOM with variants, click activation, and agent press", async () => {
-    const onAction = vi.fn();
+    const onAction = vi.fn<(...args: unknown[]) => void>();
 
     @Component({
       standalone: true,

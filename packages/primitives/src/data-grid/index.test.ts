@@ -164,11 +164,9 @@ describe("dataGrid primitive", () => {
                 view.api.clearSelection()
               }
 
-              if (selectionMode === "none") {
-                expect(view.state.selectedRows.length).toBe(0)
-              } else if (selectionMode === "single") {
-                expect(view.state.selectedRows.length).toBeLessThanOrEqual(1)
-              }
+              const maxSelected =
+                selectionMode === "none" ? 0 : selectionMode === "single" ? 1 : 2
+              expect(view.state.selectedRows.length).toBeLessThanOrEqual(maxSelected)
               expect(new Set(view.state.selectedRows).size).toBe(view.state.selectedRows.length)
             }
           } finally {

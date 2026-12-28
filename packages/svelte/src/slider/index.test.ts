@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/svelte/slider", () => {
   it("renders Fluent slider attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(SliderFixture, { props: { size: "small", defaultValue: 25, onValueChange } });
 
     const root = document.querySelector('[data-fluent="slider"]');

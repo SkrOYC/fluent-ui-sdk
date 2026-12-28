@@ -14,7 +14,7 @@ afterEach(cleanup);
 describe("@fluent-ui-sdk/svelte Link", () => {
   it("renders Fluent Link with variants, click activation, and agent press", async () => {
     const user = userEvent.setup();
-    const onclick = vi.fn();
+    const onclick = vi.fn<(...args: unknown[]) => void>();
     render(LinkFixture, { props: { onclick } });
 
     const linkEl = screen.getByRole("button", { name: "Learn more" });

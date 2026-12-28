@@ -32,7 +32,7 @@ afterEach(() => {
 
 describe("Angular Menu", () => {
   it("opens, selects items, applies Fluent attributes, and supports agent press", async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(...args: unknown[]) => void>();
 
     @Component({
       standalone: true,

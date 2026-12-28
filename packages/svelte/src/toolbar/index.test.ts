@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("Fluent Svelte Toolbar", () => {
   it("renders toolbar with Fluent attributes, handles click, and supports agent press", async () => {
-    const onBold = vi.fn();
+    const onBold = vi.fn<(...args: unknown[]) => void>();
     render(ToolbarFixture, { props: { onBold } });
 
     const toolbar = screen.getByRole("toolbar", { name: "Formatting" });

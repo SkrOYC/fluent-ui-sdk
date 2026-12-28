@@ -25,7 +25,7 @@ describe("@fluent-ui-sdk/web", () => {
     await customElements.whenDefined("fluent-message-bar")
 
     const agent = createAgent()
-    const onSave = vi.fn()
+    const onSave = vi.fn<(...args: unknown[]) => void>()
     container = document.createElement("div")
     container.innerHTML = `
       <ui-button>

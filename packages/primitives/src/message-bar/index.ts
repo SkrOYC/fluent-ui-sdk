@@ -11,12 +11,12 @@ export type MessageBarPoliteness = "assertive" | "polite"
 export type MessageBarChangeReason = "dismiss" | "restore"
 
 export interface MessageBarOptions {
-  intent?: MessageBarIntent
-  layout?: MessageBarLayout
-  shape?: MessageBarShape
-  politeness?: MessageBarPoliteness
-  dismissed?: boolean
-  defaultDismissed?: boolean
+  intent?: MessageBarIntent | undefined
+  layout?: MessageBarLayout | undefined
+  shape?: MessageBarShape | undefined
+  politeness?: MessageBarPoliteness | undefined
+  dismissed?: boolean | undefined
+  defaultDismissed?: boolean | undefined
   onDismissedChange?: (
     dismissed: boolean,
     details: ChangeDetails<MessageBarChangeReason>

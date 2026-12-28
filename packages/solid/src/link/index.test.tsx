@@ -22,7 +22,7 @@ afterEach(() => {
 describe("@fluent-ui-sdk/solid Link", () => {
   it("renders Fluent Link with variants, click activation, and agent press", async () => {
     const user = userEvent.setup();
-    const onClick = vi.fn();
+    const onClick = vi.fn<(...args: unknown[]) => void>();
     container = document.createElement("div");
     document.body.append(container);
 

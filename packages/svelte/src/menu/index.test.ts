@@ -19,7 +19,7 @@ afterEach(cleanup);
 
 describe("Svelte Menu", () => {
   it("opens, selects items, toggles checkbox items, and supports agent press", async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(...args: unknown[]) => void>();
     render(MenuFixture, { props: { onSelect } });
 
     const trigger = screen.getByRole("button", { name: "File" });

@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe("Fluent Vue Toolbar", () => {
   it("renders toolbar with Fluent attributes, handles click, and supports agent press", async () => {
-    const onBold = vi.fn();
+    const onBold = vi.fn<(...args: unknown[]) => void>();
     render({
       components: { Toolbar, ToolbarButton, ToolbarDivider, ToolbarGroup },
       setup() {

@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/svelte/spin-button", () => {
   it("renders Fluent spin-button attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(SpinButtonFixture, {
       props: { appearance: "filled-darker", size: "small", defaultValue: 10, onValueChange },
     });

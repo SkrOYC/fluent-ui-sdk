@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/react/time-picker", () => {
   it("renders Fluent time-picker attributes and updates time via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
       <TimePicker
         aria-label="Meeting time"
