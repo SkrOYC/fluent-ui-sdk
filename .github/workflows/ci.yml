@@ -3,7 +3,32 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - "packages/**"
+      - "tools/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.base.json"
+      - "turbo.json"
+      - "oxlint.json"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths:
+      - "packages/**"
+      - "tools/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.base.json"
+      - "turbo.json"
+      - "oxlint.json"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   verify:
@@ -17,3 +42,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run verify
+      - run: node tools/cli/src/cli.mjs summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-summary
+          path: proof-artifacts/summary.*
+          if-no-files-found: error

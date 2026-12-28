@@ -13,17 +13,17 @@ export type OverflowChangeReason =
   | "reset";
 
 export interface OverflowOptions {
-  overflowAxis?: OverflowAxis;
-  overflowDirection?: OverflowDirection;
-  minimumVisible?: number;
-  padding?: number;
-  overflowingIds?: readonly string[];
-  defaultOverflowingIds?: readonly string[];
+  overflowAxis?: OverflowAxis | undefined;
+  overflowDirection?: OverflowDirection | undefined;
+  minimumVisible?: number | undefined;
+  padding?: number | undefined;
+  overflowingIds?: readonly string[] | undefined;
+  defaultOverflowingIds?: readonly string[] | undefined;
   onOverflowingIdsChange?: (
     ids: readonly string[],
     details: ChangeDetails<OverflowChangeReason>,
   ) => void;
-  label?: string;
+  label?: string | undefined;
 }
 
 export interface OverflowState {
@@ -37,16 +37,16 @@ export interface OverflowState {
 
 export interface OverflowItemProps {
   /** Unique item identifier (also acts as the `@ui-sdk` part key). */
-  value?: string;
-  priority?: number;
-  groupId?: string;
-  pinned?: boolean;
+  value?: string | undefined;
+  priority?: number | undefined;
+  groupId?: string | undefined;
+  pinned?: boolean | undefined;
 }
 
 export interface OverflowDividerProps {
   /** Optional unique divider identifier when multiple dividers are rendered. */
-  value?: string;
-  groupId?: string;
+  value?: string | undefined;
+  groupId?: string | undefined;
 }
 
 function parseIdListAttribute(
@@ -202,8 +202,9 @@ export const overflow = definePrimitive({
       attrs: (state, { props }) => {
         const isOverflowing =
           !props.pinned &&
-          Boolean(props.value) &&
-          state.overflowingIds.includes(props.value!);
+          props.value !== undefined &&
+          props.value !== "" &&
+          state.overflowingIds.includes(props.value);
         return {
           "data-fluent": "overflow-item",
           "data-overflowing": isOverflowing ? "" : undefined,

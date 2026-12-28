@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/react/rating", () => {
   it("renders Fluent rating attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
       <Rating
         aria-label="Product rating"

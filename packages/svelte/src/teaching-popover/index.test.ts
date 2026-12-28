@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
-import TeachingPopoverFixture from "./TeachingPopoverFixture.svelte";
+import TeachingPopoverFixture from "../../test/teaching-popover/TeachingPopoverFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {

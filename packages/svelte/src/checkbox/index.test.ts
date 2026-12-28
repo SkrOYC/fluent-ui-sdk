@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/svelte"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it } from "vitest"
 import { createAgent } from "../agent/index.js"
-import CheckboxFixture from "./CheckboxFixture.svelte"
+import CheckboxFixture from "../../test/checkbox/CheckboxFixture.svelte"
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined

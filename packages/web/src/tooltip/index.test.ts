@@ -5,6 +5,13 @@ import {
   applyFluentTooltipShortcut,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -47,10 +54,10 @@ describe("Web Components Tooltip", () => {
     document.body.appendChild(container);
     await Promise.resolve();
 
-    const trigger = container.querySelector<HTMLButtonElement>("button")!;
-    const content = document.querySelector<HTMLElement>("ui-tooltip-content")!;
-    const arrow = content.querySelector<HTMLElement>("ui-tooltip-arrow")!;
-    const shortcut = content.querySelector<HTMLElement>("ui-tooltip-shortcut")!;
+    const trigger = must(container.querySelector<HTMLButtonElement>("button"));
+    const content = must(document.querySelector<HTMLElement>("ui-tooltip-content"));
+    const arrow = must(content.querySelector<HTMLElement>("ui-tooltip-arrow"));
+    const shortcut = must(content.querySelector<HTMLElement>("ui-tooltip-shortcut"));
 
     applyFluentTooltipContent(content, { appearance: "inverted" });
     applyFluentTooltipArrow(arrow);

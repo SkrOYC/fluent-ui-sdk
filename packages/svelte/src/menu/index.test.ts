@@ -1,7 +1,14 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import MenuFixture from "./MenuFixture.svelte";
+import MenuFixture from "../../test/menu/MenuFixture.svelte";
+
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
@@ -19,7 +26,7 @@ afterEach(cleanup);
 
 describe("Svelte Menu", () => {
   it("opens, selects items, toggles checkbox items, and supports agent press", async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(...args: unknown[]) => void>();
     render(MenuFixture, { props: { onSelect } });
 
     const trigger = screen.getByRole("button", { name: "File" });
@@ -32,7 +39,7 @@ describe("Svelte Menu", () => {
     expect(menu?.querySelector('[data-fluent="menu-separator"]')).not.toBeNull();
 
     const item = menu?.querySelector<HTMLElement>('[data-fluent="menu-item"]');
-    await fireEvent.click(item!);
+    await fireEvent.click(must(item));
     expect(onSelect).toHaveBeenCalledWith("new");
     expect(
       document

@@ -1,7 +1,7 @@
 import { describe, expect, it, afterEach, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
-import ToolbarFixture from "./ToolbarFixture.svelte";
+import ToolbarFixture from "../../test/toolbar/ToolbarFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("Fluent Svelte Toolbar", () => {
   it("renders toolbar with Fluent attributes, handles click, and supports agent press", async () => {
-    const onBold = vi.fn();
+    const onBold = vi.fn<(...args: unknown[]) => void>();
     render(ToolbarFixture, { props: { onBold } });
 
     const toolbar = screen.getByRole("toolbar", { name: "Formatting" });

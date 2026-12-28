@@ -22,7 +22,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/solid/spin-button", () => {
   it("renders Fluent spin-button attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     const container = document.createElement("div");
     document.body.append(container);
 

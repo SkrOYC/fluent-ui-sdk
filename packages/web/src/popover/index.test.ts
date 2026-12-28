@@ -8,6 +8,13 @@ import {
   applyFluentPopoverTitle,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -40,13 +47,13 @@ describe("Web Components Popover", () => {
     `;
     document.body.appendChild(container);
 
-    const content = container.querySelector<HTMLElement>("ui-popover-content")!;
-    const arrow = container.querySelector<HTMLElement>("ui-popover-arrow")!;
-    const title = container.querySelector<HTMLElement>("ui-popover-title")!;
-    const description = container.querySelector<HTMLElement>(
+    const content = must(container.querySelector<HTMLElement>("ui-popover-content"));
+    const arrow = must(container.querySelector<HTMLElement>("ui-popover-arrow"));
+    const title = must(container.querySelector<HTMLElement>("ui-popover-title"));
+    const description = must(container.querySelector<HTMLElement>(
       "ui-popover-description",
-    )!;
-    const closeEl = container.querySelector<HTMLElement>("ui-popover-close")!;
+    ));
+    const closeEl = must(container.querySelector<HTMLElement>("ui-popover-close"));
 
     applyFluentPopoverContent(content, { appearance: "brand", size: "large" });
     applyFluentPopoverArrow(arrow);
@@ -66,7 +73,7 @@ describe("Web Components Popover", () => {
     expect(content.hasAttribute("data-open")).toBe(true);
     expect(arrow.getAttribute("data-fluent")).toBe("popover-arrow");
 
-    const closeBtn = closeEl.querySelector<HTMLButtonElement>("button")!;
+    const closeBtn = must(closeEl.querySelector<HTMLButtonElement>("button"));
     closeBtn.click();
     expect(content.hasAttribute("data-open")).toBe(false);
   });

@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
-import ProgressBarFixture from "./ProgressBarFixture.svelte";
+import ProgressBarFixture from "../../test/progress-bar/ProgressBarFixture.svelte";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;

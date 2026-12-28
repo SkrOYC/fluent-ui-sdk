@@ -4,6 +4,13 @@ import { render } from "@solidjs/web";
 import { afterEach, describe, expect, it } from "vitest";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./index.jsx";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
@@ -35,7 +42,7 @@ describe("Solid Tabs", () => {
     );
     flush();
 
-    const root = container.querySelector<HTMLElement>('[data-fluent="tabs"]')!;
+    const root = must(container.querySelector<HTMLElement>('[data-fluent="tabs"]'));
     expect(root.getAttribute("data-appearance")).toBe("subtle");
     expect(root.getAttribute("data-size")).toBe("large");
 

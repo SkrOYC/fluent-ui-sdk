@@ -7,6 +7,13 @@ import {
   type MessageBarPoliteness,
 } from "./index.js"
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
 }
@@ -85,7 +92,7 @@ describe("messageBar primitive", () => {
       MARKUP
     )
     try {
-      await view.click(view.part("dismiss")!)
+      await view.click(must(view.part("dismiss")))
       expect(view.state.dismissed).toBe(false)
       expect(view.root.hasAttribute("data-dismissed")).toBe(false)
     } finally {

@@ -1,3 +1,4 @@
+import { createAgent } from "@ui-sdk/core/agent"
 import { checkServer, mount, partAttrs } from "@ui-sdk/core/testing"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vitest"
@@ -80,5 +81,16 @@ describe("breadcrumb primitive", () => {
         }
       )
     )
+  })
+
+  it("exposes read-only agent visibility metadata without throwing", () => {
+    const view = mount(breadcrumb, {}, MARKUP)
+    try {
+      const agent = createAgent()
+      const snapshot = agent.snapshot()
+      expect(Array.isArray(snapshot)).toBe(true)
+    } finally {
+      view.unmount()
+    }
   })
 })

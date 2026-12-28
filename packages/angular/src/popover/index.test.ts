@@ -12,6 +12,13 @@ import {
   PopoverTrigger,
 } from "../../dist/popover/index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -79,7 +86,7 @@ describe("Angular Popover", () => {
       '[data-fluent="popover-close"]',
     );
     expect(closeBtn).not.toBeNull();
-    closeBtn!.click();
+    must(closeBtn).click();
     fixture.detectChanges();
 
     expect(trigger.getAttribute("aria-expanded")).toBe("false");

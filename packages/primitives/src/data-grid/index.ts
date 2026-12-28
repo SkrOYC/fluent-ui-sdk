@@ -15,13 +15,13 @@ export type DataGridChangeReason =
   | "clear-selection"
 
 export interface DataGridOptions {
-  size?: DataGridSize
-  selectionMode?: DataGridSelectionMode
-  sortable?: boolean
-  sortColumn?: string
-  defaultSortColumn?: string
-  sortDirection?: DataGridSortDirection
-  defaultSortDirection?: DataGridSortDirection
+  size?: DataGridSize | undefined
+  selectionMode?: DataGridSelectionMode | undefined
+  sortable?: boolean | undefined
+  sortColumn?: string | undefined
+  defaultSortColumn?: string | undefined
+  sortDirection?: DataGridSortDirection | undefined
+  defaultSortDirection?: DataGridSortDirection | undefined
   onSortColumnChange?: (
     column: string,
     details: ChangeDetails<DataGridChangeReason>
@@ -30,15 +30,15 @@ export interface DataGridOptions {
     direction: DataGridSortDirection,
     details: ChangeDetails<DataGridChangeReason>
   ) => void
-  selectedRows?: readonly string[]
-  defaultSelectedRows?: readonly string[]
+  selectedRows?: readonly string[] | undefined
+  defaultSelectedRows?: readonly string[] | undefined
   onSelectedRowsChange?: (
     rows: readonly string[],
     details: ChangeDetails<DataGridChangeReason>
   ) => void
-  subtleSelection?: boolean
-  resizableColumns?: boolean
-  label?: string
+  subtleSelection?: boolean | undefined
+  resizableColumns?: boolean | undefined
+  label?: string | undefined
 }
 
 export interface DataGridState {
@@ -55,25 +55,25 @@ export interface DataGridState {
 
 export interface DataGridRowProps {
   /** Unique row identifier (also acts as the `@ui-sdk` part key). */
-  value?: string
-  header?: boolean
-  disabled?: boolean
+  value?: string | undefined
+  header?: boolean | undefined
+  disabled?: boolean | undefined
 }
 
 export interface DataGridHeaderCellProps {
   /** Unique column identifier (also acts as the `@ui-sdk` part key). */
-  value?: string
-  sortable?: boolean
+  value?: string | undefined
+  sortable?: boolean | undefined
 }
 
 export interface DataGridCellProps {
-  focusable?: boolean
+  focusable?: boolean | undefined
 }
 
 export interface DataGridSelectionCellProps {
   /** Row identifier whose selection state this cell reflects. */
-  value?: string
-  disabled?: boolean
+  value?: string | undefined
+  disabled?: boolean | undefined
 }
 
 function parseRowListAttribute(attribute: string | null): readonly string[] | undefined {

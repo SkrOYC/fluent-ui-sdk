@@ -1,4 +1,4 @@
-import { defineComponent, h, type PropType } from "vue";
+import { type Component, defineComponent, h, type PropType } from "vue";
 import {
   SelectArrow as UiSelectArrow,
   SelectClear as UiSelectClear,
@@ -28,12 +28,12 @@ export type SelectSize = "small" | "medium" | "large";
 
 export { Select, SelectItems, createSelectController } from "@ui-sdk/vue/select";
 
-function wrapSimple(name: string, Comp: unknown, fluentTag: string) {
+function wrapSimple(name: string, Comp: Component, fluentTag: string) {
   return defineComponent({
     name,
     inheritAttrs: false,
     setup(_, { attrs, slots }) {
-      return () => h(Comp as never, { ...attrs, "data-fluent": fluentTag }, slots);
+      return () => h(Comp, { ...attrs, "data-fluent": fluentTag }, slots);
     },
   });
 }
@@ -56,7 +56,7 @@ export const SelectTrigger = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        UiSelectTrigger as never,
+        UiSelectTrigger,
         {
           ...attrs,
           "data-fluent": "select-trigger",

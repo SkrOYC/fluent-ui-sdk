@@ -1,4 +1,4 @@
-import { defineComponent, h, type PropType } from "vue";
+import { type Component, defineComponent, h, type PropType } from "vue";
 import {
   ComboboxArrow as UiComboboxArrow,
   ComboboxChip as UiComboboxChip,
@@ -31,12 +31,12 @@ export { Combobox, ComboboxItems, createComboboxController } from "@ui-sdk/vue/c
 export type ComboboxAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type ComboboxSize = "small" | "medium" | "large";
 
-function wrapSimple(name: string, Comp: unknown, fluentTag: string) {
+function wrapSimple(name: string, Comp: Component, fluentTag: string) {
   return defineComponent({
     name,
     inheritAttrs: false,
     setup(_, { attrs, slots }) {
-      return () => h(Comp as never, { ...attrs, "data-fluent": fluentTag }, slots);
+      return () => h(Comp, { ...attrs, "data-fluent": fluentTag }, slots);
     },
   });
 }
@@ -59,7 +59,7 @@ export const ComboboxInput = defineComponent({
   setup(props, { attrs, slots }) {
     return () =>
       h(
-        UiComboboxInput as never,
+        UiComboboxInput,
         {
           ...attrs,
           "data-fluent": "combobox-input",

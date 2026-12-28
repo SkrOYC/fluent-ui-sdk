@@ -4,9 +4,9 @@ export type BreadcrumbSize = "small" | "medium" | "large"
 export type BreadcrumbFocusMode = "tab" | "arrow"
 
 export interface BreadcrumbOptions {
-  size?: BreadcrumbSize
-  focusMode?: BreadcrumbFocusMode
-  label?: string
+  size?: BreadcrumbSize | undefined
+  focusMode?: BreadcrumbFocusMode | undefined
+  label?: string | undefined
 }
 
 export interface BreadcrumbState {
@@ -16,8 +16,8 @@ export interface BreadcrumbState {
 }
 
 export interface BreadcrumbButtonProps {
-  current?: boolean
-  disabled?: boolean
+  current?: boolean | undefined
+  disabled?: boolean | undefined
 }
 
 export const breadcrumb = definePrimitive({
@@ -86,4 +86,8 @@ export const breadcrumb = definePrimitive({
       }),
     }),
   }),
+  agent: {
+    actions: [],
+    shown: () => true,
+  },
 })

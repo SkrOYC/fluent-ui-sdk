@@ -11,6 +11,8 @@ import {
   MessageBarTitle,
 } from "../dist/message-bar/index.js"
 
+;(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+
 afterEach(() => {
   TestBed.resetTestingModule()
 })

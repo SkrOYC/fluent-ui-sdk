@@ -10,6 +10,13 @@ import {
   applyFluentTeachingPopoverTitle,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -45,15 +52,15 @@ describe("Web TeachingPopover", () => {
     `;
     document.body.appendChild(container);
 
-    const surface = container.querySelector<HTMLElement>("ui-popover-content")!;
-    const arrow = container.querySelector<HTMLElement>("ui-popover-arrow")!;
-    const header = container.querySelector<HTMLElement>(".header")!;
-    const title = container.querySelector<HTMLElement>("ui-popover-title")!;
-    const body = container.querySelector<HTMLElement>(
+    const surface = must(container.querySelector<HTMLElement>("ui-popover-content"));
+    const arrow = must(container.querySelector<HTMLElement>("ui-popover-arrow"));
+    const header = must(container.querySelector<HTMLElement>(".header"));
+    const title = must(container.querySelector<HTMLElement>("ui-popover-title"));
+    const body = must(container.querySelector<HTMLElement>(
       "ui-popover-description",
-    )!;
-    const footer = container.querySelector<HTMLElement>(".footer")!;
-    const closeEl = container.querySelector<HTMLElement>("ui-popover-close")!;
+    ));
+    const footer = must(container.querySelector<HTMLElement>(".footer"));
+    const closeEl = must(container.querySelector<HTMLElement>("ui-popover-close"));
 
     applyFluentTeachingPopoverSurface(surface, {
       appearance: "brand",
@@ -82,7 +89,7 @@ describe("Web TeachingPopover", () => {
     expect(footer.getAttribute("data-layout")).toBe("vertical");
     expect(arrow.getAttribute("data-fluent")).toBe("teaching-popover-arrow");
 
-    const closeBtn = closeEl.querySelector<HTMLButtonElement>("button")!;
+    const closeBtn = must(closeEl.querySelector<HTMLButtonElement>("button"));
     closeBtn.click();
     expect(surface.hasAttribute("data-open")).toBe(false);
   });

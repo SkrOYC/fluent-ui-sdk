@@ -6,6 +6,10 @@ const manifestPath = join(ROOT, "packages/parity-spec/manifest.json")
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"))
 
 const errors = []
+if (typeof manifest.version !== "string" || !/^\d+\.\d+\.\d+$/.test(manifest.version)) {
+  errors.push('packages/parity-spec/manifest.json must declare a semver "version" string.')
+}
+
 const implemented = manifest.components.filter((c) => c.status === "implemented")
 
 const stylesPkg = JSON.parse(
@@ -15,8 +19,30 @@ const primitivesPkg = JSON.parse(
   readFileSync(join(ROOT, "packages/primitives/package.json"), "utf8")
 )
 
+const testExtByFw = {
+  react: "index.test.tsx",
+  solid: "index.test.tsx",
+  svelte: "index.test.ts",
+  vue: "index.test.ts",
+  web: "index.test.ts",
+  angular: "index.test.ts",
+}
+
 for (const comp of implemented) {
   const exportKey = `./${comp.id}`
+
+  if (typeof comp.ssr !== "boolean") {
+    errors.push(`Component "${comp.id}" is missing boolean "ssr" expectation in manifest.json.`)
+  }
+  if (
+    !comp.agent ||
+    typeof comp.agent.supported !== "boolean" ||
+    !["interactive", "read-only"].includes(comp.agent.mode)
+  ) {
+    errors.push(
+      `Component "${comp.id}" is missing valid "agent": { supported, mode } metadata in manifest.json.`
+    )
+  }
 
   for (const fw of manifest.frameworks) {
     const pkgPath = join(ROOT, "packages", fw, "package.json")
@@ -32,6 +58,13 @@ for (const comp of implemented) {
     }
     if (!pkg.exports || !pkg.exports["./agent"]) {
       errors.push(`packages/${fw}/package.json is missing "./agent" export.`)
+    }
+
+    const testFile = join(ROOT, "packages", fw, "src", comp.id, testExtByFw[fw])
+    if (!existsSync(testFile)) {
+      errors.push(
+        `Missing dedicated component test file: packages/${fw}/src/${comp.id}/${testExtByFw[fw]}`
+      )
     }
   }
 
@@ -67,5 +100,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Parity check passed: ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}).`
+  `Parity check passed (manifest v${manifest.version}): ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}) with dedicated per-component tests.`
 )

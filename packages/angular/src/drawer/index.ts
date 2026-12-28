@@ -74,27 +74,9 @@ export class Drawer {
         this.uiDrawer.modal() ?? drawerType === "overlay";
       const resolvedSide = this.uiDrawer.side();
 
-      this.uiDrawer.handle.instance.setOptions({
+      const opts: Parameters<typeof this.uiDrawer.handle.instance.setOptions>[0] = {
         id: "",
-        open: this.uiDrawer.open(),
-        defaultOpen: this.uiDrawer.defaultOpen(),
         modal: resolvedModal,
-        closeOnOutsidePress: this.uiDrawer.closeOnOutsidePress(),
-        dismissible: this.uiDrawer.dismissible(),
-        persistentElements: this.uiDrawer.persistentElements(),
-        pendingAnnouncement: this.uiDrawer.pendingAnnouncement(),
-        controller: this.uiDrawer.controller(),
-        snapPoints: this.uiDrawer.snapPoints(),
-        snapPoint: this.uiDrawer.snapPoint(),
-        defaultSnapPoint: this.uiDrawer.defaultSnapPoint(),
-        side: resolvedSide,
-        modalAbove: this.uiDrawer.modalAbove(),
-        driver: this.uiDrawer.driver(),
-        expandOnScroll: this.uiDrawer.expandOnScroll(),
-        physics: this.uiDrawer.physics(),
-        themeColor: this.uiDrawer.themeColor(),
-        preventEdgeSwipe: this.uiDrawer.preventEdgeSwipe(),
-        debug: this.uiDrawer.debug(),
         onOpenChange: (open, details) => {
           this.uiDrawer.beforeOpenChange.emit({ ...details, value: open });
           if (!details.canceled) {
@@ -125,7 +107,43 @@ export class Drawer {
         onDismissAttempt: (details) => {
           this.uiDrawer.dismissAttempt.emit(details);
         },
-      });
+      };
+      const open = this.uiDrawer.open();
+      if (open !== undefined) opts.open = open;
+      const defaultOpen = this.uiDrawer.defaultOpen();
+      if (defaultOpen !== undefined) opts.defaultOpen = defaultOpen;
+      const closeOnOutsidePress = this.uiDrawer.closeOnOutsidePress();
+      if (closeOnOutsidePress !== undefined) opts.closeOnOutsidePress = closeOnOutsidePress;
+      const dismissible = this.uiDrawer.dismissible();
+      if (dismissible !== undefined) opts.dismissible = dismissible;
+      const persistentElements = this.uiDrawer.persistentElements();
+      if (persistentElements !== undefined) opts.persistentElements = persistentElements;
+      const pendingAnnouncement = this.uiDrawer.pendingAnnouncement();
+      if (pendingAnnouncement !== undefined) opts.pendingAnnouncement = pendingAnnouncement;
+      const controller = this.uiDrawer.controller();
+      if (controller !== undefined) opts.controller = controller;
+      const snapPoints = this.uiDrawer.snapPoints();
+      if (snapPoints !== undefined) opts.snapPoints = snapPoints;
+      const snapPoint = this.uiDrawer.snapPoint();
+      if (snapPoint !== undefined) opts.snapPoint = snapPoint;
+      const defaultSnapPoint = this.uiDrawer.defaultSnapPoint();
+      if (defaultSnapPoint !== undefined) opts.defaultSnapPoint = defaultSnapPoint;
+      if (resolvedSide !== undefined) opts.side = resolvedSide;
+      const modalAbove = this.uiDrawer.modalAbove();
+      if (modalAbove !== undefined) opts.modalAbove = modalAbove;
+      const driver = this.uiDrawer.driver();
+      if (driver !== undefined) opts.driver = driver;
+      const expandOnScroll = this.uiDrawer.expandOnScroll();
+      if (expandOnScroll !== undefined) opts.expandOnScroll = expandOnScroll;
+      const physics = this.uiDrawer.physics();
+      if (physics !== undefined) opts.physics = physics;
+      const themeColor = this.uiDrawer.themeColor();
+      if (themeColor !== undefined) opts.themeColor = themeColor;
+      const preventEdgeSwipe = this.uiDrawer.preventEdgeSwipe();
+      if (preventEdgeSwipe !== undefined) opts.preventEdgeSwipe = preventEdgeSwipe;
+      const debug = this.uiDrawer.debug();
+      if (debug !== undefined) opts.debug = debug;
+      this.uiDrawer.handle.instance.setOptions(opts);
     });
   }
 }

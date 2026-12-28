@@ -18,7 +18,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/react/slider", () => {
   it("renders Fluent slider attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
       <Slider size="small" defaultValue={25} min={0} max={100} step={5} onValueChange={onValueChange}>
         <SliderControl>

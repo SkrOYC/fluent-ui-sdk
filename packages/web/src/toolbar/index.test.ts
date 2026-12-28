@@ -11,7 +11,7 @@ afterEach(() => {
 describe("Fluent Web Toolbar", () => {
   it("registers ui-toolbar elements with Fluent attributes and supports agent press", async () => {
     defineFluentToolbarElements();
-    const onBold = vi.fn();
+    const onBold = vi.fn<(...args: unknown[]) => void>();
 
     document.body.innerHTML = `
       <ui-toolbar data-fluent="toolbar" data-size="small" aria-label="Formatting" class="fluent-toolbar">

@@ -9,6 +9,13 @@ import {
   AccordionTrigger,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
@@ -76,7 +83,7 @@ describe("Vue Accordion", () => {
     unmountApp = () => app.unmount();
     await nextTick();
 
-    const root = container.querySelector<HTMLElement>('[data-fluent="accordion"]')!;
+    const root = must(container.querySelector<HTMLElement>('[data-fluent="accordion"]'));
     expect(root.getAttribute("data-size")).toBe("large");
     expect(root.getAttribute("data-expand-icon-position")).toBe("end");
 

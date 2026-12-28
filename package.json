@@ -11,7 +11,7 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "lint:oxlint": "oxlint --config oxlint.json packages tools",
+    "lint:oxlint": "oxlint --config oxlint.json --deny-warnings packages tools",
     "lint:boundaries": "node tools/cli/src/check-boundaries.mjs",
     "lint": "pnpm run lint:oxlint && pnpm run lint:boundaries",
     "parity": "node tools/cli/src/check-parity.mjs",

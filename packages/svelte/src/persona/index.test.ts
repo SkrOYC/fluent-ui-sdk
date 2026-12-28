@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest"
 import { cleanup, render, screen } from "@testing-library/svelte"
-import PersonaFixture from "./PersonaFixture.svelte"
+import PersonaFixture from "../../test/persona/PersonaFixture.svelte"
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
 

@@ -11,7 +11,7 @@ import {
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
-const onBoldSpy = vi.fn();
+const onBoldSpy = vi.fn<(...args: unknown[]) => void>();
 
 @Component({
   standalone: true,

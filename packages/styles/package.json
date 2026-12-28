@@ -55,6 +55,6 @@
   "scripts": {
     "build": "node -e \"console.log('@fluent-ui-sdk/styles ready')\"",
     "typecheck": "node -e \"process.exit(0)\"",
-    "test": "node -e \"process.exit(0)\""
+    "test": "node scripts/verify-styles.mjs"
   }
 }

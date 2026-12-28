@@ -19,7 +19,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/vue/slider", () => {
   it("renders Fluent slider attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     const Host = defineComponent({
       setup() {
         return () =>

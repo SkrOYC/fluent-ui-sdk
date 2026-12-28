@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
-import FieldFixture from "./FieldFixture.svelte";
+import FieldFixture from "../../test/field/FieldFixture.svelte";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;

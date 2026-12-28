@@ -9,6 +9,13 @@ import {
   applyFluentMenuSeparator,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -47,15 +54,15 @@ describe("Web Components Menu", () => {
     document.body.appendChild(container);
     await Promise.resolve();
 
-    const trigger = container.querySelector<HTMLButtonElement>(
+    const trigger = must(container.querySelector<HTMLButtonElement>(
       "ui-menu-trigger button",
-    )!;
-    const content = document.querySelector<HTMLElement>("ui-menu-content")!;
-    const group = content.querySelector<HTMLElement>("ui-menu-group")!;
-    const label = content.querySelector<HTMLElement>("ui-menu-group-label")!;
-    const item = content.querySelector<HTMLElement>("ui-menu-item")!;
-    const sep = content.querySelector<HTMLElement>("ui-menu-separator")!;
-    const cb = content.querySelector<HTMLElement>("ui-menu-checkbox-item")!;
+    ));
+    const content = must(document.querySelector<HTMLElement>("ui-menu-content"));
+    const group = must(content.querySelector<HTMLElement>("ui-menu-group"));
+    const label = must(content.querySelector<HTMLElement>("ui-menu-group-label"));
+    const item = must(content.querySelector<HTMLElement>("ui-menu-item"));
+    const sep = must(content.querySelector<HTMLElement>("ui-menu-separator"));
+    const cb = must(content.querySelector<HTMLElement>("ui-menu-checkbox-item"));
 
     applyFluentMenuContent(content);
     applyFluentMenuGroup(group);

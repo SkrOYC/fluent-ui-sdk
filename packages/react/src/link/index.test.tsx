@@ -19,7 +19,7 @@ afterEach(cleanup);
 describe("@fluent-ui-sdk/react Link", () => {
   it("matches upstream Link semantics, handles click and agent press", async () => {
     const user = userEvent.setup();
-    const onClick = vi.fn();
+    const onClick = vi.fn<(...args: unknown[]) => void>();
     const { container } = render(
       <div>
         <FluentProvider theme={webLightTheme}>

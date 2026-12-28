@@ -1,4 +1,5 @@
 {
+  "version": "1.0.0",
   "upstreamPackage": "@fluentui/react-components",
   "upstreamVersion": "9.75.3",
   "uiSdkVersion": "0.1.0-beta.26",
@@ -45,7 +46,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "message-bar",
@@ -79,7 +85,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "toggle-button",
@@ -115,7 +126,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "input",
@@ -145,7 +161,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "textarea",
@@ -182,7 +203,12 @@
         "web": "verified",
         "angular": "verified"
       },
-      "cssFile": "textarea.css"
+      "cssFile": "textarea.css",
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "checkbox",
@@ -209,7 +235,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "switch",
@@ -233,7 +264,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "radio-group",
@@ -257,7 +293,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "field",
@@ -291,7 +332,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "avatar",
@@ -340,7 +386,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "read-only"
+      },
+      "ssr": true
     },
     {
       "id": "divider",
@@ -363,7 +414,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "read-only"
+      },
+      "ssr": true
     },
     {
       "id": "progress-bar",
@@ -385,7 +441,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "read-only"
+      },
+      "ssr": true
     },
     {
       "id": "badge",
@@ -408,7 +469,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "read-only"
+      },
+      "ssr": true
     },
     {
       "id": "spinner",
@@ -429,7 +495,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "read-only"
+      },
+      "ssr": true
     },
     {
       "id": "dialog",
@@ -451,7 +522,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "drawer",
@@ -479,7 +555,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "popover",
@@ -500,7 +581,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "tooltip",
@@ -520,7 +606,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "menu",
@@ -536,7 +627,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "tabs",
@@ -552,7 +648,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "accordion",
@@ -568,7 +669,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "toast",
@@ -584,7 +690,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "breadcrumb",
@@ -599,7 +710,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "read-only"
+      },
+      "ssr": true
     },
     {
       "id": "link",
@@ -620,7 +736,12 @@
       "variants": [
         "appearance",
         "inline"
-      ]
+      ],
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "select",
@@ -636,7 +757,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "combobox",
@@ -652,7 +778,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "dropdown",
@@ -668,7 +799,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "slider",
@@ -684,7 +820,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "spin-button",
@@ -700,7 +841,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "rating",
@@ -716,7 +862,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "calendar",
@@ -732,7 +883,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "date-picker",
@@ -748,7 +904,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "time-picker",
@@ -764,7 +925,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "tag-picker",
@@ -780,7 +946,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "swatch-picker",
@@ -796,7 +967,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "tree",
@@ -812,7 +988,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "toolbar",
@@ -828,7 +1009,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "carousel",
@@ -844,7 +1030,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "data-grid",
@@ -859,7 +1050,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "persona",
@@ -874,7 +1070,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "read-only"
+      },
+      "ssr": true
     },
     {
       "id": "teaching-popover",
@@ -890,7 +1091,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     },
     {
       "id": "overflow",
@@ -905,7 +1111,12 @@
         "solid": "verified",
         "web": "verified",
         "angular": "verified"
-      }
+      },
+      "agent": {
+        "supported": true,
+        "mode": "interactive"
+      },
+      "ssr": true
     }
   ]
 }

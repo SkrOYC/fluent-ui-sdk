@@ -21,11 +21,11 @@ export type BadgeSize =
 export type BadgeIconPosition = "before" | "after"
 
 export interface BadgeOptions {
-  appearance?: BadgeAppearance
-  color?: BadgeColor
-  shape?: BadgeShape
-  size?: BadgeSize
-  iconPosition?: BadgeIconPosition
+  appearance?: BadgeAppearance | undefined
+  color?: BadgeColor | undefined
+  shape?: BadgeShape | undefined
+  size?: BadgeSize | undefined
+  iconPosition?: BadgeIconPosition | undefined
 }
 
 export interface BadgeState {
@@ -91,4 +91,8 @@ export const badge = definePrimitive({
       }),
     }),
   }),
+  agent: {
+    actions: [],
+    shown: () => true,
+  },
 })

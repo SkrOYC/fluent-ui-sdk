@@ -13,10 +13,10 @@ export type SpinnerSize =
 export type SpinnerLabelPosition = "before" | "after" | "above" | "below"
 
 export interface SpinnerOptions {
-  appearance?: SpinnerAppearance
-  size?: SpinnerSize
-  labelPosition?: SpinnerLabelPosition
-  labeled?: boolean
+  appearance?: SpinnerAppearance | undefined
+  size?: SpinnerSize | undefined
+  labelPosition?: SpinnerLabelPosition | undefined
+  labeled?: boolean | undefined
 }
 
 export interface SpinnerState {
@@ -88,4 +88,8 @@ export const spinner = definePrimitive({
       },
     }),
   }),
+  agent: {
+    actions: [],
+    shown: () => true,
+  },
 })

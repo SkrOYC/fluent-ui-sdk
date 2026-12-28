@@ -23,7 +23,7 @@ afterEach(cleanup)
 describe("@fluent-ui-sdk/vue", () => {
   it("renders Fluent Button, ToggleButton, and MessageBar with variants, interactions, and agent support", async () => {
     const agent = createAgent()
-    const onSave = vi.fn()
+    const onSave = vi.fn<(...args: unknown[]) => void>()
 
     const Harness = defineComponent({
       setup() {

@@ -31,7 +31,7 @@ afterEach(() => {
 describe("@fluent-ui-sdk/solid", () => {
   it("renders Fluent Button, ToggleButton, and MessageBar with variants, interactions, and agent support", async () => {
     const agent = createAgent()
-    const onSave = vi.fn()
+    const onSave = vi.fn<(...args: unknown[]) => void>()
     container = document.createElement("div")
     document.body.append(container)
 

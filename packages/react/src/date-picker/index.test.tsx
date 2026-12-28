@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/react/date-picker", () => {
   it("renders Fluent date-picker attributes and updates date via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
       <DatePicker
         aria-label="Start date"

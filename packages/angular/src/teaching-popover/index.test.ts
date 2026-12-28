@@ -14,6 +14,13 @@ import {
   TeachingPopoverTrigger,
 } from "../../dist/teaching-popover/index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -96,7 +103,7 @@ describe("Angular TeachingPopover", () => {
       '[data-fluent="teaching-popover-close"]',
     );
     expect(closeBtn).not.toBeNull();
-    closeBtn!.click();
+    must(closeBtn).click();
     fixture.detectChanges();
 
     expect(trigger.getAttribute("aria-expanded")).toBe("false");

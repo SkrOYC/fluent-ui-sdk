@@ -14,6 +14,13 @@ import {
   TeachingPopoverTrigger,
 } from "./index.jsx";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -62,7 +69,7 @@ describe("Solid TeachingPopover", () => {
   it("opens, applies Fluent attributes & structure, and closes", () => {
     mountTeachingPopover("brand");
 
-    const trigger = container!.querySelector<HTMLButtonElement>("button")!;
+    const trigger = must(must(container).querySelector<HTMLButtonElement>("button"));
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
 
     trigger.click();
@@ -86,9 +93,9 @@ describe("Solid TeachingPopover", () => {
       surface?.querySelector('[data-fluent="teaching-popover-arrow"]'),
     ).not.toBeNull();
 
-    const closeBtn = surface!.querySelector<HTMLButtonElement>(
+    const closeBtn = must(must(surface).querySelector<HTMLButtonElement>(
       '[data-fluent="teaching-popover-close"]',
-    )!;
+    ));
     closeBtn.click();
     flush();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");

@@ -21,12 +21,12 @@ export type PersonaPresenceStatus =
   | "unknown"
 
 export interface PersonaOptions {
-  size?: PersonaSize
-  textPosition?: PersonaTextPosition
-  textAlignment?: PersonaTextAlignment
-  presenceOnly?: boolean
-  presence?: PersonaPresenceStatus
-  name?: string
+  size?: PersonaSize | undefined
+  textPosition?: PersonaTextPosition | undefined
+  textAlignment?: PersonaTextAlignment | undefined
+  presenceOnly?: boolean | undefined
+  presence?: PersonaPresenceStatus | undefined
+  name?: string | undefined
 }
 
 export interface PersonaState {
@@ -125,4 +125,8 @@ export const persona = definePrimitive({
       }),
     }),
   }),
+  agent: {
+    actions: [],
+    shown: () => true,
+  },
 })

@@ -22,6 +22,13 @@ import {
   MenuTrigger,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -57,7 +64,7 @@ describe("React Menu", () => {
   });
 
   it("opens, selects items, toggles checkbox items, and closes on Escape", async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(...args: unknown[]) => void>();
     render(
       <Menu>
         <MenuTrigger>File</MenuTrigger>
@@ -90,7 +97,7 @@ describe("React Menu", () => {
 
     const item = menu?.querySelector<HTMLElement>('[data-fluent="menu-item"]');
     expect(item?.getAttribute("role")).toBe("menuitem");
-    fireEvent.click(item!);
+    fireEvent.click(must(item));
     expect(onSelect).toHaveBeenCalledWith("new");
     expect(
       document

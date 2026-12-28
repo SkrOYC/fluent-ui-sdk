@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mount, unmount, flushSync } from "svelte";
 import { createAgent } from "@ui-sdk/core/agent";
-import DropdownFixture from "./DropdownFixture.svelte";
+import DropdownFixture from "../../test/dropdown/DropdownFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 

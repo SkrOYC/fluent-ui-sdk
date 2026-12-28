@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/react/tag-picker", () => {
   it("renders Fluent tag-picker attributes and updates tags via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
       <TagPicker
         defaultValue={[{ id: "t1", type: "tag", value: "fluent", label: "Fluent" }]}

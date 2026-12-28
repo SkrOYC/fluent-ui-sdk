@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/react/calendar", () => {
   it("renders Fluent calendar attributes and selects a date via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(
       <Calendar
         aria-label="Booking date"

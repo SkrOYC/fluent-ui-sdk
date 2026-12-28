@@ -1,7 +1,7 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
-import PopoverFixture from "./PopoverFixture.svelte";
+import PopoverFixture from "../../test/popover/PopoverFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {

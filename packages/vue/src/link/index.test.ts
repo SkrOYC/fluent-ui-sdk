@@ -22,7 +22,7 @@ afterEach(() => {
 describe("@fluent-ui-sdk/vue Link", () => {
   it("renders Fluent Link with variants, click activation, and agent press", async () => {
     const user = userEvent.setup();
-    const onClick = vi.fn();
+    const onClick = vi.fn<(...args: unknown[]) => void>();
     root = document.createElement("div");
     document.body.append(root);
 

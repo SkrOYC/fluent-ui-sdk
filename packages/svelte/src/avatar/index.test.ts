@@ -1,6 +1,6 @@
 import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
-import AvatarFixture from "./AvatarFixture.svelte";
+import AvatarFixture from "../../test/avatar/AvatarFixture.svelte";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;

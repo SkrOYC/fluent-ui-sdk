@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
-import DividerFixture from "./DividerFixture.svelte";
+import DividerFixture from "../../test/divider/DividerFixture.svelte";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;

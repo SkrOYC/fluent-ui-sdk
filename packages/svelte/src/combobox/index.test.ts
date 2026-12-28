@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mount, unmount, flushSync } from "svelte";
 import { createAgent } from "@ui-sdk/core/agent";
-import ComboboxFixture from "./ComboboxFixture.svelte";
+import ComboboxFixture from "../../test/combobox/ComboboxFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 

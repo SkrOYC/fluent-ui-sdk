@@ -14,6 +14,13 @@ import {
   MenuTrigger,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
@@ -38,7 +45,7 @@ afterEach(() => {
 
 describe("Solid Menu", () => {
   it("opens, selects items, applies Fluent attributes, and supports agent press", async () => {
-    const onSelect = vi.fn();
+    const onSelect = vi.fn<(...args: unknown[]) => void>();
     container = document.createElement("div");
     document.body.appendChild(container);
     dispose = render(
@@ -68,7 +75,7 @@ describe("Solid Menu", () => {
     );
     flush();
 
-    const trigger = container.querySelector<HTMLButtonElement>("button")!;
+    const trigger = must(container.querySelector<HTMLButtonElement>("button"));
     trigger.click();
     flush();
 

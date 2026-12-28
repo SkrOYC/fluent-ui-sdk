@@ -8,6 +8,13 @@ import {
   type OverflowDirection,
 } from "./index.js";
 
+function must<T>(value: T | null | undefined, label = "value"): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
 const MARKUP = `
@@ -41,14 +48,14 @@ describe("overflow primitive", () => {
       const items = root.querySelectorAll<HTMLElement>(
         '[data-fluent="overflow-item"]',
       );
-      const itemB = items[1]!;
-      const itemPinned = items[2]!;
-      const divider = root.querySelector<HTMLElement>(
+      const itemB = must(items[1]);
+      const itemPinned = must(items[2]);
+      const divider = must(root.querySelector<HTMLElement>(
         '[data-fluent="overflow-divider"]',
-      )!;
-      const trigger = root.querySelector<HTMLElement>(
+      ));
+      const trigger = must(root.querySelector<HTMLElement>(
         '[data-fluent="overflow-menu-trigger"]',
-      )!;
+      ));
 
       expect(root.getAttribute("data-fluent")).toBe("overflow");
       expect(root.getAttribute("data-overflow-count")).toBe("0");
@@ -86,12 +93,12 @@ describe("overflow primitive", () => {
 
     try {
       const root = view.root;
-      const itemB = root.querySelectorAll<HTMLElement>(
+      const itemB = must(root.querySelectorAll<HTMLElement>(
         '[data-fluent="overflow-item"]',
-      )[1]!;
-      const trigger = root.querySelector<HTMLElement>(
+      )[1]);
+      const trigger = must(root.querySelector<HTMLElement>(
         '[data-fluent="overflow-menu-trigger"]',
-      )!;
+      ));
 
       const agent = createAgent();
       const res = await agent.act({
@@ -155,9 +162,9 @@ describe("overflow primitive", () => {
           );
           try {
             const root = view.root;
-            const trigger = root.querySelector<HTMLElement>(
+            const trigger = must(root.querySelector<HTMLElement>(
               '[data-fluent="overflow-menu-trigger"]',
-            )!;
+            ));
 
             const model = new Set<string>();
             for (const action of actions) {

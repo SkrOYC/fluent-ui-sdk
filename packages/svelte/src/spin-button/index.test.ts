@@ -1,7 +1,7 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import SpinButtonFixture from "./SpinButtonFixture.svelte";
+import SpinButtonFixture from "../../test/spin-button/SpinButtonFixture.svelte";
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
 
@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("@fluent-ui-sdk/svelte/spin-button", () => {
   it("renders Fluent spin-button attributes and updates value via agent", async () => {
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(...args: unknown[]) => void>();
     render(SpinButtonFixture, {
       props: { appearance: "filled-darker", size: "small", defaultValue: 10, onValueChange },
     });

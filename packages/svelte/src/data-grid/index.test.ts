@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest"
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte"
 import { createAgent } from "@ui-sdk/core/agent"
-import DataGridFixture from "./DataGridFixture.svelte"
+import DataGridFixture from "../../test/data-grid/DataGridFixture.svelte"
 
 (globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
 
