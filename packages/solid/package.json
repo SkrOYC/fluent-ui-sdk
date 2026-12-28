@@ -112,6 +112,11 @@
       "types": "./src/breadcrumb/index.tsx",
       "solid": "./src/breadcrumb/index.tsx",
       "default": "./src/breadcrumb/index.tsx"
+    },
+    "./select": {
+      "types": "./src/select/index.tsx",
+      "solid": "./src/select/index.tsx",
+      "default": "./src/select/index.tsx"
     }
   },
   "dependencies": {

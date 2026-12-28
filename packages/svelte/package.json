@@ -127,6 +127,11 @@
       "svelte": "./src/breadcrumb/index.ts",
       "types": "./src/breadcrumb/index.ts",
       "default": "./src/breadcrumb/index.ts"
+    },
+    "./select": {
+      "svelte": "./src/select/index.ts",
+      "types": "./src/select/index.ts",
+      "default": "./src/select/index.ts"
     }
   },
   "dependencies": {
