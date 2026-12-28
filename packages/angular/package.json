@@ -122,6 +122,10 @@
     "./spin-button": {
       "types": "./dist/spin-button/index.d.ts",
       "default": "./dist/spin-button/index.js"
+    },
+    "./rating": {
+      "types": "./dist/rating/index.d.ts",
+      "default": "./dist/rating/index.js"
     }
   },
   "dependencies": {

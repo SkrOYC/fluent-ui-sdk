@@ -152,6 +152,11 @@
       "svelte": "./src/spin-button/index.ts",
       "types": "./src/spin-button/index.ts",
       "default": "./src/spin-button/index.ts"
+    },
+    "./rating": {
+      "svelte": "./src/rating/index.ts",
+      "types": "./src/rating/index.ts",
+      "default": "./src/rating/index.ts"
     }
   },
   "dependencies": {

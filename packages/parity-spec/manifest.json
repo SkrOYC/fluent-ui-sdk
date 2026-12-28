@@ -588,7 +588,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "rating",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "calendar",

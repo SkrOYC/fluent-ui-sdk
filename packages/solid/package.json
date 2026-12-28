@@ -137,6 +137,11 @@
       "types": "./src/spin-button/index.tsx",
       "solid": "./src/spin-button/index.tsx",
       "default": "./src/spin-button/index.tsx"
+    },
+    "./rating": {
+      "types": "./src/rating/index.tsx",
+      "solid": "./src/rating/index.tsx",
+      "default": "./src/rating/index.tsx"
     }
   },
   "dependencies": {

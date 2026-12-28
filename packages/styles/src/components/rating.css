@@ -1,0 +1,89 @@
+@layer fluent {
+  [data-fluent="rating"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXXS);
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    line-height: 1;
+    user-select: none;
+    vertical-align: middle;
+  }
+
+  [data-fluent="rating"][data-size="small"] {
+    --fluent-rating-icon-size: var(--fontSizeBase200);
+    gap: var(--spacingHorizontalXXS);
+  }
+
+  [data-fluent="rating"][data-size="medium"] {
+    --fluent-rating-icon-size: var(--fontSizeBase400);
+    gap: var(--spacingHorizontalXXS);
+  }
+
+  [data-fluent="rating"][data-size="large"] {
+    --fluent-rating-icon-size: var(--fontSizeBase500);
+    gap: var(--spacingHorizontalXS);
+  }
+
+  [data-fluent="rating"][data-size="extra-large"] {
+    --fluent-rating-icon-size: var(--fontSizeBase600);
+    gap: var(--spacingHorizontalXS);
+  }
+
+  [data-fluent="rating"] {
+    --fluent-rating-color-empty: var(--colorNeutralForeground3);
+    --fluent-rating-color-filled: var(--colorNeutralForeground1);
+  }
+
+  [data-fluent="rating"][data-color="brand"] {
+    --fluent-rating-color-filled: var(--colorBrandForeground1);
+  }
+
+  [data-fluent="rating"][data-color="marigold"] {
+    --fluent-rating-color-filled: var(--colorPaletteMarigoldBorderActive);
+  }
+
+  [data-fluent="rating-item"],
+  [data-fluent="rating"] [data-slot="rating-item"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--fluent-rating-icon-size, var(--fontSizeBase400));
+    height: var(--fluent-rating-icon-size, var(--fontSizeBase400));
+    font-size: var(--fluent-rating-icon-size, var(--fontSizeBase400));
+    color: var(--fluent-rating-color-empty);
+    border-radius: var(--borderRadiusMedium);
+    cursor: pointer;
+    transition:
+      color var(--durationUltraFast) var(--curveEasyEase),
+      transform var(--durationUltraFast) var(--curveEasyEase);
+  }
+
+  [data-fluent="rating-item"][data-filled],
+  [data-fluent="rating-item"][data-partial],
+  [data-fluent="rating-item"][data-highlighted],
+  [data-fluent="rating"] [data-slot="rating-item"][data-filled],
+  [data-fluent="rating"] [data-slot="rating-item"][data-partial],
+  [data-fluent="rating"] [data-slot="rating-item"][data-highlighted] {
+    color: var(--fluent-rating-color-filled);
+  }
+
+  [data-fluent="rating-item"]:has(:focus-visible),
+  [data-fluent="rating"] [data-slot="rating-item"]:has(:focus-visible) {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+  }
+
+  [data-fluent="rating"][data-readonly] [data-fluent="rating-item"],
+  [data-fluent="rating"][data-readonly] [data-slot="rating-item"] {
+    cursor: default;
+  }
+
+  [data-fluent="rating"][data-disabled],
+  [data-fluent="rating"][data-disabled] [data-fluent="rating-item"],
+  [data-fluent="rating"][data-disabled] [data-slot="rating-item"] {
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+  }
+}
