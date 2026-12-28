@@ -112,6 +112,11 @@
       "svelte": "./src/tabs/index.ts",
       "types": "./src/tabs/index.ts",
       "default": "./src/tabs/index.ts"
+    },
+    "./accordion": {
+      "svelte": "./src/accordion/index.ts",
+      "types": "./src/accordion/index.ts",
+      "default": "./src/accordion/index.ts"
     }
   },
   "dependencies": {

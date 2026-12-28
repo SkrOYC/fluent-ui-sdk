@@ -97,6 +97,11 @@
       "types": "./src/tabs/index.tsx",
       "solid": "./src/tabs/index.tsx",
       "default": "./src/tabs/index.tsx"
+    },
+    "./accordion": {
+      "types": "./src/accordion/index.tsx",
+      "solid": "./src/accordion/index.tsx",
+      "default": "./src/accordion/index.tsx"
     }
   },
   "dependencies": {

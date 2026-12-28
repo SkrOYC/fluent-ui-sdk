@@ -504,7 +504,7 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "accordion",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "toast",
