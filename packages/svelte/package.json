@@ -92,6 +92,11 @@
       "svelte": "./src/drawer/index.ts",
       "types": "./src/drawer/index.ts",
       "default": "./src/drawer/index.ts"
+    },
+    "./popover": {
+      "svelte": "./src/popover/index.ts",
+      "types": "./src/popover/index.ts",
+      "default": "./src/popover/index.ts"
     }
   },
   "dependencies": {

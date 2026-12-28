@@ -439,7 +439,20 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "popover",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "popover.css",
+      "variants": [
+        "appearance",
+        "size"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "tooltip",
