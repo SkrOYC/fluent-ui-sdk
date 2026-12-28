@@ -512,7 +512,7 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "toast",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "breadcrumb",

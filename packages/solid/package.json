@@ -102,6 +102,11 @@
       "types": "./src/accordion/index.tsx",
       "solid": "./src/accordion/index.tsx",
       "default": "./src/accordion/index.tsx"
+    },
+    "./toast": {
+      "types": "./src/toast/index.tsx",
+      "solid": "./src/toast/index.tsx",
+      "default": "./src/toast/index.tsx"
     }
   },
   "dependencies": {

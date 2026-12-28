@@ -117,6 +117,11 @@
       "svelte": "./src/accordion/index.ts",
       "types": "./src/accordion/index.ts",
       "default": "./src/accordion/index.ts"
+    },
+    "./toast": {
+      "svelte": "./src/toast/index.ts",
+      "types": "./src/toast/index.ts",
+      "default": "./src/toast/index.ts"
     }
   },
   "dependencies": {

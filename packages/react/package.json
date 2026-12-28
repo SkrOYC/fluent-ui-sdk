@@ -94,6 +94,10 @@
     "./accordion": {
       "types": "./dist/accordion/index.d.ts",
       "default": "./dist/accordion/index.js"
+    },
+    "./toast": {
+      "types": "./dist/toast/index.d.ts",
+      "default": "./dist/toast/index.js"
     }
   },
   "dependencies": {
