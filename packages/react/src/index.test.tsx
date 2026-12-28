@@ -1,5 +1,6 @@
 import {
   Button as UpstreamFluentButton,
+  ToggleButton as UpstreamFluentToggleButton,
   FluentProvider,
   webLightTheme,
 } from "@fluentui/react-components"
@@ -15,6 +16,7 @@ import {
   MessageBarDismiss,
   MessageBarTitle,
 } from "./message-bar/index.js"
+import { ToggleButton } from "./toggle-button/index.js"
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
@@ -34,6 +36,9 @@ describe("@fluent-ui-sdk/react", () => {
           <UpstreamFluentButton appearance="primary">
             Upstream save
           </UpstreamFluentButton>
+          <UpstreamFluentToggleButton appearance="subtle">
+            Upstream mute
+          </UpstreamFluentToggleButton>
         </FluentProvider>
         <Button
           appearance="primary"
@@ -43,6 +48,9 @@ describe("@fluent-ui-sdk/react", () => {
         >
           Save document
         </Button>
+        <ToggleButton appearance="subtle" size="small">
+          Mute audio
+        </ToggleButton>
         <MessageBar intent="error" aria-label="Sync error">
           <MessageBarBody>
             <MessageBarTitle>Sync failed</MessageBarTitle>
@@ -62,9 +70,20 @@ describe("@fluent-ui-sdk/react", () => {
     expect(sdkBtn.getAttribute("data-size")).toBe("large")
     expect(sdkBtn.getAttribute("data-shape")).toBe("circular")
 
+    const upstreamToggle = screen.getByRole("button", { name: "Upstream mute" })
+    const sdkToggle = screen.getByRole("button", { name: "Mute audio" })
+    expect(sdkToggle.tagName).toBe(upstreamToggle.tagName)
+    expect(sdkToggle.getAttribute("aria-pressed")).toBe("false")
+    expect(sdkToggle.getAttribute("data-fluent")).toBe("toggle-button")
+    expect(sdkToggle.getAttribute("data-appearance")).toBe("subtle")
+    expect(sdkToggle.getAttribute("data-size")).toBe("small")
+
     const user = userEvent.setup()
     await user.click(sdkBtn)
     expect(onSave).toHaveBeenCalledTimes(1)
+
+    await user.click(sdkToggle)
+    expect(sdkToggle.getAttribute("aria-pressed")).toBe("true")
 
     const alert = screen.getByRole("alert")
     expect(alert.getAttribute("data-intent")).toBe("error")
@@ -79,7 +98,14 @@ describe("@fluent-ui-sdk/react", () => {
       )
     const labels = snapshot.map((entry) => entry.label)
     expect(labels).toContain("Save document")
+    expect(labels).toContain("Mute audio")
     expect(labels).toContain("Sync error")
+
+    const toggleResult = await agent.act({
+      steps: [{ ref: "Mute audio", action: "toggle" }],
+    })
+    expect(toggleResult.ok, toggleResult.error?.message).toBe(true)
+    expect(sdkToggle.getAttribute("aria-pressed")).toBe("false")
 
     const dismissResult = await agent.act({
       steps: [{ ref: "Sync error", action: "dismiss" }],

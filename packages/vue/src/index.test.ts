@@ -11,6 +11,7 @@ import {
   MessageBarDismiss,
   MessageBarTitle,
 } from "./message-bar/index.js"
+import { ToggleButton } from "./toggle-button/index.js"
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
@@ -20,7 +21,7 @@ globalThis.__UI_SDK_STRICT__ = true
 afterEach(cleanup)
 
 describe("@fluent-ui-sdk/vue", () => {
-  it("renders Fluent Button and MessageBar with variants, interactions, and agent support", async () => {
+  it("renders Fluent Button, ToggleButton, and MessageBar with variants, interactions, and agent support", async () => {
     const agent = createAgent()
     const onSave = vi.fn()
 
@@ -37,6 +38,11 @@ describe("@fluent-ui-sdk/vue", () => {
                 onClick: onSave,
               },
               () => "Save document"
+            ),
+            h(
+              ToggleButton,
+              { appearance: "subtle", size: "small" },
+              () => "Mute audio"
             ),
             h(
               MessageBar,
@@ -67,9 +73,23 @@ describe("@fluent-ui-sdk/vue", () => {
     expect(button.getAttribute("data-size")).toBe("large")
     expect(button.getAttribute("data-shape")).toBe("circular")
 
+    const toggle = screen.getByRole("button", { name: "Mute audio" })
+    expect(toggle.getAttribute("data-fluent")).toBe("toggle-button")
+    expect(toggle.getAttribute("data-appearance")).toBe("subtle")
+    expect(toggle.getAttribute("aria-pressed")).toBe("false")
+
     const user = userEvent.setup()
     await user.click(button)
     expect(onSave).toHaveBeenCalledTimes(1)
+
+    await user.click(toggle)
+    expect(toggle.getAttribute("aria-pressed")).toBe("true")
+
+    const toggleResult = await agent.act({
+      steps: [{ ref: "Mute audio", action: "toggle" }],
+    })
+    expect(toggleResult.ok, toggleResult.error?.message).toBe(true)
+    expect(toggle.getAttribute("aria-pressed")).toBe("false")
 
     const status = screen.getByRole("status")
     expect(status.getAttribute("data-intent")).toBe("info")

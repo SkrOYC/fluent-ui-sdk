@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { createAgent } from "./agent/index.js"
 import { applyFluentButton } from "./button/index.js"
 import "./message-bar/index.js"
+import { applyFluentToggleButton } from "./toggle-button/index.js"
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined
@@ -18,8 +19,9 @@ afterEach(() => {
 })
 
 describe("@fluent-ui-sdk/web", () => {
-  it("registers ui-button and fluent-message-bar custom elements with agent support", async () => {
+  it("registers ui-button, ui-toggle, and fluent-message-bar custom elements with agent support", async () => {
     await customElements.whenDefined("ui-button")
+    await customElements.whenDefined("ui-toggle")
     await customElements.whenDefined("fluent-message-bar")
 
     const agent = createAgent()
@@ -29,6 +31,9 @@ describe("@fluent-ui-sdk/web", () => {
       <ui-button>
         <button>Save document</button>
       </ui-button>
+      <ui-toggle>
+        <button>Mute audio</button>
+      </ui-toggle>
       <fluent-message-bar intent="warning" aria-label="Quota warning">
         <fluent-message-bar-body>
           <fluent-message-bar-title>Quota low</fluent-message-bar-title>
@@ -42,6 +47,7 @@ describe("@fluent-ui-sdk/web", () => {
       </fluent-message-bar>
     `
     document.body.append(container)
+    await Promise.resolve()
 
     const uiBtn = container.querySelector("ui-button")!
     const nativeBtn = uiBtn.querySelector("button")!
@@ -52,14 +58,35 @@ describe("@fluent-ui-sdk/web", () => {
     })
     uiBtn.addEventListener("action", onSave)
 
+    const uiToggle = container.querySelector("ui-toggle")!
+    const nativeToggle = uiToggle.querySelector("button")!
+    applyFluentToggleButton(nativeToggle, {
+      appearance: "subtle",
+      size: "small",
+    })
+
     const screen = within(container)
     const button = screen.getByRole("button", { name: "Save document" })
     expect(button.getAttribute("data-fluent")).toBe("button")
     expect(button.getAttribute("data-appearance")).toBe("primary")
 
+    const toggle = screen.getByRole("button", { name: "Mute audio" })
+    expect(toggle.getAttribute("data-fluent")).toBe("toggle-button")
+    expect(toggle.getAttribute("data-appearance")).toBe("subtle")
+    expect(toggle.getAttribute("aria-pressed")).toBe("false")
+
     const user = userEvent.setup()
     await user.click(button)
     expect(onSave).toHaveBeenCalledTimes(1)
+
+    await user.click(toggle)
+    expect(toggle.getAttribute("aria-pressed")).toBe("true")
+
+    const toggleResult = await agent.act({
+      steps: [{ ref: "Mute audio", action: "toggle" }],
+    })
+    expect(toggleResult.ok, toggleResult.error?.message).toBe(true)
+    expect(toggle.getAttribute("aria-pressed")).toBe("false")
 
     const alert = screen.getByRole("alert")
     expect(alert.getAttribute("data-intent")).toBe("warning")

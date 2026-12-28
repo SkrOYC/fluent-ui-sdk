@@ -6,7 +6,8 @@
     "./base.css": "./src/base.css",
     "./button.css": "./src/components/button.css",
     "./message-bar.css": "./src/components/message-bar.css",
-    "./all.css": "./src/all.css"
+    "./all.css": "./src/all.css",
+    "./toggle-button.css": "./src/components/toggle-button.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

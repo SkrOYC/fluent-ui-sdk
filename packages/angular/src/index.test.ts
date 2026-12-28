@@ -9,10 +9,12 @@ import {
   MessageBarDismiss,
   MessageBarTitle,
 } from "./message-bar/index.js"
+import { ToggleButton } from "./toggle-button/index.js"
 
 describe("@fluent-ui-sdk/angular", () => {
-  it("exports Fluent Button, MessageBar directives, and agent bridge", () => {
+  it("exports Fluent Button, ToggleButton, MessageBar directives, and agent bridge", () => {
     expect(Button).toBeTypeOf("function")
+    expect(ToggleButton).toBeTypeOf("function")
     expect(MessageBar).toBeTypeOf("function")
     expect(MessageBarBody).toBeTypeOf("function")
     expect(MessageBarTitle).toBeTypeOf("function")
