@@ -187,6 +187,11 @@
       "types": "./src/data-grid/index.tsx",
       "solid": "./src/data-grid/index.tsx",
       "default": "./src/data-grid/index.tsx"
+    },
+    "./persona": {
+      "types": "./src/persona/index.tsx",
+      "solid": "./src/persona/index.tsx",
+      "default": "./src/persona/index.tsx"
     }
   },
   "dependencies": {

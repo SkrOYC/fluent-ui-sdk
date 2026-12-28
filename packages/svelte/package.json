@@ -202,6 +202,11 @@
       "types": "./src/data-grid/index.ts",
       "svelte": "./src/data-grid/index.ts",
       "default": "./src/data-grid/index.ts"
+    },
+    "./persona": {
+      "types": "./src/persona/index.ts",
+      "svelte": "./src/persona/index.ts",
+      "default": "./src/persona/index.ts"
     }
   },
   "dependencies": {

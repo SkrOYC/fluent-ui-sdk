@@ -1,0 +1,25 @@
+import { afterEach, describe, expect, it } from "vitest"
+import { cleanup, render, screen } from "@testing-library/svelte"
+import PersonaFixture from "./PersonaFixture.svelte"
+
+(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+
+afterEach(() => {
+  cleanup()
+})
+
+describe("Fluent Svelte Persona", () => {
+  it("renders Fluent Persona slots, size, textPosition, and presence attributes", () => {
+    render(PersonaFixture)
+
+    const root = screen.getByLabelText("Ada Lovelace")
+    expect(root.getAttribute("data-fluent")).toBe("persona")
+    expect(root.getAttribute("data-size")).toBe("large")
+    expect(root.getAttribute("data-text-position")).toBe("below")
+    expect(root.getAttribute("data-presence")).toBe("available")
+
+    const presence = screen.getByRole("img", { name: "Available" })
+    expect(presence.getAttribute("data-status")).toBe("available")
+    expect(screen.getByText("Engineer").getAttribute("data-fluent")).toBe("persona-secondary-text")
+  })
+})
