@@ -674,7 +674,7 @@
       "tier": 4,
       "strategy": "wrap",
       "uiSdkEntry": "popover",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "overflow",

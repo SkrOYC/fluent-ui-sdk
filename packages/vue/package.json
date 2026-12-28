@@ -166,6 +166,10 @@
     "./persona": {
       "types": "./dist/persona/index.d.ts",
       "default": "./dist/persona/index.js"
+    },
+    "./teaching-popover": {
+      "types": "./dist/teaching-popover/index.d.ts",
+      "import": "./dist/teaching-popover/index.js"
     }
   },
   "dependencies": {

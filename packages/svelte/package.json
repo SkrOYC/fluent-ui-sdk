@@ -207,6 +207,11 @@
       "types": "./src/persona/index.ts",
       "svelte": "./src/persona/index.ts",
       "default": "./src/persona/index.ts"
+    },
+    "./teaching-popover": {
+      "types": "./dist/teaching-popover/index.d.ts",
+      "svelte": "./dist/teaching-popover/index.js",
+      "default": "./dist/teaching-popover/index.js"
     }
   },
   "dependencies": {

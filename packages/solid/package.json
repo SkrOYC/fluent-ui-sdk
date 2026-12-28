@@ -192,6 +192,10 @@
       "types": "./src/persona/index.tsx",
       "solid": "./src/persona/index.tsx",
       "default": "./src/persona/index.tsx"
+    },
+    "./teaching-popover": {
+      "types": "./dist/teaching-popover/index.d.ts",
+      "import": "./dist/teaching-popover/index.js"
     }
   },
   "dependencies": {
