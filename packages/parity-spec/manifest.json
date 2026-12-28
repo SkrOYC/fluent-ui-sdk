@@ -620,7 +620,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "token-input",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "swatch-picker",

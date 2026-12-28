@@ -157,6 +157,11 @@
       "types": "./src/time-picker/index.tsx",
       "solid": "./src/time-picker/index.tsx",
       "default": "./src/time-picker/index.tsx"
+    },
+    "./tag-picker": {
+      "types": "./src/tag-picker/index.tsx",
+      "solid": "./src/tag-picker/index.tsx",
+      "default": "./src/tag-picker/index.tsx"
     }
   },
   "dependencies": {

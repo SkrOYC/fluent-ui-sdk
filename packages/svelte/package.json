@@ -172,6 +172,11 @@
       "svelte": "./src/time-picker/index.ts",
       "types": "./src/time-picker/index.ts",
       "default": "./src/time-picker/index.ts"
+    },
+    "./tag-picker": {
+      "svelte": "./src/tag-picker/index.ts",
+      "types": "./src/tag-picker/index.ts",
+      "default": "./src/tag-picker/index.ts"
     }
   },
   "dependencies": {

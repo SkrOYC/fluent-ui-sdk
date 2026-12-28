@@ -138,6 +138,10 @@
     "./time-picker": {
       "types": "./dist/time-picker/index.d.ts",
       "default": "./dist/time-picker/index.js"
+    },
+    "./tag-picker": {
+      "types": "./dist/tag-picker/index.d.ts",
+      "default": "./dist/tag-picker/index.js"
     }
   },
   "dependencies": {

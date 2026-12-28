@@ -37,7 +37,8 @@
     "./rating.css": "./src/components/rating.css",
     "./calendar.css": "./src/components/calendar.css",
     "./date-picker.css": "./src/components/date-picker.css",
-    "./time-picker.css": "./src/components/time-picker.css"
+    "./time-picker.css": "./src/components/time-picker.css",
+    "./tag-picker.css": "./src/components/tag-picker.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",
