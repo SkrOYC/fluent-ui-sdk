@@ -87,6 +87,11 @@
       "solid": "./src/tooltip/index.tsx",
       "types": "./src/tooltip/index.tsx",
       "import": "./src/tooltip/index.tsx"
+    },
+    "./menu": {
+      "types": "./src/menu/index.tsx",
+      "solid": "./src/menu/index.tsx",
+      "default": "./src/menu/index.tsx"
     }
   },
   "dependencies": {

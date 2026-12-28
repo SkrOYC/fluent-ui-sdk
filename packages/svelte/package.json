@@ -102,6 +102,11 @@
       "svelte": "./src/tooltip/index.ts",
       "types": "./src/tooltip/index.ts",
       "default": "./src/tooltip/index.ts"
+    },
+    "./menu": {
+      "svelte": "./src/menu/index.ts",
+      "types": "./src/menu/index.ts",
+      "default": "./src/menu/index.ts"
     }
   },
   "dependencies": {
