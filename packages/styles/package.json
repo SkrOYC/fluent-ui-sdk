@@ -20,7 +20,8 @@
     "./badge.css": "./src/components/badge.css",
     "./spinner.css": "./src/components/spinner.css",
     "./link.css": "./src/components/link.css",
-    "./dialog.css": "./src/components/dialog.css"
+    "./dialog.css": "./src/components/dialog.css",
+    "./drawer.css": "./src/components/drawer.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

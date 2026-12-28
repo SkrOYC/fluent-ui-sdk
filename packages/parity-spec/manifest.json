@@ -411,7 +411,27 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "drawer",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "drawer.css",
+      "variants": [
+        "overlay",
+        "inline",
+        "start",
+        "end",
+        "bottom",
+        "small",
+        "medium",
+        "large",
+        "full"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "popover",

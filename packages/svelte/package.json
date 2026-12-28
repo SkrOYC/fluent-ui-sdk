@@ -87,6 +87,11 @@
       "svelte": "./src/dialog/index.ts",
       "types": "./src/dialog/index.ts",
       "default": "./src/dialog/index.ts"
+    },
+    "./drawer": {
+      "svelte": "./src/drawer/index.ts",
+      "types": "./src/drawer/index.ts",
+      "default": "./src/drawer/index.ts"
     }
   },
   "dependencies": {

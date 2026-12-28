@@ -71,6 +71,11 @@
       "solid": "./src/dialog/index.tsx",
       "types": "./src/dialog/index.tsx",
       "default": "./src/dialog/index.tsx"
+    },
+    "./drawer": {
+      "solid": "./src/drawer/index.tsx",
+      "types": "./src/drawer/index.tsx",
+      "default": "./src/drawer/index.tsx"
     }
   },
   "dependencies": {
