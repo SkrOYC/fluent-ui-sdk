@@ -14,7 +14,8 @@
     "./textarea.css": "./src/components/textarea.css",
     "./radio-group.css": "./src/components/radio-group.css",
     "./field.css": "./src/components/field.css",
-    "./avatar.css": "./src/components/avatar.css"
+    "./avatar.css": "./src/components/avatar.css",
+    "./divider.css": "./src/components/divider.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

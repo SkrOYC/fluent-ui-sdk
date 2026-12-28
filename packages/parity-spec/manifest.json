@@ -300,7 +300,8 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "separator",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "divider.css"
     },
     {
       "id": "progress-bar",

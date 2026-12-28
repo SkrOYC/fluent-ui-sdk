@@ -1,0 +1,81 @@
+@layer fluent {
+  [data-fluent="divider"] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    width: 100%;
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    color: var(--colorNeutralForeground2);
+    --fluent-divider-color: var(--colorNeutralStroke2);
+  }
+
+  [data-fluent="divider"]::before,
+  [data-fluent="divider"]::after {
+    content: "";
+    flex-grow: 1;
+    border-top: 1px solid var(--fluent-divider-color);
+    min-width: 8px;
+  }
+
+  [data-fluent="divider"]:not(:empty) {
+    gap: var(--spacingHorizontalM);
+  }
+
+  /* Appearances */
+  [data-fluent="divider"][data-appearance="strong"] {
+    --fluent-divider-color: var(--colorNeutralStroke1);
+  }
+
+  [data-fluent="divider"][data-appearance="subtle"] {
+    --fluent-divider-color: var(--colorNeutralStroke3);
+  }
+
+  [data-fluent="divider"][data-appearance="brand"] {
+    --fluent-divider-color: var(--colorBrandStroke1);
+    color: var(--colorBrandForeground1);
+  }
+
+  /* Content alignment */
+  [data-fluent="divider"][data-align-content="start"]::before {
+    flex-grow: 0;
+    flex-basis: 8px;
+  }
+
+  [data-fluent="divider"][data-align-content="end"]::after {
+    flex-grow: 0;
+    flex-basis: 8px;
+  }
+
+  /* Inset */
+  [data-fluent="divider"][data-inset="true"] {
+    padding-inline: var(--spacingHorizontalM);
+  }
+
+  /* Vertical */
+  [data-fluent="divider"][data-orientation="vertical"],
+  [data-fluent="divider"][aria-orientation="vertical"] {
+    flex-direction: column;
+    width: auto;
+    height: 100%;
+    min-height: 20px;
+  }
+
+  [data-fluent="divider"][data-orientation="vertical"]::before,
+  [data-fluent="divider"][data-orientation="vertical"]::after,
+  [data-fluent="divider"][aria-orientation="vertical"]::before,
+  [data-fluent="divider"][aria-orientation="vertical"]::after {
+    border-top: 0;
+    border-inline-start: 1px solid var(--fluent-divider-color);
+    min-width: 0;
+    min-height: 8px;
+  }
+
+  [data-fluent="divider"][data-orientation="vertical"][data-inset="true"],
+  [data-fluent="divider"][aria-orientation="vertical"][data-inset="true"] {
+    padding-inline: 0;
+    padding-block: var(--spacingVerticalM);
+  }
+}
