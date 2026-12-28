@@ -122,6 +122,11 @@
       "types": "./src/dropdown/index.tsx",
       "solid": "./src/dropdown/index.tsx",
       "default": "./src/dropdown/index.tsx"
+    },
+    "./combobox": {
+      "types": "./src/combobox/index.tsx",
+      "solid": "./src/combobox/index.tsx",
+      "default": "./src/combobox/index.tsx"
     }
   },
   "dependencies": {

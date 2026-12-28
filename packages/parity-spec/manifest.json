@@ -556,7 +556,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "combobox",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "dropdown",

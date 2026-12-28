@@ -30,7 +30,8 @@
     "./toast.css": "./src/components/toast.css",
     "./breadcrumb.css": "./src/components/breadcrumb.css",
     "./select.css": "./src/components/select.css",
-    "./dropdown.css": "./src/components/dropdown.css"
+    "./dropdown.css": "./src/components/dropdown.css",
+    "./combobox.css": "./src/components/combobox.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

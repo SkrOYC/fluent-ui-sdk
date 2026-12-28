@@ -110,6 +110,10 @@
     "./dropdown": {
       "types": "./dist/dropdown/index.d.ts",
       "default": "./dist/dropdown/index.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox/index.d.ts",
+      "default": "./dist/combobox/index.js"
     }
   },
   "dependencies": {
