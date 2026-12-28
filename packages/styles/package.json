@@ -39,7 +39,8 @@
     "./date-picker.css": "./src/components/date-picker.css",
     "./time-picker.css": "./src/components/time-picker.css",
     "./tag-picker.css": "./src/components/tag-picker.css",
-    "./swatch-picker.css": "./src/components/swatch-picker.css"
+    "./swatch-picker.css": "./src/components/swatch-picker.css",
+    "./tree.css": "./src/components/tree.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

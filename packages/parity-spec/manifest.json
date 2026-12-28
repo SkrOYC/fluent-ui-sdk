@@ -636,7 +636,7 @@
       "tier": 3,
       "strategy": "wrap",
       "uiSdkEntry": "tree",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "toolbar",

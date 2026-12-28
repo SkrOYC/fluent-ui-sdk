@@ -167,6 +167,11 @@
       "types": "./src/swatch-picker/index.tsx",
       "solid": "./src/swatch-picker/index.tsx",
       "default": "./src/swatch-picker/index.tsx"
+    },
+    "./tree": {
+      "types": "./src/tree/index.tsx",
+      "solid": "./src/tree/index.tsx",
+      "default": "./src/tree/index.tsx"
     }
   },
   "dependencies": {

@@ -182,6 +182,11 @@
       "svelte": "./src/swatch-picker/index.ts",
       "types": "./src/swatch-picker/index.ts",
       "default": "./src/swatch-picker/index.ts"
+    },
+    "./tree": {
+      "svelte": "./src/tree/index.ts",
+      "types": "./src/tree/index.ts",
+      "default": "./src/tree/index.ts"
     }
   },
   "dependencies": {

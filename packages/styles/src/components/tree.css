@@ -1,0 +1,102 @@
+@layer fluent {
+  .fluent-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    color: var(--colorNeutralForeground2);
+    --fluent-tree-item-height: 32px;
+    --fluent-tree-indent: 24px;
+  }
+
+  .fluent-tree[data-size="small"] {
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+    --fluent-tree-item-height: 24px;
+    --fluent-tree-indent: 16px;
+  }
+
+  .fluent-tree-item {
+    display: flex;
+    flex-direction: column;
+    outline: none;
+  }
+
+  .fluent-tree-item > .fluent-tree-item-row,
+  .fluent-tree-item {
+    border-radius: var(--borderRadiusMedium);
+  }
+
+  .fluent-tree-item-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--fluent-tree-item-height);
+    padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+    border-radius: var(--borderRadiusMedium);
+    color: var(--colorNeutralForeground2);
+    cursor: pointer;
+    transition:
+      background-color var(--durationUltraFast) var(--curveEasyEase),
+      color var(--durationUltraFast) var(--curveEasyEase);
+  }
+
+  .fluent-tree[data-appearance="subtle"] .fluent-tree-item:hover > .fluent-tree-item-label {
+    background-color: var(--colorSubtleBackgroundHover);
+    color: var(--colorNeutralForeground2Hover);
+  }
+
+  .fluent-tree[data-appearance="subtle-alpha"] .fluent-tree-item:hover > .fluent-tree-item-label {
+    background-color: var(--colorSubtleBackgroundLightAlphaHover);
+  }
+
+  .fluent-tree-item[data-selected] > .fluent-tree-item-label {
+    background-color: var(--colorSubtleBackgroundSelected);
+    color: var(--colorNeutralForeground2Selected);
+    font-weight: var(--fontWeightSemibold);
+  }
+
+  .fluent-tree-item:focus-visible {
+    outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    outline-offset: -2px;
+  }
+
+  .fluent-tree-item[data-disabled] {
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+  }
+
+  .fluent-tree-item-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--colorNeutralForeground3);
+    transition: transform var(--durationFast) var(--curveEasyEase);
+  }
+
+  .fluent-tree-item[data-expanded] > .fluent-tree-item-indicator {
+    transform: rotate(90deg);
+  }
+
+  .fluent-tree-item-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-inline-end: var(--spacingHorizontalXS);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusSmall);
+    background-color: var(--colorNeutralBackground1);
+  }
+
+  .fluent-tree-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-inline-start: var(--fluent-tree-indent);
+  }
+}
