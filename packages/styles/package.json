@@ -22,7 +22,8 @@
     "./link.css": "./src/components/link.css",
     "./dialog.css": "./src/components/dialog.css",
     "./drawer.css": "./src/components/drawer.css",
-    "./popover.css": "./src/components/popover.css"
+    "./popover.css": "./src/components/popover.css",
+    "./tooltip.css": "./src/components/tooltip.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",

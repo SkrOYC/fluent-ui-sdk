@@ -460,7 +460,19 @@
       "tier": 2,
       "strategy": "wrap",
       "uiSdkEntry": "tooltip",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "tooltip.css",
+      "variants": [
+        "appearance"
+      ],
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      }
     },
     {
       "id": "menu",

@@ -81,6 +81,11 @@
       "solid": "./src/popover/index.tsx",
       "types": "./src/popover/index.tsx",
       "import": "./src/popover/index.tsx"
+    },
+    "./tooltip": {
+      "solid": "./src/tooltip/index.tsx",
+      "types": "./src/tooltip/index.tsx",
+      "import": "./src/tooltip/index.tsx"
     }
   },
   "dependencies": {

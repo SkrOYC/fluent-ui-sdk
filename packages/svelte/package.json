@@ -97,6 +97,11 @@
       "svelte": "./src/popover/index.ts",
       "types": "./src/popover/index.ts",
       "default": "./src/popover/index.ts"
+    },
+    "./tooltip": {
+      "svelte": "./src/tooltip/index.ts",
+      "types": "./src/tooltip/index.ts",
+      "default": "./src/tooltip/index.ts"
     }
   },
   "dependencies": {
