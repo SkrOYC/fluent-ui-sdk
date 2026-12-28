@@ -26,6 +26,10 @@
     "./checkbox": {
       "types": "./src/checkbox/index.tsx",
       "default": "./src/checkbox/index.tsx"
+    },
+    "./switch": {
+      "types": "./src/switch/index.tsx",
+      "default": "./src/switch/index.tsx"
     }
   },
   "dependencies": {

@@ -148,7 +148,15 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "switch",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "switch.css",
+      "variants": {
+        "labelPosition": [
+          "after",
+          "before",
+          "above"
+        ]
+      }
     },
     {
       "id": "radio-group",
