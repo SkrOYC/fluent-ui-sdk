@@ -30,6 +30,10 @@
     "./switch": {
       "types": "./src/switch/index.tsx",
       "default": "./src/switch/index.tsx"
+    },
+    "./textarea": {
+      "types": "./dist/textarea/index.d.ts",
+      "default": "./dist/textarea/index.js"
     }
   },
   "dependencies": {

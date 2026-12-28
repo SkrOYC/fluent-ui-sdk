@@ -121,7 +121,36 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "textarea",
-      "status": "planned"
+      "status": "implemented",
+      "variants": {
+        "appearance": [
+          "outline",
+          "filled-darker",
+          "filled-lighter",
+          "filled-darker-shadow",
+          "filled-lighter-shadow"
+        ],
+        "size": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "resize": [
+          "none",
+          "horizontal",
+          "vertical",
+          "both"
+        ]
+      },
+      "frameworks": {
+        "react": "verified",
+        "svelte": "verified",
+        "vue": "verified",
+        "solid": "verified",
+        "web": "verified",
+        "angular": "verified"
+      },
+      "cssFile": "textarea.css"
     },
     {
       "id": "checkbox",

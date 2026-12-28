@@ -37,6 +37,11 @@
       "svelte": "./src/switch/index.ts",
       "types": "./src/switch/index.ts",
       "default": "./src/switch/index.ts"
+    },
+    "./textarea": {
+      "types": "./dist/textarea/index.d.ts",
+      "svelte": "./dist/textarea/index.js",
+      "default": "./dist/textarea/index.js"
     }
   },
   "dependencies": {

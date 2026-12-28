@@ -10,7 +10,8 @@
     "./toggle-button.css": "./src/components/toggle-button.css",
     "./input.css": "./src/components/input.css",
     "./checkbox.css": "./src/components/checkbox.css",
-    "./switch.css": "./src/components/switch.css"
+    "./switch.css": "./src/components/switch.css",
+    "./textarea.css": "./src/components/textarea.css"
   },
   "peerDependencies": {
     "@ui-sdk/core": "^0.1.0-beta.26",
