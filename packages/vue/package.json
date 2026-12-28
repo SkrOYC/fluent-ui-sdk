@@ -50,6 +50,10 @@
     "./divider": {
       "types": "./dist/divider/index.d.ts",
       "default": "./dist/divider/index.js"
+    },
+    "./progress-bar": {
+      "types": "./dist/progress-bar/index.d.ts",
+      "default": "./dist/progress-bar/index.js"
     }
   },
   "dependencies": {

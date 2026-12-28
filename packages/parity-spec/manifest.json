@@ -309,7 +309,8 @@
       "tier": 1,
       "strategy": "wrap",
       "uiSdkEntry": "progress",
-      "status": "planned"
+      "status": "implemented",
+      "cssFile": "progress-bar.css"
     },
     {
       "id": "badge",
