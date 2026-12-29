@@ -134,7 +134,9 @@
   }
 
   [dir="rtl"] .fluent-tree-item-indicator:empty::before,
-  [dir="rtl"] [data-fluent="tree-item-indicator"]:empty::before {
+  [dir="rtl"] [data-fluent="tree-item-indicator"]:empty::before,
+  .fluent-tree-item-indicator:dir(rtl):empty::before,
+  [data-fluent="tree-item-indicator"]:dir(rtl):empty::before {
     transform: rotate(180deg);
   }
 
@@ -171,6 +173,20 @@
     > [data-fluent="tree-item-indicator"],
   [dir="rtl"]
     [data-fluent="tree-item"][aria-expanded="true"]
+    > [data-fluent="tree-item-label"]
+    > [data-fluent="tree-item-indicator"],
+  .fluent-tree-item:dir(rtl)[data-expanded] > .fluent-tree-item-indicator,
+  .fluent-tree-item:dir(rtl)[aria-expanded="true"] > .fluent-tree-item-indicator,
+  .fluent-tree-item:dir(rtl)[data-expanded] > .fluent-tree-item-label > .fluent-tree-item-indicator,
+  .fluent-tree-item:dir(rtl)[aria-expanded="true"]
+    > .fluent-tree-item-label
+    > .fluent-tree-item-indicator,
+  [data-fluent="tree-item"]:dir(rtl)[data-expanded] > [data-fluent="tree-item-indicator"],
+  [data-fluent="tree-item"]:dir(rtl)[aria-expanded="true"] > [data-fluent="tree-item-indicator"],
+  [data-fluent="tree-item"]:dir(rtl)[data-expanded]
+    > [data-fluent="tree-item-label"]
+    > [data-fluent="tree-item-indicator"],
+  [data-fluent="tree-item"]:dir(rtl)[aria-expanded="true"]
     > [data-fluent="tree-item-label"]
     > [data-fluent="tree-item-indicator"] {
     transform: rotate(-90deg);

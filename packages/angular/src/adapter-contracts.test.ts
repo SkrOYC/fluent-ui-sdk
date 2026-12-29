@@ -28,16 +28,18 @@ describe("@fluent-ui-sdk/angular Wave 4 adapter contracts", () => {
       standalone: true,
       imports: [Link],
       template: `
-        <a
-          fluentLink
-          href="https://example.invalid/ng"
-          target="_blank"
-          rel="noopener"
-          [disabled]="true"
-          (click)="clicks = clicks + 1"
-        >
-          Disabled NG Link
-        </a>
+        <div (click)="clicks = clicks + 1">
+          <a
+            fluentLink
+            href="https://example.invalid/ng"
+            target="_blank"
+            rel="noopener"
+            [disabled]="true"
+            (action)="clicks = clicks + 1"
+          >
+            Disabled NG Link
+          </a>
+        </div>
       `,
     })
     class Host {
@@ -57,6 +59,7 @@ describe("@fluent-ui-sdk/angular Wave 4 adapter contracts", () => {
     const event = new MouseEvent("click", { bubbles: true, cancelable: true });
     anchor.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
+    expect(fixture.componentInstance.clicks).toBe(0);
   });
 
   it("supports Checkbox indeterminate, Dialog/Drawer instance id preservation, inline Drawer, Tree, and SwatchPicker", () => {

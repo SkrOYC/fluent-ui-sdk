@@ -9,7 +9,7 @@ Following the structural-trust audit across all 11 workspace packages:
 
 1. **Test execution speed & duplication:** Seven packages duplicated `test/dom.ts` and ran Vitest with `isolate: true`, causing cold uncached runs to exceed 3 minutes and triggering a Turbo cache warning on `@fluent-ui-sdk/styles`.
 2. **Real-browser & RTL CSS proof:** jsdom cannot evaluate CSS cascade `@layer` precedence, custom-property token resolution across Light/Dark/High-Contrast themes, or physical-vs-logical RTL border flipping (`dir="rtl"`). Physical directional CSS properties remained in component stylesheets.
-3. **Dead code & contract drift:** Unused exports/dependencies and stale `[data-fluent]` selectors could accumulate without a workspace-wide dead-code gate, and `manifest.json` `variants` mixed arrays and objects while upstream `@fluentui/react-components` export alignment was unchecked.
+3. **Dead code & contract drift:** Unused exports/dependencies and stale `[data-fluent]` selectors could accumulate without a workspace-wide dead-code gate, and `manifest.json` `variants` mixed arrays and objects while built package `dist` exports and parity manifest contracts were not validated end-to-end.
 
 ## Decision
 

@@ -82,9 +82,21 @@ test("enforces cross-package, dynamic import (including template literal), side-
 test("Vue PropType AST check allows Constructor as PropType and as const, rejects arbitrary casts", () => {
   const ok = checkVuePropTypeAssertions(
     "packages/vue/src/button/index.ts",
-    `const props = { size: { type: String as PropType<"small" | "large"> }, val: { type: [String, Number] as PropType<string | number> } } as const;`,
+    `import type { PropType } from "vue";\nconst props = { size: { type: String as PropType<"small" | "large"> }, val: { type: [String, Number] as PropType<string | number> } } as const;`,
   );
   assert.equal(ok.length, 0);
+
+  const badNoImport = checkVuePropTypeAssertions(
+    "packages/vue/src/button/index.ts",
+    `const props = { size: { type: String as PropType<"small"> } };`,
+  );
+  assert.equal(badNoImport.length, 1);
+
+  const badAny = checkVuePropTypeAssertions(
+    "packages/vue/src/button/index.ts",
+    `import type { PropType } from "vue";\nconst props = { a: { type: Object as PropType<any> }, b: { type: Object as PropType<unknown> } };`,
+  );
+  assert.equal(badAny.length, 2);
 
   const badCtor = checkVuePropTypeAssertions(
     "packages/vue/src/button/index.ts",

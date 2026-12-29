@@ -86,7 +86,8 @@
     mask-position: center;
   }
 
-  [dir="rtl"] [data-fluent="menu-sub-trigger"]::after {
+  [dir="rtl"] [data-fluent="menu-sub-trigger"]::after,
+  [data-fluent="menu-sub-trigger"]:dir(rtl)::after {
     transform: rotate(180deg);
   }
 

@@ -46,13 +46,23 @@ function bundleStylesCss() {
   const all = readFileSync(ALL_CSS, "utf8");
 
   const importedFiles = new Set();
-  const inlined = all.replace(/@import\s+["']([^"']+)["']\s*;/g, (_match, relPath) => {
-    const normalized = relPath.replace(/^\.\//, "");
-    importedFiles.add(normalized);
-    const full = resolve(STYLES_SRC, relPath);
-    const content = readFileSync(full, "utf8");
-    return content.replace(/@import\s+["'][^"']+["']\s*;\s*/g, "");
-  });
+  const visitedPaths = new Set();
+  function inlineImports(cssText, fromDir) {
+    return cssText.replace(/@import\s+["']([^"']+)["']\s*;/g, (_match, relPath) => {
+      const full = resolve(fromDir, relPath);
+      const relToSrc = full.startsWith(STYLES_SRC)
+        ? full.slice(STYLES_SRC.length + 1).replace(/\\/g, "/")
+        : relPath.replace(/^\.\//, "");
+      importedFiles.add(relToSrc);
+      if (visitedPaths.has(full) || !existsSync(full)) {
+        return "";
+      }
+      visitedPaths.add(full);
+      const content = readFileSync(full, "utf8");
+      return inlineImports(content, resolve(full, ".."));
+    });
+  }
+  const inlined = inlineImports(all, STYLES_SRC);
 
   const missingStyles = [];
   for (const comp of manifest.components) {
@@ -170,7 +180,7 @@ function buildProofHtml(css) {
     <button id="btn-primary" data-fluent="button" data-slot="button" data-appearance="primary" data-size="medium" data-shape="rounded">Save</button>
     <button id="btn-override" class="consumer-override" data-fluent="button" data-slot="button" data-appearance="primary">Pill</button>
     <div id="drawer-end" data-fluent="drawer-content" data-side="end" data-separator="true" data-size="medium">Drawer</div>
-    <div id="msg-error" data-fluent="message-bar" data-intent="error" role="alert">Sync error</div>
+    <div id="msg-error" data-fluent="message-bar" data-slot="message-bar" data-intent="error" role="alert">Sync error</div>
     <span id="badge-brand" data-fluent="badge" data-appearance="filled" data-color="brand">New</span>
     <span id="spinner-check" data-fluent="spinner"><span data-fluent="spinner-track"></span></span>
 
@@ -221,11 +231,19 @@ async function runBrowserProof() {
   const html = buildProofHtml(css);
 
   const executablePath = findChromiumExecutable();
-  const browser = await chromium.launch({
-    headless: true,
-    ...(executablePath ? { executablePath } : {}),
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
-  });
+  let browser;
+  try {
+    browser = await chromium.launch({
+      headless: true,
+      ...(executablePath ? { executablePath } : {}),
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
+  } catch (err) {
+    throw new Error(
+      `Failed to launch Chromium for browser proof. Install Playwright Chromium with "pnpm exec playwright-core install chromium" or set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH. Original error: ${err instanceof Error ? err.message : String(err)}`,
+      { cause: err },
+    );
+  }
 
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
@@ -244,7 +262,18 @@ async function runBrowserProof() {
       timeout: 10000,
     });
 
-    // 1. Verify reduced-motion media query via real base.css rule (no global override hack)
+    // 1. Verify reduced-motion media query via real base.css & spinner.css rules (no global override hack)
+    const baselineSpinnerAnim = await page.evaluate(() => {
+      const spinnerTrack = document.querySelector('[data-fluent="spinner-track"]');
+      if (!spinnerTrack) throw new Error("Missing spinner-track");
+      return getComputedStyle(spinnerTrack).animationDuration;
+    });
+    const baselineSpinnerMs = parseDurationMs(baselineSpinnerAnim);
+    assert.ok(
+      baselineSpinnerMs > 0 && baselineSpinnerMs < 4000,
+      `Baseline spinner animationDuration must be faster than 4s (got ${baselineSpinnerMs}ms)`,
+    );
+
     await page.emulateMedia({ reducedMotion: "reduce" });
     const reducedMotionRaw = await page.evaluate(() => {
       const btn = document.getElementById("btn-primary");
@@ -264,8 +293,8 @@ async function runBrowserProof() {
       `prefers-reduced-motion must clamp button transitionDuration (got ${reducedMotionCheck.btnTransitionMs}ms)`,
     );
     assert.ok(
-      reducedMotionCheck.spinnerAnimMs >= 4000 || reducedMotionCheck.spinnerAnimMs <= 1,
-      `prefers-reduced-motion must slow or disable spinner animationDuration (got ${reducedMotionCheck.spinnerAnimMs}ms)`,
+      reducedMotionCheck.spinnerAnimMs >= 4000,
+      `prefers-reduced-motion must slow spinner animationDuration to >= 4000ms (got ${reducedMotionCheck.spinnerAnimMs}ms)`,
     );
 
     // 2. Verify Light theme tokens, @layer cascade override, and LTR logical border
@@ -273,12 +302,15 @@ async function runBrowserProof() {
       const btn = document.getElementById("btn-primary");
       const overrideBtn = document.getElementById("btn-override");
       const drawer = document.getElementById("drawer-end");
-      if (!btn || !overrideBtn || !drawer) throw new Error("Missing test elements");
+      const msgError = document.getElementById("msg-error");
+      if (!btn || !overrideBtn || !drawer || !msgError) throw new Error("Missing test elements");
       const btnStyle = getComputedStyle(btn);
       const overrideStyle = getComputedStyle(overrideBtn);
       const drawerStyle = getComputedStyle(drawer);
+      const msgStyle = getComputedStyle(msgError);
       return {
         btnBg: btnStyle.backgroundColor,
+        msgErrorBg: msgStyle.backgroundColor,
         btnWidth: btn.getBoundingClientRect().width,
         overrideRadius: overrideStyle.borderRadius,
         drawerBorderLeft: drawerStyle.borderLeftWidth,
@@ -292,6 +324,11 @@ async function runBrowserProof() {
       lightCheck.btnBg,
       "rgba(0, 0, 0, 0)",
       "Primary button must have non-transparent Fluent token background",
+    );
+    assert.notEqual(
+      lightCheck.msgErrorBg,
+      "rgba(0, 0, 0, 0)",
+      "Error MessageBar must have non-transparent Fluent error background token",
     );
     assert.ok(lightCheck.btnWidth > 0, "Primary button must have positive layout width");
     assert.equal(
@@ -341,29 +378,55 @@ async function runBrowserProof() {
     });
     assert.notEqual(hcBg, "rgba(0, 0, 0, 0)", "High-contrast theme must resolve button background");
 
-    // 4. Verify forced-colors: active media query
+    // 4. Verify forced-colors: active media query against real spinner.css & base.css rules
     await page.evaluate(() => {
       document.documentElement.setAttribute("data-fluent-theme", "light");
     });
-    await page.emulateMedia({ forcedColors: "active" });
-    const forcedColorsCheck = await page.evaluate(() => {
-      const btn = document.getElementById("btn-primary");
-      const badge = document.getElementById("badge-brand");
-      if (!btn || !badge) throw new Error("Missing forced-colors elements");
-      return {
-        btnBorderWidth: getComputedStyle(btn).borderTopWidth,
-        badgeBorderWidth: getComputedStyle(badge).borderTopWidth,
-      };
+    const baselineTrackColor = await page.evaluate(() => {
+      const spinner = document.getElementById("spinner-check");
+      if (!spinner) throw new Error("Missing spinner-check");
+      return getComputedStyle(spinner).getPropertyValue("--fluent-spinner-track-color").trim();
     });
     assert.notEqual(
-      forcedColorsCheck.btnBorderWidth,
-      "0px",
-      "forced-colors button must retain visible border",
+      baselineTrackColor,
+      "transparent",
+      "Spinner track color must not be transparent when forced-colors is none",
+    );
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.keyboard.press("Tab");
+    const forcedColorsCheck = await page.evaluate(() => {
+      const spinner = document.getElementById("spinner-check");
+      const btn = document.getElementById("btn-primary");
+      if (!spinner || !btn) throw new Error("Missing forced-colors elements");
+      const btnStyle = getComputedStyle(btn);
+      return {
+        spinnerTrackColor: getComputedStyle(spinner)
+          .getPropertyValue("--fluent-spinner-track-color")
+          .trim(),
+        btnFocusVisible: btn.matches(":focus-visible"),
+        btnOutlineStyle: btnStyle.outlineStyle,
+        btnOutlineWidth: btnStyle.outlineWidth,
+      };
+    });
+    assert.equal(
+      forcedColorsCheck.spinnerTrackColor,
+      "transparent",
+      "forced-colors: active must set --fluent-spinner-track-color to transparent (spinner.css)",
+    );
+    assert.equal(
+      forcedColorsCheck.btnFocusVisible,
+      true,
+      "Tab must trigger :focus-visible on #btn-primary under forced-colors",
     );
     assert.notEqual(
-      forcedColorsCheck.badgeBorderWidth,
+      forcedColorsCheck.btnOutlineStyle,
+      "none",
+      "forced-colors: active must apply visible focus-visible outline style (base.css)",
+    );
+    assert.notEqual(
+      forcedColorsCheck.btnOutlineWidth,
       "0px",
-      "forced-colors badge must retain visible border",
+      "forced-colors: active must apply non-zero focus-visible outline width (base.css)",
     );
     await page.emulateMedia({ forcedColors: "none" });
 
@@ -427,6 +490,7 @@ async function runBrowserProof() {
     });
 
     // 7. Real interactive keyboard & :focus-visible proof on mounted @fluent-ui-sdk/web components
+    await page.mouse.click(1, 1);
     await page.keyboard.press("Tab");
     const focusVisibleCheck = await page.evaluate(() => {
       const active = document.activeElement;

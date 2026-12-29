@@ -1,7 +1,11 @@
 <script lang="ts">
   import { DrawerClose as UiDrawerClose } from "@ui-sdk/svelte/drawer";
   import type { ComponentProps } from "svelte";
-  import { getInlineDrawerContext, pickSafeButtonAttrs } from "./inline-context.js";
+  import {
+    getInlineDrawerContext,
+    pickSafeButtonAttrs,
+    resolveSvelteClass,
+  } from "./inline-context.js";
 
   export type DrawerCloseProps = ComponentProps<typeof UiDrawerClose>;
 
@@ -9,6 +13,9 @@
 
   const inlineCtx = getInlineDrawerContext();
   const safeButtonAttrs = $derived(pickSafeButtonAttrs(rest));
+  const resolvedClass = $derived(
+    resolveSvelteClass(rest.class, { pending: false, error: undefined }),
+  );
 </script>
 
 {#if inlineCtx?.active}
@@ -16,7 +23,7 @@
     type="button"
     {...safeButtonAttrs}
     data-fluent="drawer-close"
-    class={typeof rest.class === "string" ? rest.class : undefined}
+    class={resolvedClass}
     onclick={(event) => {
       rest.onclick?.(event);
       if (!event.defaultPrevented) {

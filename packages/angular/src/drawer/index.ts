@@ -64,13 +64,15 @@ export class Drawer {
   private readonly uiDrawer = inject(UiDrawer, { self: true });
 
   constructor() {
+    let appliedDrawerType = false;
     effect(() => {
       const drawerType = this.type();
-      if (drawerType === undefined) {
+      if (drawerType === undefined && !appliedDrawerType) {
         return;
       }
+      appliedDrawerType = drawerType !== undefined;
 
-      const resolvedModal = this.uiDrawer.modal() ?? drawerType === "overlay";
+      const resolvedModal = this.uiDrawer.modal() ?? (drawerType ?? "overlay") === "overlay";
       const resolvedSide = this.uiDrawer.side();
       const opts: Parameters<typeof this.uiDrawer.handle.instance.setOptions>[0] = {
         id: this.uiDrawer.handle.instance.id,

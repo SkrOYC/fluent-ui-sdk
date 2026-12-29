@@ -40,7 +40,8 @@
         key === "dir" ||
         key === "download" ||
         key === "hreflang" ||
-        key === "referrerpolicy"
+        key === "referrerpolicy" ||
+        (key.startsWith("on") && key.length > 2 && key !== "onclick")
       ) {
         result[key] = value;
       }

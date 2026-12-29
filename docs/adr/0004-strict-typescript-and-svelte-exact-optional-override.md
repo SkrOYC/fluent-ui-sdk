@@ -17,5 +17,5 @@ Default TypeScript configurations leave significant unsoundness gaps (unchecked 
 
 ## Consequences
 
-- Both production and test code are typechecked under strict compiler guarantees across all 10 packages.
+- Both production and test code are typechecked under strict compiler guarantees across all 11 packages.
 - The single compiler relaxation (`exactOptionalPropertyTypes: false` in `packages/svelte/tsconfig.json`) is explicitly scoped and documented rather than weakening `tsconfig.base.json`.

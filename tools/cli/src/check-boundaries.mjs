@@ -22,6 +22,8 @@ const PRIMITIVE_BANNED_GLOBALS = new Set([
   "setTimeout",
   "setInterval",
   "requestAnimationFrame",
+  "Date",
+  "performance",
 ]);
 const EXCUSE_RE = /\b(?:TODO|FIXME|HACK|temporary|wait for)\b/i;
 
@@ -116,6 +118,22 @@ function isVuePropConstructorExpr(expr) {
 export function checkVuePropTypeAssertions(relFile, content) {
   const found = [];
   const sf = ts.createSourceFile(relFile, content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  let hasVuePropTypeImport = false;
+  for (const stmt of sf.statements) {
+    if (
+      ts.isImportDeclaration(stmt) &&
+      ts.isStringLiteralLike(stmt.moduleSpecifier) &&
+      stmt.moduleSpecifier.text === "vue" &&
+      stmt.importClause?.namedBindings &&
+      ts.isNamedImports(stmt.importClause.namedBindings)
+    ) {
+      for (const el of stmt.importClause.namedBindings.elements) {
+        if ((el.propertyName ?? el.name).text === "PropType" && el.name.text === "PropType") {
+          hasVuePropTypeImport = true;
+        }
+      }
+    }
+  }
   function visit(node) {
     if (ts.isAsExpression(node)) {
       const typeNode = node.type;
@@ -123,16 +141,26 @@ export function checkVuePropTypeAssertions(relFile, content) {
         ts.isTypeReferenceNode(typeNode) &&
         ts.isIdentifier(typeNode.typeName) &&
         typeNode.typeName.text === "const";
+      const typeArg =
+        ts.isTypeReferenceNode(typeNode) && typeNode.typeArguments?.length === 1
+          ? typeNode.typeArguments[0]
+          : undefined;
+      const isDisallowedTypeArg =
+        typeArg !== undefined &&
+        (typeArg.kind === ts.SyntaxKind.AnyKeyword ||
+          typeArg.kind === ts.SyntaxKind.UnknownKeyword);
       const isPropTypeAssertion =
+        hasVuePropTypeImport &&
         ts.isTypeReferenceNode(typeNode) &&
         ts.isIdentifier(typeNode.typeName) &&
         typeNode.typeName.text === "PropType" &&
-        Boolean(typeNode.typeArguments && typeNode.typeArguments.length === 1) &&
+        typeArg !== undefined &&
+        !isDisallowedTypeArg &&
         isVuePropConstructorExpr(node.expression);
       if (!isConstAssertion && !isPropTypeAssertion) {
         const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
         found.push(
-          `${relFile} [vue-proptype-only-assertion]: Line ${line + 1}: Vue's oxlint override only permits "<Constructor> as PropType<T>" and "as const". Found disallowed assertion "${node.getText(sf)}".`,
+          `${relFile} [vue-proptype-only-assertion]: Line ${line + 1}: Vue's oxlint override only permits "<Constructor> as PropType<T>" (imported from "vue", non-any/unknown) and "as const". Found disallowed assertion "${node.getText(sf)}".`,
         );
       }
     }
@@ -237,6 +265,15 @@ function hasPrimitiveAmbientGlobal(relFile, content) {
   function visit(node) {
     if (found) return;
     if (ts.isTypeNode(node) || ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) {
+      return;
+    }
+    if (
+      ts.isPropertyAccessExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === "Math" &&
+      node.name.text === "random"
+    ) {
+      found = true;
       return;
     }
     if (ts.isIdentifier(node) && PRIMITIVE_BANNED_GLOBALS.has(node.text)) {
