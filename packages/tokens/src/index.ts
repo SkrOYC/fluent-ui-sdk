@@ -15,9 +15,13 @@ export const fluentThemes: Record<FluentThemeName, FluentTheme> = {
   "high-contrast": teamsHighContrastTheme,
 };
 
+function compareCodeUnits(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 export function themeToCssVars(theme: FluentTheme): string[] {
   return Object.entries(theme)
-    .toSorted(([a], [b]) => a.localeCompare(b))
+    .toSorted(([a], [b]) => compareCodeUnits(a, b))
     .map(([key, value]) => `  --${key}: ${value};`);
 }
 

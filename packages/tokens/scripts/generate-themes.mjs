@@ -2,14 +2,18 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { teamsHighContrastTheme, webDarkTheme, webLightTheme } from "@fluentui/react-components";
 
+function compareCodeUnits(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function formatThemeObject(theme) {
-  const entries = Object.entries(theme).toSorted(([a], [b]) => a.localeCompare(b));
+  const entries = Object.entries(theme).toSorted(([a], [b]) => compareCodeUnits(a, b));
   const lines = entries.map(([key, value]) => `  ${key}: ${JSON.stringify(value)},`);
   return `{\n${lines.join("\n")}\n}`;
 }
 
 const content = `// Generated from @fluentui/react-components by scripts/generate-themes.mjs.
-// Do not edit manually; run \`pnpm --filter @fluent-ui-sdk/tokens build\` to regenerate.
+// Do not edit manually; run \`pnpm --filter @fluent-ui-sdk/tokens generate\` to regenerate.
 
 export const webLightTheme = ${formatThemeObject(webLightTheme)} as const;
 

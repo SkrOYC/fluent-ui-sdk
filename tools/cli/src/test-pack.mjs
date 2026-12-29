@@ -11,7 +11,7 @@ function fail(message) {
   process.exit(1);
 }
 
-// 1. Pack @fluent-ui-sdk/tokens and import it from an isolated temp directory with zero workspace hoisting
+// 1. Pack @fluent-ui-sdk/tokens and import it by package name from an isolated temp directory with zero workspace hoisting
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "fluent-ui-sdk-pack-"));
 try {
   const tokensPkgDir = path.join(repoRoot, "packages/tokens");
@@ -24,27 +24,36 @@ try {
     fail(`Expected 1 tokens tarball in ${tmpDir}, found ${tarballs.length}`);
   }
   const extractDir = path.join(tmpDir, "unpacked");
-  fs.mkdirSync(extractDir, { recursive: true });
-  execFileSync("tar", ["-xzf", path.join(tmpDir, tarballs[0]), "-C", extractDir], {
-    stdio: "pipe",
-  });
+  const installedPkgDir = path.join(extractDir, "node_modules/@fluent-ui-sdk/tokens");
+  fs.mkdirSync(installedPkgDir, { recursive: true });
+  execFileSync(
+    "tar",
+    ["-xzf", path.join(tmpDir, tarballs[0]), "--strip-components=1", "-C", installedPkgDir],
+    {
+      stdio: "pipe",
+    },
+  );
 
-  const entryPath = path.join(extractDir, "package/dist/index.js");
-  const cssPath = path.join(extractDir, "package/dist/tokens.css");
+  const entryPath = path.join(installedPkgDir, "dist/index.js");
+  const cssPath = path.join(installedPkgDir, "dist/tokens.css");
   if (!fs.existsSync(entryPath) || !fs.existsSync(cssPath)) {
     fail("Packed @fluent-ui-sdk/tokens is missing dist/index.js or dist/tokens.css");
   }
 
-  // Run node from /tmp with no node_modules ancestor to prove zero external runtime dependencies
+  // Run node from /tmp resolving "@fluent-ui-sdk/tokens" via package.json exports with zero external runtime deps
   const out = execFileSync(
     process.execPath,
     [
       "--input-type=module",
       "-e",
-      `import { fluentThemes, generateTokensCss } from ${JSON.stringify(entryPath)};
+      `import { fluentThemes, generateTokensCss } from "@fluent-ui-sdk/tokens";
        const lightCount = Object.keys(fluentThemes.light).length;
+       const darkCount = Object.keys(fluentThemes.dark).length;
+       const hcCount = Object.keys(fluentThemes["high-contrast"]).length;
        const css = generateTokensCss();
-       if (lightCount < 450 || !css.includes(":host")) process.exit(2);
+       if (lightCount < 450 || lightCount !== darkCount || lightCount !== hcCount || !css.includes(":host")) {
+         process.exit(2);
+       }
        console.log("ok:" + lightCount);`,
     ],
     { cwd: extractDir, encoding: "utf8" },
@@ -73,14 +82,27 @@ if (angularSrc.includes("ɵɵdefineDirective")) {
   );
 }
 
-// 3. Verify Solid default export is compiled JS (no raw JSX syntax)
-const solidButtonJs = path.join(repoRoot, "packages/solid/dist/button/index.js");
-if (!fs.existsSync(solidButtonJs)) {
-  fail("Missing packages/solid/dist/button/index.js (run build first)");
+// 3. Verify every Solid default export is valid compiled ESM JS (no raw JSX syntax)
+const solidDistDir = path.join(repoRoot, "packages/solid/dist");
+if (!fs.existsSync(solidDistDir)) {
+  fail("Missing packages/solid/dist (run build first)");
 }
-const solidSrc = fs.readFileSync(solidButtonJs, "utf8");
-if (solidSrc.includes("<UiButton")) {
-  fail("packages/solid/dist/button/index.js still contains raw JSX instead of compiled JS");
+const solidJsFiles = fs
+  .readdirSync(solidDistDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => path.join(solidDistDir, d.name, "index.js"))
+  .filter((p) => fs.existsSync(p));
+if (solidJsFiles.length < 42) {
+  fail(`Expected at least 42 Solid dist/*/index.js files, found ${solidJsFiles.length}`);
+}
+for (const file of solidJsFiles) {
+  try {
+    execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
+  } catch (err) {
+    fail(
+      `${path.relative(repoRoot, file)} is not valid compiled JS (possible raw JSX): ${String(err)}`,
+    );
+  }
 }
 
 // 4. Verify Svelte emitted .d.ts preserves $bindable() Bindings generic and strips runtime bodies
@@ -97,5 +119,5 @@ if (fs.readFileSync(svelteInlineDts, "utf8").includes("setContext(")) {
 }
 
 console.log(
-  "Pack & consumer contract smoke test passed (tokens isolated import, Angular Ivy partial, Solid compiled JS, Svelte .d.ts bindings).",
+  `Pack & consumer contract smoke test passed (tokens isolated package import, Angular Ivy partial, ${solidJsFiles.length} Solid compiled JS modules, Svelte .d.ts bindings).`,
 );
