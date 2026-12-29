@@ -1,5 +1,6 @@
 @layer fluent {
-  .fluent-swatch-picker {
+  .fluent-swatch-picker,
+  [data-fluent="swatch-picker"] {
     display: inline-flex;
     flex-direction: column;
     gap: var(--spacingVerticalS);
@@ -9,54 +10,66 @@
     --fluent-swatch-radius: var(--borderRadiusMedium);
   }
 
-  .fluent-swatch-picker[data-size="extra-small"] {
+  .fluent-swatch-picker[data-size="extra-small"],
+  [data-fluent="swatch-picker"][data-size="extra-small"] {
     --fluent-swatch-size: 20px;
   }
 
-  .fluent-swatch-picker[data-size="small"] {
+  .fluent-swatch-picker[data-size="small"],
+  [data-fluent="swatch-picker"][data-size="small"] {
     --fluent-swatch-size: 24px;
   }
 
-  .fluent-swatch-picker[data-size="medium"] {
+  .fluent-swatch-picker[data-size="medium"],
+  [data-fluent="swatch-picker"][data-size="medium"] {
     --fluent-swatch-size: 28px;
   }
 
-  .fluent-swatch-picker[data-size="large"] {
+  .fluent-swatch-picker[data-size="large"],
+  [data-fluent="swatch-picker"][data-size="large"] {
     --fluent-swatch-size: 32px;
   }
 
-  .fluent-swatch-picker[data-shape="square"] {
+  .fluent-swatch-picker[data-shape="square"],
+  [data-fluent="swatch-picker"][data-shape="square"] {
     --fluent-swatch-radius: var(--borderRadiusNone);
   }
 
-  .fluent-swatch-picker[data-shape="rounded"] {
+  .fluent-swatch-picker[data-shape="rounded"],
+  [data-fluent="swatch-picker"][data-shape="rounded"] {
     --fluent-swatch-radius: var(--borderRadiusMedium);
   }
 
-  .fluent-swatch-picker[data-shape="circular"] {
+  .fluent-swatch-picker[data-shape="circular"],
+  [data-fluent="swatch-picker"][data-shape="circular"] {
     --fluent-swatch-radius: var(--borderRadiusCircular);
   }
 
-  .fluent-swatch-picker[data-disabled] {
+  .fluent-swatch-picker[data-disabled],
+  [data-fluent="swatch-picker"][data-disabled] {
     opacity: 0.5;
     pointer-events: none;
   }
 
-  .fluent-swatch-picker-group {
+  .fluent-swatch-picker-group,
+  [data-fluent="swatch-picker-group"] {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacingHorizontalXS);
   }
 
-  .fluent-swatch-picker[data-layout="grid"] .fluent-swatch-picker-group {
+  .fluent-swatch-picker[data-layout="grid"] .fluent-swatch-picker-group,
+  [data-fluent="swatch-picker"][data-layout="grid"] [data-fluent="swatch-picker-group"] {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--fluent-swatch-size), 1fr));
     gap: var(--spacingHorizontalXS);
   }
 
   .fluent-color-swatch,
-  ui-color-picker-swatch-item.fluent-color-swatch > button {
+  ui-color-picker-swatch-item.fluent-color-swatch > button,
+  [data-fluent="swatch-picker-swatch"],
+  ui-color-picker-swatch-item[data-fluent="swatch-picker-swatch"] > button {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -76,24 +89,31 @@
   }
 
   .fluent-color-swatch:hover,
-  ui-color-picker-swatch-item.fluent-color-swatch > button:hover {
+  ui-color-picker-swatch-item.fluent-color-swatch > button:hover,
+  [data-fluent="swatch-picker-swatch"]:hover,
+  ui-color-picker-swatch-item[data-fluent="swatch-picker-swatch"] > button:hover {
     border-color: var(--colorNeutralStroke1Hover);
     transform: scale(1.06);
   }
 
   .fluent-color-swatch:focus-visible,
-  ui-color-picker-swatch-item.fluent-color-swatch > button:focus-visible {
+  ui-color-picker-swatch-item.fluent-color-swatch > button:focus-visible,
+  [data-fluent="swatch-picker-swatch"]:focus-visible,
+  ui-color-picker-swatch-item[data-fluent="swatch-picker-swatch"] > button:focus-visible {
     outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
     outline-offset: 2px;
   }
 
   .fluent-color-swatch[data-selected],
-  ui-color-picker-swatch-item.fluent-color-swatch > button[data-selected] {
+  ui-color-picker-swatch-item.fluent-color-swatch > button[data-selected],
+  [data-fluent="swatch-picker-swatch"][data-selected],
+  ui-color-picker-swatch-item[data-fluent="swatch-picker-swatch"] > button[data-selected] {
     border: var(--strokeWidthThick) solid var(--colorBrandStroke1);
     box-shadow: inset 0 0 0 2px var(--colorNeutralBackground1);
   }
 
-  .fluent-swatch-picker-preview {
+  .fluent-swatch-picker-preview,
+  [data-fluent="swatch-picker-preview"] {
     width: var(--fluent-swatch-size);
     height: var(--fluent-swatch-size);
     border-radius: var(--fluent-swatch-radius);
@@ -103,7 +123,9 @@
   }
 
   .fluent-swatch-picker-input,
-  ui-color-picker-input.fluent-swatch-picker-input > input {
+  ui-color-picker-input.fluent-swatch-picker-input > input,
+  [data-fluent="swatch-picker-input"],
+  ui-color-picker-input[data-fluent="swatch-picker-input"] > input {
     height: 32px;
     padding: 0 var(--spacingHorizontalS);
     border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
@@ -118,7 +140,9 @@
   }
 
   .fluent-swatch-picker-input:focus-visible,
-  ui-color-picker-input.fluent-swatch-picker-input > input:focus-visible {
+  ui-color-picker-input.fluent-swatch-picker-input > input:focus-visible,
+  [data-fluent="swatch-picker-input"]:focus-visible,
+  ui-color-picker-input[data-fluent="swatch-picker-input"] > input:focus-visible {
     outline: none;
     border-bottom: var(--strokeWidthThick) solid var(--colorCompoundBrandStroke);
   }

@@ -91,12 +91,15 @@ export const persona = definePrimitive({
       }),
     }),
     presence: slot({
-      attrs: (state) => ({
-        role: "img",
-        "aria-label": state.presence ? PRESENCE_LABELS[state.presence] : undefined,
-        "data-fluent": "persona-presence",
-        "data-status": state.presence ?? "unknown",
-      }),
+      attrs: (state) => {
+        const status = state.presence ?? "unknown";
+        return {
+          role: "img",
+          "aria-label": PRESENCE_LABELS[status],
+          "data-fluent": "persona-presence",
+          "data-status": status,
+        };
+      },
     }),
     "primary-text": slot({
       attrs: () => ({

@@ -15,7 +15,7 @@
     font-size: var(--fontSizeBase200);
     line-height: var(--lineHeightBase200);
     font-weight: var(--fontWeightRegular);
-    z-index: 1000000;
+    z-index: var(--fluent-z-tooltip);
     pointer-events: none;
   }
 

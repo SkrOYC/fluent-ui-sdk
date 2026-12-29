@@ -129,4 +129,13 @@ describe("spinner primitive", () => {
       view.unmount();
     }
   });
+
+  it("provides fallback aria-label when unlabeled", () => {
+    const view = mount(spinner, {}, UNLABELED_MARKUP);
+    try {
+      expect(view.root.getAttribute("aria-label")).toBe("Loading");
+    } finally {
+      view.unmount();
+    }
+  });
 });

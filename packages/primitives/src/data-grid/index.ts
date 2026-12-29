@@ -79,6 +79,27 @@ function parseRowListAttribute(attribute: string | null): readonly string[] | un
     .filter(Boolean);
 }
 
+function normalizeSelectedRows(
+  rows: readonly string[],
+  selectionMode: DataGridSelectionMode,
+): readonly string[] {
+  if (selectionMode === "none") {
+    return [];
+  }
+  const seen = new Set<string>();
+  const deduped: string[] = [];
+  for (const row of rows) {
+    if (row && !seen.has(row)) {
+      seen.add(row);
+      deduped.push(row);
+    }
+  }
+  if (selectionMode === "single") {
+    return deduped.slice(0, 1);
+  }
+  return deduped;
+}
+
 export const dataGrid = definePrimitive({
   name: "data-grid",
   options: {
@@ -99,25 +120,41 @@ export const dataGrid = definePrimitive({
     label: "string",
   },
   controlled: ["sortColumn", "sortDirection", "selectedRows"],
-  state: (options: DataGridOptions): DataGridState => ({
-    size: options.size ?? "medium",
-    selectionMode: options.selectionMode ?? "none",
-    sortable: options.sortable ?? false,
-    sortColumn: options.sortColumn ?? options.defaultSortColumn ?? "",
-    sortDirection: options.sortDirection ?? options.defaultSortDirection ?? "none",
-    selectedRows: options.selectedRows ?? options.defaultSelectedRows ?? [],
-    subtleSelection: options.subtleSelection ?? false,
-    resizableColumns: options.resizableColumns ?? false,
-    label: options.label ?? "Data grid",
-  }),
+  state: (options: DataGridOptions): DataGridState => {
+    const selectionMode = options.selectionMode ?? "none";
+    return {
+      size: options.size ?? "medium",
+      selectionMode,
+      sortable: options.sortable ?? false,
+      sortColumn: options.sortColumn ?? options.defaultSortColumn ?? "",
+      sortDirection: options.sortDirection ?? options.defaultSortDirection ?? "none",
+      selectedRows: normalizeSelectedRows(
+        options.selectedRows ?? options.defaultSelectedRows ?? [],
+        selectionMode,
+      ),
+      subtleSelection: options.subtleSelection ?? false,
+      resizableColumns: options.resizableColumns ?? false,
+      label: options.label ?? "Data grid",
+    };
+  },
   sync: (options): Partial<DataGridState> => {
     const next: Partial<DataGridState> = {};
     if (options.size !== undefined) next.size = options.size;
-    if (options.selectionMode !== undefined) next.selectionMode = options.selectionMode;
+    if (options.selectionMode !== undefined) {
+      next.selectionMode = options.selectionMode;
+      if (options.selectionMode === "none") {
+        next.selectedRows = [];
+      }
+    }
     if (options.sortable !== undefined) next.sortable = options.sortable;
     if (options.sortColumn !== undefined) next.sortColumn = options.sortColumn;
     if (options.sortDirection !== undefined) next.sortDirection = options.sortDirection;
-    if (options.selectedRows !== undefined) next.selectedRows = options.selectedRows;
+    if (options.selectedRows !== undefined) {
+      next.selectedRows = normalizeSelectedRows(
+        options.selectedRows,
+        options.selectionMode ?? "multiselect",
+      );
+    }
     if (options.subtleSelection !== undefined) next.subtleSelection = options.subtleSelection;
     if (options.resizableColumns !== undefined) next.resizableColumns = options.resizableColumns;
     if (options.label !== undefined) next.label = options.label;
@@ -126,13 +163,14 @@ export const dataGrid = definePrimitive({
   api: (context) => {
     const change = createChange(context);
 
-    const sortBy = (
+    const applySort = (
       columnId: string,
-      direction?: DataGridSortDirection,
-      event?: Event,
+      direction: DataGridSortDirection | undefined,
+      event: Event | undefined,
+      allowUnsortableGrid: boolean,
     ): boolean => {
       const current = context.store.get();
-      if (!columnId) {
+      if (!columnId || (!allowUnsortableGrid && !current.sortable)) {
         return false;
       }
       const nextDirection: DataGridSortDirection =
@@ -143,27 +181,46 @@ export const dataGrid = definePrimitive({
             : "ascending"
           : "ascending");
 
-      const colChanged =
-        current.sortColumn !== columnId
-          ? change("sortColumn", columnId, { reason: "sort", event })
-          : true;
-      const dirChanged =
-        current.sortDirection !== nextDirection
-          ? change("sortDirection", nextDirection, { reason: "sort", event })
-          : true;
-      return colChanged && dirChanged;
+      if (current.sortColumn === columnId && current.sortDirection === nextDirection) {
+        return false;
+      }
+
+      const prevColumn = current.sortColumn;
+      const colNeedsChange = prevColumn !== columnId;
+      if (colNeedsChange) {
+        const colChanged = change("sortColumn", columnId, { reason: "sort", event });
+        if (!colChanged) {
+          return false;
+        }
+      }
+
+      const dirNeedsChange = current.sortDirection !== nextDirection;
+      if (dirNeedsChange) {
+        const dirChanged = change("sortDirection", nextDirection, { reason: "sort", event });
+        if (!dirChanged) {
+          if (colNeedsChange && context.store.get().sortColumn === columnId) {
+            context.store.set({ sortColumn: prevColumn });
+          }
+          return false;
+        }
+      }
+
+      return true;
     };
+
+    const sortBy = (columnId: string, direction?: DataGridSortDirection, event?: Event): boolean =>
+      applySort(columnId, direction, event, false);
 
     const selectRow = (rowId: string, event?: Event): boolean => {
       const current = context.store.get();
       if (!rowId || current.selectionMode === "none") {
         return false;
       }
-      if (current.selectedRows.includes(rowId)) {
+      const effectiveRows = normalizeSelectedRows(current.selectedRows, current.selectionMode);
+      if (effectiveRows.includes(rowId)) {
         return false;
       }
-      const nextRows =
-        current.selectionMode === "single" ? [rowId] : [...current.selectedRows, rowId];
+      const nextRows = current.selectionMode === "single" ? [rowId] : [...effectiveRows, rowId];
       return change("selectedRows", nextRows, { reason: "select-row", event });
     };
 
@@ -172,10 +229,11 @@ export const dataGrid = definePrimitive({
       if (!rowId || current.selectionMode === "none") {
         return false;
       }
-      if (!current.selectedRows.includes(rowId)) {
+      const effectiveRows = normalizeSelectedRows(current.selectedRows, current.selectionMode);
+      if (!effectiveRows.includes(rowId)) {
         return false;
       }
-      const nextRows = current.selectedRows.filter((id) => id !== rowId);
+      const nextRows = effectiveRows.filter((id) => id !== rowId);
       return change("selectedRows", nextRows, { reason: "deselect-row", event });
     };
 
@@ -184,15 +242,16 @@ export const dataGrid = definePrimitive({
       if (!rowId || current.selectionMode === "none") {
         return false;
       }
-      const exists = current.selectedRows.includes(rowId);
+      const effectiveRows = normalizeSelectedRows(current.selectedRows, current.selectionMode);
+      const exists = effectiveRows.includes(rowId);
       const nextRows =
         current.selectionMode === "single"
           ? exists
             ? []
             : [rowId]
           : exists
-            ? current.selectedRows.filter((id) => id !== rowId)
-            : [...current.selectedRows, rowId];
+            ? effectiveRows.filter((id) => id !== rowId)
+            : [...effectiveRows, rowId];
       return change("selectedRows", nextRows, { reason: "toggle-row", event });
     };
 
@@ -210,6 +269,8 @@ export const dataGrid = definePrimitive({
       deselectRow,
       toggleRow,
       clearSelection,
+      sortHeaderColumn: (columnId: string, direction?: DataGridSortDirection, event?: Event) =>
+        applySort(columnId, direction, event, true),
     };
   },
   slots: (slot) => ({
@@ -246,8 +307,8 @@ export const dataGrid = definePrimitive({
       },
       attrs: (state, { props }) => {
         const selectable = !props.header && state.selectionMode !== "none" && Boolean(props.value);
-        const selected =
-          selectable && props.value ? state.selectedRows.includes(props.value) : false;
+        const effectiveRows = normalizeSelectedRows(state.selectedRows, state.selectionMode);
+        const selected = selectable && props.value ? effectiveRows.includes(props.value) : false;
         return {
           role: "row",
           "aria-selected": selectable ? String(selected) : undefined,
@@ -293,7 +354,7 @@ export const dataGrid = definePrimitive({
         if (!isSortable || !props.value) {
           return;
         }
-        api.sortBy(props.value, undefined, event);
+        api.sortHeaderColumn(props.value, undefined, event);
       },
     }),
     cell: slot<DataGridCellProps>({
@@ -312,7 +373,10 @@ export const dataGrid = definePrimitive({
         disabled: "boolean",
       },
       attrs: (state, { props }) => {
-        const selected = Boolean(props.value && state.selectedRows.includes(props.value));
+        const effectiveRows = normalizeSelectedRows(state.selectedRows, state.selectionMode);
+        const selected =
+          state.selectionMode !== "none" &&
+          Boolean(props.value && effectiveRows.includes(props.value));
         return {
           role: "gridcell",
           "data-fluent": "data-grid-selection-cell",

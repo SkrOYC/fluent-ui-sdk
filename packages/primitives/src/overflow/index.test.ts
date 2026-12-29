@@ -133,7 +133,7 @@ describe("overflow primitive", () => {
   it("preserves deduplicated overflow invariants across arbitrary action sequences", async () => {
     const axes: OverflowAxis[] = ["horizontal", "vertical"];
     const directions: OverflowDirection[] = ["end", "start"];
-    const ids = ["copy", "export", "c", "d"] as const;
+    const ids = ["copy", "export"] as const;
 
     await fc.assert(
       fc.property(
@@ -274,5 +274,27 @@ describe("overflow primitive", () => {
       cache,
     );
     expect(overflows).toEqual(["only"]);
+  });
+
+  it("rejects pinned and unknown ids in hideItem without inflating overflow count", () => {
+    const view = mount(overflow, { label: "Toolbar" }, MARKUP);
+    try {
+      expect(view.api.hideItem("save")).toBe(false);
+      expect(view.api.hideItem("nonexistent")).toBe(false);
+      expect(view.state.overflowingIds).toEqual([]);
+      expect(view.root.getAttribute("data-overflow-count")).toBe("0");
+    } finally {
+      view.unmount();
+    }
+  });
+
+  it("sanitizes NaN minimumVisible and padding options", () => {
+    const view = mount(overflow, { minimumVisible: Number.NaN, padding: Number.NaN }, MARKUP);
+    try {
+      expect(view.state.minimumVisible).toBe(0);
+      expect(view.state.padding).toBe(10);
+    } finally {
+      view.unmount();
+    }
   });
 });

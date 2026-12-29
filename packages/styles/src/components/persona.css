@@ -103,7 +103,7 @@
     align-self: end;
     justify-self: end;
     position: relative;
-    z-index: 1;
+    z-index: var(--fluent-z-base);
     box-sizing: border-box;
     display: inline-block;
     width: 12px;

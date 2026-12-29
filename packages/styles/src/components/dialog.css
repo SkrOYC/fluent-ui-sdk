@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--colorBackgroundOverlay);
-    z-index: 1000000;
+    z-index: var(--fluent-z-overlay);
   }
 
   [data-fluent="dialog-viewport"]:not([hidden]) {
@@ -14,7 +14,7 @@
     justify-content: center;
     overflow-y: auto;
     padding: 16px;
-    z-index: 1000001;
+    z-index: var(--fluent-z-modal);
   }
 
   [data-fluent="dialog-content"]:not([hidden]) {

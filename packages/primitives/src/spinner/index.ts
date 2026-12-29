@@ -23,7 +23,8 @@ export interface SpinnerState {
   appearance: SpinnerAppearance;
   size: SpinnerSize;
   labelPosition: SpinnerLabelPosition;
-  hasLabel: boolean;
+  labeled: boolean | undefined;
+  labelMounted: boolean;
 }
 
 export const spinner = definePrimitive({
@@ -39,7 +40,8 @@ export const spinner = definePrimitive({
     appearance: options.appearance ?? "primary",
     size: options.size ?? "medium",
     labelPosition: options.labelPosition ?? "after",
-    hasLabel: options.labeled ?? false,
+    labeled: options.labeled,
+    labelMounted: false,
   }),
   sync: (options): Partial<SpinnerState> => {
     const next: Partial<SpinnerState> = {};
@@ -53,7 +55,7 @@ export const spinner = definePrimitive({
       next.labelPosition = options.labelPosition;
     }
     if (options.labeled !== undefined) {
-      next.hasLabel = options.labeled;
+      next.labeled = options.labeled;
     }
     return next;
   },
@@ -61,13 +63,17 @@ export const spinner = definePrimitive({
   slots: (slot) => ({
     root: slot({
       role: "progressbar",
-      attrs: (state, { id }) => ({
-        "aria-labelledby": state.hasLabel ? `${id}-label` : undefined,
-        "data-fluent": "spinner",
-        "data-appearance": state.appearance,
-        "data-size": state.size,
-        "data-label-position": state.labelPosition,
-      }),
+      attrs: (state, { id }) => {
+        const hasLabel = state.labeled ?? state.labelMounted;
+        return {
+          "aria-labelledby": hasLabel ? `${id}-label` : undefined,
+          "aria-label": hasLabel ? undefined : "Loading",
+          "data-fluent": "spinner",
+          "data-appearance": state.appearance,
+          "data-size": state.size,
+          "data-label-position": state.labelPosition,
+        };
+      },
     }),
     track: slot({
       attrs: () => ({
@@ -81,9 +87,9 @@ export const spinner = definePrimitive({
         "data-fluent": "spinner-label",
       }),
       bind: (_el, { store }) => {
-        store.set({ hasLabel: true });
+        store.set({ labelMounted: true });
         return () => {
-          store.set({ hasLabel: false });
+          store.set({ labelMounted: false });
         };
       },
     }),

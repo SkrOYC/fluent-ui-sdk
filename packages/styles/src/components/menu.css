@@ -17,7 +17,7 @@
     font-size: var(--fontSizeBase300);
     line-height: var(--lineHeightBase300);
     font-weight: var(--fontWeightRegular);
-    z-index: 1000000;
+    z-index: var(--fluent-z-popover);
     outline: none;
   }
 

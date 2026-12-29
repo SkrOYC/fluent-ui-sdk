@@ -1,10 +1,51 @@
+@layer ui-sdk, fluent-tokens, fluent-base, fluent;
+
 @import "@ui-sdk/core/layer.css";
 @import "@fluent-ui-sdk/tokens/tokens.css";
 
 @layer fluent-base {
+  :root,
+  :host {
+    --fluent-z-base: 1;
+    --fluent-z-dropdown: 1000;
+    --fluent-z-overlay: 1000000;
+    --fluent-z-modal: 1000001;
+    --fluent-z-popover: 1000002;
+    --fluent-z-tooltip: 1000003;
+    --fluent-z-toast: 1000004;
+  }
+
   [data-fluent] {
     font-family: var(--fontFamilyBase);
     box-sizing: border-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    :host,
+    [data-fluent-theme] {
+      --durationUltraFast: 0.01ms;
+      --durationFaster: 0.01ms;
+      --durationFast: 0.01ms;
+      --durationNormal: 0.01ms;
+      --durationGentle: 0.01ms;
+      --durationSlow: 0.01ms;
+      --durationSlower: 0.01ms;
+      --durationUltraSlow: 0.01ms;
+    }
+
+    [data-fluent],
+    [data-fluent]::before,
+    [data-fluent]::after {
+      scroll-behavior: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-fluent]:focus-visible {
+      outline: var(--strokeWidthThick) solid CanvasText;
+      outline-offset: 2px;
+    }
   }
 }
 
