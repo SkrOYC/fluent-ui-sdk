@@ -1,3 +1,4 @@
+import { isDomEventProp } from "../internal/index.js";
 import type { DrawerContentState } from "@ui-sdk/core/drawer";
 import { getContext, setContext } from "svelte";
 import type { ClassValue } from "svelte/elements";
@@ -63,10 +64,6 @@ export function createInlineContentState(open: boolean, side: string): DrawerCon
   };
 }
 
-function isDomEventProp(key: string): boolean {
-  return key.startsWith("on") && key.length > 2 && key !== "onclick";
-}
-
 export function pickSafeDialogAttrs(source: Record<string, unknown>): Record<string, unknown> {
   const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(source)) {
@@ -103,27 +100,6 @@ export function pickSafeButtonAttrs(source: Record<string, unknown>): Record<str
       key === "disabled" ||
       key === "name" ||
       key === "value" ||
-      key === "style"
-    ) {
-      result[key] = value;
-    }
-  }
-  return result;
-}
-
-export function pickSafeTextAttrs(source: Record<string, unknown>): Record<string, unknown> {
-  const result: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(source)) {
-    if (
-      key.startsWith("aria-") ||
-      key.startsWith("data-") ||
-      isDomEventProp(key) ||
-      key === "onclick" ||
-      key === "id" ||
-      key === "title" ||
-      key === "role" ||
-      key === "lang" ||
-      key === "dir" ||
       key === "style"
     ) {
       result[key] = value;

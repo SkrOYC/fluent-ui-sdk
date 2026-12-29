@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ComponentProps } from "svelte";
   import { Button as UiButton } from "@ui-sdk/svelte/button";
+  import { isDomEventProp } from "../internal/index.js";
 
   export type LinkAppearance = "default" | "subtle";
 
@@ -41,7 +42,7 @@
         key === "download" ||
         key === "hreflang" ||
         key === "referrerpolicy" ||
-        (key.startsWith("on") && key.length > 2 && key !== "onclick")
+        isDomEventProp(key)
       ) {
         result[key] = value;
       }

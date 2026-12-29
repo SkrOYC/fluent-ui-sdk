@@ -9,3 +9,27 @@ export function mergeClass<S>(
   }
   return [base, cls];
 }
+
+export function resolveStyle<S>(
+  value:
+    | string
+    | JSX.CSSProperties
+    | ((state: S) => string | JSX.CSSProperties | undefined)
+    | undefined,
+  state: S,
+): string | JSX.CSSProperties | undefined {
+  return typeof value === "function" ? value(state) : value;
+}
+
+export function pickFilteredProps(
+  source: object,
+  excluded: ReadonlySet<string>,
+): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(source)) {
+    if (!excluded.has(key) && value !== undefined) {
+      result[key] = value;
+    }
+  }
+  return result;
+}

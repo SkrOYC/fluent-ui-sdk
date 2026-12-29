@@ -130,6 +130,10 @@ describe("messageBar primitive", () => {
       const rootAttrs = partAttrs(inst.part("root"));
       expect(rootAttrs["aria-live"]).toBe("assertive");
       expect(rootAttrs["role"]).toBe("alert");
+      inst.setOptions({ id: "mb-politeness", intent: "info", politeness: undefined });
+      const clearedAttrs = partAttrs(inst.part("root"));
+      expect(clearedAttrs["aria-live"]).toBe("polite");
+      expect(clearedAttrs["role"]).toBe("status");
     } finally {
       inst.destroy();
     }

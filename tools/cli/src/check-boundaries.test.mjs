@@ -94,9 +94,9 @@ test("Vue PropType AST check allows Constructor as PropType and as const, reject
 
   const badAny = checkVuePropTypeAssertions(
     "packages/vue/src/button/index.ts",
-    `import type { PropType } from "vue";\nconst props = { a: { type: Object as PropType<any> }, b: { type: Object as PropType<unknown> } };`,
+    `import type { PropType } from "vue";\nconst props = { a: { type: Object as PropType<any> }, b: { type: Object as PropType<unknown> }, c: { type: Object as PropType<string | any> } };`,
   );
-  assert.equal(badAny.length, 2);
+  assert.equal(badAny.length, 3);
 
   const badCtor = checkVuePropTypeAssertions(
     "packages/vue/src/button/index.ts",

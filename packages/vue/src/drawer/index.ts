@@ -1,3 +1,4 @@
+import { invokeListener } from "../internal/index.js";
 import {
   computed,
   defineComponent,
@@ -45,20 +46,6 @@ interface InlineDrawerContextValue {
 }
 
 const INLINE_DRAWER_KEY: InjectionKey<InlineDrawerContextValue> = Symbol("fluent-inline-drawer");
-
-function invokeListener(listener: unknown, ...args: unknown[]): void {
-  if (typeof listener === "function") {
-    listener(...args);
-    return;
-  }
-  if (Array.isArray(listener)) {
-    for (const fn of listener) {
-      if (typeof fn === "function") {
-        fn(...args);
-      }
-    }
-  }
-}
 
 function omitInlineDialogNonDomAttrs(source: Record<string, unknown>): Record<string, unknown> {
   const excluded = new Set([

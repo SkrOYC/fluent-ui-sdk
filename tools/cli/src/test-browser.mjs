@@ -47,14 +47,24 @@ function bundleStylesCss() {
 
   const importedFiles = new Set();
   const visitedPaths = new Set();
+  const KNOWN_EXTERNAL_IMPORTS = new Set([
+    "@ui-sdk/core/layer.css",
+    "@fluent-ui-sdk/tokens/tokens.css",
+  ]);
   function inlineImports(cssText, fromDir) {
     return cssText.replace(/@import\s+["']([^"']+)["']\s*;/g, (_match, relPath) => {
+      if (KNOWN_EXTERNAL_IMPORTS.has(relPath)) {
+        return "";
+      }
       const full = resolve(fromDir, relPath);
+      if (!existsSync(full)) {
+        throw new Error(`Broken CSS @import "${relPath}" resolved to missing file ${full}`);
+      }
       const relToSrc = full.startsWith(STYLES_SRC)
         ? full.slice(STYLES_SRC.length + 1).replace(/\\/g, "/")
         : relPath.replace(/^\.\//, "");
       importedFiles.add(relToSrc);
-      if (visitedPaths.has(full) || !existsSync(full)) {
+      if (visitedPaths.has(full)) {
         return "";
       }
       visitedPaths.add(full);
@@ -296,6 +306,7 @@ async function runBrowserProof() {
       reducedMotionCheck.spinnerAnimMs >= 4000,
       `prefers-reduced-motion must slow spinner animationDuration to >= 4000ms (got ${reducedMotionCheck.spinnerAnimMs}ms)`,
     );
+    await page.emulateMedia({ reducedMotion: "no-preference" });
 
     // 2. Verify Light theme tokens, @layer cascade override, and LTR logical border
     const lightCheck = await page.evaluate(() => {

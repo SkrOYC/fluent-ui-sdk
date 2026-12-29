@@ -1,21 +1,8 @@
 import { Button as UiButton } from "@ui-sdk/vue/button";
+import { invokeListener } from "../internal/index.js";
 import { defineComponent, h, type PropType } from "vue";
 
 export type LinkAppearance = "default" | "subtle";
-
-function invokeListener(listener: unknown, ...args: unknown[]): void {
-  if (typeof listener === "function") {
-    listener(...args);
-    return;
-  }
-  if (Array.isArray(listener)) {
-    for (const fn of listener) {
-      if (typeof fn === "function") {
-        fn(...args);
-      }
-    }
-  }
-}
 
 function omitButtonOnlyAttrs(source: Record<string, unknown>): Record<string, unknown> {
   const excluded = new Set([
