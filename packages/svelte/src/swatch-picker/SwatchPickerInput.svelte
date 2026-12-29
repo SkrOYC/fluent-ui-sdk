@@ -11,5 +11,6 @@
 
 <ColorPickerInput
   {...rest}
+  data-fluent="swatch-picker-input"
   class={className ? `fluent-swatch-picker-input ${className}` : "fluent-swatch-picker-input"}
 />

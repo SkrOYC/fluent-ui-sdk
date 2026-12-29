@@ -11,5 +11,6 @@
 
 <ColorPickerSwatch
   {...rest}
+  data-fluent="swatch-picker-preview"
   class={className ? `fluent-swatch-picker-preview ${className}` : "fluent-swatch-picker-preview"}
 />

@@ -260,6 +260,40 @@ function hasPrimitiveAmbientGlobal(relFile, content) {
   return found;
 }
 
+function hasSolidSpreadAfterFluentAttr(relFile, content) {
+  const sf = ts.createSourceFile(
+    relFile,
+    content,
+    ts.ScriptTarget.Latest,
+    true,
+    getScriptKind(relFile),
+  );
+  let found = false;
+  function checkAttrs(attrs) {
+    let seenFluent = false;
+    for (const prop of attrs.properties) {
+      if (ts.isJsxAttribute(prop)) {
+        const name = prop.name.getText(sf);
+        if (name === "data-fluent") {
+          seenFluent = true;
+        }
+      } else if (ts.isJsxSpreadAttribute(prop) && seenFluent) {
+        found = true;
+        return;
+      }
+    }
+  }
+  function visit(node) {
+    if (found) return;
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      checkAttrs(node.attributes);
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sf);
+  return found;
+}
+
 export function checkFileContent(relFile, content, { pkgName, isTestDir = false }) {
   const violations = [];
   const isAdapter = ADAPTER_PACKAGES.has(pkgName);
@@ -374,6 +408,18 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
 
   if (pkgName === "vue" && !isTest && relFile.endsWith("/index.ts")) {
     violations.push(...checkVuePropTypeAssertions(relFile, content));
+  }
+
+  if (
+    pkgName === "solid" &&
+    !isTest &&
+    (relFile.endsWith(".tsx") || relFile.endsWith(".jsx")) &&
+    hasSolidSpreadAfterFluentAttr(relFile, content)
+  ) {
+    addViolation(
+      "no-solid-spread-after-fluent-attr",
+      `Place JSX prop spreads ({...rest}) before data-fluent attributes so callers cannot clobber Fluent styling hooks.`,
+    );
   }
 
   if (requiresStrictTests && isTestFile && !hasStrictAssignment(relFile, content)) {

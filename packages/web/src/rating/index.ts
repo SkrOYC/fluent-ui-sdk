@@ -1,4 +1,5 @@
 import "@ui-sdk/web/rating";
+import { tagFluentParts } from "../internal/index.js";
 
 export type RatingSize = "small" | "medium" | "large" | "extra-large";
 export type RatingColor = "neutral" | "brand" | "marigold";
@@ -9,14 +10,12 @@ export function applyFluentRating(
     size?: RatingSize;
     color?: RatingColor;
   } = {},
-): void {
+): () => void {
   el.setAttribute("data-fluent", "rating");
   el.setAttribute("data-size", options.size ?? "medium");
   el.setAttribute("data-color", options.color ?? "neutral");
 
-  for (const item of el.querySelectorAll("ui-rating-item")) {
-    item.setAttribute("data-fluent", "rating-item");
-  }
+  return tagFluentParts(el, [{ selector: "ui-rating-item", fluent: "rating-item" }]);
 }
 
 export { createRatingController, ratingItemValues } from "@ui-sdk/core/rating";

@@ -37,6 +37,7 @@ export type SwatchPickerLayout = "row" | "grid";
     },
   ],
   host: {
+    "data-fluent": "swatch-picker",
     class: "fluent-swatch-picker",
     "[attr.data-size]": "size()",
     "[attr.data-shape]": "shape()",
@@ -55,6 +56,7 @@ export class SwatchPicker {
   standalone: true,
   hostDirectives: [ColorPickerSwatches],
   host: {
+    "data-fluent": "swatch-picker-group",
     class: "fluent-swatch-picker-group",
   },
 })
@@ -71,6 +73,7 @@ export class SwatchPickerGroup {}
     },
   ],
   host: {
+    "data-fluent": "swatch-picker-swatch",
     class: "fluent-color-swatch",
   },
 })
@@ -82,6 +85,7 @@ export class ColorSwatch {}
   standalone: true,
   hostDirectives: [ColorPickerSwatch],
   host: {
+    "data-fluent": "swatch-picker-preview",
     class: "fluent-swatch-picker-preview",
   },
 })
@@ -93,6 +97,7 @@ export class SwatchPickerPreview {}
   standalone: true,
   hostDirectives: [ColorPickerInput],
   host: {
+    "data-fluent": "swatch-picker-input",
     class: "fluent-swatch-picker-input",
   },
 })

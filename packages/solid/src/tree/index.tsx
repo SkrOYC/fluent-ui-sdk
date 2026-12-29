@@ -1,5 +1,4 @@
-import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import {
   Tree as UiTree,
   TreeGroup as UiTreeGroup,
@@ -16,6 +15,7 @@ import {
   type TreeMode,
   type TreeProps as UiTreeProps,
 } from "@ui-sdk/solid/tree";
+import { mergeClass } from "../internal/index.js";
 
 export type TreeSize = "small" | "medium";
 export type TreeAppearance = "subtle" | "subtle-alpha" | "transparent";
@@ -26,9 +26,11 @@ export type TreeProps<Mode extends TreeMode = "single"> = UiTreeProps<Mode> & {
 };
 
 export function Tree<Mode extends TreeMode = "single">(props: TreeProps<Mode>) {
+  const rest = omit(props, "size", "appearance", "class");
   return (
     <UiTree
-      {...props}
+      {...rest}
+      data-fluent="tree"
       data-size={props.size ?? "medium"}
       data-appearance={props.appearance ?? "subtle"}
       class={mergeClass("fluent-tree", props.class)}
@@ -39,35 +41,66 @@ export function Tree<Mode extends TreeMode = "single">(props: TreeProps<Mode>) {
 export type TreeItemProps = ComponentProps<typeof UiTreeItem>;
 
 export function TreeItem(props: TreeItemProps) {
-  return <UiTreeItem {...props} class={mergeClass("fluent-tree-item", props.class)} />;
+  const rest = omit(props, "class");
+  return (
+    <UiTreeItem
+      {...rest}
+      data-fluent="tree-item"
+      class={mergeClass("fluent-tree-item", props.class)}
+    />
+  );
 }
 
 export type TreeItemLabelProps = ComponentProps<typeof UiTreeItemLabel>;
 
 export function TreeItemLabel(props: TreeItemLabelProps) {
-  return <UiTreeItemLabel {...props} class={mergeClass("fluent-tree-item-label", props.class)} />;
+  const rest = omit(props, "class");
+  return (
+    <UiTreeItemLabel
+      {...rest}
+      data-fluent="tree-item-label"
+      class={mergeClass("fluent-tree-item-label", props.class)}
+    />
+  );
 }
 
 export type TreeItemIndicatorProps = ComponentProps<typeof UiTreeItemIndicator>;
 
 export function TreeItemIndicator(props: TreeItemIndicatorProps) {
+  const rest = omit(props, "class");
   return (
-    <UiTreeItemIndicator {...props} class={mergeClass("fluent-tree-item-indicator", props.class)} />
+    <UiTreeItemIndicator
+      {...rest}
+      data-fluent="tree-item-indicator"
+      class={mergeClass("fluent-tree-item-indicator", props.class)}
+    />
   );
 }
 
 export type TreeItemCheckboxProps = ComponentProps<typeof UiTreeItemCheckbox>;
 
 export function TreeItemCheckbox(props: TreeItemCheckboxProps) {
+  const rest = omit(props, "class");
   return (
-    <UiTreeItemCheckbox {...props} class={mergeClass("fluent-tree-item-checkbox", props.class)} />
+    <UiTreeItemCheckbox
+      {...rest}
+      data-fluent="tree-item-checkbox"
+      class={mergeClass("fluent-tree-item-checkbox", props.class)}
+    />
   );
 }
 
 export type TreeGroupProps = ComponentProps<typeof UiTreeGroup>;
 
 export function TreeGroup(props: TreeGroupProps) {
-  return <UiTreeGroup {...props} class={mergeClass("fluent-tree-group", props.class)} />;
+  const rest = omit(props, "class");
+  return (
+    <UiTreeGroup
+      {...rest}
+      data-fluent="tree-group"
+      class={mergeClass("fluent-tree-group", props.class)}
+    />
+  );
 }
 
 export {
@@ -103,13 +136,3 @@ export type {
   TreeValue,
   TreeValueChangeReason,
 } from "@ui-sdk/solid/tree";
-
-function mergeClass<S>(
-  base: string,
-  cls: JSX.ClassValue | ((state: S) => JSX.ClassValue) | undefined,
-): JSX.ClassValue | ((state: S) => JSX.ClassValue) {
-  if (typeof cls === "function") {
-    return (state: S) => [base, cls(state)];
-  }
-  return [base, cls];
-}

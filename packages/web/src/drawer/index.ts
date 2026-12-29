@@ -11,8 +11,18 @@ export function applyFluentDrawer(
   const type = options.type ?? "overlay";
   const position = options.position ?? "start";
   el.setAttribute("data-fluent", "drawer");
+  el.setAttribute("data-type", type);
+  el.setAttribute("data-side", position);
   el.setAttribute("side", position);
   el.setAttribute("modal", type === "overlay" ? "true" : "false");
+  for (const content of el.querySelectorAll("ui-drawer-content, [data-fluent='drawer-content']")) {
+    content.setAttribute("data-type", type);
+    content.setAttribute("data-side", position);
+  }
+}
+
+export function applyFluentDrawerTrigger(el: HTMLElement): void {
+  el.setAttribute("data-fluent", "drawer-trigger");
 }
 
 export function applyFluentDrawerBackdrop(el: HTMLElement): void {
@@ -21,10 +31,13 @@ export function applyFluentDrawerBackdrop(el: HTMLElement): void {
 
 export function applyFluentDrawerContent(
   el: HTMLElement,
-  options: { size?: DrawerSize; separator?: boolean } = {},
+  options: { size?: DrawerSize; separator?: boolean; type?: DrawerType } = {},
 ): void {
   el.setAttribute("data-fluent", "drawer-content");
   el.setAttribute("data-size", options.size ?? "small");
+  if (options.type) {
+    el.setAttribute("data-type", options.type);
+  }
   if (options.separator) {
     el.setAttribute("data-separator", "true");
   } else {

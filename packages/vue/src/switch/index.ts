@@ -5,6 +5,7 @@ export type SwitchLabelPosition = "after" | "before" | "above";
 
 export const Switch = defineComponent({
   name: "FluentSwitch",
+  inheritAttrs: false,
   props: {
     labelPosition: {
       type: String as PropType<SwitchLabelPosition>,

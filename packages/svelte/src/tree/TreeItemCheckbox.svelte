@@ -11,5 +11,6 @@
 
 <UiTreeItemCheckbox
   {...rest}
+  data-fluent="tree-item-checkbox"
   class={className ? `fluent-tree-item-checkbox ${className}` : "fluent-tree-item-checkbox"}
 />

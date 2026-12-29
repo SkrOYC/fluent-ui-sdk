@@ -7,7 +7,7 @@ import {
   TabsTabIcon as UiTabsTabIcon,
   createTabsController,
 } from "@ui-sdk/solid/tabs";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type TabsAppearance = "transparent" | "subtle";
 export type TabsSize = "small" | "medium" | "large";
@@ -18,9 +18,10 @@ export type TabsProps = ComponentProps<typeof UiTabs> & {
 };
 
 export function Tabs(props: TabsProps) {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiTabs
-      {...props}
+      {...rest}
       data-fluent="tabs"
       data-appearance={props.appearance ?? "transparent"}
       data-size={props.size ?? "medium"}
@@ -34,9 +35,10 @@ export type TabsListProps = ComponentProps<typeof UiTabsList> & {
 };
 
 export function TabsList(props: TabsListProps) {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiTabsList
-      {...props}
+      {...rest}
       data-fluent="tabs-list"
       data-appearance={props.appearance}
       data-size={props.size}

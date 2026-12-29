@@ -62,6 +62,7 @@ export type TreeAppearance = "subtle" | "subtle-alpha" | "transparent";
     },
   ],
   host: {
+    "data-fluent": "tree",
     class: "fluent-tree",
     "[attr.data-size]": "size()",
     "[attr.data-appearance]": "appearance()",
@@ -83,6 +84,7 @@ export class Tree {
     },
   ],
   host: {
+    "data-fluent": "tree-item",
     class: "fluent-tree-item",
   },
 })
@@ -94,6 +96,7 @@ export class TreeItem {}
   standalone: true,
   hostDirectives: [UiTreeItemLabel],
   host: {
+    "data-fluent": "tree-item-label",
     class: "fluent-tree-item-label",
   },
 })
@@ -105,6 +108,7 @@ export class TreeItemLabel {}
   standalone: true,
   hostDirectives: [UiTreeItemIndicator],
   host: {
+    "data-fluent": "tree-item-indicator",
     class: "fluent-tree-item-indicator",
   },
 })
@@ -116,6 +120,7 @@ export class TreeItemIndicator {}
   standalone: true,
   hostDirectives: [UiTreeItemCheckbox],
   host: {
+    "data-fluent": "tree-item-checkbox",
     class: "fluent-tree-item-checkbox",
   },
 })
@@ -132,6 +137,7 @@ export class TreeItemCheckbox {}
     },
   ],
   host: {
+    "data-fluent": "tree-group",
     class: "fluent-tree-group",
   },
 })

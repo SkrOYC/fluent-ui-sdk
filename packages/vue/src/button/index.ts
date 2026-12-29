@@ -7,6 +7,7 @@ export type ButtonShape = "rounded" | "circular" | "square";
 
 export const Button = defineComponent({
   name: "FluentButton",
+  inheritAttrs: false,
   props: {
     appearance: {
       type: String as PropType<ButtonAppearance>,

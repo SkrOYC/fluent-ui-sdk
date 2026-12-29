@@ -16,7 +16,12 @@ export function applyFluentCheckbox(
   checkbox.setAttribute("data-fluent", "checkbox");
   checkbox.setAttribute("data-shape", options.shape ?? "square");
   checkbox.setAttribute("data-size", options.size ?? "medium");
-  if (options.indeterminate) {
+  if (options.indeterminate === true) {
     checkbox.setAttribute("checked", "indeterminate");
+  } else if (
+    options.indeterminate === false &&
+    checkbox.getAttribute("checked") === "indeterminate"
+  ) {
+    checkbox.removeAttribute("checked");
   }
 }

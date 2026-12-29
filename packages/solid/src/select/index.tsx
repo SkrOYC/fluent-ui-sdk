@@ -1,4 +1,4 @@
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import {
   Select as UiSelect,
@@ -44,9 +44,10 @@ export type SelectTriggerProps = ComponentProps<typeof UiSelectTrigger> & {
 };
 
 export function SelectTrigger(props: SelectTriggerProps): JSX.Element {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiSelectTrigger
-      {...props}
+      {...rest}
       data-fluent="select-trigger"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}

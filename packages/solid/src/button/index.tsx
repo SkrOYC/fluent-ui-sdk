@@ -1,3 +1,4 @@
+import { omit } from "solid-js";
 import { Button as UiButton, type ButtonProps as UiButtonProps } from "@ui-sdk/solid/button";
 
 export type ButtonAppearance = "secondary" | "primary" | "outline" | "subtle" | "transparent";
@@ -12,9 +13,10 @@ export interface ButtonProps extends UiButtonProps {
 }
 
 export function Button(props: ButtonProps) {
+  const rest = omit(props, "appearance", "size", "shape", "iconOnly");
   return (
     <UiButton
-      {...props}
+      {...rest}
       data-fluent="button"
       data-appearance={props.appearance ?? "secondary"}
       data-size={props.size ?? "medium"}

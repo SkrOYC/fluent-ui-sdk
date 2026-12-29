@@ -1,5 +1,5 @@
 import { Separator as UiSeparator } from "@ui-sdk/solid/separator";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type DividerAppearance = "default" | "strong" | "subtle" | "brand";
 export type DividerAlignContent = "start" | "center" | "end";
@@ -12,9 +12,10 @@ export type DividerProps = ComponentProps<typeof UiSeparator> & {
 };
 
 export function Divider(props: DividerProps) {
+  const rest = omit(props, "orientation", "vertical", "appearance", "alignContent", "inset");
   return (
     <UiSeparator
-      {...props}
+      {...rest}
       orientation={props.orientation ?? (props.vertical ? "vertical" : "horizontal")}
       data-fluent="divider"
       data-appearance={props.appearance ?? "default"}

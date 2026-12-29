@@ -36,19 +36,7 @@ import {
   type CarouselStepState,
   type CarouselViewportState,
 } from "@ui-sdk/react/carousel";
-
-function mergeClass<S>(
-  base: string,
-  cls: string | ((state: S) => string | undefined) | undefined,
-): string | ((state: S) => string) {
-  if (typeof cls === "function") {
-    return (state: S) => {
-      const extra = cls(state);
-      return extra ? `${base} ${extra}` : base;
-    };
-  }
-  return cls ? `${base} ${cls}` : base;
-}
+import { mergeClass } from "../internal/index.js";
 
 export type FluentCarouselAppearance = "default" | "subtle" | "elevated";
 
@@ -59,10 +47,10 @@ export type CarouselProps = React.ComponentProps<typeof UiCarousel> & {
 export function Carousel({ appearance = "default", className, ...props }: CarouselProps) {
   return (
     <UiCarousel
+      {...props}
       data-fluent="carousel"
       data-appearance={appearance}
       className={mergeClass("fluent-carousel", className)}
-      {...props}
     />
   );
 }
@@ -72,9 +60,9 @@ export type CarouselViewportProps = React.ComponentProps<typeof UiCarouselViewpo
 export function CarouselViewport({ className, ...props }: CarouselViewportProps) {
   return (
     <UiCarouselViewport
+      {...props}
       data-fluent="carousel-viewport"
       className={mergeClass("fluent-carousel-viewport", className)}
-      {...props}
     />
   );
 }
@@ -84,9 +72,9 @@ export type CarouselContentProps = React.ComponentProps<typeof UiCarouselContent
 export function CarouselContent({ className, ...props }: CarouselContentProps) {
   return (
     <UiCarouselContent
+      {...props}
       data-fluent="carousel-content"
       className={mergeClass("fluent-carousel-content", className)}
-      {...props}
     />
   );
 }
@@ -98,9 +86,9 @@ export type CarouselItemProps = React.ComponentProps<typeof UiCarouselItem>;
 export function CarouselItem({ className, ...props }: CarouselItemProps) {
   return (
     <UiCarouselItem
+      {...props}
       data-fluent="carousel-item"
       className={mergeClass("fluent-carousel-item", className)}
-      {...props}
     />
   );
 }
@@ -112,9 +100,9 @@ export type CarouselPreviousProps = React.ComponentProps<typeof UiCarouselPrevio
 export function CarouselPrevious({ className, ...props }: CarouselPreviousProps) {
   return (
     <UiCarouselPrevious
+      {...props}
       data-fluent="carousel-previous"
       className={mergeClass("fluent-carousel-previous", className)}
-      {...props}
     />
   );
 }
@@ -124,9 +112,9 @@ export type CarouselNextProps = React.ComponentProps<typeof UiCarouselNext>;
 export function CarouselNext({ className, ...props }: CarouselNextProps) {
   return (
     <UiCarouselNext
+      {...props}
       data-fluent="carousel-next"
       className={mergeClass("fluent-carousel-next", className)}
-      {...props}
     />
   );
 }
@@ -136,9 +124,9 @@ export type CarouselIndicatorGroupProps = React.ComponentProps<typeof UiCarousel
 export function CarouselIndicatorGroup({ className, ...props }: CarouselIndicatorGroupProps) {
   return (
     <UiCarouselIndicatorGroup
+      {...props}
       data-fluent="carousel-indicator-group"
       className={mergeClass("fluent-carousel-indicator-group", className)}
-      {...props}
     />
   );
 }
@@ -150,9 +138,9 @@ export type CarouselIndicatorProps = React.ComponentProps<typeof UiCarouselIndic
 export function CarouselIndicator({ className, ...props }: CarouselIndicatorProps) {
   return (
     <UiCarouselIndicator
+      {...props}
       data-fluent="carousel-indicator"
       className={mergeClass("fluent-carousel-indicator", className)}
-      {...props}
     />
   );
 }
@@ -164,9 +152,9 @@ export type CarouselPlayToggleProps = React.ComponentProps<typeof UiCarouselPlay
 export function CarouselPlayToggle({ className, ...props }: CarouselPlayToggleProps) {
   return (
     <UiCarouselPlayToggle
+      {...props}
       data-fluent="carousel-play-toggle"
       className={mergeClass("fluent-carousel-play-toggle", className)}
-      {...props}
     />
   );
 }

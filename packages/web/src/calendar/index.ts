@@ -1,32 +1,19 @@
 import "@ui-sdk/web/calendar";
+import { tagFluentParts } from "../internal/index.js";
 
-export function applyFluentCalendar(el: HTMLElement): void {
+export function applyFluentCalendar(el: HTMLElement): () => void {
   el.setAttribute("data-fluent", "calendar");
 
-  for (const heading of el.querySelectorAll("ui-calendar-heading")) {
-    heading.setAttribute("data-fluent", "calendar-heading");
-  }
-  for (const prev of el.querySelectorAll("ui-calendar-previous")) {
-    prev.setAttribute("data-fluent", "calendar-previous");
-  }
-  for (const next of el.querySelectorAll("ui-calendar-next")) {
-    next.setAttribute("data-fluent", "calendar-next");
-  }
-  for (const monthSelect of el.querySelectorAll("ui-calendar-month-select")) {
-    monthSelect.setAttribute("data-fluent", "calendar-month-select");
-  }
-  for (const yearSelect of el.querySelectorAll("ui-calendar-year-select")) {
-    yearSelect.setAttribute("data-fluent", "calendar-year-select");
-  }
-  for (const grid of el.querySelectorAll("ui-calendar-grid")) {
-    grid.setAttribute("data-fluent", "calendar-grid");
-  }
-  for (const weekday of el.querySelectorAll("ui-calendar-weekday")) {
-    weekday.setAttribute("data-fluent", "calendar-weekday");
-  }
-  for (const day of el.querySelectorAll("ui-calendar-day")) {
-    day.setAttribute("data-fluent", "calendar-day");
-  }
+  return tagFluentParts(el, [
+    { selector: "ui-calendar-heading", fluent: "calendar-heading" },
+    { selector: "ui-calendar-previous", fluent: "calendar-previous" },
+    { selector: "ui-calendar-next", fluent: "calendar-next" },
+    { selector: "ui-calendar-month-select", fluent: "calendar-month-select" },
+    { selector: "ui-calendar-year-select", fluent: "calendar-year-select" },
+    { selector: "ui-calendar-grid", fluent: "calendar-grid" },
+    { selector: "ui-calendar-weekday", fluent: "calendar-weekday" },
+    { selector: "ui-calendar-day", fluent: "calendar-day" },
+  ]);
 }
 
 export { createCalendarController } from "@ui-sdk/core/calendar";

@@ -4,7 +4,7 @@ import {
   createTimeInputController,
 } from "@ui-sdk/solid/time-input";
 import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type TimePickerAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type TimePickerSize = "small" | "medium" | "large";
@@ -15,9 +15,10 @@ export type TimePickerProps = ComponentProps<typeof UiTimeInput> & {
 };
 
 export function TimePicker(props: TimePickerProps): JSX.Element {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiTimeInput
-      {...props}
+      {...rest}
       data-fluent="time-picker"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}

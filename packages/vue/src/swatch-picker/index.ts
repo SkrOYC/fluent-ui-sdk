@@ -35,6 +35,7 @@ export const SwatchPicker = defineComponent({
         ColorPicker,
         {
           ...attrs,
+          "data-fluent": "swatch-picker",
           "data-size": props.size,
           "data-shape": props.shape,
           "data-layout": props.layout,
@@ -54,6 +55,7 @@ export const SwatchPickerGroup = defineComponent({
         ColorPickerSwatches,
         {
           ...attrs,
+          "data-fluent": "swatch-picker-group",
           class: ["fluent-swatch-picker-group", attrs.class],
         },
         slots,
@@ -77,6 +79,7 @@ export const ColorSwatch = defineComponent({
         {
           ...attrs,
           value: props.value,
+          "data-fluent": "swatch-picker-swatch",
           class: ["fluent-color-swatch", attrs.class],
         },
         slots,
@@ -93,6 +96,7 @@ export const SwatchPickerPreview = defineComponent({
         ColorPickerSwatch,
         {
           ...attrs,
+          "data-fluent": "swatch-picker-preview",
           class: ["fluent-swatch-picker-preview", attrs.class],
         },
         slots,
@@ -109,6 +113,7 @@ export const SwatchPickerInput = defineComponent({
         ColorPickerInput,
         {
           ...attrs,
+          "data-fluent": "swatch-picker-input",
           class: ["fluent-swatch-picker-input", attrs.class],
         },
         slots,

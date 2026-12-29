@@ -1,5 +1,4 @@
-import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import {
   ColorPicker,
   ColorPickerInput,
@@ -8,6 +7,7 @@ import {
   ColorPickerSwatchItem,
   createColorPickerController,
 } from "@ui-sdk/solid/color-picker";
+import { mergeClass } from "../internal/index.js";
 
 export type SwatchPickerSize = "extra-small" | "small" | "medium" | "large";
 export type SwatchPickerShape = "square" | "rounded" | "circular";
@@ -20,9 +20,11 @@ export type SwatchPickerProps = ComponentProps<typeof ColorPicker> & {
 };
 
 export function SwatchPicker(props: SwatchPickerProps) {
+  const rest = omit(props, "size", "shape", "layout", "class");
   return (
     <ColorPicker
-      {...props}
+      {...rest}
+      data-fluent="swatch-picker"
       data-size={props.size ?? "medium"}
       data-shape={props.shape ?? "rounded"}
       data-layout={props.layout ?? "row"}
@@ -34,32 +36,52 @@ export function SwatchPicker(props: SwatchPickerProps) {
 export type SwatchPickerGroupProps = ComponentProps<typeof ColorPickerSwatches>;
 
 export function SwatchPickerGroup(props: SwatchPickerGroupProps) {
+  const rest = omit(props, "class");
   return (
-    <ColorPickerSwatches {...props} class={mergeClass("fluent-swatch-picker-group", props.class)} />
+    <ColorPickerSwatches
+      {...rest}
+      data-fluent="swatch-picker-group"
+      class={mergeClass("fluent-swatch-picker-group", props.class)}
+    />
   );
 }
 
 export type ColorSwatchProps = ComponentProps<typeof ColorPickerSwatchItem>;
 
 export function ColorSwatch(props: ColorSwatchProps) {
+  const rest = omit(props, "class");
   return (
-    <ColorPickerSwatchItem {...props} class={mergeClass("fluent-color-swatch", props.class)} />
+    <ColorPickerSwatchItem
+      {...rest}
+      data-fluent="swatch-picker-swatch"
+      class={mergeClass("fluent-color-swatch", props.class)}
+    />
   );
 }
 
 export type SwatchPickerPreviewProps = ComponentProps<typeof ColorPickerSwatch>;
 
 export function SwatchPickerPreview(props: SwatchPickerPreviewProps) {
+  const rest = omit(props, "class");
   return (
-    <ColorPickerSwatch {...props} class={mergeClass("fluent-swatch-picker-preview", props.class)} />
+    <ColorPickerSwatch
+      {...rest}
+      data-fluent="swatch-picker-preview"
+      class={mergeClass("fluent-swatch-picker-preview", props.class)}
+    />
   );
 }
 
 export type SwatchPickerInputProps = ComponentProps<typeof ColorPickerInput>;
 
 export function SwatchPickerInput(props: SwatchPickerInputProps) {
+  const rest = omit(props, "class");
   return (
-    <ColorPickerInput {...props} class={mergeClass("fluent-swatch-picker-input", props.class)} />
+    <ColorPickerInput
+      {...rest}
+      data-fluent="swatch-picker-input"
+      class={mergeClass("fluent-swatch-picker-input", props.class)}
+    />
   );
 }
 
@@ -79,13 +101,3 @@ export type {
   ColorPickerValueChangeDetails,
   ColorPickerValueCommitDetails,
 } from "@ui-sdk/solid/color-picker";
-
-function mergeClass<S>(
-  base: string,
-  cls: JSX.ClassValue | ((state: S) => JSX.ClassValue) | undefined,
-): JSX.ClassValue | ((state: S) => JSX.ClassValue) {
-  if (typeof cls === "function") {
-    return (state: S) => [base, cls(state)];
-  }
-  return [base, cls];
-}

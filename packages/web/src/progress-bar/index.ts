@@ -1,4 +1,5 @@
 import "@ui-sdk/web/progress";
+import { tagFluentParts } from "../internal/index.js";
 
 export type ProgressBarShape = "rounded" | "square";
 export type ProgressBarThickness = "medium" | "large";
@@ -11,20 +12,18 @@ export function applyFluentProgressBar(
     thickness?: ProgressBarThickness;
     color?: ProgressBarColor;
   } = {},
-): void {
+): () => void {
   el.setAttribute("data-fluent", "progress-bar");
   el.setAttribute("data-shape", options.shape ?? "rounded");
   el.setAttribute("data-thickness", options.thickness ?? "medium");
   el.setAttribute("data-color", options.color ?? "brand");
 
-  const track = el.querySelector("ui-progress-track");
-  if (track) track.setAttribute("data-fluent", "progress-bar-track");
-  const indicator = el.querySelector("ui-progress-indicator");
-  if (indicator) indicator.setAttribute("data-fluent", "progress-bar-indicator");
-  const label = el.querySelector("ui-progress-label");
-  if (label) label.setAttribute("data-fluent", "progress-bar-label");
-  const value = el.querySelector("ui-progress-value");
-  if (value) value.setAttribute("data-fluent", "progress-bar-value");
+  return tagFluentParts(el, [
+    { selector: "ui-progress-track", fluent: "progress-bar-track" },
+    { selector: "ui-progress-indicator", fluent: "progress-bar-indicator" },
+    { selector: "ui-progress-label", fluent: "progress-bar-label" },
+    { selector: "ui-progress-value", fluent: "progress-bar-value" },
+  ]);
 }
 
 export type {

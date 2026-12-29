@@ -34,7 +34,7 @@ describe("@fluent-ui-sdk/angular Drawer", () => {
       ],
       template: `
         <div fluentDrawer type="overlay" position="end">
-          <button type="button" uiDrawerTrigger>Open drawer</button>
+          <button type="button" fluentDrawerTrigger>Open drawer</button>
           <div fluentDrawerBackdrop></div>
           <div fluentDrawerContent size="medium" [separator]="true">
             <h2 fluentDrawerTitle>Details</h2>
@@ -51,9 +51,10 @@ describe("@fluent-ui-sdk/angular Drawer", () => {
     const agent = createAgent();
 
     const trigger = asInstance(
-      fixture.nativeElement.querySelector("button[uiDrawerTrigger]"),
+      fixture.nativeElement.querySelector("button[fluentDrawerTrigger]"),
       HTMLButtonElement,
     );
+    expect(trigger.dataset["fluent"]).toBe("drawer-trigger");
     const drawer = asInstance(
       document.querySelector("[data-fluent='drawer-content']"),
       HTMLElement,

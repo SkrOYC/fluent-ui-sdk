@@ -16,6 +16,7 @@
 
 <UiTree
   {...rest}
+  data-fluent="tree"
   data-size={size}
   data-appearance={appearance}
   class={className ? `fluent-tree ${className}` : "fluent-tree"}

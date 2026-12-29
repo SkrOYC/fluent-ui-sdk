@@ -9,7 +9,7 @@ import {
   createDatePickerController,
 } from "@ui-sdk/solid/date-picker";
 import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type DatePickerAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type DatePickerSize = "small" | "medium" | "large";
@@ -20,9 +20,10 @@ export type DatePickerProps = ComponentProps<typeof UiDatePicker> & {
 };
 
 export function DatePicker(props: DatePickerProps): JSX.Element {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiDatePicker
-      {...props}
+      {...rest}
       data-fluent="date-picker"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}

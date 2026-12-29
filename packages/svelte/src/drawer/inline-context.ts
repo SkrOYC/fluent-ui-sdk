@@ -1,10 +1,12 @@
 import type { DrawerContentState } from "@ui-sdk/core/drawer";
 import { getContext, setContext } from "svelte";
+import type { ClassValue } from "svelte/elements";
 
 export interface InlineDrawerContext {
   readonly active: boolean;
   readonly open: boolean;
   readonly side: string;
+  readonly contentId: string;
   readonly titleId: string;
   readonly descriptionId: string;
   readonly hasTitle: boolean;
@@ -22,6 +24,16 @@ export function setInlineDrawerContext(ctx: InlineDrawerContext): void {
 
 export function getInlineDrawerContext(): InlineDrawerContext | undefined {
   return getContext<InlineDrawerContext | undefined>(INLINE_DRAWER_KEY);
+}
+
+export function resolveSvelteClass<S>(
+  value: ClassValue | ((state: S) => ClassValue | null | undefined) | null | undefined,
+  state: S,
+): ClassValue | null | undefined {
+  if (typeof value === "function") {
+    return value(state);
+  }
+  return value;
 }
 
 function toPhysicalSide(side: string): "top" | "right" | "bottom" | "left" {
@@ -61,7 +73,8 @@ export function pickSafeDialogAttrs(source: Record<string, unknown>): Record<str
       key === "title" ||
       key === "role" ||
       key === "lang" ||
-      key === "dir"
+      key === "dir" ||
+      key === "style"
     ) {
       result[key] = value;
     }
@@ -82,7 +95,8 @@ export function pickSafeButtonAttrs(source: Record<string, unknown>): Record<str
       key === "dir" ||
       key === "disabled" ||
       key === "name" ||
-      key === "value"
+      key === "value" ||
+      key === "style"
     ) {
       result[key] = value;
     }

@@ -1,6 +1,6 @@
 import { resolveAvatarColorfulPalette } from "@fluent-ui-sdk/primitives/avatar";
 import { Avatar as UiAvatar, AvatarFallback, AvatarImage } from "@ui-sdk/solid/avatar";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type AvatarShape = "circular" | "square";
 export type AvatarColor = "neutral" | "brand" | "colorful";
@@ -16,6 +16,7 @@ export type AvatarProps = ComponentProps<typeof UiAvatar> & {
 };
 
 export function Avatar(props: AvatarProps) {
+  const rest = omit(props, "color", "name", "role", "shape", "size", "active", "aria-label");
   const color = () => props.color ?? "neutral";
   const resolvedLabel = () => props["aria-label"] ?? props.name;
   const seed = () =>
@@ -26,7 +27,7 @@ export function Avatar(props: AvatarProps) {
 
   return (
     <UiAvatar
-      {...props}
+      {...rest}
       role={resolvedRole()}
       aria-label={resolvedLabel()}
       data-fluent="avatar"

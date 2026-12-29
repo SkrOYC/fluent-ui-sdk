@@ -5,7 +5,7 @@ import {
   ProgressTrack as UiProgressTrack,
   ProgressValue as UiProgressValue,
 } from "@ui-sdk/solid/progress";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type ProgressBarShape = "rounded" | "square";
 export type ProgressBarThickness = "medium" | "large";
@@ -18,9 +18,10 @@ export type ProgressBarProps = Omit<ComponentProps<typeof UiProgress>, "color"> 
 };
 
 export function ProgressBar(props: ProgressBarProps) {
+  const rest = omit(props, "shape", "thickness", "color", "children");
   return (
     <UiProgress
-      {...props}
+      {...rest}
       data-fluent="progress-bar"
       data-shape={props.shape ?? "rounded"}
       data-thickness={props.thickness ?? "medium"}

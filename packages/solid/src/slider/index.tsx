@@ -9,7 +9,7 @@ import {
   type SliderOptions,
 } from "@ui-sdk/solid/slider";
 import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type SliderSize = "small" | "medium";
 
@@ -24,7 +24,8 @@ export type SliderProps<Value extends number | number[] = number | number[]> =
 export function Slider<Value extends number | number[] = number | number[]>(
   props: SliderProps<Value>,
 ): JSX.Element {
-  return <UiSlider {...props} data-fluent="slider" data-size={props.size ?? "medium"} />;
+  const rest = omit(props, "size");
+  return <UiSlider {...rest} data-fluent="slider" data-size={props.size ?? "medium"} />;
 }
 
 export type SliderControlProps = ComponentProps<typeof UiSliderControl>;

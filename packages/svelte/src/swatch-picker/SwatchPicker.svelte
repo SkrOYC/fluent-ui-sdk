@@ -24,6 +24,7 @@
 
 <ColorPicker
   {...rest}
+  data-fluent="swatch-picker"
   data-size={size}
   data-shape={shape}
   data-layout={layout}

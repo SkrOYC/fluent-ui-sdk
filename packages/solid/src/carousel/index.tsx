@@ -33,18 +33,9 @@ import {
   type CarouselStepState,
   type CarouselViewportState,
 } from "@ui-sdk/solid/carousel";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
-
-function mergeClass<S>(
-  base: string,
-  cls: JSX.ClassValue | ((state: S) => JSX.ClassValue) | undefined,
-): JSX.ClassValue | ((state: S) => JSX.ClassValue) {
-  if (typeof cls === "function") {
-    return (state: S) => [base, cls(state)];
-  }
-  return [base, cls];
-}
+import { mergeClass } from "../internal/index.js";
 
 export type FluentCarouselAppearance = "default" | "subtle" | "elevated";
 
@@ -53,12 +44,13 @@ export type CarouselProps = ComponentProps<typeof UiCarousel> & {
 };
 
 export function Carousel(props: CarouselProps): JSX.Element {
+  const rest = omit(props, "appearance", "class");
   return (
     <UiCarousel
+      {...rest}
       data-fluent="carousel"
       data-appearance={props.appearance ?? "default"}
       class={mergeClass("fluent-carousel", props.class)}
-      {...props}
     />
   );
 }
@@ -66,11 +58,12 @@ export function Carousel(props: CarouselProps): JSX.Element {
 export type CarouselViewportProps = ComponentProps<typeof UiCarouselViewport>;
 
 export function CarouselViewport(props: CarouselViewportProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselViewport
+      {...rest}
       data-fluent="carousel-viewport"
       class={mergeClass("fluent-carousel-viewport", props.class)}
-      {...props}
     />
   );
 }
@@ -78,11 +71,12 @@ export function CarouselViewport(props: CarouselViewportProps): JSX.Element {
 export type CarouselContentProps = ComponentProps<typeof UiCarouselContent>;
 
 export function CarouselContent(props: CarouselContentProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselContent
+      {...rest}
       data-fluent="carousel-content"
       class={mergeClass("fluent-carousel-content", props.class)}
-      {...props}
     />
   );
 }
@@ -92,11 +86,12 @@ export const CarouselSlider = CarouselContent;
 export type CarouselItemProps = ComponentProps<typeof UiCarouselItem>;
 
 export function CarouselItem(props: CarouselItemProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselItem
+      {...rest}
       data-fluent="carousel-item"
       class={mergeClass("fluent-carousel-item", props.class)}
-      {...props}
     />
   );
 }
@@ -106,11 +101,12 @@ export const CarouselCard = CarouselItem;
 export type CarouselPreviousProps = ComponentProps<typeof UiCarouselPrevious>;
 
 export function CarouselPrevious(props: CarouselPreviousProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselPrevious
+      {...rest}
       data-fluent="carousel-previous"
       class={mergeClass("fluent-carousel-previous", props.class)}
-      {...props}
     />
   );
 }
@@ -118,11 +114,12 @@ export function CarouselPrevious(props: CarouselPreviousProps): JSX.Element {
 export type CarouselNextProps = ComponentProps<typeof UiCarouselNext>;
 
 export function CarouselNext(props: CarouselNextProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselNext
+      {...rest}
       data-fluent="carousel-next"
       class={mergeClass("fluent-carousel-next", props.class)}
-      {...props}
     />
   );
 }
@@ -130,11 +127,12 @@ export function CarouselNext(props: CarouselNextProps): JSX.Element {
 export type CarouselIndicatorGroupProps = ComponentProps<typeof UiCarouselIndicatorGroup>;
 
 export function CarouselIndicatorGroup(props: CarouselIndicatorGroupProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselIndicatorGroup
+      {...rest}
       data-fluent="carousel-indicator-group"
       class={mergeClass("fluent-carousel-indicator-group", props.class)}
-      {...props}
     />
   );
 }
@@ -144,11 +142,12 @@ export const CarouselNav = CarouselIndicatorGroup;
 export type CarouselIndicatorProps = ComponentProps<typeof UiCarouselIndicator>;
 
 export function CarouselIndicator(props: CarouselIndicatorProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselIndicator
+      {...rest}
       data-fluent="carousel-indicator"
       class={mergeClass("fluent-carousel-indicator", props.class)}
-      {...props}
     />
   );
 }
@@ -158,11 +157,12 @@ export const CarouselNavButton = CarouselIndicator;
 export type CarouselPlayToggleProps = ComponentProps<typeof UiCarouselPlayToggle>;
 
 export function CarouselPlayToggle(props: CarouselPlayToggleProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiCarouselPlayToggle
+      {...rest}
       data-fluent="carousel-play-toggle"
       class={mergeClass("fluent-carousel-play-toggle", props.class)}
-      {...props}
     />
   );
 }

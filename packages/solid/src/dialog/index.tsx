@@ -11,7 +11,7 @@ import {
   createDialogController,
   type DialogProps as UiDialogProps,
 } from "@ui-sdk/solid/dialog";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type DialogModalType = "modal" | "non-modal" | "alert";
 
@@ -20,10 +20,11 @@ export type DialogProps = UiDialogProps & {
 };
 
 export function Dialog(props: DialogProps) {
+  const rest = omit(props, "modalType", "modal", "dismissible", "closeOnOutsidePress");
   const modalType = () => props.modalType ?? "modal";
   return (
     <UiDialog
-      {...props}
+      {...rest}
       modal={props.modal ?? modalType() !== "non-modal"}
       dismissible={props.dismissible ?? modalType() !== "alert"}
       closeOnOutsidePress={props.closeOnOutsidePress ?? modalType() === "modal"}

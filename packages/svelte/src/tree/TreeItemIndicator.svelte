@@ -11,5 +11,6 @@
 
 <UiTreeItemIndicator
   {...rest}
+  data-fluent="tree-item-indicator"
   class={className ? `fluent-tree-item-indicator ${className}` : "fluent-tree-item-indicator"}
 />

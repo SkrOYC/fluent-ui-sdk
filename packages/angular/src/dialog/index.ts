@@ -57,9 +57,8 @@ export class Dialog {
       const resolvedModal = this.uiDialog.modal() ?? mt !== "non-modal";
       const resolvedDismissible = this.uiDialog.dismissible() ?? mt !== "alert";
       const resolvedCloseOnOutsidePress = this.uiDialog.closeOnOutsidePress() ?? mt === "modal";
-
       this.uiDialog.handle.instance.setOptions({
-        id: "",
+        id: this.uiDialog.handle.instance.id,
         ...((v) => (v !== undefined ? { open: v } : {}))(this.uiDialog.open()),
         ...((v) => (v !== undefined ? { defaultOpen: v } : {}))(this.uiDialog.defaultOpen()),
         modal: resolvedModal,

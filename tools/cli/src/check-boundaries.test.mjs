@@ -158,3 +158,19 @@ test("handles AST edge cases for excuse comments, __UI_SDK_STRICT__, unsafe HTML
   );
   assert.ok(fakeUseClient.some((v) => v.includes("[require-react-use-client]")));
 });
+
+test("no-solid-spread-after-fluent-attr flags spread after data-fluent in Solid TSX", () => {
+  const bad = checkFileContent(
+    "packages/solid/src/demo/index.tsx",
+    `export function Demo(props: any) { return <div data-fluent="demo" {...props} />; }`,
+    { pkgName: "solid" },
+  );
+  assert.ok(bad.some((v) => v.includes("[no-solid-spread-after-fluent-attr]")));
+
+  const good = checkFileContent(
+    "packages/solid/src/demo/index.tsx",
+    `export function Demo(props: any) { return <div {...props} data-fluent="demo" />; }`,
+    { pkgName: "solid" },
+  );
+  assert.ok(!good.some((v) => v.includes("[no-solid-spread-after-fluent-attr]")));
+});

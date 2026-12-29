@@ -49,6 +49,7 @@
     get hasDescription() {
       return descriptionCount > 0;
     },
+    contentId: `${uid}-content`,
     titleId: `${uid}-title`,
     descriptionId: `${uid}-description`,
     registerTitle() {
@@ -89,5 +90,5 @@
 {#if type === "inline"}
   {@render children?.()}
 {:else}
-  <UiDrawer bind:open modal={resolvedModal} side={resolvedSide} {children} {...rest} />
+  <UiDrawer {...rest} bind:open modal={resolvedModal} side={resolvedSide} {children} />
 {/if}

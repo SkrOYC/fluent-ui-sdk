@@ -1,4 +1,4 @@
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import { Toggle as UiToggle, ToggleGroup, ToggleIcon } from "@ui-sdk/solid/toggle";
 
 export type ToggleButtonAppearance = "secondary" | "primary" | "outline" | "subtle" | "transparent";
@@ -13,9 +13,10 @@ export type ToggleButtonProps = ComponentProps<typeof UiToggle> & {
 };
 
 export function ToggleButton(props: ToggleButtonProps) {
+  const rest = omit(props, "appearance", "size", "shape", "iconOnly");
   return (
     <UiToggle
-      {...props}
+      {...rest}
       data-fluent="toggle-button"
       data-appearance={props.appearance ?? "secondary"}
       data-size={props.size ?? "medium"}

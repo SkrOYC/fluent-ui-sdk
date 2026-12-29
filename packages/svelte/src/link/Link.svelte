@@ -36,7 +36,6 @@
       if (
         key.startsWith("aria-") ||
         key.startsWith("data-") ||
-        key === "role" ||
         key === "lang" ||
         key === "dir" ||
         key === "download" ||
@@ -50,6 +49,9 @@
   }
 
   const safeAnchorAttrs = $derived(pickSafeAnchorAttrs(rest));
+  const anchorClass = $derived(typeof className === "function" ? undefined : className);
+  const rawRole = $derived(typeof rest["role"] === "string" ? rest["role"] : undefined);
+  const resolvedRole = $derived(disabled ? (rawRole ?? "link") : rawRole);
 </script>
 
 {#if href !== undefined}
@@ -59,21 +61,22 @@
     data-appearance={appearance}
     data-inline={inline ? "true" : undefined}
     href={disabled ? undefined : href}
+    role={resolvedRole}
     {target}
     {rel}
     {id}
     {title}
-    class={typeof className === "string" ? className : undefined}
+    class={anchorClass}
     aria-label={ariaLabel}
     aria-disabled={disabled ? "true" : rest["aria-disabled"]}
     onclick={
-      onclick
+      disabled || onclick
         ? (event) => {
             if (disabled) {
               event.preventDefault();
               return;
             }
-            onclick(event, { source: event.detail === 0 ? "keyboard" : "mouse" });
+            onclick?.(event, { source: event.detail === 0 ? "keyboard" : "mouse" });
           }
         : undefined
     }
@@ -84,6 +87,7 @@
   </a>
 {:else}
   <UiButton
+    {...rest}
     data-fluent="link"
     data-appearance={appearance}
     data-inline={inline ? "true" : undefined}
@@ -93,7 +97,6 @@
     class={className}
     aria-label={ariaLabel}
     {onclick}
-    {...rest}
     {children}
   />
 {/if}

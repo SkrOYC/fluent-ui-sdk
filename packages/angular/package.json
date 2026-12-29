@@ -194,6 +194,7 @@
   "scripts": {
     "build": "ngc -p tsconfig.json",
     "typecheck": "ngc --noEmit -p tsconfig.typecheck.json",
+    "pretest": "ngc -p tsconfig.json",
     "test": "vitest run"
   },
   "dependencies": {

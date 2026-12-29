@@ -6,6 +6,7 @@ export type CheckboxSize = "medium" | "large";
 
 export const Checkbox = defineComponent({
   name: "FluentCheckbox",
+  inheritAttrs: false,
   props: {
     shape: {
       type: String as PropType<CheckboxShape>,

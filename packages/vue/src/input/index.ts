@@ -6,6 +6,7 @@ export type InputSize = "small" | "medium" | "large";
 
 export const Input = defineComponent({
   name: "FluentInput",
+  inheritAttrs: false,
   props: {
     appearance: {
       type: String as PropType<InputAppearance>,

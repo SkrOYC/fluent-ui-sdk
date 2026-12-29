@@ -6,6 +6,9 @@ export type AvatarColor = "neutral" | "brand" | "colorful";
 export type AvatarActive = "active" | "inactive" | "unset";
 export type AvatarSize = 16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 56 | 64 | 72 | 96 | 120 | 128;
 
+const managedAriaLabel = new WeakSet<HTMLElement>();
+const managedRole = new WeakSet<HTMLElement>();
+
 export function applyFluentAvatar(
   el: HTMLElement,
   options: {
@@ -17,9 +20,11 @@ export function applyFluentAvatar(
   } = {},
 ): void {
   const color = options.color ?? "neutral";
-  const ariaLabel = el.getAttribute("aria-label") ?? undefined;
-  const resolvedLabel = ariaLabel ?? options.name;
-  const seed = options.name ?? ariaLabel;
+  const externalAriaLabel = managedAriaLabel.has(el)
+    ? undefined
+    : (el.getAttribute("aria-label") ?? undefined);
+  const resolvedLabel = externalAriaLabel ?? options.name;
+  const seed = options.name ?? externalAriaLabel;
   const palette = color === "colorful" ? resolveAvatarColorfulPalette(seed) : undefined;
 
   el.setAttribute("data-fluent", "avatar");
@@ -32,13 +37,25 @@ export function applyFluentAvatar(
     el.removeAttribute("data-color-palette");
   }
   el.setAttribute("data-active", options.active ?? "unset");
+
+  if (options.name) {
+    if (!externalAriaLabel) {
+      el.setAttribute("aria-label", options.name);
+      managedAriaLabel.add(el);
+    }
+  } else if (managedAriaLabel.has(el)) {
+    el.removeAttribute("aria-label");
+    managedAriaLabel.delete(el);
+  }
+
   if (resolvedLabel) {
-    if (!el.hasAttribute("aria-label")) {
-      el.setAttribute("aria-label", resolvedLabel);
-    }
-    if (!el.hasAttribute("role")) {
+    if (!el.hasAttribute("role") || managedRole.has(el)) {
       el.setAttribute("role", "img");
+      managedRole.add(el);
     }
+  } else if (managedRole.has(el)) {
+    el.removeAttribute("role");
+    managedRole.delete(el);
   }
 }
 

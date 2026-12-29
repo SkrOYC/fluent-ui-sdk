@@ -1,4 +1,5 @@
-import { type Component, defineComponent, h, type PropType } from "vue";
+import { wrapSimple } from "../internal/index.js";
+import { defineComponent, h, type PropType } from "vue";
 import {
   SelectClear as UiSelectClear,
   SelectContent as UiSelectContent,
@@ -22,16 +23,6 @@ export {
 
 export type DropdownAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type DropdownSize = "small" | "medium" | "large";
-
-function wrapSimple(name: string, Comp: Component, fluentTag: string) {
-  return defineComponent({
-    name,
-    inheritAttrs: false,
-    setup(_, { attrs, slots }) {
-      return () => h(Comp, { ...attrs, "data-fluent": fluentTag }, slots);
-    },
-  });
-}
 
 export const DropdownLabel = wrapSimple("FluentDropdownLabel", UiSelectLabel, "dropdown-label");
 

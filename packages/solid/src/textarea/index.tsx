@@ -1,5 +1,5 @@
 import { Textarea as UiTextarea, createInputController } from "@ui-sdk/solid/textarea";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type TextareaAppearance =
   | "outline"
@@ -17,9 +17,10 @@ export type TextareaProps = ComponentProps<typeof UiTextarea> & {
 };
 
 export function Textarea(props: TextareaProps) {
+  const rest = omit(props, "appearance", "size", "resize");
   return (
     <UiTextarea
-      {...props}
+      {...rest}
       data-fluent="textarea"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}

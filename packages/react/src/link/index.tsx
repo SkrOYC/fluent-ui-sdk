@@ -1,6 +1,6 @@
 "use client";
 
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
 import { Button as UiButton, type ButtonProps as UiButtonProps } from "@ui-sdk/react/button";
 
 export type LinkAppearance = "default" | "subtle";
@@ -23,6 +23,8 @@ function omitButtonOnlyProps(source: Record<string, unknown>): Record<string, un
     "children",
     "disabled",
     "aria-disabled",
+    "onClick",
+    "role",
   ]);
   const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(source)) {
@@ -42,9 +44,18 @@ export function Link({
   ...rest
 }: LinkProps) {
   if (href !== undefined) {
-    const { disabled, className, children } = rest;
+    const { disabled, className, children, onClick, role } = rest;
     const anchorAttrs = omitButtonOnlyProps(rest);
     const resolvedChildren: ReactNode = typeof children === "function" ? undefined : children;
+    const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+      if (disabled) {
+        event.preventDefault();
+        return;
+      }
+      if (typeof onClick === "function") {
+        onClick(event, { source: event.detail === 0 ? "keyboard" : "mouse" });
+      }
+    };
     return (
       <a
         {...anchorAttrs}
@@ -52,9 +63,11 @@ export function Link({
         data-appearance={appearance}
         data-inline={inline ? "true" : undefined}
         href={disabled ? undefined : href}
+        role={disabled ? (role ?? "link") : role}
         target={target}
         rel={rel}
         aria-disabled={disabled ? "true" : rest["aria-disabled"]}
+        onClick={handleClick}
         className={typeof className === "function" ? undefined : className}
       >
         {resolvedChildren}
@@ -64,10 +77,10 @@ export function Link({
 
   return (
     <UiButton
+      {...rest}
       data-fluent="link"
       data-appearance={appearance}
       data-inline={inline ? "true" : undefined}
-      {...rest}
     />
   );
 }
