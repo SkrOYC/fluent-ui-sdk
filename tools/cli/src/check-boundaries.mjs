@@ -15,6 +15,15 @@ const VUE_PROP_CONSTRUCTORS = new Set([
   "Array",
   "Function",
 ]);
+const ALLOWED_WEB_ROOT_IMPORTS = new Set(["createParts", "wrappedButton"]);
+const PRIMITIVE_BANNED_GLOBALS = new Set([
+  "window",
+  "document",
+  "setTimeout",
+  "setInterval",
+  "requestAnimationFrame",
+]);
+const EXCUSE_RE = /\b(?:TODO|FIXME|HACK|temporary|wait for)\b/i;
 
 function walk(dir) {
   const entries = [];
@@ -50,15 +59,13 @@ function extractScriptBlocks(relFile, content) {
   return [content];
 }
 
-const ALLOWED_WEB_ROOT_IMPORTS = new Set(["createParts", "wrappedButton"]);
-
 function extractModuleImports(relFile, content) {
   const imports = [];
   const kind = getScriptKind(relFile);
   for (const block of extractScriptBlocks(relFile, content)) {
     const sf = ts.createSourceFile(relFile, block, ts.ScriptTarget.Latest, true, kind);
     function visit(node) {
-      if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+      if (ts.isImportDeclaration(node) && ts.isStringLiteralLike(node.moduleSpecifier)) {
         const spec = node.moduleSpecifier.text;
         let named = null;
         const clause = node.importClause;
@@ -74,13 +81,13 @@ function extractModuleImports(relFile, content) {
       } else if (
         ts.isExportDeclaration(node) &&
         node.moduleSpecifier &&
-        ts.isStringLiteral(node.moduleSpecifier)
+        ts.isStringLiteralLike(node.moduleSpecifier)
       ) {
         imports.push({ spec: node.moduleSpecifier.text, named: null });
       } else if (
         ts.isCallExpression(node) &&
         node.arguments.length >= 1 &&
-        ts.isStringLiteral(node.arguments[0])
+        ts.isStringLiteralLike(node.arguments[0])
       ) {
         const expr = node.expression;
         const isDynamicImport = expr.kind === ts.SyntaxKind.ImportKeyword;
@@ -142,18 +149,115 @@ function stripComments(content) {
     .replace(/(^|[^:])\/\/.*/g, "$1");
 }
 
-function hasExcuseComment(content) {
-  const excuseRe = /\b(?:TODO|FIXME|HACK|temporary|wait for)\b/i;
-  for (const m of content.matchAll(/\/\/[^\n]*/g)) {
-    if (excuseRe.test(m[0])) return true;
+function hasExcuseComment(relFile, content) {
+  if (relFile.endsWith(".svelte") || relFile.endsWith(".vue")) {
+    for (const m of content.matchAll(/<!--[\s\S]*?-->/g)) {
+      if (EXCUSE_RE.test(m[0])) return true;
+    }
   }
-  for (const m of content.matchAll(/\/\*[\s\S]*?\*\//g)) {
-    if (excuseRe.test(m[0])) return true;
-  }
-  for (const m of content.matchAll(/<!--[\s\S]*?-->/g)) {
-    if (excuseRe.test(m[0])) return true;
+  for (const block of extractScriptBlocks(relFile, content)) {
+    const scanner = ts.createScanner(
+      ts.ScriptTarget.Latest,
+      false,
+      ts.LanguageVariant.Standard,
+      block,
+    );
+    let token = scanner.scan();
+    while (token !== ts.SyntaxKind.EndOfFileToken) {
+      if (
+        token === ts.SyntaxKind.SingleLineCommentTrivia ||
+        token === ts.SyntaxKind.MultiLineCommentTrivia
+      ) {
+        if (EXCUSE_RE.test(scanner.getTokenText())) return true;
+      }
+      token = scanner.scan();
+    }
   }
   return false;
+}
+
+function hasUseClientDirective(relFile, content) {
+  const sf = ts.createSourceFile(
+    relFile,
+    content,
+    ts.ScriptTarget.Latest,
+    true,
+    getScriptKind(relFile),
+  );
+  for (const stmt of sf.statements) {
+    if (ts.isExpressionStatement(stmt) && ts.isStringLiteral(stmt.expression)) {
+      if (stmt.expression.text === "use client") return true;
+      continue;
+    }
+    break;
+  }
+  return false;
+}
+
+function hasStrictAssignment(relFile, content) {
+  const sf = ts.createSourceFile(
+    relFile,
+    content,
+    ts.ScriptTarget.Latest,
+    true,
+    getScriptKind(relFile),
+  );
+  let found = false;
+  function visit(node) {
+    if (found) return;
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      node.right.kind === ts.SyntaxKind.TrueKeyword
+    ) {
+      const lhs = node.left;
+      if (
+        (ts.isIdentifier(lhs) && lhs.text === "__UI_SDK_STRICT__") ||
+        (ts.isPropertyAccessExpression(lhs) && lhs.name.text === "__UI_SDK_STRICT__")
+      ) {
+        found = true;
+        return;
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sf);
+  return found;
+}
+
+function hasPrimitiveAmbientGlobal(relFile, content) {
+  const sf = ts.createSourceFile(
+    relFile,
+    content,
+    ts.ScriptTarget.Latest,
+    true,
+    getScriptKind(relFile),
+  );
+  let found = false;
+  function visit(node) {
+    if (found) return;
+    if (ts.isTypeNode(node) || ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) {
+      return;
+    }
+    if (ts.isIdentifier(node) && PRIMITIVE_BANNED_GLOBALS.has(node.text)) {
+      const parent = node.parent;
+      const isNonRef =
+        (ts.isPropertyAccessExpression(parent) && parent.name === node) ||
+        (ts.isPropertyAssignment(parent) && parent.name === node) ||
+        (ts.isMethodDeclaration(parent) && parent.name === node) ||
+        (ts.isPropertySignature(parent) && parent.name === node) ||
+        (ts.isBindingElement(parent) && parent.propertyName === node) ||
+        (ts.isParameter(parent) && parent.name === node) ||
+        (ts.isVariableDeclaration(parent) && parent.name === node);
+      if (!isNonRef) {
+        found = true;
+        return;
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sf);
+  return found;
 }
 
 export function checkFileContent(relFile, content, { pkgName, isTestDir = false }) {
@@ -218,7 +322,7 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
     }
   }
 
-  if (!isTest && hasExcuseComment(content)) {
+  if (!isTest && hasExcuseComment(relFile, content)) {
     addViolation(
       "no-excuse-comments",
       `Remove excuse/workaround comments. Encode invariants in tests/lints or record architectural trade-offs in docs/adr/.`,
@@ -249,23 +353,18 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
     }
   }
 
-  if (pkgName === "primitives" && !isTest) {
-    if (
-      /\b(?:window|document)\b/.test(codeNoComments) ||
-      /\b(?:setTimeout|setInterval|requestAnimationFrame)\s*\(/.test(codeNoComments)
-    ) {
-      addViolation(
-        "no-primitives-ambient-globals",
-        `Primitives must not reference ambient window/document globals or uninjected timers; use element.ownerDocument or injected clocks.`,
-      );
-    }
+  if (pkgName === "primitives" && !isTest && hasPrimitiveAmbientGlobal(relFile, content)) {
+    addViolation(
+      "no-primitives-ambient-globals",
+      `Primitives must not reference ambient window/document globals or uninjected timers; use element.ownerDocument or injected clocks.`,
+    );
   }
 
   if (
     pkgName === "react" &&
     !isTest &&
     /^packages\/react\/src\/[^/]+\/index\.tsx?$/.test(relFile) &&
-    !/^\s*["']use client["'];?/.test(content)
+    !hasUseClientDirective(relFile, content)
   ) {
     addViolation(
       "require-react-use-client",
@@ -277,7 +376,7 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
     violations.push(...checkVuePropTypeAssertions(relFile, content));
   }
 
-  if (requiresStrictTests && isTestFile && !/__UI_SDK_STRICT__\s*=\s*true/.test(codeNoComments)) {
+  if (requiresStrictTests && isTestFile && !hasStrictAssignment(relFile, content)) {
     addViolation(
       "require-ui-sdk-strict-in-tests",
       `Enable "globalThis.__UI_SDK_STRICT__ = true" as executable code in every @ui-sdk test file.`,

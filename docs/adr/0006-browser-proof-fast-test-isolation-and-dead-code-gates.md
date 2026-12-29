@@ -19,7 +19,7 @@ Following the structural-trust audit across all 11 workspace packages:
 
 ### Scoped Exceptions
 
-- **`knip.json` (`ignoreIssues` and `ignoreDependencies`):** `duplicates` is enabled globally in `knip.json`, with `ignoreIssues` scoped strictly to `packages/*/src/{carousel,toolbar}/index.{ts,tsx}` where intentional Fluent alias exports (`CarouselTrigger`/`CarouselButton`, `ToolbarGroup` aliases) are re-exported alongside primary names. `@fluent-ui-sdk/styles` (CSS-only import surface), `@solidjs/compiler` (consumed by Solid build pipeline), and `@ui-sdk/core` (root devDependency bridged via framework packages) are explicitly listed in `ignoreDependencies`.
+- **`knip.json` (`ignoreIssues` and `ignoreDependencies`):** `duplicates` is enabled globally in `knip.json`, with `ignoreIssues` scoped strictly to `packages/*/src/{carousel,toolbar}/index.{ts,tsx}` where intentional Fluent alias exports (`CarouselTrigger`/`CarouselButton`, `ToolbarGroup` aliases) are re-exported alongside primary names. `@fluent-ui-sdk/styles` (CSS-only import surface) and `@ui-sdk/core` (root devDependency bridged via framework packages) are explicitly listed in `ignoreDependencies`.
 - **`packages/web/package.json` (`"sideEffects": true`):** Unlike the other 9 publishable packages (`"sideEffects": false` or `["./src/**/*.css"]`), `@fluent-ui-sdk/web` performs custom-element registration (`customElements.define`) on import and must remain marked `"sideEffects": true` so bundlers do not tree-shake element registration.
 
 ## Consequences

@@ -55,7 +55,7 @@ test("catches Vue, Angular, and Svelte keyboard template bindings and ignores co
   assert.equal(commentsOnly.length, 0);
 });
 
-test("enforces cross-package, dynamic import, side-effect import, @ui-sdk/web barrel, and escape-hatch rules", () => {
+test("enforces cross-package, dynamic import (including template literal), side-effect import, @ui-sdk/web barrel, and escape-hatch rules", () => {
   const violations = checkFileContent(
     "packages/react/test/helper.ts",
     `import { x } from "../../../packages/primitives/src/index.js";\nexport const bad = x as never;`,
@@ -66,7 +66,7 @@ test("enforces cross-package, dynamic import, side-effect import, @ui-sdk/web ba
 
   const dynamicWeb = checkFileContent(
     "packages/web/src/button/index.ts",
-    `export async function load() { return import("@ui-sdk/web"); }`,
+    "export async function load() { return import(`@ui-sdk/web`); }",
     { pkgName: "web" },
   );
   assert.ok(dynamicWeb.some((v) => v.includes("[no-ui-sdk-root-barrel]")));
@@ -101,7 +101,7 @@ test("Vue PropType AST check allows Constructor as PropType and as const, reject
   assert.ok(badType[0]?.includes("[vue-proptype-only-assertion]"));
 });
 
-test("catches block-comment TODOs, commented-out __UI_SDK_STRICT__, unsafe HTML sinks, primitives globals, and missing React use client", () => {
+test("handles AST edge cases for excuse comments, __UI_SDK_STRICT__, unsafe HTML, primitives globals, and React use client", () => {
   const blockTodo = checkFileContent(
     "packages/web/src/button/index.ts",
     `/* TODO: remove workaround */\nexport const x = 1;`,
@@ -109,12 +109,19 @@ test("catches block-comment TODOs, commented-out __UI_SDK_STRICT__, unsafe HTML 
   );
   assert.ok(blockTodo.some((v) => v.includes("[no-excuse-comments]")));
 
-  const commentedStrict = checkFileContent(
-    "packages/web/src/button/index.test.ts",
-    `// globalThis.__UI_SDK_STRICT__ = true\nexport const x = 1;`,
+  const urlWithTodo = checkFileContent(
+    "packages/web/src/button/index.ts",
+    `export const url = "https://example.com/TODO";`,
     { pkgName: "web" },
   );
-  assert.ok(commentedStrict.some((v) => v.includes("[require-ui-sdk-strict-in-tests]")));
+  assert.equal(urlWithTodo.length, 0);
+
+  const stringStrict = checkFileContent(
+    "packages/web/src/button/index.test.ts",
+    `const s = "globalThis.__UI_SDK_STRICT__ = true";\nexport const x = s;`,
+    { pkgName: "web" },
+  );
+  assert.ok(stringStrict.some((v) => v.includes("[require-ui-sdk-strict-in-tests]")));
 
   const htmlSink = checkFileContent(
     "packages/react/src/button/index.tsx",
@@ -123,17 +130,31 @@ test("catches block-comment TODOs, commented-out __UI_SDK_STRICT__, unsafe HTML 
   );
   assert.ok(htmlSink.some((v) => v.includes("[no-unsafe-html-sinks]")));
 
-  const primGlobal = checkFileContent(
+  const primGlobalRef = checkFileContent(
     "packages/primitives/src/badge/index.ts",
-    `export const doc = document.body;`,
+    `export const fn = setTimeout;`,
     { pkgName: "primitives" },
   );
-  assert.ok(primGlobal.some((v) => v.includes("[no-primitives-ambient-globals]")));
+  assert.ok(primGlobalRef.some((v) => v.includes("[no-primitives-ambient-globals]")));
 
-  const missingUseClient = checkFileContent(
+  const primInjectedClock = checkFileContent(
+    "packages/primitives/src/badge/index.ts",
+    `export function run(clock: { setTimeout: () => void }) { clock.setTimeout(); return { window: 1 }; }`,
+    { pkgName: "primitives" },
+  );
+  assert.equal(primInjectedClock.length, 0);
+
+  const commentedUseClient = checkFileContent(
     "packages/react/src/button/index.tsx",
-    `export const Button = () => null;`,
+    `/* license */\n"use client";\nexport const Button = () => null;`,
     { pkgName: "react" },
   );
-  assert.ok(missingUseClient.some((v) => v.includes("[require-react-use-client]")));
+  assert.equal(commentedUseClient.length, 0);
+
+  const fakeUseClient = checkFileContent(
+    "packages/react/src/button/index.tsx",
+    `"use client" + "foo";\nexport const Button = () => null;`,
+    { pkgName: "react" },
+  );
+  assert.ok(fakeUseClient.some((v) => v.includes("[require-react-use-client]")));
 });
