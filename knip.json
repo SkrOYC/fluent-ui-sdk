@@ -1,9 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "rules": {
-    "duplicates": "off"
+  "ignoreDependencies": ["@fluent-ui-sdk/styles", "@ui-sdk/core"],
+  "ignoreIssues": {
+    "packages/*/src/{carousel,toolbar}/index.{ts,tsx}": ["duplicates"]
   },
-  "ignoreDependencies": ["@fluent-ui-sdk/styles", "@solidjs/compiler", "@ui-sdk/core"],
   "workspaces": {
     ".": {
       "entry": ["tools/cli/src/*.mjs", "tools/evals/*.mjs"]
@@ -11,8 +11,6 @@
     "packages/*": {
       "entry": [
         "src/*/index.{ts,tsx,js}",
-        "src/index.{ts,tsx,js}",
-        "src/dom.ts",
         "scripts/*.mjs",
         "vitest.config.ts",
         "vitest.setup.ts",

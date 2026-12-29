@@ -1,3 +1,5 @@
+"use client";
+
 import { resolveAvatarColorfulPalette } from "@fluent-ui-sdk/primitives/avatar";
 import { Avatar as UiAvatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
 import type { ComponentProps } from "react";

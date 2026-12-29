@@ -1,3 +1,5 @@
+"use client";
+
 import {
   TimeInput as UiTimeInput,
   TimeInputSegment as UiTimeInputSegment,

@@ -1,7 +1,14 @@
 {
   "name": "@fluent-ui-sdk/angular",
   "version": "0.1.0",
+  "homepage": "https://github.com/SkrOYC/fluent-ui-sdk#readme",
+  "bugs": "https://github.com/SkrOYC/fluent-ui-sdk/issues",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SkrOYC/fluent-ui-sdk.git",
+    "directory": "packages/angular"
+  },
   "files": [
     "dist"
   ],
@@ -180,6 +187,9 @@
       "types": "./dist/overflow/index.d.ts",
       "default": "./dist/overflow/index.js"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "ngc -p tsconfig.json",

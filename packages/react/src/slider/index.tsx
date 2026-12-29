@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Slider as UiSlider,
   SliderControl as UiSliderControl,

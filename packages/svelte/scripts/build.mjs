@@ -55,6 +55,7 @@ function buildSvelteDeclaration(source) {
   const lines = ['import type { Component } from "svelte";'];
   const scriptMatches = [...source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
   let propsTypeExpr = "Record<string, unknown>";
+  const bindableProps = [];
 
   for (const match of scriptMatches) {
     const body = match[1] ?? "";
@@ -79,22 +80,58 @@ function buildSvelteDeclaration(source) {
         }
       } else if (ts.isVariableStatement(stmt)) {
         for (const decl of stmt.declarationList.declarations) {
-          if (decl.initializer?.getText(sf).includes("$props(") && decl.type) {
-            propsTypeExpr = decl.type.getText(sf).trim();
+          if (decl.initializer?.getText(sf).includes("$props(")) {
+            if (decl.type) {
+              propsTypeExpr = decl.type.getText(sf).trim();
+            }
+            if (ts.isObjectBindingPattern(decl.name)) {
+              for (const el of decl.name.elements) {
+                if (el.initializer?.getText(sf).includes("$bindable(")) {
+                  const rawName = el.propertyName
+                    ? el.propertyName.getText(sf)
+                    : el.name.getText(sf);
+                  const propName = rawName.replace(/^["']|["']$/g, "");
+                  if (!bindableProps.includes(propName)) {
+                    bindableProps.push(propName);
+                  }
+                }
+              }
+            }
           }
         }
       }
     }
   }
 
-  lines.push(`declare const component: Component<${propsTypeExpr}>;`);
+  if (bindableProps.length > 0) {
+    const bindingsUnion = bindableProps.map((name) => JSON.stringify(name)).join(" | ");
+    lines.push(
+      `declare const component: Component<${propsTypeExpr}, Record<string, never>, ${bindingsUnion}>;`,
+    );
+  } else {
+    lines.push(`declare const component: Component<${propsTypeExpr}>;`);
+  }
   lines.push("export default component;");
   return `${lines.join("\n")}\n`;
 }
 
 function buildTsDeclaration(source, relPath) {
   if (!source.includes("createParts(")) {
-    return source;
+    const res = ts.transpileDeclaration(source, {
+      fileName: relPath,
+      compilerOptions: {
+        module: ts.ModuleKind.ESNext,
+        target: ts.ScriptTarget.ESNext,
+        verbatimModuleSyntax: true,
+      },
+    });
+    if (res.diagnostics && res.diagnostics.length > 0) {
+      const messages = res.diagnostics.map((d) =>
+        ts.flattenDiagnosticMessageText(d.messageText, "\n"),
+      );
+      throw new Error(`Failed to emit declaration for ${relPath}:\n${messages.join("\n")}`);
+    }
+    return res.outputText;
   }
 
   const sf = ts.createSourceFile(relPath, source, ts.ScriptTarget.ESNext, true);
@@ -184,7 +221,6 @@ async function main() {
 
   const files = walk(srcDir);
   const builtSvelteChecks = [];
-  const createPartsDtsFiles = [];
 
   await Promise.all(
     files.map(async (fullPath) => {
@@ -233,14 +269,11 @@ async function main() {
         const dtsOut = outBase.replace(/\.ts$/, ".d.ts");
         fs.writeFileSync(jsOut, transpiled.outputText);
         fs.writeFileSync(dtsOut, buildTsDeclaration(source, relPath));
-        if (source.includes("createParts(")) {
-          createPartsDtsFiles.push(dtsOut);
-        }
       }
     }),
   );
 
-  // Post-build verification 1: every built .svelte file retains value imports & compiles cleanly
+  // Post-build verification 1: every built .svelte file retains value imports & compiles for client and SSR
   const buildErrors = [];
   for (const item of builtSvelteChecks) {
     const actualImports = extractValueImportSpecifiers(item.cleanedCode);
@@ -254,14 +287,21 @@ async function main() {
     try {
       compile(item.cleanedCode, { generate: "client", filename: item.outBase });
     } catch (err) {
-      buildErrors.push(`dist/${item.relPath}: svelte/compiler failed: ${String(err)}`);
+      buildErrors.push(`dist/${item.relPath}: svelte/compiler (client) failed: ${String(err)}`);
+    }
+    try {
+      compile(item.cleanedCode, { generate: "server", filename: item.outBase });
+    } catch (err) {
+      buildErrors.push(`dist/${item.relPath}: svelte/compiler (server) failed: ${String(err)}`);
     }
   }
 
   // Post-build verification 2: every re-exported type in dist/*/index.d.ts exists in target .svelte.d.ts
   // and no dist .d.ts file erases component props to Record<string, unknown>
+  const allDtsFiles = [];
   for (const fullPath of walk(distDir)) {
     if (fullPath.endsWith(".d.ts")) {
+      allDtsFiles.push(fullPath);
       const dts = fs.readFileSync(fullPath, "utf8");
       if (dts.includes("Component<Record<string, unknown>>")) {
         buildErrors.push(
@@ -300,15 +340,16 @@ async function main() {
     }
   }
 
-  // Post-build verification 3: typecheck emitted createParts .d.ts files directly
-  if (createPartsDtsFiles.length > 0) {
-    const program = ts.createProgram(createPartsDtsFiles, {
+  // Post-build verification 3: typecheck all emitted dist/**/*.d.ts files directly
+  if (allDtsFiles.length > 0) {
+    const program = ts.createProgram(allDtsFiles, {
       module: ts.ModuleKind.ESNext,
       moduleResolution: ts.ModuleResolutionKind.Bundler,
       target: ts.ScriptTarget.ESNext,
       strict: true,
       noEmit: true,
       skipLibCheck: true,
+      allowArbitraryExtensions: true,
     });
     const diagnostics = ts.getPreEmitDiagnostics(program);
     for (const diag of diagnostics) {

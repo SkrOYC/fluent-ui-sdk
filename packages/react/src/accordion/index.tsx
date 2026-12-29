@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Accordion as UiAccordion,
   AccordionHeader as UiAccordionHeader,

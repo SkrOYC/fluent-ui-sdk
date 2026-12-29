@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Calendar as UiCalendar,
   CalendarDay as UiCalendarDay,

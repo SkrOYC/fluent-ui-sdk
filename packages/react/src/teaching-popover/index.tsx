@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Popover as TeachingPopover,
   PopoverArrow as UiPopoverArrow,

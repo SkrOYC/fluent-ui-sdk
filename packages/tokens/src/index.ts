@@ -2,22 +2,26 @@ import {
   teamsHighContrastTheme,
   webDarkTheme,
   webLightTheme,
-  type Theme,
-} from "@fluentui/react-components";
+  type FluentTheme,
+} from "./generated-themes.js";
 
+export type { FluentTheme };
+export type Theme = FluentTheme;
 export type FluentThemeName = "light" | "dark" | "high-contrast";
 
-export const fluentThemes: Record<FluentThemeName, Theme> = {
+export const fluentThemes: Record<FluentThemeName, FluentTheme> = {
   light: webLightTheme,
   dark: webDarkTheme,
   "high-contrast": teamsHighContrastTheme,
 };
 
-export function themeToCssVars(theme: Theme): string[] {
-  return Object.entries(theme).map(([key, value]) => `  --${key}: ${value};`);
+export function themeToCssVars(theme: FluentTheme): string[] {
+  return Object.entries(theme)
+    .toSorted(([a], [b]) => a.localeCompare(b))
+    .map(([key, value]) => `  --${key}: ${value};`);
 }
 
-export function buildUiSdkBridge(theme: Theme): string[] {
+export function buildUiSdkBridge(theme: FluentTheme): string[] {
   return [
     `  --ui-background: ${theme.colorNeutralBackground1};`,
     `  --ui-foreground: ${theme.colorNeutralForeground1};`,
@@ -48,7 +52,7 @@ export function generateTokensCss(): string {
 
   return [
     "@layer fluent-tokens {",
-    '  :root, [data-fluent-theme="light"] {',
+    '  :root, :host, [data-fluent-theme="light"] {',
     "    color-scheme: light;",
     lightVars,
     "  }",

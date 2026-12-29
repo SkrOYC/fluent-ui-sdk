@@ -17,7 +17,8 @@
     "verify": "node tools/cli/src/cli.mjs verify",
     "prove": "node tools/cli/src/cli.mjs prove",
     "format": "oxfmt --write packages tools types package.json tsconfig.base.json oxlint.json .oxfmtrc.json turbo.json knip.json .github/workflows/ci.yml",
-    "format:check": "oxfmt --check packages tools types package.json tsconfig.base.json oxlint.json .oxfmtrc.json turbo.json knip.json .github/workflows/ci.yml"
+    "format:check": "oxfmt --check packages tools types package.json tsconfig.base.json oxlint.json .oxfmtrc.json turbo.json knip.json .github/workflows/ci.yml",
+    "test:pack": "node tools/cli/src/test-pack.mjs"
   },
   "devDependencies": {
     "@fluentui/react-components": "9.75.3",

@@ -1,3 +1,5 @@
+"use client";
+
 import { overflow } from "@fluent-ui-sdk/primitives/overflow";
 import { createParts } from "@ui-sdk/react/primitive";
 

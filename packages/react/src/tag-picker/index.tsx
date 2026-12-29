@@ -1,3 +1,5 @@
+"use client";
+
 import {
   TokenInput as UiTokenInput,
   TokenInputEditor as UiTokenInputEditor,

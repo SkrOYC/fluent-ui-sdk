@@ -1,3 +1,5 @@
+"use client";
+
 import { Separator as UiSeparator } from "@ui-sdk/react/separator";
 import type { ComponentProps } from "react";
 

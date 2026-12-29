@@ -6,6 +6,7 @@
     "experimentalDecorators": false
   },
   "angularCompilerOptions": {
+    "compilationMode": "partial",
     "strictTemplates": true,
     "strictInjectionParameters": true
   },

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Drawer as UiDrawer,
   DrawerBackdrop as UiDrawerBackdrop,

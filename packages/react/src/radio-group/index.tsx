@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Radio as UiRadio,
   RadioGroup as UiRadioGroup,
