@@ -1,7 +1,11 @@
 <script lang="ts">
   import { DrawerDescription as UiDrawerDescription } from "@ui-sdk/svelte/drawer";
   import type { ComponentProps } from "svelte";
-  import { getInlineDrawerContext, resolveSvelteClass } from "./inline-context.js";
+  import {
+    getInlineDrawerContext,
+    pickSafeTextAttrs,
+    resolveSvelteClass,
+  } from "./inline-context.js";
 
   export type DrawerDescriptionProps = ComponentProps<typeof UiDrawerDescription>;
 
@@ -19,7 +23,7 @@
 
 {#if inlineCtx?.active}
   <p
-    {...rest}
+    {...pickSafeTextAttrs(rest)}
     id={typeof rest.id === "string" ? rest.id : inlineCtx.descriptionId}
     data-fluent="drawer-description"
     class={resolveSvelteClass(rest.class, {})}

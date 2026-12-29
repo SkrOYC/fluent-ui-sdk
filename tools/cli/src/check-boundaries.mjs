@@ -260,7 +260,7 @@ function hasPrimitiveAmbientGlobal(relFile, content) {
   return found;
 }
 
-function hasSolidSpreadAfterFluentAttr(relFile, content) {
+function findSolidSpreadsAfterFluentAttrs(relFile, content) {
   const sf = ts.createSourceFile(
     relFile,
     content,
@@ -268,30 +268,33 @@ function hasSolidSpreadAfterFluentAttr(relFile, content) {
     true,
     getScriptKind(relFile),
   );
-  let found = false;
+  const violations = [];
   function checkAttrs(attrs) {
-    let seenFluent = false;
+    let firstFluentAttr = null;
     for (const prop of attrs.properties) {
       if (ts.isJsxAttribute(prop)) {
         const name = prop.name.getText(sf);
-        if (name === "data-fluent") {
-          seenFluent = true;
+        if (name.startsWith("data-") || name === "class") {
+          if (firstFluentAttr === null) {
+            firstFluentAttr = name;
+          }
         }
-      } else if (ts.isJsxSpreadAttribute(prop) && seenFluent) {
-        found = true;
-        return;
+      } else if (ts.isJsxSpreadAttribute(prop) && firstFluentAttr !== null) {
+        const { line } = sf.getLineAndCharacterOfPosition(prop.getStart(sf));
+        violations.push(
+          `Line ${line + 1}: JSX spread "${prop.getText(sf)}" appears after "${firstFluentAttr}"`,
+        );
       }
     }
   }
   function visit(node) {
-    if (found) return;
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       checkAttrs(node.attributes);
     }
     ts.forEachChild(node, visit);
   }
   visit(sf);
-  return found;
+  return violations;
 }
 
 export function checkFileContent(relFile, content, { pkgName, isTestDir = false }) {
@@ -410,16 +413,13 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
     violations.push(...checkVuePropTypeAssertions(relFile, content));
   }
 
-  if (
-    pkgName === "solid" &&
-    !isTest &&
-    (relFile.endsWith(".tsx") || relFile.endsWith(".jsx")) &&
-    hasSolidSpreadAfterFluentAttr(relFile, content)
-  ) {
-    addViolation(
-      "no-solid-spread-after-fluent-attr",
-      `Place JSX prop spreads ({...rest}) before data-fluent attributes so callers cannot clobber Fluent styling hooks.`,
-    );
+  if (pkgName === "solid" && !isTest && (relFile.endsWith(".tsx") || relFile.endsWith(".jsx"))) {
+    for (const detail of findSolidSpreadsAfterFluentAttrs(relFile, content)) {
+      addViolation(
+        "no-solid-spread-after-fluent-attr",
+        `${detail}. Place JSX prop spreads ({...rest}) before Fluent data-*/class attributes so callers cannot clobber Fluent styling hooks.`,
+      );
+    }
   }
 
   if (requiresStrictTests && isTestFile && !hasStrictAssignment(relFile, content)) {

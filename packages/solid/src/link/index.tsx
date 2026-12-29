@@ -12,28 +12,28 @@ export interface LinkProps extends UiButtonProps {
   rel?: string;
 }
 
-function pickSafeAnchorAttrs(source: object): Record<string, unknown> {
-  const result: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(source)) {
-    if (
-      key.startsWith("aria-") ||
-      key.startsWith("data-") ||
-      key === "id" ||
-      key === "title" ||
-      key === "lang" ||
-      key === "dir" ||
-      key === "download" ||
-      key === "hreflang" ||
-      key === "referrerPolicy"
-    ) {
-      result[key] = value;
-    }
-  }
-  return result;
+function resolveStyle<S>(
+  value:
+    | string
+    | JSX.CSSProperties
+    | ((state: S) => string | JSX.CSSProperties | undefined)
+    | undefined,
+  state: S,
+): string | JSX.CSSProperties | undefined {
+  return typeof value === "function" ? value(state) : value;
 }
 
 export function Link(props: LinkProps): JSX.Element {
   const buttonRest = omit(props, "appearance", "inline", "href", "target", "rel");
+  const buttonState = () => ({
+    disabled: Boolean(props.disabled),
+    pending: false,
+    error: null,
+  });
+  const styleSpread = () => {
+    const resolved = resolveStyle(props.style, buttonState());
+    return resolved !== undefined ? { style: resolved } : {};
+  };
 
   return (
     <Show
@@ -48,7 +48,15 @@ export function Link(props: LinkProps): JSX.Element {
       }
     >
       <a
-        {...pickSafeAnchorAttrs(props)}
+        {...styleSpread()}
+        id={props.id}
+        title={props.title}
+        dir={props.dir}
+        lang={props.lang}
+        aria-label={props["aria-label"]}
+        aria-labelledby={props["aria-labelledby"]}
+        aria-describedby={props["aria-describedby"]}
+        aria-current={props["aria-current"]}
         data-fluent="link"
         data-appearance={props.appearance ?? "default"}
         data-inline={props.inline ? "true" : undefined}
@@ -57,7 +65,7 @@ export function Link(props: LinkProps): JSX.Element {
         target={props.target}
         rel={props.rel}
         aria-disabled={props.disabled ? "true" : props["aria-disabled"]}
-        class={typeof props.class === "function" ? undefined : props.class}
+        class={typeof props.class === "function" ? props.class(buttonState()) : props.class}
         onClick={(event) => {
           if (props.disabled) {
             event.preventDefault();
@@ -68,7 +76,7 @@ export function Link(props: LinkProps): JSX.Element {
           }
         }}
       >
-        {typeof props.children === "function" ? undefined : props.children}
+        {typeof props.children === "function" ? props.children(buttonState()) : props.children}
       </a>
     </Show>
   );

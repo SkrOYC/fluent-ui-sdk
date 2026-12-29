@@ -6,7 +6,7 @@ export type AvatarColor = "neutral" | "brand" | "colorful";
 export type AvatarActive = "active" | "inactive" | "unset";
 export type AvatarSize = 16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 56 | 64 | 72 | 96 | 120 | 128;
 
-const managedAriaLabel = new WeakSet<HTMLElement>();
+const managedAriaLabel = new WeakMap<HTMLElement, string>();
 const managedRole = new WeakSet<HTMLElement>();
 
 export function applyFluentAvatar(
@@ -20,9 +20,13 @@ export function applyFluentAvatar(
   } = {},
 ): void {
   const color = options.color ?? "neutral";
-  const externalAriaLabel = managedAriaLabel.has(el)
-    ? undefined
-    : (el.getAttribute("aria-label") ?? undefined);
+  const currentAriaLabel = el.getAttribute("aria-label") ?? undefined;
+  const lastManagedLabel = managedAriaLabel.get(el);
+  const isLabelManaged = lastManagedLabel !== undefined && currentAriaLabel === lastManagedLabel;
+  if (!isLabelManaged && lastManagedLabel !== undefined) {
+    managedAriaLabel.delete(el);
+  }
+  const externalAriaLabel = isLabelManaged ? undefined : currentAriaLabel;
   const resolvedLabel = externalAriaLabel ?? options.name;
   const seed = options.name ?? externalAriaLabel;
   const palette = color === "colorful" ? resolveAvatarColorfulPalette(seed) : undefined;
@@ -41,9 +45,9 @@ export function applyFluentAvatar(
   if (options.name) {
     if (!externalAriaLabel) {
       el.setAttribute("aria-label", options.name);
-      managedAriaLabel.add(el);
+      managedAriaLabel.set(el, options.name);
     }
-  } else if (managedAriaLabel.has(el)) {
+  } else if (isLabelManaged) {
     el.removeAttribute("aria-label");
     managedAriaLabel.delete(el);
   }

@@ -11,6 +11,7 @@ import {
   DrawerTrigger as UiDrawerTrigger,
   createDrawerController,
   sheetPhysics,
+  type DrawerContentState,
   type DrawerProps as UiDrawerProps,
 } from "@ui-sdk/solid/drawer";
 import {
@@ -44,25 +45,42 @@ interface InlineDrawerContextValue {
 
 const InlineDrawerContext = createContext<InlineDrawerContextValue | null>(null);
 
-function pickSafeHtmlAttrs(source: Record<string, unknown>): Record<string, unknown> {
-  const result: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(source)) {
-    if (
-      key.startsWith("aria-") ||
-      key.startsWith("data-") ||
-      key === "id" ||
-      key === "title" ||
-      key === "role" ||
-      key === "lang" ||
-      key === "dir" ||
-      key === "disabled" ||
-      key === "name" ||
-      key === "value"
-    ) {
-      result[key] = value;
-    }
+function resolveStyle<S>(
+  value:
+    | string
+    | JSX.CSSProperties
+    | ((state: S) => string | JSX.CSSProperties | undefined)
+    | undefined,
+  state: S,
+): string | JSX.CSSProperties | undefined {
+  return typeof value === "function" ? value(state) : value;
+}
+
+function toPhysicalSide(side: string): "top" | "right" | "bottom" | "left" {
+  if (side === "top" || side === "bottom") {
+    return side;
   }
-  return result;
+  if (side === "right" || side === "end" || side === "inline-end") {
+    return "right";
+  }
+  return "left";
+}
+
+function createInlineContentState(open: boolean, side: string): DrawerContentState {
+  return {
+    open,
+    modal: false,
+    nested: false,
+    nestedOpen: false,
+    stack: 0,
+    payload: undefined,
+    pending: false,
+    snapPoint: null,
+    expanded: false,
+    dragging: false,
+    side: toPhysicalSide(side),
+    interactive: true,
+  };
 }
 
 function makeInlineContext(
@@ -152,15 +170,33 @@ export type DrawerTriggerProps = ComponentProps<typeof UiDrawerTrigger>;
 export function DrawerTrigger(props: DrawerTriggerProps): JSX.Element {
   const inlineCtx = useContext(InlineDrawerContext);
   if (inlineCtx) {
+    const triggerRest = omit(
+      props,
+      "controller",
+      "payload",
+      "shortcut",
+      "focusableWhenDisabled",
+      "render",
+      "class",
+      "style",
+      "children",
+      "onClick",
+    );
+    const triggerState = () => ({ open: inlineCtx.open(), disabled: Boolean(props.disabled) });
+    const styleSpread = () => {
+      const resolved = resolveStyle(props.style, triggerState());
+      return resolved !== undefined ? { style: resolved } : {};
+    };
     return (
       <button
         type="button"
-        {...pickSafeHtmlAttrs(props)}
+        {...triggerRest}
+        {...styleSpread()}
         data-fluent="drawer-trigger"
         data-open={inlineCtx.open() ? "" : undefined}
         aria-expanded={inlineCtx.open() ? "true" : "false"}
         aria-controls={inlineCtx.contentId}
-        class={typeof props.class === "function" ? undefined : props.class}
+        class={typeof props.class === "function" ? props.class(triggerState()) : props.class}
         onClick={(event) => {
           if (typeof props.onClick === "function") {
             props.onClick(event);
@@ -170,7 +206,7 @@ export function DrawerTrigger(props: DrawerTriggerProps): JSX.Element {
           }
         }}
       >
-        {typeof props.children === "function" ? undefined : props.children}
+        {typeof props.children === "function" ? props.children(triggerState()) : props.children}
       </button>
     );
   }
@@ -197,11 +233,20 @@ export function DrawerContent(props: DrawerContentProps): JSX.Element {
   const inlineCtx = useContext(InlineDrawerContext);
   const overlayRest = omit(props, "size", "separator", "labeled", "described");
   if (inlineCtx) {
+    const contentState = () => createInlineContentState(inlineCtx.open(), inlineCtx.side());
+    const styleSpread = () => {
+      const resolved = resolveStyle(props.style, contentState());
+      return resolved !== undefined ? { style: resolved } : {};
+    };
     return (
       <Show when={inlineCtx.open() || props.keepMounted}>
         <dialog
-          {...pickSafeHtmlAttrs(props)}
+          {...styleSpread()}
           id={props.id ?? inlineCtx.contentId}
+          title={props.title}
+          dir={props.dir}
+          lang={props.lang}
+          aria-label={props["aria-label"]}
           open={inlineCtx.open()}
           aria-modal="false"
           aria-labelledby={
@@ -219,9 +264,9 @@ export function DrawerContent(props: DrawerContentProps): JSX.Element {
           data-size={props.size ?? "small"}
           data-separator={props.separator ? "true" : undefined}
           data-open={inlineCtx.open() ? "" : undefined}
-          class={typeof props.class === "function" ? undefined : props.class}
+          class={typeof props.class === "function" ? props.class(contentState()) : props.class}
         >
-          {typeof props.children === "function" ? undefined : props.children}
+          {typeof props.children === "function" ? props.children(contentState()) : props.children}
         </dialog>
       </Show>
     );
@@ -249,16 +294,22 @@ export type DrawerTitleProps = ComponentProps<typeof UiDrawerTitle>;
 export function DrawerTitle(props: DrawerTitleProps): JSX.Element {
   const inlineCtx = useContext(InlineDrawerContext);
   if (inlineCtx) {
+    const titleRest = omit(props, "render", "id", "class", "style", "children");
+    const styleSpread = () => {
+      const resolved = resolveStyle(props.style, {});
+      return resolved !== undefined ? { style: resolved } : {};
+    };
     const unregister = inlineCtx.registerTitle();
     onCleanup(unregister);
     return (
       <h2
-        {...pickSafeHtmlAttrs(props)}
+        {...titleRest}
+        {...styleSpread()}
         id={props.id ?? inlineCtx.titleId}
         data-fluent="drawer-title"
-        class={typeof props.class === "function" ? undefined : props.class}
+        class={typeof props.class === "function" ? props.class({}) : props.class}
       >
-        {typeof props.children === "function" ? undefined : props.children}
+        {typeof props.children === "function" ? props.children({}) : props.children}
       </h2>
     );
   }
@@ -269,16 +320,22 @@ export type DrawerDescriptionProps = ComponentProps<typeof UiDrawerDescription>;
 export function DrawerDescription(props: DrawerDescriptionProps): JSX.Element {
   const inlineCtx = useContext(InlineDrawerContext);
   if (inlineCtx) {
+    const descRest = omit(props, "render", "id", "class", "style", "children");
+    const styleSpread = () => {
+      const resolved = resolveStyle(props.style, {});
+      return resolved !== undefined ? { style: resolved } : {};
+    };
     const unregister = inlineCtx.registerDescription();
     onCleanup(unregister);
     return (
       <p
-        {...pickSafeHtmlAttrs(props)}
+        {...descRest}
+        {...styleSpread()}
         id={props.id ?? inlineCtx.descriptionId}
         data-fluent="drawer-description"
-        class={typeof props.class === "function" ? undefined : props.class}
+        class={typeof props.class === "function" ? props.class({}) : props.class}
       >
-        {typeof props.children === "function" ? undefined : props.children}
+        {typeof props.children === "function" ? props.children({}) : props.children}
       </p>
     );
   }
@@ -289,12 +346,19 @@ export type DrawerCloseProps = ComponentProps<typeof UiDrawerClose>;
 export function DrawerClose(props: DrawerCloseProps): JSX.Element {
   const inlineCtx = useContext(InlineDrawerContext);
   if (inlineCtx) {
+    const closeRest = omit(props, "render", "value", "class", "style", "children", "onClick");
+    const closeState = { pending: false, error: null };
+    const styleSpread = () => {
+      const resolved = resolveStyle(props.style, closeState);
+      return resolved !== undefined ? { style: resolved } : {};
+    };
     return (
       <button
         type="button"
-        {...pickSafeHtmlAttrs(props)}
+        {...closeRest}
+        {...styleSpread()}
         data-fluent="drawer-close"
-        class={typeof props.class === "function" ? undefined : props.class}
+        class={typeof props.class === "function" ? props.class(closeState) : props.class}
         onClick={(event) => {
           if (typeof props.onClick === "function") {
             props.onClick(event);
@@ -304,7 +368,7 @@ export function DrawerClose(props: DrawerCloseProps): JSX.Element {
           }
         }}
       >
-        {typeof props.children === "function" ? undefined : props.children}
+        {typeof props.children === "function" ? props.children(closeState) : props.children}
       </button>
     );
   }
