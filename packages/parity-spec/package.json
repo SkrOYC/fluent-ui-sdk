@@ -4,9 +4,7 @@
   "license": "Apache-2.0",
   "files": [
     "dist",
-    "manifest.json",
-    "README.md",
-    "LICENSE"
+    "manifest.json"
   ],
   "type": "module",
   "sideEffects": false,

@@ -114,6 +114,9 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
   }
 
   if (isAdapter && !isTest) {
+    const codeNoComments = content
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/(^|[^:])\/\/.*/g, "$1");
     if (
       /role\s*=\s*["'](?:button|dialog|grid|listbox|menu|option|radiogroup|slider|switch|tab|tablist|toolbar|tree)["']/.test(
         content,
@@ -127,11 +130,11 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
 
     if (
       /\b(?:onKeyDown|onkeydown|onKeyUp|onkeyup|onKeyPress|onkeypress|tabIndex|tabindex)\b/.test(
-        content,
+        codeNoComments,
       ) ||
-      /(?:@|on:|\()key(?:down|up|press)\b/.test(content) ||
-      /addEventListener\s*\(\s*["']key(?:down|up|press)["']/.test(content) ||
-      /\.focus\s*\(/.test(content)
+      /(?:@|on:|\()key(?:down|up|press)\b/.test(codeNoComments) ||
+      /addEventListener\s*\(\s*["']key(?:down|up|press)["']/.test(codeNoComments) ||
+      /\.focus\s*\(/.test(codeNoComments)
     ) {
       addViolation(
         "no-keyboard-logic-in-adapter",
@@ -149,7 +152,10 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
       );
     }
 
-    if (/\bstyle\s*=\s*[{"']/.test(content) || /(?::style|\[style\.|\[ngStyle\])/.test(content)) {
+    if (
+      /\bstyle\s*=\s*[{"']/.test(codeNoComments) ||
+      /(?::style\b|\[style(?:\.|\])|\[ngStyle\])/.test(codeNoComments)
+    ) {
       addViolation(
         "no-inline-styles-in-adapter",
         `Keep styling exclusively in "packages/styles" targeting [data-slot] and data-* attributes; do not use inline styles in adapters.`,

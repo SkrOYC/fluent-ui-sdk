@@ -15,12 +15,16 @@ const RUNTIME_UI_SDK_VARS = new Set([
 ]);
 
 const PHYSICAL_DIRECTIONAL_RE =
-  /\b(?:border-left(?:-color|-width|-style)?|border-right(?:-color|-width|-style)?|margin-left|margin-right|padding-left|padding-right)\s*:/;
+  /(?:^|[\s;{])(?:border-left(?:-color|-width|-style)?|border-right(?:-color|-width|-style)?|border-(?:top|bottom)-(?:left|right)-radius|margin-left|margin-right|padding-left|padding-right|left|right)\s*:|(?:^|[\s;{])(?:text-align|float|clear)\s*:\s*(?:left|right)\b/;
 
 const errors = [];
 
 function stripCommentsAndStrings(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+}
+
+function stripCommentsOnly(css) {
+  return css.replace(/\/\*[\s\S]*?\*\//g, "");
 }
 
 function checkBalancedBraces(file, css) {
@@ -51,6 +55,7 @@ const tokensCss = readFileSync(TOKENS_CSS, "utf8");
 const definedTokens = new Set([...tokensCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
 
 const manifest = JSON.parse(readFileSync(MANIFEST_JSON, "utf8"));
+// "radio" is the item sub-part of the "radio-group" component in manifest.json.
 const componentIds = new Set([...manifest.components.map((c) => c.id), "radio"]);
 
 const pkgJson = JSON.parse(readFileSync(join(PKG_DIR, "package.json"), "utf8"));
@@ -58,8 +63,9 @@ const pkgExports = pkgJson.exports ?? {};
 
 const basePath = join(SRC_DIR, "base.css");
 const baseCss = readFileSync(basePath, "utf8");
+const baseNoComments = stripCommentsOnly(baseCss);
 checkBalancedBraces(basePath, baseCss);
-if (!/@layer\s+fluent-base\s*\{/.test(baseCss)) {
+if (!/@layer\s+fluent-base\s*\{/.test(baseNoComments)) {
   errors.push("src/base.css: must declare @layer fluent-base { ... }");
 }
 
@@ -82,9 +88,11 @@ const componentFiles = readdirSync(COMP_DIR)
 for (const fileName of componentFiles) {
   const fullPath = join(COMP_DIR, fileName);
   const css = readFileSync(fullPath, "utf8");
+  const noCommentsCss = stripCommentsOnly(css);
+  const cleanedCss = stripCommentsAndStrings(css);
   checkBalancedBraces(fullPath, css);
 
-  if (!/@layer\s+fluent\s*\{/.test(css)) {
+  if (!/@layer\s+fluent\s*\{/.test(noCommentsCss)) {
     errors.push(`src/components/${fileName}: must declare @layer fluent { ... }`);
   }
 
@@ -98,15 +106,14 @@ for (const fileName of componentFiles) {
     errors.push(`package.json: missing or mismatched export "${expectedExport}"`);
   }
 
-  const cleanedCss = stripCommentsAndStrings(css);
   const physMatch = cleanedCss.match(PHYSICAL_DIRECTIONAL_RE);
   if (physMatch) {
     errors.push(
-      `src/components/${fileName}: physical directional CSS property "${physMatch[0].trim()}" is disallowed; use RTL-safe logical properties (*-inline-start / *-inline-end).`,
+      `src/components/${fileName}: physical directional CSS property "${physMatch[0].trim()}" is disallowed; use RTL-safe logical properties (*-inline-start / *-inline-end / inset-inline*).`,
     );
   }
 
-  for (const fluentMatch of css.matchAll(/\[data-fluent=["']([a-z0-9-]+)["']\]/g)) {
+  for (const fluentMatch of noCommentsCss.matchAll(/\[data-fluent=["']([a-z0-9-]+)["']\]/g)) {
     const attrVal = fluentMatch[1];
     const matchesKnown = [...componentIds].some(
       (id) => attrVal === id || attrVal.startsWith(`${id}-`),
@@ -118,8 +125,10 @@ for (const fileName of componentFiles) {
     }
   }
 
-  const localDefs = new Set([...css.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
-  for (const match of css.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)) {
+  const localDefs = new Set(
+    [...noCommentsCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]),
+  );
+  for (const match of noCommentsCss.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)) {
     const token = match[1];
     if (!definedTokens.has(token) && !localDefs.has(token) && !RUNTIME_UI_SDK_VARS.has(token)) {
       errors.push(
@@ -129,8 +138,10 @@ for (const fileName of componentFiles) {
   }
 }
 
-const baseLocalDefs = new Set([...baseCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
-for (const match of baseCss.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)) {
+const baseLocalDefs = new Set(
+  [...baseNoComments.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]),
+);
+for (const match of baseNoComments.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)) {
   const token = match[1];
   if (!definedTokens.has(token) && !baseLocalDefs.has(token) && !RUNTIME_UI_SDK_VARS.has(token)) {
     errors.push(`src/base.css: unknown CSS token "${token}" (not in @fluent-ui-sdk/tokens)`);

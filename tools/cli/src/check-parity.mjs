@@ -59,9 +59,14 @@ const testExtByFw = {
 };
 
 const uiSdkReactPkgPath = join(ROOT, "packages/react/node_modules/@ui-sdk/react/package.json");
-const uiSdkReactExports = existsSync(uiSdkReactPkgPath)
-  ? (JSON.parse(readFileSync(uiSdkReactPkgPath, "utf8")).exports ?? {})
-  : null;
+let uiSdkReactExports = null;
+if (!existsSync(uiSdkReactPkgPath)) {
+  errors.push(
+    `Missing installed upstream contract at ${uiSdkReactPkgPath}; run "pnpm install" before running parity checks.`,
+  );
+} else {
+  uiSdkReactExports = JSON.parse(readFileSync(uiSdkReactPkgPath, "utf8")).exports ?? {};
+}
 
 for (const comp of implemented) {
   const exportKey = `./${comp.id}`;

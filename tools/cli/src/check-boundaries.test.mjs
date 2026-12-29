@@ -10,15 +10,22 @@ test("catches Vue, Angular, and Svelte inline style template directives", () => 
   );
   assert.ok(vue.some((v) => v.includes("[no-inline-styles-in-adapter]")));
 
-  const angular = checkFileContent(
+  const angularProp = checkFileContent(
     "packages/angular/src/button/index.ts",
     `<button [style.color]="'red'">Save</button>`,
     { pkgName: "angular" },
   );
-  assert.ok(angular.some((v) => v.includes("[no-inline-styles-in-adapter]")));
+  assert.ok(angularProp.some((v) => v.includes("[no-inline-styles-in-adapter]")));
+
+  const angularMap = checkFileContent(
+    "packages/angular/src/button/index.ts",
+    `<button [style]="styleMap">Save</button>`,
+    { pkgName: "angular" },
+  );
+  assert.ok(angularMap.some((v) => v.includes("[no-inline-styles-in-adapter]")));
 });
 
-test("catches Vue, Angular, and Svelte keyboard template bindings", () => {
+test("catches Vue, Angular, and Svelte keyboard template bindings and ignores comments", () => {
   const vue = checkFileContent(
     "packages/vue/src/button/index.ts",
     `<button @keydown="handleKey">Save</button>`,
@@ -39,6 +46,13 @@ test("catches Vue, Angular, and Svelte keyboard template bindings", () => {
     { pkgName: "svelte" },
   );
   assert.ok(svelte.some((v) => v.includes("[no-keyboard-logic-in-adapter]")));
+
+  const commentsOnly = checkFileContent(
+    "packages/vue/src/button/index.ts",
+    `/* :style is disallowed */\n// @keydown is disallowed\nexport const ok = true;`,
+    { pkgName: "vue" },
+  );
+  assert.equal(commentsOnly.length, 0);
 });
 
 test("enforces cross-package and escape-hatch rules inside packages/*/test/", () => {

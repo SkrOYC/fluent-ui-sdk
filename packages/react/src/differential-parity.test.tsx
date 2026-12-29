@@ -36,15 +36,6 @@ import { Tree, TreeItem, TreeItemLabel } from "./tree/index.js";
 
 globalThis.__UI_SDK_STRICT__ = true;
 
-if (typeof globalThis.ResizeObserver === "undefined") {
-  class NoopResizeObserver {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  }
-  globalThis.ResizeObserver = NoopResizeObserver;
-}
-
 afterEach(cleanup);
 
 describe("Upstream @fluentui/react-components differential parity (remaining components)", () => {
@@ -100,6 +91,7 @@ describe("Upstream @fluentui/react-components differential parity (remaining com
     expect(up.getByRole("combobox", { name: "Role" })).toBeTruthy();
     expect(up.getByRole("slider", { name: "Volume" })).toBeTruthy();
     expect(up.getByRole("spinbutton", { name: "Count" })).toBeTruthy();
+    expect(up.getByRole("radiogroup", { name: "Score" })).toBeTruthy();
     cleanup();
 
     const sdk = render(
@@ -137,6 +129,7 @@ describe("Upstream @fluentui/react-components differential parity (remaining com
     expect(sdk.getByRole("combobox", { name: "City" })).toBeTruthy();
     expect(sdk.getByRole("combobox", { name: "Role" })).toBeTruthy();
     expect(sdk.getByRole("slider", { name: "Volume" })).toBeTruthy();
+    // @ui-sdk/react/number-input renders a numeric textbox (inputmode="numeric") rather than role="spinbutton"
     expect(sdk.getByRole("textbox", { name: "Count" }).getAttribute("inputmode")).toBe("numeric");
     expect(sdk.getByRole("radiogroup", { name: "Score" })).toBeTruthy();
   });

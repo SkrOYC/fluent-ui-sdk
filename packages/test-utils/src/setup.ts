@@ -1,5 +1,14 @@
 import { afterEach } from "vitest";
 
+if (typeof globalThis.ResizeObserver === "undefined") {
+  class NoopResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  globalThis.ResizeObserver = NoopResizeObserver;
+}
+
 afterEach(() => {
   if (typeof document === "undefined") {
     return;

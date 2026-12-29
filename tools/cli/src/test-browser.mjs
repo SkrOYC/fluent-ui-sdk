@@ -26,7 +26,12 @@ function findChromiumExecutable() {
 }
 
 function bundleStylesCss() {
-  const layer = existsSync(CORE_LAYER_CSS) ? readFileSync(CORE_LAYER_CSS, "utf8") : "";
+  if (!existsSync(CORE_LAYER_CSS)) {
+    throw new Error(
+      `Missing @ui-sdk/core layer stylesheet at ${CORE_LAYER_CSS}. Run "pnpm install" first.`,
+    );
+  }
+  const layer = readFileSync(CORE_LAYER_CSS, "utf8");
   const tokens = readFileSync(TOKENS_CSS, "utf8");
   const all = readFileSync(ALL_CSS, "utf8");
   const inlined = all.replace(/@import\s+["']([^"']+)["']\s*;/g, (_match, relPath) => {
