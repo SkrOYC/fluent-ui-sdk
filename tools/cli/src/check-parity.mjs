@@ -1,14 +1,23 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const manifestPath = join(ROOT, "packages/parity-spec/manifest.json");
-const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+const paritySpecDistPath = join(ROOT, "packages/parity-spec/dist/index.js");
+
+if (!existsSync(paritySpecDistPath)) {
+  console.error(
+    'Cross-framework parity check failed:\n\n  - Missing packages/parity-spec/dist/index.js; run "pnpm run build" before "pnpm run parity".',
+  );
+  process.exit(1);
+}
+
+const { parseParityManifest } = await import(pathToFileURL(paritySpecDistPath).href);
+const rawManifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+const manifest = parseParityManifest(rawManifest);
 
 const errors = [];
-if (typeof manifest.version !== "string" || !/^\d+\.\d+\.\d+$/.test(manifest.version)) {
-  errors.push('packages/parity-spec/manifest.json must declare a semver "version" string.');
-}
 
 const implemented = manifest.components.filter((c) => c.status === "implemented");
 
@@ -30,8 +39,20 @@ const PUBLISHABLE_PACKAGES = [
   "web",
 ];
 
+function collectExportTargets(value, out = []) {
+  if (typeof value === "string") {
+    out.push(value);
+  } else if (value && typeof value === "object") {
+    for (const v of Object.values(value)) {
+      collectExportTargets(v, out);
+    }
+  }
+  return out;
+}
+
 for (const pkgName of PUBLISHABLE_PACKAGES) {
-  const pkgPath = join(ROOT, "packages", pkgName, "package.json");
+  const pkgDir = join(ROOT, "packages", pkgName);
+  const pkgPath = join(pkgDir, "package.json");
   if (!existsSync(pkgPath)) {
     errors.push(`Missing publishable package: packages/${pkgName}/package.json`);
     continue;
@@ -46,6 +67,39 @@ for (const pkgName of PUBLISHABLE_PACKAGES) {
     errors.push(
       `packages/${pkgName}/package.json must declare "sideEffects" (boolean or string[]) for bundler tree-shaking.`,
     );
+  }
+  if (pkg.publishConfig?.access !== "public") {
+    errors.push(
+      `packages/${pkgName}/package.json must declare "publishConfig": { "access": "public" }.`,
+    );
+  }
+  if (typeof pkg.homepage !== "string" || !pkg.homepage.startsWith("https://")) {
+    errors.push(`packages/${pkgName}/package.json must declare a valid "homepage" URL.`);
+  }
+  if (
+    !pkg.repository ||
+    typeof pkg.repository.url !== "string" ||
+    typeof pkg.repository.directory !== "string"
+  ) {
+    errors.push(
+      `packages/${pkgName}/package.json must declare "repository" with "url" and "directory".`,
+    );
+  }
+  const bugsUrl = typeof pkg.bugs === "string" ? pkg.bugs : pkg.bugs?.url;
+  if (typeof bugsUrl !== "string" || !bugsUrl.startsWith("https://")) {
+    errors.push(`packages/${pkgName}/package.json must declare a valid "bugs" URL.`);
+  }
+
+  for (const [subpath, target] of Object.entries(pkg.exports ?? {})) {
+    for (const relTarget of collectExportTargets(target)) {
+      if (relTarget.includes("*")) continue;
+      const absTarget = join(pkgDir, relTarget);
+      if (!existsSync(absTarget)) {
+        errors.push(
+          `packages/${pkgName}/package.json export "${subpath}" points to missing file "${relTarget}".`,
+        );
+      }
+    }
   }
 }
 
@@ -70,24 +124,6 @@ if (!existsSync(uiSdkReactPkgPath)) {
 
 for (const comp of implemented) {
   const exportKey = `./${comp.id}`;
-
-  if (typeof comp.ssr !== "boolean") {
-    errors.push(`Component "${comp.id}" is missing boolean "ssr" expectation in manifest.json.`);
-  }
-  if (!comp.variants || typeof comp.variants !== "object" || Array.isArray(comp.variants)) {
-    errors.push(
-      `Component "${comp.id}" must declare normalized object "variants" (Record<string, (string | number)[]>) in manifest.json.`,
-    );
-  }
-  if (
-    !comp.agent ||
-    typeof comp.agent.supported !== "boolean" ||
-    !["interactive", "read-only"].includes(comp.agent.mode)
-  ) {
-    errors.push(
-      `Component "${comp.id}" is missing valid "agent": { supported, mode } metadata in manifest.json.`,
-    );
-  }
 
   if (comp.strategy === "wrap" && comp.uiSdkEntry && uiSdkReactExports) {
     const uiKey = `./${comp.uiSdkEntry}`;
@@ -122,21 +158,19 @@ for (const comp of implemented) {
     }
   }
 
-  if (comp.cssFile) {
-    const cssExport = `./${comp.cssFile}`;
-    if (!stylesPkg.exports?.[cssExport]) {
-      errors.push(
-        `packages/styles/package.json is missing export "${cssExport}" for ${comp.upstreamName}.`,
-      );
-    }
-    const cssFullPath = join(ROOT, "packages/styles/src/components", comp.cssFile);
-    if (!existsSync(cssFullPath)) {
-      errors.push(`Missing CSS file: packages/styles/src/components/${comp.cssFile}`);
-    }
+  const cssExport = `./${comp.cssFile}`;
+  if (!stylesPkg.exports?.[cssExport]) {
+    errors.push(
+      `packages/styles/package.json is missing export "${cssExport}" for ${comp.upstreamName}.`,
+    );
+  }
+  const cssFullPath = join(ROOT, "packages/styles/src/components", comp.cssFile);
+  if (!existsSync(cssFullPath)) {
+    errors.push(`Missing CSS file: packages/styles/src/components/${comp.cssFile}`);
   }
 
   if (comp.strategy === "custom-primitive") {
-    const primKey = `./${comp.primitiveEntry ?? comp.id}`;
+    const primKey = `./${comp.primitiveEntry}`;
     if (!primitivesPkg.exports?.[primKey]) {
       errors.push(
         `packages/primitives/package.json is missing export "${primKey}" for custom primitive ${comp.upstreamName}.`,
@@ -154,5 +188,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Parity check passed (manifest v${manifest.version}): ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}), normalized variants, publish metadata, and @ui-sdk contract.`,
+  `Parity check passed (manifest v${manifest.version}): ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}), normalized variants, built dist exports, publish metadata, and @ui-sdk contract.`,
 );

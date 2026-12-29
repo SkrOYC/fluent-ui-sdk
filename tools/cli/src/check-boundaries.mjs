@@ -7,6 +7,14 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 const PACKAGES_DIR = join(ROOT, "packages");
 const ADAPTER_PACKAGES = new Set(["react", "svelte", "vue", "solid", "web", "angular"]);
 const STRICT_TEST_PACKAGES = new Set([...ADAPTER_PACKAGES, "primitives"]);
+const VUE_PROP_CONSTRUCTORS = new Set([
+  "String",
+  "Number",
+  "Boolean",
+  "Object",
+  "Array",
+  "Function",
+]);
 
 function walk(dir) {
   const entries = [];
@@ -25,20 +33,99 @@ function walk(dir) {
   return entries;
 }
 
+function getScriptKind(relFile) {
+  if (relFile.endsWith(".tsx")) return ts.ScriptKind.TSX;
+  if (relFile.endsWith(".js") || relFile.endsWith(".mjs")) return ts.ScriptKind.JS;
+  return ts.ScriptKind.TS;
+}
+
+function extractScriptBlocks(relFile, content) {
+  if (relFile.endsWith(".svelte") || relFile.endsWith(".vue")) {
+    const blocks = [];
+    for (const m of content.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+      if (m[1]) blocks.push(m[1]);
+    }
+    return blocks;
+  }
+  return [content];
+}
+
+const ALLOWED_WEB_ROOT_IMPORTS = new Set(["createParts", "wrappedButton"]);
+
+function extractModuleImports(relFile, content) {
+  const imports = [];
+  const kind = getScriptKind(relFile);
+  for (const block of extractScriptBlocks(relFile, content)) {
+    const sf = ts.createSourceFile(relFile, block, ts.ScriptTarget.Latest, true, kind);
+    function visit(node) {
+      if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+        const spec = node.moduleSpecifier.text;
+        let named = null;
+        const clause = node.importClause;
+        if (
+          clause &&
+          !clause.name &&
+          clause.namedBindings &&
+          ts.isNamedImports(clause.namedBindings)
+        ) {
+          named = clause.namedBindings.elements.map((el) => (el.propertyName ?? el.name).text);
+        }
+        imports.push({ spec, named });
+      } else if (
+        ts.isExportDeclaration(node) &&
+        node.moduleSpecifier &&
+        ts.isStringLiteral(node.moduleSpecifier)
+      ) {
+        imports.push({ spec: node.moduleSpecifier.text, named: null });
+      } else if (
+        ts.isCallExpression(node) &&
+        node.arguments.length >= 1 &&
+        ts.isStringLiteral(node.arguments[0])
+      ) {
+        const expr = node.expression;
+        const isDynamicImport = expr.kind === ts.SyntaxKind.ImportKeyword;
+        const isRequire = ts.isIdentifier(expr) && expr.text === "require";
+        if (isDynamicImport || isRequire) {
+          imports.push({ spec: node.arguments[0].text, named: null });
+        }
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(sf);
+  }
+  return imports;
+}
+
+function isVuePropConstructorExpr(expr) {
+  if (ts.isIdentifier(expr)) {
+    return VUE_PROP_CONSTRUCTORS.has(expr.text);
+  }
+  if (ts.isArrayLiteralExpression(expr) && expr.elements.length > 0) {
+    return expr.elements.every((el) => ts.isIdentifier(el) && VUE_PROP_CONSTRUCTORS.has(el.text));
+  }
+  return false;
+}
+
 export function checkVuePropTypeAssertions(relFile, content) {
   const found = [];
   const sf = ts.createSourceFile(relFile, content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   function visit(node) {
     if (ts.isAsExpression(node)) {
       const typeNode = node.type;
-      const isAllowed =
+      const isConstAssertion =
         ts.isTypeReferenceNode(typeNode) &&
         ts.isIdentifier(typeNode.typeName) &&
-        (typeNode.typeName.text === "const" || typeNode.typeName.text === "PropType");
-      if (!isAllowed) {
+        typeNode.typeName.text === "const";
+      const isPropTypeAssertion =
+        ts.isTypeReferenceNode(typeNode) &&
+        ts.isIdentifier(typeNode.typeName) &&
+        typeNode.typeName.text === "PropType" &&
+        Boolean(typeNode.typeArguments && typeNode.typeArguments.length === 1) &&
+        isVuePropConstructorExpr(node.expression);
+      if (!isConstAssertion && !isPropTypeAssertion) {
         const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
         found.push(
-          `${relFile} [vue-proptype-only-assertion]: Line ${line + 1}: Vue's oxlint override only permits "as PropType<...>" and "as const". Found disallowed assertion "${node.getText(sf)}".`,
+          `${relFile} [vue-proptype-only-assertion]: Line ${line + 1}: Vue's oxlint override only permits "<Constructor> as PropType<T>" and "as const". Found disallowed assertion "${node.getText(sf)}".`,
         );
       }
     }
@@ -48,12 +135,34 @@ export function checkVuePropTypeAssertions(relFile, content) {
   return found;
 }
 
+function stripComments(content) {
+  return content
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|[^:])\/\/.*/g, "$1");
+}
+
+function hasExcuseComment(content) {
+  const excuseRe = /\b(?:TODO|FIXME|HACK|temporary|wait for)\b/i;
+  for (const m of content.matchAll(/\/\/[^\n]*/g)) {
+    if (excuseRe.test(m[0])) return true;
+  }
+  for (const m of content.matchAll(/\/\*[\s\S]*?\*\//g)) {
+    if (excuseRe.test(m[0])) return true;
+  }
+  for (const m of content.matchAll(/<!--[\s\S]*?-->/g)) {
+    if (excuseRe.test(m[0])) return true;
+  }
+  return false;
+}
+
 export function checkFileContent(relFile, content, { pkgName, isTestDir = false }) {
   const violations = [];
   const isAdapter = ADAPTER_PACKAGES.has(pkgName);
   const requiresStrictTests = STRICT_TEST_PACKAGES.has(pkgName);
   const isTestFile = /\.(test|spec)\.(ts|tsx|js)$/.test(relFile);
   const isTest = isTestFile || isTestDir;
+  const codeNoComments = stripComments(content);
 
   function addViolation(rule, message) {
     violations.push(`${relFile} [${rule}]: ${message}`);
@@ -66,39 +175,101 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
     );
   }
 
-  if (/from\s+["'](?:\.\.\/){2,}packages\//.test(content)) {
-    addViolation(
-      "no-cross-package-relative-import",
-      `Do not use relative imports across package boundaries. Import from the public package entry "@fluent-ui-sdk/<pkg>/<entry>".`,
-    );
+  const moduleImports = extractModuleImports(relFile, content);
+  for (const { spec, named } of moduleImports) {
+    if (/^(?:\.\.\/){2,}packages\//.test(spec)) {
+      addViolation(
+        "no-cross-package-relative-import",
+        `Do not use relative imports across package boundaries ("${spec}"). Import from the public package entry "@fluent-ui-sdk/<pkg>/<entry>".`,
+      );
+    }
+
+    if (spec.startsWith("@ui-sdk/core/internal/")) {
+      addViolation(
+        "no-ui-sdk-internal",
+        `Never import "${spec}". Use public "@ui-sdk/core" or "@ui-sdk/<fw>/<component>" entries.`,
+      );
+    }
+
+    const barrelMatch = spec.match(/^@ui-sdk\/(react|svelte|vue|solid|angular|web)$/);
+    if (barrelMatch) {
+      const isAllowedWebHelper =
+        barrelMatch[1] === "web" &&
+        Array.isArray(named) &&
+        named.length > 0 &&
+        named.every((name) => ALLOWED_WEB_ROOT_IMPORTS.has(name));
+      if (!isAllowedWebHelper) {
+        addViolation(
+          "no-ui-sdk-root-barrel",
+          `Do not import from "@ui-sdk/${barrelMatch[1]}" root. Import the per-component entry "@ui-sdk/${barrelMatch[1]}/<component>" or "@ui-sdk/${barrelMatch[1]}/primitive".`,
+        );
+      }
+    }
+
+    if (
+      isAdapter &&
+      !isTest &&
+      /^\.\.\/[^/]+\/(?!index(?:\.(?:js|ts|tsx|svelte|vue))?$)/.test(spec)
+    ) {
+      addViolation(
+        "no-sibling-private-relative-import",
+        `Import sibling components through their public entry ("../<component>/index.js"), never internal files ("${spec}").`,
+      );
+    }
   }
 
-  if (/["']@ui-sdk\/core\/internal\//.test(content)) {
-    addViolation(
-      "no-ui-sdk-internal",
-      `Never import "@ui-sdk/core/internal/*". Use public "@ui-sdk/core" or "@ui-sdk/<fw>/<component>" entries.`,
-    );
-  }
-
-  const barrelMatch = content.match(/from\s+["']@ui-sdk\/(react|svelte|vue|solid|angular)["']/);
-  if (barrelMatch) {
-    addViolation(
-      "no-ui-sdk-root-barrel",
-      `Do not import from "@ui-sdk/${barrelMatch[1]}" root. Import the per-component entry "@ui-sdk/${barrelMatch[1]}/<component>" or "@ui-sdk/${barrelMatch[1]}/primitive".`,
-    );
-  }
-
-  if (!isTest && /\/\/\s*(?:TODO|FIXME|HACK|temporary|wait for)\b/i.test(content)) {
+  if (!isTest && hasExcuseComment(content)) {
     addViolation(
       "no-excuse-comments",
       `Remove excuse/workaround comments. Encode invariants in tests/lints or record architectural trade-offs in docs/adr/.`,
     );
   }
 
-  if (/\b(?:as\s+never|as\s+unknown\s+as)\b/.test(content)) {
+  if (/\b(?:as\s+never|as\s+unknown\s+as)\b/.test(codeNoComments)) {
     addViolation(
       "no-type-escape-hatch",
       `Do not use "as never" or "as unknown as" type casts. Declare proper component/prop types or runtime guards instead.`,
+    );
+  }
+
+  if (!isTest) {
+    if (
+      /\b(?:innerHTML|outerHTML|insertAdjacentHTML|dangerouslySetInnerHTML)\b/.test(
+        codeNoComments,
+      ) ||
+      /\bdocument\.write\s*\(/.test(codeNoComments) ||
+      /\bv-html\b/.test(codeNoComments) ||
+      /\{@html\b/.test(codeNoComments) ||
+      /\[innerHTML\]/.test(codeNoComments)
+    ) {
+      addViolation(
+        "no-unsafe-html-sinks",
+        `Do not use unsafe HTML sinks (innerHTML, dangerouslySetInnerHTML, v-html, {@html}, [innerHTML], document.write) in package source.`,
+      );
+    }
+  }
+
+  if (pkgName === "primitives" && !isTest) {
+    if (
+      /\b(?:window|document)\b/.test(codeNoComments) ||
+      /\b(?:setTimeout|setInterval|requestAnimationFrame)\s*\(/.test(codeNoComments)
+    ) {
+      addViolation(
+        "no-primitives-ambient-globals",
+        `Primitives must not reference ambient window/document globals or uninjected timers; use element.ownerDocument or injected clocks.`,
+      );
+    }
+  }
+
+  if (
+    pkgName === "react" &&
+    !isTest &&
+    /^packages\/react\/src\/[^/]+\/index\.tsx?$/.test(relFile) &&
+    !/^\s*["']use client["'];?/.test(content)
+  ) {
+    addViolation(
+      "require-react-use-client",
+      `React client component entry "${relFile}" must start with the "use client"; directive.`,
     );
   }
 
@@ -106,17 +277,14 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
     violations.push(...checkVuePropTypeAssertions(relFile, content));
   }
 
-  if (requiresStrictTests && isTestFile && !/__UI_SDK_STRICT__\s*=\s*true/.test(content)) {
+  if (requiresStrictTests && isTestFile && !/__UI_SDK_STRICT__\s*=\s*true/.test(codeNoComments)) {
     addViolation(
       "require-ui-sdk-strict-in-tests",
-      `Enable "globalThis.__UI_SDK_STRICT__ = true" in every @ui-sdk test file.`,
+      `Enable "globalThis.__UI_SDK_STRICT__ = true" as executable code in every @ui-sdk test file.`,
     );
   }
 
   if (isAdapter && !isTest) {
-    const codeNoComments = content
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/(^|[^:])\/\/.*/g, "$1");
     if (
       /role\s*=\s*["'](?:button|dialog|grid|listbox|menu|option|radiogroup|slider|switch|tab|tablist|toolbar|tree)["']/.test(
         codeNoComments,
@@ -159,13 +327,6 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
       addViolation(
         "no-inline-styles-in-adapter",
         `Keep styling exclusively in "packages/styles" targeting [data-slot] and data-* attributes; do not use inline styles in adapters.`,
-      );
-    }
-
-    if (/from\s+["']\.\.\/[^/"']+\/(?!index(?:\.(?:js|ts|tsx|svelte|vue))?["'])/.test(content)) {
-      addViolation(
-        "no-sibling-private-relative-import",
-        `Import sibling components through their public entry ("../<component>/index.js"), never internal files.`,
       );
     }
 

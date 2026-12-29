@@ -10,10 +10,10 @@ Supporting Microsoft Fluent UI v9 (Fluent 2) visual parity across six frameworks
 
 ## Decision
 
-All Fluent 2 design tokens (`webLightTheme`, `webDarkTheme`, `teamsHighContrastTheme`) are emitted once from `packages/tokens` as CSS custom properties (`--*`) alongside `@ui-sdk` bridge tokens (`--ui-*`). All component styling lives exclusively in `packages/styles` inside `@layer fluent-base` (base reset and typography) and `@layer fluent` (component rules) layered above `@ui-sdk/core/layer.css`, targeting `[data-slot]` and `data-*` state and variant attributes. Framework adapters must never emit inline styles.
+All Fluent 2 design tokens (`webLightTheme`, `webDarkTheme`, `teamsHighContrastTheme`) are pre-emitted as static objects (`packages/tokens/src/generated-themes.ts`) so `@fluent-ui-sdk/tokens` has zero runtime dependency on `@fluentui/react-components`, and emitted as deterministically sorted CSS custom properties (`--*`) alongside `@ui-sdk` bridge tokens (`--ui-*`) scoped to `:root, :host, [data-fluent-theme="light"]`, `[data-fluent-theme="dark"]`, and `[data-fluent-theme="high-contrast"]`. All component styling lives exclusively in `packages/styles` inside `@layer fluent-tokens, fluent-base, fluent;` layered above `@ui-sdk/core/layer.css`, targeting `[data-slot]` and `data-*` state and variant attributes. Framework adapters must never emit inline styles.
 
 ## Consequences
 
-- Every framework consumes the exact same CSS and token definitions with zero CSS-in-JS runtime overhead.
-- Consumer overrides outside `@layer` win predictably without `!important`.
+- Every framework consumes the exact same CSS and token definitions with zero CSS-in-JS runtime overhead and zero runtime dependency on React/Fluent UI v9.
+- Consumer overrides outside `@layer` win predictably without `!important`, and Shadow DOM hosts receive `:host` tokens automatically.
 - `packages/styles/scripts/verify-styles.mjs` mechanically verifies all 42 component stylesheets against the 473 emitted Fluent tokens, and `tools/cli/src/check-boundaries.mjs` rejects inline styles in adapter packages.

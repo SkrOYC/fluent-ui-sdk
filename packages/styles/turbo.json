@@ -3,6 +3,9 @@
   "tasks": {
     "build": {
       "outputs": []
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "../parity-spec/manifest.json"]
     }
   }
 }
