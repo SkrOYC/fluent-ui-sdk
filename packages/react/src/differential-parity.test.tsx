@@ -20,6 +20,7 @@ import {
   webLightTheme,
 } from "@fluentui/react-components";
 import { cleanup, render } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { Button } from "./button/index.js";
 import { Combobox, ComboboxInput } from "./combobox/index.js";
@@ -29,7 +30,13 @@ import { Persona, PersonaPrimaryText, PersonaSecondaryText } from "./persona/ind
 import { Rating, RatingItem } from "./rating/index.js";
 import { Select, SelectTrigger, SelectValue } from "./select/index.js";
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "./slider/index.js";
-import { SpinButton, SpinButtonGroup, SpinButtonInput } from "./spin-button/index.js";
+import {
+  SpinButton,
+  SpinButtonDecrement,
+  SpinButtonGroup,
+  SpinButtonIncrement,
+  SpinButtonInput,
+} from "./spin-button/index.js";
 import { ToggleButton } from "./toggle-button/index.js";
 import { Toolbar, ToolbarButton } from "./toolbar/index.js";
 import { Tree, TreeItem, TreeItemLabel } from "./tree/index.js";
@@ -132,6 +139,45 @@ describe("Upstream @fluentui/react-components differential parity (remaining com
     // @ui-sdk/react/number-input renders a numeric textbox (inputmode="numeric") rather than role="spinbutton"
     expect(sdk.getByRole("textbox", { name: "Count" }).getAttribute("inputmode")).toBe("numeric");
     expect(sdk.getByRole("radiogroup", { name: "Score" })).toBeTruthy();
+  });
+
+  it("matches upstream SpinButton increment/decrement and min/max clamping behavior", async () => {
+    const user = userEvent.setup();
+
+    const up = render(
+      <FluentProvider theme={webLightTheme}>
+        <UpstreamSpinButton aria-label="Qty" defaultValue={1} min={0} max={2} step={1} />
+      </FluentProvider>,
+    );
+    const upInput = up.getByRole("spinbutton", { name: "Qty" });
+    await user.click(upInput);
+    await user.keyboard("{ArrowUp}{ArrowUp}");
+    const upMaxVal = upInput instanceof HTMLInputElement ? upInput.value : "";
+    await user.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}");
+    const upMinVal = upInput instanceof HTMLInputElement ? upInput.value : "";
+    expect(upMaxVal).toBe("2");
+    expect(upMinVal).toBe("0");
+    cleanup();
+
+    const sdk = render(
+      <SpinButton defaultValue={1} min={0} max={2} step={1}>
+        <SpinButtonGroup>
+          <SpinButtonInput aria-label="Qty" />
+          <SpinButtonIncrement aria-label="Increase">+</SpinButtonIncrement>
+          <SpinButtonDecrement aria-label="Decrease">-</SpinButtonDecrement>
+        </SpinButtonGroup>
+      </SpinButton>,
+    );
+    const sdkInput = sdk.getByRole("textbox", { name: "Qty" });
+    const incBtn = sdk.getByRole("button", { name: "Increase" });
+    const decBtn = sdk.getByRole("button", { name: "Decrease" });
+    await user.click(incBtn);
+    await user.click(incBtn);
+    expect(sdkInput instanceof HTMLInputElement ? sdkInput.value : "").toBe(upMaxVal);
+    await user.click(decBtn);
+    await user.click(decBtn);
+    await user.click(decBtn);
+    expect(sdkInput instanceof HTMLInputElement ? sdkInput.value : "").toBe(upMinVal);
   });
 
   it("matches upstream navigation & display roles (Tree, Toolbar, Persona)", () => {
