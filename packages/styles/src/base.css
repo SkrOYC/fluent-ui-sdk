@@ -40,17 +40,17 @@
       scroll-behavior: auto;
     }
   }
+}
+
+@layer fluent {
+  [data-fluent][hidden] {
+    display: none;
+  }
 
   @media (forced-colors: active) {
     [data-fluent]:focus-visible {
       outline: var(--strokeWidthThick) solid CanvasText;
       outline-offset: 2px;
     }
-  }
-}
-
-@layer fluent {
-  [data-fluent][hidden] {
-    display: none;
   }
 }
