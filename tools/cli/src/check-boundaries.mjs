@@ -115,6 +115,22 @@ function isVuePropConstructorExpr(expr) {
   return false;
 }
 
+function containsAnyOrUnknown(typeNodeToCheck) {
+  if (
+    typeNodeToCheck.kind === ts.SyntaxKind.AnyKeyword ||
+    typeNodeToCheck.kind === ts.SyntaxKind.UnknownKeyword
+  ) {
+    return true;
+  }
+  let foundBad = false;
+  ts.forEachChild(typeNodeToCheck, (child) => {
+    if (!foundBad && containsAnyOrUnknown(child)) {
+      foundBad = true;
+    }
+  });
+  return foundBad;
+}
+
 export function checkVuePropTypeAssertions(relFile, content) {
   const found = [];
   const sf = ts.createSourceFile(relFile, content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
@@ -145,10 +161,7 @@ export function checkVuePropTypeAssertions(relFile, content) {
         ts.isTypeReferenceNode(typeNode) && typeNode.typeArguments?.length === 1
           ? typeNode.typeArguments[0]
           : undefined;
-      const isDisallowedTypeArg =
-        typeArg !== undefined &&
-        (typeArg.kind === ts.SyntaxKind.AnyKeyword ||
-          typeArg.kind === ts.SyntaxKind.UnknownKeyword);
+      const isDisallowedTypeArg = typeArg !== undefined && containsAnyOrUnknown(typeArg);
       const isPropTypeAssertion =
         hasVuePropTypeImport &&
         ts.isTypeReferenceNode(typeNode) &&

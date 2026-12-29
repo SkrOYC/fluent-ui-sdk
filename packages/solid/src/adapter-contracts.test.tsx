@@ -54,7 +54,13 @@ describe("@fluent-ui-sdk/solid Wave 4 adapter contracts", () => {
   it("renders disabled Link href as guarded anchor without href attribute", () => {
     const onClick = vi.fn<() => void>();
     const root = mount(() => (
-      <Link href="https://example.invalid/solid" disabled onClick={onClick}>
+      <Link
+        href="https://example.invalid/solid"
+        disabled
+        data-testid="solid-docs-link"
+        tabindex={0}
+        onClick={onClick}
+      >
         Solid Docs
       </Link>
     ));
@@ -63,6 +69,8 @@ describe("@fluent-ui-sdk/solid Wave 4 adapter contracts", () => {
     expect(anchor?.hasAttribute("href")).toBe(false);
     expect(anchor?.getAttribute("role")).toBe("link");
     expect(anchor?.getAttribute("aria-disabled")).toBe("true");
+    expect(anchor?.getAttribute("data-testid")).toBe("solid-docs-link");
+    expect(anchor?.getAttribute("tabindex")).toBe("0");
     anchor?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     expect(onClick).not.toHaveBeenCalled();
   });
@@ -76,6 +84,7 @@ describe("@fluent-ui-sdk/solid Wave 4 adapter contracts", () => {
         <DrawerContent
           size="medium"
           separator
+          data-testid="solid-inline-drawer"
           class={(state) => (state.open ? "solid-open" : "solid-closed")}
         >
           {(state) => (
@@ -101,6 +110,7 @@ describe("@fluent-ui-sdk/solid Wave 4 adapter contracts", () => {
     const content = contentId ? document.getElementById(contentId) : null;
     expect(content?.getAttribute("data-fluent")).toBe("drawer-content");
     expect(content?.getAttribute("data-type")).toBe("inline");
+    expect(content?.getAttribute("data-testid")).toBe("solid-inline-drawer");
     expect(content?.classList.contains("solid-open")).toBe(true);
     const titleEl = content?.querySelector('[data-fluent="drawer-title"]');
     const descEl = content?.querySelector('[data-fluent="drawer-description"]');

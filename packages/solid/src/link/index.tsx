@@ -1,6 +1,7 @@
 import { Button as UiButton, type ButtonProps as UiButtonProps } from "@ui-sdk/solid/button";
 import { Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { pickFilteredProps, resolveStyle } from "../internal/index.js";
 
 export type LinkAppearance = "default" | "subtle";
 
@@ -12,16 +13,28 @@ export interface LinkProps extends UiButtonProps {
   rel?: string;
 }
 
-function resolveStyle<S>(
-  value:
-    | string
-    | JSX.CSSProperties
-    | ((state: S) => string | JSX.CSSProperties | undefined)
-    | undefined,
-  state: S,
-): string | JSX.CSSProperties | undefined {
-  return typeof value === "function" ? value(state) : value;
-}
+const ANCHOR_EXCLUDED = new Set<string>([
+  "appearance",
+  "inline",
+  "href",
+  "target",
+  "rel",
+  "disabled",
+  "role",
+  "aria-disabled",
+  "class",
+  "style",
+  "onClick",
+  "children",
+  "focusableWhenDisabled",
+  "pendingAnnouncement",
+  "onAction",
+  "render",
+  "ref",
+  "data-fluent",
+  "data-appearance",
+  "data-inline",
+]);
 
 export function Link(props: LinkProps): JSX.Element {
   const buttonRest = omit(props, "appearance", "inline", "href", "target", "rel");
@@ -30,6 +43,7 @@ export function Link(props: LinkProps): JSX.Element {
     pending: false,
     error: null,
   });
+  const anchorAttrs = () => pickFilteredProps(props, ANCHOR_EXCLUDED);
   const styleSpread = () => {
     const resolved = resolveStyle(props.style, buttonState());
     return resolved !== undefined ? { style: resolved } : {};
@@ -48,15 +62,8 @@ export function Link(props: LinkProps): JSX.Element {
       }
     >
       <a
+        {...anchorAttrs()}
         {...styleSpread()}
-        id={props.id}
-        title={props.title}
-        dir={props.dir}
-        lang={props.lang}
-        aria-label={props["aria-label"]}
-        aria-labelledby={props["aria-labelledby"]}
-        aria-describedby={props["aria-describedby"]}
-        aria-current={props["aria-current"]}
         data-fluent="link"
         data-appearance={props.appearance ?? "default"}
         data-inline={props.inline ? "true" : undefined}

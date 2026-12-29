@@ -66,6 +66,9 @@ export const messageBar = definePrimitive({
     if (options.politeness !== undefined) {
       next.politenessOverride = options.politeness;
       next.politeness = options.politeness;
+    } else if ("politeness" in options) {
+      next.politenessOverride = undefined;
+      next.politeness = resolvePoliteness(options.intent ?? "info");
     } else if (options.intent !== undefined) {
       next.politeness = resolvePoliteness(options.intent);
     }

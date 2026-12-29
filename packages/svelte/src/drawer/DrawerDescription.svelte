@@ -3,7 +3,7 @@
   import type { ComponentProps } from "svelte";
   import {
     getInlineDrawerContext,
-    pickSafeTextAttrs,
+    pickSafeDialogAttrs,
     resolveSvelteClass,
   } from "./inline-context.js";
 
@@ -23,7 +23,7 @@
 
 {#if inlineCtx?.active}
   <p
-    {...pickSafeTextAttrs(rest)}
+    {...pickSafeDialogAttrs(rest)}
     id={typeof rest.id === "string" ? rest.id : inlineCtx.descriptionId}
     data-fluent="drawer-description"
     class={resolveSvelteClass(rest.class, {})}

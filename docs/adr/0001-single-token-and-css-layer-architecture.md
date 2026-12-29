@@ -16,4 +16,4 @@ All Fluent 2 design tokens (`webLightTheme`, `webDarkTheme`, `teamsHighContrastT
 
 - Every framework consumes the exact same CSS and token definitions with zero CSS-in-JS runtime overhead and zero runtime dependency on React/Fluent UI v9.
 - Consumer overrides outside `@layer` win predictably without `!important`, and Shadow DOM hosts receive `:host` tokens automatically.
-- `packages/styles/scripts/verify-styles.mjs` mechanically verifies all 42 component stylesheets against the 473 emitted Fluent tokens, and `tools/cli/src/check-boundaries.mjs` rejects inline styles in adapter packages.
+- `packages/styles/scripts/verify-styles.mjs` mechanically verifies all 42 component stylesheets against the 480 verified tokens (473 emitted Fluent tokens plus 7 `--fluent-z-*` base layer tokens), and `tools/cli/src/check-boundaries.mjs` rejects inline styles in adapter packages.

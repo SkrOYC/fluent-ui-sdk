@@ -9,3 +9,17 @@ export function wrapSimple(name: string, Comp: Component, fluentTag: string) {
     },
   });
 }
+
+export function invokeListener(listener: unknown, ...args: unknown[]): void {
+  if (typeof listener === "function") {
+    listener(...args);
+    return;
+  }
+  if (Array.isArray(listener)) {
+    for (const fn of listener) {
+      if (typeof fn === "function") {
+        fn(...args);
+      }
+    }
+  }
+}

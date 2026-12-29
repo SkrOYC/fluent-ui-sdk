@@ -25,6 +25,35 @@ import {
   type ComponentProps,
 } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { pickFilteredProps, resolveStyle } from "../internal/index.js";
+
+const INLINE_DIALOG_EXCLUDED = new Set<string>([
+  "size",
+  "separator",
+  "labeled",
+  "described",
+  "keepMounted",
+  "initialFocus",
+  "finalFocus",
+  "container",
+  "render",
+  "ref",
+  "id",
+  "open",
+  "aria-modal",
+  "aria-labelledby",
+  "aria-describedby",
+  "hidden",
+  "class",
+  "style",
+  "children",
+  "data-fluent",
+  "data-type",
+  "data-side",
+  "data-size",
+  "data-separator",
+  "data-open",
+]);
 
 export type DrawerType = "overlay" | "inline";
 export type DrawerPosition = "start" | "end" | "bottom" | "top";
@@ -44,17 +73,6 @@ interface InlineDrawerContextValue {
 }
 
 const InlineDrawerContext = createContext<InlineDrawerContextValue | null>(null);
-
-function resolveStyle<S>(
-  value:
-    | string
-    | JSX.CSSProperties
-    | ((state: S) => string | JSX.CSSProperties | undefined)
-    | undefined,
-  state: S,
-): string | JSX.CSSProperties | undefined {
-  return typeof value === "function" ? value(state) : value;
-}
 
 function toPhysicalSide(side: string): "top" | "right" | "bottom" | "left" {
   if (side === "top" || side === "bottom") {
@@ -233,6 +251,7 @@ export function DrawerContent(props: DrawerContentProps): JSX.Element {
   const inlineCtx = useContext(InlineDrawerContext);
   const overlayRest = omit(props, "size", "separator", "labeled", "described");
   if (inlineCtx) {
+    const inlineDialogAttrs = () => pickFilteredProps(props, INLINE_DIALOG_EXCLUDED);
     const contentState = () => createInlineContentState(inlineCtx.open(), inlineCtx.side());
     const styleSpread = () => {
       const resolved = resolveStyle(props.style, contentState());
@@ -241,12 +260,9 @@ export function DrawerContent(props: DrawerContentProps): JSX.Element {
     return (
       <Show when={inlineCtx.open() || props.keepMounted}>
         <dialog
+          {...inlineDialogAttrs()}
           {...styleSpread()}
           id={props.id ?? inlineCtx.contentId}
-          title={props.title}
-          dir={props.dir}
-          lang={props.lang}
-          aria-label={props["aria-label"]}
           open={inlineCtx.open()}
           aria-modal="false"
           aria-labelledby={
