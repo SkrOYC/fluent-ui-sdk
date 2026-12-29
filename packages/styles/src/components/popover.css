@@ -38,7 +38,8 @@
 
   [data-fluent="popover-content"][data-appearance="inverted"]:not([hidden]) {
     background-color: var(--colorNeutralBackgroundInverted);
-    color: var(--colorNeutralForegroundInverted);
+    color: var(--colorNeutralForegroundInverted2);
+    border-color: var(--colorTransparentStroke);
   }
 
   [data-fluent="popover-content"]:focus-visible {
@@ -47,12 +48,36 @@
   }
 
   [data-fluent="popover-arrow"] {
+    position: absolute;
     width: 10px;
     height: 10px;
     background-color: var(--colorNeutralBackground1);
-    border: 1px solid var(--colorTransparentStroke);
     transform: rotate(45deg);
     pointer-events: none;
+  }
+
+  [data-fluent="popover-arrow"][data-side="top"] {
+    inset-block-end: -6px;
+    border-block-end: 1px solid var(--colorTransparentStroke);
+    border-inline-end: 1px solid var(--colorTransparentStroke);
+  }
+
+  [data-fluent="popover-arrow"][data-side="bottom"] {
+    inset-block-start: -6px;
+    border-block-start: 1px solid var(--colorTransparentStroke);
+    border-inline-start: 1px solid var(--colorTransparentStroke);
+  }
+
+  [data-fluent="popover-arrow"][data-side="left"] {
+    inset-inline-end: -6px;
+    border-block-start: 1px solid var(--colorTransparentStroke);
+    border-inline-end: 1px solid var(--colorTransparentStroke);
+  }
+
+  [data-fluent="popover-arrow"][data-side="right"] {
+    inset-inline-start: -6px;
+    border-block-end: 1px solid var(--colorTransparentStroke);
+    border-inline-start: 1px solid var(--colorTransparentStroke);
   }
 
   [data-fluent="popover-content"][data-appearance="brand"] [data-fluent="popover-arrow"] {

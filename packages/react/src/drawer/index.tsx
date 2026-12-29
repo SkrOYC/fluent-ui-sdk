@@ -8,16 +8,35 @@ import {
   DrawerOutlet,
   DrawerShortcut,
   DrawerTitle as UiDrawerTitle,
-  DrawerTrigger,
+  DrawerTrigger as UiDrawerTrigger,
   createDrawerController,
   sheetPhysics,
   type DrawerProps as UiDrawerProps,
 } from "@ui-sdk/react/drawer";
-import type { ComponentProps } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+} from "react";
 
 export type DrawerType = "overlay" | "inline";
-export type DrawerPosition = "start" | "end" | "bottom";
+export type DrawerPosition = "start" | "end" | "bottom" | "top";
 export type DrawerSize = "small" | "medium" | "large" | "full";
+
+interface InlineDrawerContextValue {
+  open: boolean;
+  setOpen: (next: boolean) => void;
+  side: string;
+  titleId: string;
+  descriptionId: string;
+}
+
+const InlineDrawerContext = createContext<InlineDrawerContextValue | null>(null);
 
 export type DrawerProps = UiDrawerProps & {
   type?: DrawerType;
@@ -31,11 +50,94 @@ export function Drawer({
   side,
   ...rest
 }: DrawerProps) {
-  return <UiDrawer {...rest} modal={modal ?? type === "overlay"} side={side ?? position} />;
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(rest.defaultOpen ?? false);
+  const id = useId();
+  const { open, onOpenChange } = rest;
+  const resolvedOpen = open ?? uncontrolledOpen;
+  const resolvedSide = side ?? position;
+
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (open === undefined) {
+        setUncontrolledOpen(next);
+      }
+      let canceled = false;
+      onOpenChange?.(next, {
+        reason: "imperative",
+        source: "programmatic",
+        cancel: () => {
+          canceled = true;
+        },
+        get canceled() {
+          return canceled;
+        },
+      });
+    },
+    [open, onOpenChange],
+  );
+
+  const inlineValue = useMemo<InlineDrawerContextValue>(
+    () => ({
+      open: resolvedOpen,
+      setOpen,
+      side: resolvedSide,
+      titleId: `${id}-title`,
+      descriptionId: `${id}-description`,
+    }),
+    [resolvedOpen, setOpen, resolvedSide, id],
+  );
+
+  if (type === "inline") {
+    return (
+      <InlineDrawerContext.Provider value={inlineValue}>
+        {rest.children}
+      </InlineDrawerContext.Provider>
+    );
+  }
+
+  return <UiDrawer {...rest} modal={modal ?? true} side={resolvedSide} />;
+}
+
+export type DrawerTriggerProps = ComponentProps<typeof UiDrawerTrigger>;
+export function DrawerTrigger(props: DrawerTriggerProps) {
+  const inlineCtx = useContext(InlineDrawerContext);
+  if (inlineCtx) {
+    const {
+      controller: _controller,
+      payload: _payload,
+      shortcut: _shortcut,
+      focusableWhenDisabled: _fwd,
+      render: _render,
+      className,
+      style: _style,
+      children,
+      onClick,
+      ...rest
+    } = props;
+    return (
+      <button
+        type="button"
+        {...rest}
+        aria-expanded={inlineCtx.open}
+        className={typeof className === "string" ? className : undefined}
+        onClick={(event: MouseEvent<HTMLButtonElement>) => {
+          onClick?.(event);
+          inlineCtx.setOpen(!inlineCtx.open);
+        }}
+      >
+        {typeof children === "function" ? null : children}
+      </button>
+    );
+  }
+  return <UiDrawerTrigger {...props} />;
 }
 
 export type DrawerBackdropProps = ComponentProps<typeof UiDrawerBackdrop>;
 export function DrawerBackdrop(props: DrawerBackdropProps) {
+  const inlineCtx = useContext(InlineDrawerContext);
+  if (inlineCtx) {
+    return null;
+  }
   return <UiDrawerBackdrop {...props} data-fluent="drawer-backdrop" />;
 }
 
@@ -51,6 +153,42 @@ export function DrawerContent<Payload = unknown>({
   separator = false,
   ...rest
 }: DrawerContentProps<Payload>) {
+  const inlineCtx = useContext(InlineDrawerContext);
+  if (inlineCtx) {
+    const {
+      initialFocus: _initialFocus,
+      finalFocus: _finalFocus,
+      keepMounted,
+      container: _container,
+      render: _render,
+      className,
+      style: _style,
+      children,
+      id,
+    } = rest;
+    if (!inlineCtx.open && !keepMounted) {
+      return null;
+    }
+    return (
+      <dialog
+        open={inlineCtx.open}
+        aria-modal="false"
+        aria-labelledby={inlineCtx.titleId}
+        aria-describedby={inlineCtx.descriptionId}
+        hidden={!inlineCtx.open || undefined}
+        id={id}
+        data-fluent="drawer-content"
+        data-type="inline"
+        data-side={inlineCtx.side}
+        data-size={size}
+        data-separator={separator ? "true" : undefined}
+        data-open={inlineCtx.open ? "" : undefined}
+        className={typeof className === "string" ? className : undefined}
+      >
+        {typeof children === "function" ? null : children}
+      </dialog>
+    );
+  }
   return (
     <UiDrawerContent
       {...rest}
@@ -68,20 +206,66 @@ export function DrawerHandle(props: DrawerHandleProps) {
 
 export type DrawerTitleProps = ComponentProps<typeof UiDrawerTitle>;
 export function DrawerTitle(props: DrawerTitleProps) {
+  const inlineCtx = useContext(InlineDrawerContext);
+  if (inlineCtx) {
+    const { render: _render, className, style: _style, children, ...headingProps } = props;
+    return (
+      <h2
+        id={inlineCtx.titleId}
+        {...headingProps}
+        data-fluent="drawer-title"
+        className={typeof className === "string" ? className : undefined}
+      >
+        {typeof children === "function" ? null : children}
+      </h2>
+    );
+  }
   return <UiDrawerTitle {...props} data-fluent="drawer-title" />;
 }
 
 export type DrawerDescriptionProps = ComponentProps<typeof UiDrawerDescription>;
 export function DrawerDescription(props: DrawerDescriptionProps) {
+  const inlineCtx = useContext(InlineDrawerContext);
+  if (inlineCtx) {
+    const { render: _render, className, style: _style, children, ...paragraphProps } = props;
+    return (
+      <p
+        id={inlineCtx.descriptionId}
+        {...paragraphProps}
+        data-fluent="drawer-description"
+        className={typeof className === "string" ? className : undefined}
+      >
+        {typeof children === "function" ? null : children}
+      </p>
+    );
+  }
   return <UiDrawerDescription {...props} data-fluent="drawer-description" />;
 }
 
 export type DrawerCloseProps = ComponentProps<typeof UiDrawerClose>;
 export function DrawerClose(props: DrawerCloseProps) {
+  const inlineCtx = useContext(InlineDrawerContext);
+  if (inlineCtx) {
+    const { render: _render, className, style: _style, children, onClick, ...buttonProps } = props;
+    return (
+      <button
+        type="button"
+        {...buttonProps}
+        data-fluent="drawer-close"
+        className={typeof className === "string" ? className : undefined}
+        onClick={(event: MouseEvent<HTMLButtonElement>) => {
+          onClick?.(event);
+          inlineCtx.setOpen(false);
+        }}
+      >
+        {typeof children === "function" ? null : children}
+      </button>
+    );
+  }
   return <UiDrawerClose {...props} data-fluent="drawer-close" />;
 }
 
-export { DrawerOutlet, DrawerShortcut, DrawerTrigger, createDrawerController, sheetPhysics };
+export { DrawerOutlet, DrawerShortcut, createDrawerController, sheetPhysics };
 export type {
   DrawerApi,
   DrawerBackdropState,
@@ -100,7 +284,6 @@ export type {
   DrawerPrimitive,
   DrawerSide,
   DrawerSnapPointChangeReason,
-  DrawerTriggerProps,
   SheetPhysics,
   SnapPoint,
 } from "@ui-sdk/react/drawer";

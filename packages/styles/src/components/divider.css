@@ -35,7 +35,6 @@
 
   [data-fluent="divider"][data-appearance="brand"] {
     --fluent-divider-color: var(--colorBrandStroke1);
-    color: var(--colorBrandForeground1);
   }
 
   /* Content alignment */
@@ -58,6 +57,8 @@
   [data-fluent="divider"][data-orientation="vertical"],
   [data-fluent="divider"][aria-orientation="vertical"] {
     flex-direction: column;
+    flex: 1 0 auto;
+    justify-content: center;
     width: auto;
     height: 100%;
     min-height: 20px;

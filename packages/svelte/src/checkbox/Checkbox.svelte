@@ -10,15 +10,23 @@
   interface Props extends UiCheckboxProps {
     shape?: CheckboxShape;
     size?: CheckboxSize;
+    indeterminate?: boolean;
   }
 
   let {
     shape = "square",
     size = "medium",
+    indeterminate,
     checked = $bindable(),
     children,
     ...rest
   }: Props = $props();
+
+  $effect(() => {
+    if (indeterminate) {
+      checked = "indeterminate";
+    }
+  });
 </script>
 
 <UiCheckbox

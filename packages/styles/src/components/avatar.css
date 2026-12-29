@@ -9,9 +9,10 @@
     width: 32px;
     height: 32px;
     border-radius: var(--borderRadiusCircular);
+    border: 1px solid var(--colorTransparentStroke);
     overflow: hidden;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightSemibold);
     color: var(--colorNeutralForeground3);
     background: var(--colorNeutralBackground6);
@@ -24,12 +25,156 @@
 
   [data-fluent="avatar"][data-color="brand"] {
     color: var(--colorNeutralForegroundOnBrand);
-    background: var(--colorBrandBackgroundStatic);
+    background: var(--colorBrandBackground);
   }
 
   [data-fluent="avatar"][data-color="colorful"] {
-    color: var(--colorNeutralForegroundOnBrand);
-    background: var(--colorBrandBackground);
+    color: var(--colorPaletteCornflowerForeground2);
+    background: var(--colorPaletteCornflowerBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="dark-red"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="dark-red"] {
+    color: var(--colorPaletteDarkRedForeground2);
+    background: var(--colorPaletteDarkRedBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="cranberry"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="cranberry"] {
+    color: var(--colorPaletteCranberryForeground2);
+    background: var(--colorPaletteCranberryBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="red"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="red"] {
+    color: var(--colorPaletteRedForeground2);
+    background: var(--colorPaletteRedBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="pumpkin"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="pumpkin"] {
+    color: var(--colorPalettePumpkinForeground2);
+    background: var(--colorPalettePumpkinBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="peach"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="peach"] {
+    color: var(--colorPalettePeachForeground2);
+    background: var(--colorPalettePeachBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="marigold"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="marigold"] {
+    color: var(--colorPaletteMarigoldForeground2);
+    background: var(--colorPaletteMarigoldBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="gold"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="gold"] {
+    color: var(--colorPaletteGoldForeground2);
+    background: var(--colorPaletteGoldBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="brass"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="brass"] {
+    color: var(--colorPaletteBrassForeground2);
+    background: var(--colorPaletteBrassBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="brown"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="brown"] {
+    color: var(--colorPaletteBrownForeground2);
+    background: var(--colorPaletteBrownBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="forest"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="forest"] {
+    color: var(--colorPaletteForestForeground2);
+    background: var(--colorPaletteForestBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="seafoam"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="seafoam"] {
+    color: var(--colorPaletteSeafoamForeground2);
+    background: var(--colorPaletteSeafoamBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="dark-green"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="dark-green"] {
+    color: var(--colorPaletteDarkGreenForeground2);
+    background: var(--colorPaletteDarkGreenBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="light-teal"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="light-teal"] {
+    color: var(--colorPaletteLightTealForeground2);
+    background: var(--colorPaletteLightTealBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="teal"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="teal"] {
+    color: var(--colorPaletteTealForeground2);
+    background: var(--colorPaletteTealBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="steel"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="steel"] {
+    color: var(--colorPaletteSteelForeground2);
+    background: var(--colorPaletteSteelBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="blue"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="blue"] {
+    color: var(--colorPaletteBlueForeground2);
+    background: var(--colorPaletteBlueBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="royal-blue"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="royal-blue"] {
+    color: var(--colorPaletteRoyalBlueForeground2);
+    background: var(--colorPaletteRoyalBlueBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="cornflower"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="cornflower"] {
+    color: var(--colorPaletteCornflowerForeground2);
+    background: var(--colorPaletteCornflowerBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="navy"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="navy"] {
+    color: var(--colorPaletteNavyForeground2);
+    background: var(--colorPaletteNavyBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="lavender"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="lavender"] {
+    color: var(--colorPaletteLavenderForeground2);
+    background: var(--colorPaletteLavenderBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="purple"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="purple"] {
+    color: var(--colorPalettePurpleForeground2);
+    background: var(--colorPalettePurpleBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="grape"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="grape"] {
+    color: var(--colorPaletteGrapeForeground2);
+    background: var(--colorPaletteGrapeBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="lilac"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="lilac"] {
+    color: var(--colorPaletteLilacForeground2);
+    background: var(--colorPaletteLilacBackground2);
+  }
+
+  [data-fluent="avatar"][data-color="pink"],
+  [data-fluent="avatar"][data-color="colorful"][data-color-palette="pink"] {
+    color: var(--colorPalettePinkForeground2);
+    background: var(--colorPalettePinkBackground2);
   }
 
   [data-fluent="avatar"][data-active="active"] {
@@ -67,7 +212,7 @@
   [data-fluent="avatar"][data-size="32"] {
     width: 32px;
     height: 32px;
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSizeBase300);
   }
   [data-fluent="avatar"][data-size="36"] {
     width: 36px;

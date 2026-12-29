@@ -2,7 +2,7 @@
   .fluent-tree {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 0;
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     line-height: var(--lineHeightBase300);
@@ -19,21 +19,43 @@
   }
 
   .fluent-tree-item {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
     outline: none;
+    border-radius: var(--borderRadiusMedium);
   }
 
-  .fluent-tree-item > .fluent-tree-item-row,
-  .fluent-tree-item {
+  .fluent-tree-item > .fluent-tree-item-row {
+    grid-column: 1 / -1;
     border-radius: var(--borderRadiusMedium);
+  }
+
+  .fluent-tree-item > .fluent-tree-item-indicator {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .fluent-tree-item > .fluent-tree-item-label {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .fluent-tree-item:not(:has(> .fluent-tree-item-indicator)) > .fluent-tree-item-label {
+    grid-column: 1 / -1;
+  }
+
+  .fluent-tree-item > .fluent-tree-group {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .fluent-tree-item-label {
     display: inline-flex;
     align-items: center;
+    gap: var(--spacingHorizontalXS);
     min-height: var(--fluent-tree-item-height);
-    padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+    padding: var(--spacingVerticalXXS) var(--spacingHorizontalS);
     border-radius: var(--borderRadiusMedium);
     color: var(--colorNeutralForeground2);
     cursor: pointer;
@@ -73,12 +95,45 @@
     justify-content: center;
     width: 20px;
     height: 20px;
+    flex-shrink: 0;
     color: var(--colorNeutralForeground3);
     transition: transform var(--durationFast) var(--curveEasyEase);
   }
 
-  .fluent-tree-item[data-expanded] > .fluent-tree-item-indicator {
+  .fluent-tree-item-indicator:empty::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.15 2.15a.5.5 0 0 1 .7 0l3.5 3.5a.5.5 0 0 1 0 .7l-3.5 3.5a.5.5 0 0 1-.7-.7L7.29 6 4.15 2.85a.5.5 0 0 1 0-.7Z'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+  }
+
+  [dir="rtl"] .fluent-tree-item-indicator:empty::before {
+    transform: rotate(180deg);
+  }
+
+  .fluent-tree-item[data-expanded] > .fluent-tree-item-indicator,
+  .fluent-tree-item[aria-expanded="true"] > .fluent-tree-item-indicator,
+  .fluent-tree-item[data-expanded] > .fluent-tree-item-label > .fluent-tree-item-indicator,
+  .fluent-tree-item[aria-expanded="true"] > .fluent-tree-item-label > .fluent-tree-item-indicator {
     transform: rotate(90deg);
+  }
+
+  [dir="rtl"] .fluent-tree-item[data-expanded] > .fluent-tree-item-indicator,
+  [dir="rtl"] .fluent-tree-item[aria-expanded="true"] > .fluent-tree-item-indicator,
+  [dir="rtl"]
+    .fluent-tree-item[data-expanded]
+    > .fluent-tree-item-label
+    > .fluent-tree-item-indicator,
+  [dir="rtl"]
+    .fluent-tree-item[aria-expanded="true"]
+    > .fluent-tree-item-label
+    > .fluent-tree-item-indicator {
+    transform: rotate(-90deg);
   }
 
   .fluent-tree-item-checkbox {
@@ -96,7 +151,7 @@
   .fluent-tree-group {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 0;
     padding-inline-start: var(--fluent-tree-indent);
   }
 }

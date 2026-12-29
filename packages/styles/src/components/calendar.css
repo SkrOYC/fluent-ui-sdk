@@ -1,8 +1,10 @@
 @layer fluent {
   [data-fluent="calendar"] {
-    display: inline-flex;
-    flex-direction: column;
-    gap: var(--spacingVerticalS);
+    display: inline-grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    row-gap: var(--spacingVerticalS);
+    column-gap: var(--spacingHorizontalXS);
     padding: var(--spacingVerticalS) var(--spacingHorizontalM);
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
@@ -12,6 +14,42 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase200);
     user-select: none;
+  }
+
+  [data-fluent="calendar"]
+    > :not([data-fluent="calendar-previous"]):not([data-fluent="calendar-heading"]):not(
+      [data-fluent="calendar-next"]
+    ) {
+    grid-column: 1 / -1;
+  }
+
+  [data-fluent="calendar"] > [data-fluent="calendar-previous"] {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  [data-fluent="calendar"] > [data-fluent="calendar-heading"] {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+  }
+
+  [data-fluent="calendar"] > [data-fluent="calendar-next"] {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  [data-fluent="calendar-header"],
+  [data-fluent="calendar"] [data-slot="calendar-header"],
+  [data-fluent="calendar"] > :has(> [data-fluent="calendar-heading"]),
+  [data-fluent="calendar"] > :has(> [data-slot="calendar-heading"]) {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacingHorizontalS);
   }
 
   [data-fluent="calendar-heading"],
@@ -80,6 +118,7 @@
 
   [data-fluent="calendar-grid"],
   [data-fluent="calendar"] [data-slot="calendar-grid"] {
+    grid-column: 1 / -1;
     border-collapse: collapse;
     table-layout: fixed;
   }

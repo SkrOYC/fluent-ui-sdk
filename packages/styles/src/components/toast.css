@@ -39,9 +39,12 @@
   [data-fluent="toast"] {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    column-gap: var(--spacingHorizontalM);
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "title action close"
+      "description description description";
+    align-items: center;
+    column-gap: var(--spacingHorizontalS);
     row-gap: var(--spacingVerticalXXS);
     min-width: 292px;
     max-width: 420px;
@@ -62,8 +65,8 @@
 
   [data-fluent="toast"][data-appearance="inverted"] {
     background-color: var(--colorNeutralBackgroundInverted);
-    color: var(--colorNeutralForegroundInverted);
-    border-color: var(--colorNeutralStroke1);
+    color: var(--colorNeutralForegroundInverted2);
+    border-color: var(--colorTransparentStroke);
   }
 
   [data-fluent="toast"][data-type="success"],
@@ -87,6 +90,7 @@
   }
 
   [data-fluent="toast-title"] {
+    grid-area: title;
     font-size: var(--fontSizeBase300);
     line-height: var(--lineHeightBase300);
     font-weight: var(--fontWeightSemibold);
@@ -95,7 +99,7 @@
   }
 
   [data-fluent="toast-description"] {
-    grid-column: 1 / -1;
+    grid-area: description;
     font-size: var(--fontSizeBase200);
     line-height: var(--lineHeightBase200);
     color: var(--colorNeutralForeground2);
@@ -103,10 +107,11 @@
   }
 
   [data-fluent="toast"][data-appearance="inverted"] [data-fluent="toast-description"] {
-    color: var(--colorNeutralForegroundInverted);
+    color: var(--colorNeutralForegroundInverted2);
   }
 
   [data-fluent="toast-action"] {
+    grid-area: action;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -132,12 +137,27 @@
     background-color: var(--colorSubtleBackgroundPressed);
   }
 
+  [data-fluent="toast"][data-appearance="inverted"] [data-fluent="toast-action"] {
+    color: var(--colorBrandForegroundInverted);
+  }
+
+  [data-fluent="toast"][data-appearance="inverted"] [data-fluent="toast-action"]:hover {
+    color: var(--colorBrandForegroundInvertedHover);
+    background-color: var(--colorNeutralBackgroundInvertedHover);
+  }
+
+  [data-fluent="toast"][data-appearance="inverted"] [data-fluent="toast-action"]:active {
+    color: var(--colorBrandForegroundInvertedPressed);
+    background-color: var(--colorNeutralBackgroundInvertedPressed);
+  }
+
   [data-fluent="toast-action"]:focus-visible {
     outline: 2px solid var(--colorStrokeFocus2);
     outline-offset: 1px;
   }
 
   [data-fluent="toast-close"] {
+    grid-area: close;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -160,6 +180,19 @@
 
   [data-fluent="toast-close"]:active {
     background-color: var(--colorSubtleBackgroundPressed);
+  }
+
+  [data-fluent="toast"][data-appearance="inverted"] [data-fluent="toast-close"] {
+    color: var(--colorNeutralForegroundInverted2);
+  }
+
+  [data-fluent="toast"][data-appearance="inverted"] [data-fluent="toast-close"]:hover {
+    color: var(--colorNeutralForegroundInverted2);
+    background-color: var(--colorNeutralBackgroundInvertedHover);
+  }
+
+  [data-fluent="toast"][data-appearance="inverted"] [data-fluent="toast-close"]:active {
+    background-color: var(--colorNeutralBackgroundInvertedPressed);
   }
 
   [data-fluent="toast-close"]:focus-visible {

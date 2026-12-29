@@ -1,0 +1,48 @@
+import type { DrawerContentState } from "@ui-sdk/core/drawer";
+import { getContext, setContext } from "svelte";
+
+export interface InlineDrawerContext {
+  readonly active: boolean;
+  readonly open: boolean;
+  readonly side: string;
+  readonly titleId: string;
+  readonly descriptionId: string;
+  setOpen: (next: boolean) => void;
+}
+
+const INLINE_DRAWER_KEY = Symbol("fluent-inline-drawer");
+
+export function setInlineDrawerContext(ctx: InlineDrawerContext): void {
+  setContext(INLINE_DRAWER_KEY, ctx);
+}
+
+export function getInlineDrawerContext(): InlineDrawerContext | undefined {
+  return getContext<InlineDrawerContext | undefined>(INLINE_DRAWER_KEY);
+}
+
+function toPhysicalSide(side: string): "top" | "right" | "bottom" | "left" {
+  if (side === "top" || side === "bottom") {
+    return side;
+  }
+  if (side === "right" || side === "end" || side === "inline-end") {
+    return "right";
+  }
+  return "left";
+}
+
+export function createInlineContentState(open: boolean, side: string): DrawerContentState {
+  return {
+    open,
+    modal: false,
+    nested: false,
+    nestedOpen: false,
+    stack: 0,
+    payload: undefined,
+    pending: false,
+    snapPoint: null,
+    expanded: false,
+    dragging: false,
+    side: toPhysicalSide(side),
+    interactive: true,
+  };
+}

@@ -8,7 +8,6 @@
   [data-fluent="accordion-item"] {
     display: flex;
     flex-direction: column;
-    border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
   }
 
   [data-fluent="accordion-header"] {
@@ -32,7 +31,9 @@
     font-weight: var(--fontWeightRegular);
     line-height: var(--lineHeightBase300);
     min-height: 44px;
-    padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+    padding-block: 0;
+    padding-inline-start: var(--spacingHorizontalMNudge);
+    padding-inline-end: var(--spacingHorizontalM);
     text-align: start;
     cursor: pointer;
     outline: none;
@@ -41,12 +42,37 @@
       color var(--durationFaster) var(--curveEasyEase);
   }
 
+  [data-fluent="accordion-trigger"]::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.65 3.15a.5.5 0 0 1 .7 0l4.5 4.5a.5.5 0 0 1 0 .7l-4.5 4.5a.5.5 0 0 1-.7-.7L9.79 8 5.65 3.85a.5.5 0 0 1 0-.7Z'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    transition: transform var(--durationFaster) var(--curveEasyEase);
+  }
+
+  [dir="rtl"] [data-fluent="accordion-trigger"]::before {
+    transform: rotate(180deg);
+  }
+
+  [data-fluent="accordion-trigger"][aria-expanded="true"]::before,
+  [data-fluent="accordion-trigger"][data-open]::before,
+  [data-fluent="accordion-trigger"][data-state="open"]::before {
+    transform: rotate(90deg);
+  }
+
   [data-fluent="accordion-header"][data-size="small"] [data-fluent="accordion-trigger"],
   [data-fluent="accordion"][data-size="small"] [data-fluent="accordion-trigger"] {
     font-size: var(--fontSizeBase200);
     line-height: var(--lineHeightBase200);
     min-height: 32px;
-    padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+    padding-block: 0;
+    padding-inline: var(--spacingHorizontalS);
   }
 
   [data-fluent="accordion-header"][data-size="large"] [data-fluent="accordion-trigger"],
@@ -65,6 +91,13 @@
     [data-fluent="accordion-trigger"],
   [data-fluent="accordion"][data-expand-icon-position="end"] [data-fluent="accordion-trigger"] {
     justify-content: space-between;
+  }
+
+  [data-fluent="accordion-header"][data-expand-icon-position="end"]
+    [data-fluent="accordion-trigger"]::before,
+  [data-fluent="accordion"][data-expand-icon-position="end"]
+    [data-fluent="accordion-trigger"]::before {
+    order: 1;
   }
 
   [data-fluent="accordion-trigger"]:hover:not([data-disabled]):not([aria-disabled="true"]) {

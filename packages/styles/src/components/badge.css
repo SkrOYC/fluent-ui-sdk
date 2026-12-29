@@ -13,7 +13,7 @@
     font-weight: var(--fontWeightSemibold);
     line-height: var(--lineHeightBase200);
     border-radius: var(--borderRadiusCircular);
-    border: 1px solid transparent;
+    border: 1px solid var(--colorTransparentStroke);
     background-color: var(--colorBrandBackground);
     color: var(--colorNeutralForegroundOnBrand);
     vertical-align: middle;
@@ -86,7 +86,7 @@
 
   [data-fluent="badge"][data-color="important"] {
     background-color: var(--colorNeutralBackgroundInverted);
-    color: var(--colorNeutralForegroundInverted);
+    color: var(--colorNeutralForegroundInverted2);
   }
 
   [data-fluent="badge"][data-color="informative"] {
@@ -138,7 +138,8 @@
   }
 
   [data-fluent="badge"][data-appearance="outline"][data-color="subtle"] {
-    color: var(--colorNeutralForegroundInverted);
+    color: var(--colorNeutralForeground2);
+    border-color: var(--colorNeutralStroke1);
   }
 
   [data-fluent="badge"][data-appearance="outline"][data-color="success"] {
@@ -173,7 +174,7 @@
   }
 
   [data-fluent="badge"][data-appearance="ghost"][data-color="subtle"] {
-    color: var(--colorNeutralForegroundInverted);
+    color: var(--colorNeutralForeground2);
   }
 
   [data-fluent="badge"][data-appearance="ghost"][data-color="success"] {
@@ -200,7 +201,7 @@
   [data-fluent="badge"][data-appearance="tint"][data-color="important"] {
     background-color: var(--colorNeutralForeground3);
     color: var(--colorNeutralBackground1);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
   }
 
   [data-fluent="badge"][data-appearance="tint"][data-color="informative"] {

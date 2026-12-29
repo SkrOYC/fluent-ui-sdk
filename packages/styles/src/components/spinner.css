@@ -23,6 +23,11 @@
     color: var(--colorNeutralForeground1);
   }
 
+  [data-fluent-theme="high-contrast"] [data-fluent="spinner"],
+  [data-fluent="spinner"][data-fluent-theme="high-contrast"] {
+    --fluent-spinner-track-color: transparent;
+  }
+
   [data-fluent="spinner"][data-label-position="before"] {
     flex-direction: row-reverse;
   }

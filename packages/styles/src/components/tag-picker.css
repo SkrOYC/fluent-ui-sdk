@@ -62,15 +62,31 @@
 
   [data-fluent="tag-picker-control"][data-appearance="filled-darker"] {
     background-color: var(--colorNeutralBackground3);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
   }
 
   [data-fluent="tag-picker-control"][data-appearance="filled-lighter"] {
     background-color: var(--colorNeutralBackground1);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
   }
 
-  [data-fluent="tag-picker-tag"] {
+  [data-fluent="tag-picker-control"] [data-slot="token-input-input"],
+  [data-fluent="tag-picker-control"] input {
+    flex: 1 1 80px;
+    min-width: 60px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+
+  [data-fluent="tag-picker-tag"],
+  [data-fluent="tag-picker-control"] [data-slot="token-input-token"],
+  [data-fluent="tag-picker-control"]
+    [data-slot="token-input-host"]:not(
+      :has([data-fluent="tag-picker-tag"], [data-slot="token-input-token"])
+    ) {
     display: inline-flex;
     align-items: center;
     gap: var(--spacingHorizontalXXS);
@@ -81,7 +97,7 @@
     line-height: var(--lineHeightBase200);
     color: var(--colorNeutralForeground2);
     background-color: var(--colorNeutralBackground3);
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
     border-radius: var(--borderRadiusMedium);
     box-sizing: border-box;
   }
@@ -101,17 +117,23 @@
     border-radius: var(--borderRadiusCircular);
   }
 
-  [data-fluent="tag-picker-tag-remove"] {
+  [data-fluent="tag-picker-tag-remove"],
+  [data-fluent="tag-picker-control"] [data-slot="token-input-remove"],
+  [data-fluent="tag-picker-control"] [data-slot="token-input-token-remove"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: none;
+    background: transparent;
     cursor: pointer;
     color: inherit;
     padding: 0 var(--spacingHorizontalXXS);
     border-radius: var(--borderRadiusSmall);
   }
 
-  [data-fluent="tag-picker-tag-remove"]:hover {
+  [data-fluent="tag-picker-tag-remove"]:hover,
+  [data-fluent="tag-picker-control"] [data-slot="token-input-remove"]:hover,
+  [data-fluent="tag-picker-control"] [data-slot="token-input-token-remove"]:hover {
     background-color: var(--colorNeutralBackground3Hover);
   }
 }

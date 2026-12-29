@@ -5,9 +5,9 @@
     align-items: center;
     gap: var(--spacingHorizontalXS);
     padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
-    background-color: var(--colorNeutralBackground1);
+    background-color: transparent;
     color: var(--colorNeutralForeground1);
-    border-radius: var(--borderRadiusMedium);
+    border-radius: 0;
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     line-height: var(--lineHeightBase300);
@@ -23,9 +23,9 @@
   .fluent-toolbar[data-size="small"],
   [data-fluent="toolbar"][data-size="small"] {
     gap: var(--spacingHorizontalXXS);
-    padding: var(--spacingVerticalXXS) var(--spacingHorizontalXS);
-    font-size: var(--fontSizeBase200);
-    line-height: var(--lineHeightBase200);
+    padding: 5px var(--spacingHorizontalMNudge);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
   }
 
   .fluent-toolbar[data-size="large"],
