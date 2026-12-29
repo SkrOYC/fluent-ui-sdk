@@ -48,8 +48,8 @@
       [aria-disabled="true"]
     ) {
     background-color: var(--colorNeutralBackground1Selected);
-    border-color: var(--colorNeutralStroke1Pressed);
-    color: var(--colorNeutralForeground1);
+    border-color: var(--colorNeutralStroke1Selected);
+    color: var(--colorNeutralForeground1Selected);
   }
 
   [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="primary"]:not(
@@ -58,7 +58,7 @@
       [aria-disabled="true"]
     ) {
     background-color: var(--colorBrandBackground);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
     color: var(--colorNeutralForegroundOnBrand);
   }
 
@@ -81,7 +81,7 @@
       [aria-disabled="true"]
     ) {
     background-color: var(--colorBrandBackgroundSelected);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
     color: var(--colorNeutralForegroundOnBrand);
   }
 
@@ -92,6 +92,22 @@
     ) {
     background-color: var(--colorTransparentBackground);
     border-color: var(--colorNeutralStroke1);
+  }
+
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="outline"][data-pressed]:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ),
+  [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="outline"][data-mixed]:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ) {
+    background-color: var(--colorNeutralBackground1Selected);
+    border-color: var(--colorNeutralStroke1Selected);
+    border-width: var(--strokeWidthThick, 2px);
+    color: var(--colorNeutralForeground1Selected);
   }
 
   [data-fluent="toggle-button"][data-slot="toggle"][data-appearance="subtle"]:not(
@@ -167,6 +183,7 @@
     min-height: 24px;
     padding: 3px var(--spacingHorizontalS, 8px);
     font-size: var(--fontSizeBase200, 12px);
+    font-weight: var(--fontWeightRegular, 400);
     line-height: var(--lineHeightBase200, 16px);
   }
 

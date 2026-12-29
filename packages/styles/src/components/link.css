@@ -6,15 +6,15 @@
     border: none;
     background: transparent;
     font-family: var(--fontFamilyBase);
-    font-size: inherit;
+    font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: inherit;
+    line-height: var(--lineHeightBase300);
     color: var(--colorBrandForegroundLink);
     text-decoration: none;
     text-align: inherit;
     cursor: pointer;
     user-select: text;
-    border-radius: var(--borderRadiusSmall);
+    border-radius: 0;
   }
 
   [data-fluent="link"]:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -28,6 +28,8 @@
   }
 
   [data-fluent="link"][data-inline="true"] {
+    font-size: inherit;
+    line-height: inherit;
     text-decoration: underline;
   }
 

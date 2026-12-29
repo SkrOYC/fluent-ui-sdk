@@ -2,7 +2,12 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { checkServer, mount } from "@ui-sdk/core/testing";
 import * as fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
-import { overflow, type OverflowAxis, type OverflowDirection } from "./index.js";
+import {
+  computeOverflowingIds,
+  overflow,
+  type OverflowAxis,
+  type OverflowDirection,
+} from "./index.js";
 import { must } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
@@ -20,6 +25,16 @@ const MARKUP = `
 afterEach(() => {
   document.body.innerHTML = "";
 });
+
+const makeItem = (id: string, width: number, priority: number, pinned = false) => {
+  const el = document.createElement("button");
+  el.setAttribute("data-fluent", "overflow-item");
+  el.setAttribute("data-value", id);
+  el.setAttribute("data-priority", String(priority));
+  if (pinned) el.setAttribute("data-pinned", "");
+  Object.defineProperty(el, "offsetWidth", { value: width, configurable: true });
+  return el;
+};
 
 describe("overflow primitive", () => {
   it("tracks overflowing items, respects pinned items, toggles menu-trigger visibility, and resets cleanly", () => {
@@ -172,5 +187,92 @@ describe("overflow primitive", () => {
       ),
       { numRuns: 30 },
     );
+  });
+
+  it("computes overflowing ids without double-counting divider gaps, respects padding, and ignores nested overflow items", () => {
+    const root = document.createElement("div");
+    root.setAttribute("data-fluent", "overflow");
+    Object.defineProperty(root, "clientWidth", { value: 180, configurable: true });
+
+    const divider = document.createElement("div");
+    divider.setAttribute("data-fluent", "overflow-divider");
+    Object.defineProperty(divider, "offsetWidth", { value: 4, configurable: true });
+
+    const nestedRoot = document.createElement("div");
+    nestedRoot.setAttribute("data-fluent", "overflow");
+    nestedRoot.appendChild(makeItem("nested-item", 200, 0));
+
+    const trigger = document.createElement("button");
+    trigger.setAttribute("data-fluent", "overflow-menu-trigger");
+    Object.defineProperty(trigger, "offsetWidth", { value: 32, configurable: true });
+
+    root.append(
+      makeItem("a", 60, 1),
+      divider,
+      makeItem("b", 60, 2),
+      makeItem("pinned", 50, 0, true),
+      nestedRoot,
+      trigger,
+    );
+    document.body.appendChild(root);
+
+    const cache = new Map<string, number>();
+    const result = computeOverflowingIds(
+      root,
+      {
+        overflowAxis: "horizontal",
+        overflowDirection: "end",
+        minimumVisible: 1,
+        padding: 10,
+        overflowingIds: [],
+        label: "Test",
+      },
+      cache,
+    );
+
+    expect(result).toEqual(["a"]);
+    expect(cache.has("nested-item")).toBe(false);
+  });
+
+  it("returns no overflow when total size fits inside container minus padding", () => {
+    const root = document.createElement("div");
+    root.setAttribute("data-fluent", "overflow");
+    Object.defineProperty(root, "clientWidth", { value: 200, configurable: true });
+
+    const el = document.createElement("button");
+    el.setAttribute("data-fluent", "overflow-item");
+    el.setAttribute("data-value", "only");
+    Object.defineProperty(el, "offsetWidth", { value: 180, configurable: true });
+    root.appendChild(el);
+    document.body.appendChild(root);
+
+    const cache = new Map<string, number>();
+    const fits = computeOverflowingIds(
+      root,
+      {
+        overflowAxis: "horizontal",
+        overflowDirection: "end",
+        minimumVisible: 0,
+        padding: 20,
+        overflowingIds: [],
+        label: "Test",
+      },
+      cache,
+    );
+    expect(fits).toEqual([]);
+
+    const overflows = computeOverflowingIds(
+      root,
+      {
+        overflowAxis: "horizontal",
+        overflowDirection: "end",
+        minimumVisible: 0,
+        padding: 30,
+        overflowingIds: [],
+        label: "Test",
+      },
+      cache,
+    );
+    expect(overflows).toEqual(["only"]);
   });
 });

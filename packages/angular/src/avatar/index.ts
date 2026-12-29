@@ -1,4 +1,5 @@
-import { Directive, input } from "@angular/core";
+import { Directive, computed, input } from "@angular/core";
+import { resolveAvatarColorfulPalette } from "@fluent-ui-sdk/primitives/avatar";
 import { Avatar as UiAvatar, AvatarFallback, AvatarImage } from "@ui-sdk/angular/avatar";
 
 export type AvatarShape = "circular" | "square";
@@ -21,7 +22,10 @@ export type AvatarSize = 16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 56 | 64 | 72 | 
     "[attr.data-shape]": "shape()",
     "[attr.data-size]": "size()",
     "[attr.data-color]": "color()",
+    "[attr.data-color-palette]": "colorPalette()",
     "[attr.data-active]": "active()",
+    "[attr.role]": "resolvedRole()",
+    "[attr.aria-label]": "resolvedLabel()",
   },
 })
 export class Avatar {
@@ -29,6 +33,18 @@ export class Avatar {
   readonly size = input<AvatarSize>(32);
   readonly color = input<AvatarColor>("neutral");
   readonly active = input<AvatarActive>("unset");
+  readonly name = input<string | undefined>(undefined);
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
+
+  readonly resolvedLabel = computed(() => this.ariaLabel() ?? this.name() ?? null);
+  readonly resolvedRole = computed(() => (this.resolvedLabel() ? "img" : null));
+  readonly colorPalette = computed(() => {
+    if (this.color() !== "colorful") {
+      return null;
+    }
+    const seed = this.name() ?? this.ariaLabel();
+    return resolveAvatarColorfulPalette(seed) ?? null;
+  });
 }
 
 export { AvatarFallback, AvatarImage };

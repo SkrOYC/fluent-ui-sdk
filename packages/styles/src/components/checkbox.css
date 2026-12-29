@@ -10,7 +10,7 @@
     border: var(--strokeWidthThin, 1px) solid var(--colorNeutralStrokeAccessible);
     border-radius: var(--borderRadiusSmall, 2px);
     background-color: var(--colorTransparentBackground);
-    color: var(--colorNeutralForegroundOnBrand);
+    color: var(--colorNeutralForegroundInverted);
     cursor: pointer;
     transition:
       background-color var(--durationFaster, 100ms) var(--curveEasyEase, ease),
@@ -31,16 +31,24 @@
   }
 
   [data-fluent="checkbox"][data-slot="checkbox"][data-checked],
-  [data-fluent="checkbox"][data-slot="checkbox"][data-indeterminate] {
+  [data-fluent="checkbox"][data-slot="checkbox"][aria-checked="true"],
+  [data-fluent="checkbox"][data-slot="checkbox"][data-indeterminate],
+  [data-fluent="checkbox"][data-slot="checkbox"][aria-checked="mixed"] {
     background-color: var(--colorCompoundBrandBackground);
     border-color: var(--colorCompoundBrandBackground);
-    color: var(--colorNeutralForegroundOnBrand);
+    color: var(--colorNeutralForegroundInverted);
   }
 
   [data-fluent="checkbox"][data-slot="checkbox"][data-checked]:hover:not(:disabled):not(
       [data-disabled]
     ),
+  [data-fluent="checkbox"][data-slot="checkbox"][aria-checked="true"]:hover:not(:disabled):not(
+      [data-disabled]
+    ),
   [data-fluent="checkbox"][data-slot="checkbox"][data-indeterminate]:hover:not(:disabled):not(
+      [data-disabled]
+    ),
+  [data-fluent="checkbox"][data-slot="checkbox"][aria-checked="mixed"]:hover:not(:disabled):not(
       [data-disabled]
     ) {
     background-color: var(--colorCompoundBrandBackgroundHover);

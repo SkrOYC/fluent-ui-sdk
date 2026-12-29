@@ -6,6 +6,7 @@ export type CheckboxSize = "medium" | "large";
 export interface FluentCheckboxOptions {
   shape?: CheckboxShape;
   size?: CheckboxSize;
+  indeterminate?: boolean;
 }
 
 export function applyFluentCheckbox(
@@ -15,4 +16,7 @@ export function applyFluentCheckbox(
   checkbox.setAttribute("data-fluent", "checkbox");
   checkbox.setAttribute("data-shape", options.shape ?? "square");
   checkbox.setAttribute("data-size", options.size ?? "medium");
+  if (options.indeterminate) {
+    checkbox.setAttribute("checked", "indeterminate");
+  }
 }

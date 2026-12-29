@@ -95,13 +95,11 @@
     background-color: var(--fluent-slider-thumb-bg);
     border: var(--strokeWidthThin) solid var(--fluent-slider-thumb-border);
     box-shadow: var(--shadow2);
-    transform: translate(-50%, -50%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition:
-      transform var(--durationFaster) var(--curveEasyEase),
       background-color var(--durationFaster) var(--curveEasyEase),
       border-color var(--durationFaster) var(--curveEasyEase);
   }
@@ -124,7 +122,6 @@
     bottom: var(--slider-thumb-position, 0%);
     inset-inline: 0;
     margin-inline: auto;
-    transform: translateY(50%);
   }
 
   [data-fluent="slider"]:not([data-disabled]):hover {

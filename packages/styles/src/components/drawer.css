@@ -6,6 +6,11 @@
     z-index: 1000000;
   }
 
+  dialog[data-fluent="drawer-content"] {
+    margin: 0;
+    border: none;
+  }
+
   [data-fluent="drawer-content"]:not([hidden]) {
     position: relative;
     box-sizing: border-box;
@@ -28,6 +33,12 @@
     outline: none;
   }
 
+  [data-fluent="drawer-content"][data-type="inline"]:not([hidden]) {
+    height: 100%;
+    max-height: 100%;
+    box-shadow: none;
+  }
+
   [data-fluent="drawer-content"][data-size="small"] {
     width: 320px;
   }
@@ -44,22 +55,34 @@
     width: 100vw;
   }
 
-  [data-fluent="drawer-content"][data-side="bottom"] {
+  [data-fluent="drawer-content"][data-side="bottom"],
+  [data-fluent="drawer-content"][data-side="top"] {
     width: 100vw;
     height: 320px;
+  }
+
+  [data-fluent="drawer-content"][data-side="bottom"] {
     border-start-start-radius: var(--borderRadiusXLarge);
     border-start-end-radius: var(--borderRadiusXLarge);
   }
 
-  [data-fluent="drawer-content"][data-side="bottom"][data-size="medium"] {
+  [data-fluent="drawer-content"][data-side="top"] {
+    border-end-start-radius: var(--borderRadiusXLarge);
+    border-end-end-radius: var(--borderRadiusXLarge);
+  }
+
+  [data-fluent="drawer-content"][data-side="bottom"][data-size="medium"],
+  [data-fluent="drawer-content"][data-side="top"][data-size="medium"] {
     height: 592px;
   }
 
-  [data-fluent="drawer-content"][data-side="bottom"][data-size="large"] {
+  [data-fluent="drawer-content"][data-side="bottom"][data-size="large"],
+  [data-fluent="drawer-content"][data-side="top"][data-size="large"] {
     height: 940px;
   }
 
-  [data-fluent="drawer-content"][data-side="bottom"][data-size="full"] {
+  [data-fluent="drawer-content"][data-side="bottom"][data-size="full"],
+  [data-fluent="drawer-content"][data-side="top"][data-size="full"] {
     height: 100vh;
   }
 
@@ -77,6 +100,12 @@
     border-inline-end: none;
     border-inline-start: none;
     border-top: 1px solid var(--colorNeutralStroke1);
+  }
+
+  [data-fluent="drawer-content"][data-side="top"][data-separator="true"] {
+    border-inline-end: none;
+    border-inline-start: none;
+    border-bottom: 1px solid var(--colorNeutralStroke1);
   }
 
   [data-fluent="drawer-content"]:focus-visible {

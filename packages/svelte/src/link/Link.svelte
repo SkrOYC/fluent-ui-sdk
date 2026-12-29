@@ -9,15 +9,91 @@
   interface Props extends UiButtonProps {
     appearance?: LinkAppearance;
     inline?: boolean;
+    href?: string;
+    target?: string;
+    rel?: string;
   }
 
-  let { appearance = "default", inline = false, children, ...rest }: Props = $props();
+  let {
+    appearance = "default",
+    inline = false,
+    href,
+    target,
+    rel,
+    disabled,
+    id,
+    title,
+    class: className,
+    "aria-label": ariaLabel,
+    children,
+    onclick,
+    ...rest
+  }: Props = $props();
+
+  function pickSafeAnchorAttrs(source: Record<string, unknown>): Record<string, unknown> {
+    const result: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(source)) {
+      if (
+        key.startsWith("aria-") ||
+        key.startsWith("data-") ||
+        key === "role" ||
+        key === "lang" ||
+        key === "dir" ||
+        key === "download" ||
+        key === "hreflang" ||
+        key === "referrerpolicy"
+      ) {
+        result[key] = value;
+      }
+    }
+    return result;
+  }
+
+  const safeAnchorAttrs = $derived(pickSafeAnchorAttrs(rest));
 </script>
 
-<UiButton
-  data-fluent="link"
-  data-appearance={appearance}
-  data-inline={inline ? "true" : undefined}
-  {...rest}
-  {children}
-/>
+{#if href !== undefined}
+  <a
+    {...safeAnchorAttrs}
+    data-fluent="link"
+    data-appearance={appearance}
+    data-inline={inline ? "true" : undefined}
+    href={disabled ? undefined : href}
+    {target}
+    {rel}
+    {id}
+    {title}
+    class={typeof className === "string" ? className : undefined}
+    aria-label={ariaLabel}
+    aria-disabled={disabled ? "true" : rest["aria-disabled"]}
+    onclick={
+      onclick
+        ? (event) => {
+            if (disabled) {
+              event.preventDefault();
+              return;
+            }
+            onclick(event, { source: event.detail === 0 ? "keyboard" : "mouse" });
+          }
+        : undefined
+    }
+  >
+    {#if children}
+      {@render children({ disabled: Boolean(disabled), pending: false, error: undefined })}
+    {/if}
+  </a>
+{:else}
+  <UiButton
+    data-fluent="link"
+    data-appearance={appearance}
+    data-inline={inline ? "true" : undefined}
+    {disabled}
+    {id}
+    {title}
+    class={className}
+    aria-label={ariaLabel}
+    {onclick}
+    {...rest}
+    {children}
+  />
+{/if}

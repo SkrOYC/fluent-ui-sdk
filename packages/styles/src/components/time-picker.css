@@ -4,6 +4,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacingHorizontalXXS);
+    direction: ltr;
     min-height: 32px;
     padding: 0 var(--spacingHorizontalSNudge);
     font-family: var(--fontFamilyBase);
@@ -64,24 +65,50 @@
 
   [data-fluent="time-picker"][data-appearance="filled-darker"] {
     background-color: var(--colorNeutralBackground3);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
   }
 
   [data-fluent="time-picker"][data-appearance="filled-lighter"] {
     background-color: var(--colorNeutralBackground1);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
   }
 
+  [data-fluent="time-picker"] input,
   [data-fluent="time-picker"] [data-segment],
   [data-fluent="time-picker-segment"] {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     padding: 1px var(--spacingHorizontalXXS);
+    border: none;
     border-radius: var(--borderRadiusSmall);
+    background: transparent;
+    color: inherit;
+    font: inherit;
     font-variant-numeric: tabular-nums;
+    text-align: center;
     outline: none;
+    appearance: none;
   }
 
+  [data-fluent="time-picker"] button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px var(--spacingHorizontalXS);
+    border: none;
+    border-radius: var(--borderRadiusSmall);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  [data-fluent="time-picker"] button:hover:not(:disabled) {
+    background-color: var(--colorSubtleBackgroundHover);
+  }
+
+  [data-fluent="time-picker"] input:focus,
   [data-fluent="time-picker"] [data-segment]:focus,
   [data-fluent="time-picker-segment"]:focus {
     background-color: var(--colorBrandBackground);

@@ -46,7 +46,7 @@
   /* Appearance: filled-darker */
   [data-fluent="textarea"][data-appearance="filled-darker"] {
     background: var(--colorNeutralBackground3);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
   }
 
   [data-fluent="textarea"][data-appearance="filled-darker"]:hover:not(
@@ -61,7 +61,7 @@
   /* Appearance: filled-lighter */
   [data-fluent="textarea"][data-appearance="filled-lighter"] {
     background: var(--colorNeutralBackground1);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
   }
 
   [data-fluent="textarea"][data-appearance="filled-lighter"]:hover:not(
@@ -76,7 +76,7 @@
   /* Appearance: filled-darker-shadow */
   [data-fluent="textarea"][data-appearance="filled-darker-shadow"] {
     background: var(--colorNeutralBackground3);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
     box-shadow: var(--shadow2);
   }
 
@@ -92,7 +92,7 @@
   /* Appearance: filled-lighter-shadow */
   [data-fluent="textarea"][data-appearance="filled-lighter-shadow"] {
     background: var(--colorNeutralBackground1);
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
     box-shadow: var(--shadow2);
   }
 

@@ -1,3 +1,4 @@
+import { resolveAvatarColorfulPalette } from "@fluent-ui-sdk/primitives/avatar";
 import { Avatar as UiAvatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
 import type { ComponentProps } from "react";
 
@@ -11,6 +12,7 @@ export type AvatarProps = ComponentProps<typeof UiAvatar> & {
   size?: AvatarSize;
   color?: AvatarColor;
   active?: AvatarActive;
+  name?: string;
 };
 
 export function Avatar({
@@ -18,14 +20,25 @@ export function Avatar({
   size = 32,
   color = "neutral",
   active = "unset",
+  name,
+  role,
+  "aria-label": ariaLabel,
   ...props
 }: AvatarProps) {
+  const resolvedLabel = ariaLabel ?? name;
+  const seed = name ?? (typeof ariaLabel === "string" ? ariaLabel : undefined);
+  const colorPalette = color === "colorful" ? resolveAvatarColorfulPalette(seed) : undefined;
+  const resolvedRole = role ?? (resolvedLabel ? "img" : undefined);
+
   return (
     <UiAvatar
+      role={resolvedRole}
+      aria-label={resolvedLabel}
       data-fluent="avatar"
       data-shape={shape}
       data-size={String(size)}
       data-color={color}
+      data-color-palette={colorPalette}
       data-active={active}
       {...props}
     />

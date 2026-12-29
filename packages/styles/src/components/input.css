@@ -51,7 +51,7 @@
   }
 
   [data-fluent="input"][data-slot="input"][data-appearance="filled-darker"] {
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
     background-color: var(--colorNeutralBackground3);
   }
 
@@ -62,7 +62,7 @@
   }
 
   [data-fluent="input"][data-slot="input"][data-appearance="filled-lighter"] {
-    border-color: transparent;
+    border-color: var(--colorTransparentStroke);
     background-color: var(--colorNeutralBackground1);
   }
 
