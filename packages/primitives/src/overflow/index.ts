@@ -202,7 +202,7 @@ export function computeOverflowingIds(
     return [];
   }
 
-  const available = Math.max(0, containerSize - padding - triggerReserve - dividerTotal);
+  const available = Math.max(0, containerSize - padding - triggerReserve);
   const candidates = items
     .filter((item) => !item.pinned && item.id !== "")
     .toSorted((a, b) => {
@@ -216,7 +216,7 @@ export function computeOverflowingIds(
   const hiddenByGroup = new Map<string, number>();
   let visibleCount = items.length;
   let visibleDividers = dividers.length;
-  let usedSize = itemsOnlySize + totalGaps;
+  let usedSize = itemsOnlySize + dividerTotal + totalGaps;
 
   for (const candidate of candidates) {
     if (usedSize <= available || visibleCount <= minimumVisible) {

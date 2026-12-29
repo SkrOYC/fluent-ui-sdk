@@ -27,8 +27,8 @@ const errors = [];
 function stripCommentsAndStrings(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/url\(\s*[^)]*\)/gi, "url()")
-    .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+    .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""')
+    .replace(/url\(\s*[^)]*\)/gi, "url()");
 }
 
 function stripCommentsOnly(css) {
@@ -54,7 +54,12 @@ function checkBalancedBraces(file, css) {
   }
 }
 
-function checkAllRulesLayered(file, cleanedCss, allowedLayerNames) {
+function checkAllRulesLayered(
+  file,
+  cleanedCss,
+  allowedLayerNames,
+  allowTopLevelStatements = false,
+) {
   let depth = 0;
   let segment = "";
   for (let i = 0; i < cleanedCss.length; i++) {
@@ -72,7 +77,10 @@ function checkAllRulesLayered(file, cleanedCss, allowedLayerNames) {
         depth++;
       } else if (ch === ";") {
         const stmt = segment.trim();
-        if (stmt.length > 0 && !/^@(?:import|charset|layer)\b/.test(stmt)) {
+        if (
+          stmt.length > 0 &&
+          (!allowTopLevelStatements || !/^@(?:import|charset|layer)\b/.test(stmt))
+        ) {
           errors.push(
             `${relative(PKG_DIR, file)}: unexpected top-level statement "${stmt.slice(0, 60)}"`,
           );
@@ -114,12 +122,22 @@ const baseCss = readFileSync(basePath, "utf8");
 const baseNoComments = stripCommentsOnly(baseCss);
 const baseCleaned = stripCommentsAndStrings(baseCss);
 checkBalancedBraces(basePath, baseCss);
-checkAllRulesLayered(basePath, baseCleaned, new Set(["fluent-base", "fluent"]));
-if (
-  !/@layer\s+ui-sdk\s*,\s*fluent-tokens\s*,\s*fluent-base\s*,\s*fluent\s*;/.test(baseNoComments)
-) {
+checkAllRulesLayered(basePath, baseCleaned, new Set(["fluent-base", "fluent"]), true);
+const layerOrderMatch = baseNoComments.match(
+  /@layer\s+ui-sdk\s*,\s*fluent-tokens\s*,\s*fluent-base\s*,\s*fluent\s*;/,
+);
+const firstImportIdx = baseNoComments.indexOf("@import");
+const firstBraceIdx = baseNoComments.indexOf("{");
+if (!layerOrderMatch) {
   errors.push(
     "src/base.css: must declare explicit layer order @layer ui-sdk, fluent-tokens, fluent-base, fluent;",
+  );
+} else if (
+  (firstImportIdx !== -1 && layerOrderMatch.index > firstImportIdx) ||
+  (firstBraceIdx !== -1 && layerOrderMatch.index > firstBraceIdx)
+) {
+  errors.push(
+    "src/base.css: @layer ui-sdk, fluent-tokens, fluent-base, fluent; must precede @import and rule blocks",
   );
 }
 if (!/@layer\s+fluent-base\s*\{/.test(baseNoComments)) {
