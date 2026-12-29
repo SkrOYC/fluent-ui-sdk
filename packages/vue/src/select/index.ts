@@ -1,4 +1,5 @@
-import { type Component, defineComponent, h, type PropType } from "vue";
+import { wrapSimple } from "../internal/index.js";
+import { defineComponent, h, type PropType } from "vue";
 import {
   SelectArrow as UiSelectArrow,
   SelectClear as UiSelectClear,
@@ -27,16 +28,6 @@ export type SelectAppearance = "outline" | "underline" | "filled-darker" | "fill
 export type SelectSize = "small" | "medium" | "large";
 
 export { Select, SelectItems, createSelectController } from "@ui-sdk/vue/select";
-
-function wrapSimple(name: string, Comp: Component, fluentTag: string) {
-  return defineComponent({
-    name,
-    inheritAttrs: false,
-    setup(_, { attrs, slots }) {
-      return () => h(Comp, { ...attrs, "data-fluent": fluentTag }, slots);
-    },
-  });
-}
 
 export const SelectLabel = wrapSimple("FluentSelectLabel", UiSelectLabel, "select-label");
 

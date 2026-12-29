@@ -21,18 +21,9 @@ import {
   type ToolbarSeparatorState,
   type ToolbarState,
 } from "@ui-sdk/solid/toolbar";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
-
-function mergeClass<S>(
-  base: string,
-  cls: JSX.ClassValue | ((state: S) => JSX.ClassValue) | undefined,
-): JSX.ClassValue | ((state: S) => JSX.ClassValue) {
-  if (typeof cls === "function") {
-    return (state: S) => [base, cls(state)];
-  }
-  return [base, cls];
-}
+import { mergeClass } from "../internal/index.js";
 
 export type FluentToolbarSize = "small" | "medium" | "large";
 export type FluentToolbarButtonAppearance = "primary" | "subtle" | "transparent";
@@ -42,12 +33,13 @@ export type ToolbarProps = ComponentProps<typeof UiToolbar> & {
 };
 
 export function Toolbar(props: ToolbarProps): JSX.Element {
+  const rest = omit(props, "size", "class");
   return (
     <UiToolbar
+      {...rest}
       data-fluent="toolbar"
       data-size={props.size ?? "medium"}
       class={mergeClass("fluent-toolbar", props.class)}
-      {...props}
     />
   );
 }
@@ -57,12 +49,13 @@ export type ToolbarButtonProps = ComponentProps<typeof UiToolbarButton> & {
 };
 
 export function ToolbarButton(props: ToolbarButtonProps): JSX.Element {
+  const rest = omit(props, "appearance", "class");
   return (
     <UiToolbarButton
+      {...rest}
       data-fluent="toolbar-button"
       data-appearance={props.appearance ?? "subtle"}
       class={mergeClass("fluent-toolbar-button", props.class)}
-      {...props}
     />
   );
 }
@@ -70,11 +63,12 @@ export function ToolbarButton(props: ToolbarButtonProps): JSX.Element {
 export type ToolbarLinkProps = ComponentProps<typeof UiToolbarLink>;
 
 export function ToolbarLink(props: ToolbarLinkProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiToolbarLink
+      {...rest}
       data-fluent="toolbar-link"
       class={mergeClass("fluent-toolbar-link", props.class)}
-      {...props}
     />
   );
 }
@@ -82,11 +76,12 @@ export function ToolbarLink(props: ToolbarLinkProps): JSX.Element {
 export type ToolbarInputProps = ComponentProps<typeof UiToolbarInput>;
 
 export function ToolbarInput(props: ToolbarInputProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiToolbarInput
+      {...rest}
       data-fluent="toolbar-input"
       class={mergeClass("fluent-toolbar-input", props.class)}
-      {...props}
     />
   );
 }
@@ -94,11 +89,12 @@ export function ToolbarInput(props: ToolbarInputProps): JSX.Element {
 export type ToolbarGroupProps = ComponentProps<typeof UiToolbarGroup>;
 
 export function ToolbarGroup(props: ToolbarGroupProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiToolbarGroup
+      {...rest}
       data-fluent="toolbar-group"
       class={mergeClass("fluent-toolbar-group", props.class)}
-      {...props}
     />
   );
 }
@@ -106,11 +102,12 @@ export function ToolbarGroup(props: ToolbarGroupProps): JSX.Element {
 export type ToolbarDividerProps = ComponentProps<typeof UiToolbarSeparator>;
 
 export function ToolbarDivider(props: ToolbarDividerProps): JSX.Element {
+  const rest = omit(props, "class");
   return (
     <UiToolbarSeparator
+      {...rest}
       data-fluent="toolbar-divider"
       class={mergeClass("fluent-toolbar-divider", props.class)}
-      {...props}
     />
   );
 }

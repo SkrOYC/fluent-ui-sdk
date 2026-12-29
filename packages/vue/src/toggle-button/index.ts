@@ -7,6 +7,7 @@ export type ToggleButtonShape = "rounded" | "circular" | "square";
 
 export const ToggleButton = defineComponent({
   name: "FluentToggleButton",
+  inheritAttrs: false,
   props: {
     appearance: {
       type: String as PropType<ToggleButtonAppearance>,

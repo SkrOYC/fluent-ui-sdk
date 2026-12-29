@@ -9,7 +9,7 @@ import {
   PopoverTrigger,
   createPopoverController,
 } from "@ui-sdk/solid/popover";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type PopoverAppearance = "default" | "brand" | "inverted";
 export type PopoverSize = "small" | "medium" | "large";
@@ -20,9 +20,10 @@ export type PopoverContentProps = ComponentProps<typeof UiPopoverContent> & {
 };
 
 export function PopoverContent(props: PopoverContentProps) {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiPopoverContent
-      {...props}
+      {...rest}
       data-fluent="popover-content"
       data-appearance={props.appearance ?? "default"}
       data-size={props.size ?? "medium"}

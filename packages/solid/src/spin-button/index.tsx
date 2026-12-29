@@ -9,7 +9,7 @@ import {
   createNumberInputController,
 } from "@ui-sdk/solid/number-input";
 import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type SpinButtonAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type SpinButtonSize = "small" | "medium";
@@ -20,9 +20,10 @@ export type SpinButtonProps = ComponentProps<typeof UiNumberInput> & {
 };
 
 export function SpinButton(props: SpinButtonProps): JSX.Element {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiNumberInput
-      {...props}
+      {...rest}
       data-fluent="spin-button"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}

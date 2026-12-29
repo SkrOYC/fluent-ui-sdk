@@ -11,5 +11,6 @@
 
 <ColorPickerSwatches
   {...rest}
+  data-fluent="swatch-picker-group"
   class={className ? `fluent-swatch-picker-group ${className}` : "fluent-swatch-picker-group"}
 />

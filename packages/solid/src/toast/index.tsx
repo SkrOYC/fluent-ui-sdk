@@ -10,7 +10,7 @@ import {
   toast,
   type ToastRegionProps as UiToastRegionProps,
 } from "@ui-sdk/solid/toast";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type FluentToastAppearance = "default" | "inverted";
 export type FluentToastIntent = "info" | "success" | "warning" | "error";
@@ -33,9 +33,10 @@ export function ToastRegion(props: ToastRegionProps) {
 }
 
 export function Toast(props: ToastProps) {
+  const rest = omit(props, "appearance", "intent");
   return (
     <UiToast
-      {...props}
+      {...rest}
       data-fluent="toast"
       data-appearance={props.appearance ?? "default"}
       data-intent={props.intent}

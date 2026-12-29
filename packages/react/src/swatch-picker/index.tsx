@@ -9,6 +9,7 @@ import {
   ColorPickerSwatchItem,
   createColorPickerController,
 } from "@ui-sdk/react/color-picker";
+import { mergeClass } from "../internal/index.js";
 
 export type SwatchPickerSize = "extra-small" | "small" | "medium" | "large";
 export type SwatchPickerShape = "square" | "rounded" | "circular";
@@ -30,6 +31,7 @@ export function SwatchPicker({
   return (
     <ColorPicker
       {...props}
+      data-fluent="swatch-picker"
       data-size={size}
       data-shape={shape}
       data-layout={layout}
@@ -44,6 +46,7 @@ export function SwatchPickerGroup({ className, ...props }: SwatchPickerGroupProp
   return (
     <ColorPickerSwatches
       {...props}
+      data-fluent="swatch-picker-group"
       className={mergeClass("fluent-swatch-picker-group", className)}
     />
   );
@@ -53,7 +56,11 @@ export type ColorSwatchProps = ComponentProps<typeof ColorPickerSwatchItem>;
 
 export function ColorSwatch({ className, ...props }: ColorSwatchProps) {
   return (
-    <ColorPickerSwatchItem {...props} className={mergeClass("fluent-color-swatch", className)} />
+    <ColorPickerSwatchItem
+      {...props}
+      data-fluent="swatch-picker-swatch"
+      className={mergeClass("fluent-color-swatch", className)}
+    />
   );
 }
 
@@ -63,6 +70,7 @@ export function SwatchPickerPreview({ className, ...props }: SwatchPickerPreview
   return (
     <ColorPickerSwatch
       {...props}
+      data-fluent="swatch-picker-preview"
       className={mergeClass("fluent-swatch-picker-preview", className)}
     />
   );
@@ -72,7 +80,11 @@ export type SwatchPickerInputProps = ComponentProps<typeof ColorPickerInput>;
 
 export function SwatchPickerInput({ className, ...props }: SwatchPickerInputProps) {
   return (
-    <ColorPickerInput {...props} className={mergeClass("fluent-swatch-picker-input", className)} />
+    <ColorPickerInput
+      {...props}
+      data-fluent="swatch-picker-input"
+      className={mergeClass("fluent-swatch-picker-input", className)}
+    />
   );
 }
 
@@ -92,16 +104,3 @@ export type {
   ColorPickerValueChangeDetails,
   ColorPickerValueCommitDetails,
 } from "@ui-sdk/react/color-picker";
-
-function mergeClass<S>(
-  base: string,
-  cls: string | ((state: S) => string | undefined) | undefined,
-): string | ((state: S) => string) {
-  if (typeof cls === "function") {
-    return (state: S) => {
-      const extra = cls(state);
-      return extra ? `${base} ${extra}` : base;
-    };
-  }
-  return cls ? `${base} ${cls}` : base;
-}

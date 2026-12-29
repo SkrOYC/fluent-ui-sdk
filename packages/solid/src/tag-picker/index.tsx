@@ -10,7 +10,7 @@ import {
   toText,
 } from "@ui-sdk/solid/token-input";
 import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type TagPickerAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type TagPickerSize = "medium" | "large" | "extra-large";
@@ -29,9 +29,10 @@ export type TagPickerControlProps = ComponentProps<typeof UiTokenInputEditor> & 
 };
 
 export function TagPickerControl(props: TagPickerControlProps): JSX.Element {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiTokenInputEditor
-      {...props}
+      {...rest}
       data-fluent="tag-picker-control"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}
@@ -45,9 +46,10 @@ export type TagPickerTagProps = ComponentProps<typeof UiTokenInputToken> & {
 };
 
 export function TagPickerTag(props: TagPickerTagProps): JSX.Element {
+  const rest = omit(props, "appearance", "shape");
   return (
     <UiTokenInputToken
-      {...props}
+      {...rest}
       data-fluent="tag-picker-tag"
       data-appearance={props.appearance ?? "filled"}
       data-shape={props.shape ?? "rounded"}

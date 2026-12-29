@@ -1,4 +1,5 @@
 import "@ui-sdk/web/slider";
+import { tagFluentParts } from "../internal/index.js";
 
 export type SliderSize = "small" | "medium";
 
@@ -7,25 +8,17 @@ export function applyFluentSlider(
   options: {
     size?: SliderSize;
   } = {},
-): void {
+): () => void {
   el.setAttribute("data-fluent", "slider");
   el.setAttribute("data-size", options.size ?? "medium");
 
-  for (const control of el.querySelectorAll("ui-slider-control")) {
-    control.setAttribute("data-fluent", "slider-control");
-  }
-  for (const track of el.querySelectorAll("ui-slider-track")) {
-    track.setAttribute("data-fluent", "slider-track");
-  }
-  for (const indicator of el.querySelectorAll("ui-slider-indicator")) {
-    indicator.setAttribute("data-fluent", "slider-indicator");
-  }
-  for (const thumb of el.querySelectorAll("ui-slider-thumb")) {
-    thumb.setAttribute("data-fluent", "slider-thumb");
-  }
-  for (const value of el.querySelectorAll("ui-slider-value")) {
-    value.setAttribute("data-fluent", "slider-value");
-  }
+  return tagFluentParts(el, [
+    { selector: "ui-slider-control", fluent: "slider-control" },
+    { selector: "ui-slider-track", fluent: "slider-track" },
+    { selector: "ui-slider-indicator", fluent: "slider-indicator" },
+    { selector: "ui-slider-thumb", fluent: "slider-thumb" },
+    { selector: "ui-slider-value", fluent: "slider-value" },
+  ]);
 }
 
 export { createSliderController } from "@ui-sdk/core/slider";

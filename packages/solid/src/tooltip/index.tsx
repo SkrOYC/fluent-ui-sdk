@@ -6,7 +6,7 @@ import {
   TooltipTrigger,
   createTooltipController,
 } from "@ui-sdk/solid/tooltip";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type TooltipAppearance = "normal" | "inverted";
 
@@ -15,9 +15,10 @@ export type TooltipContentProps = ComponentProps<typeof UiTooltipContent> & {
 };
 
 export function TooltipContent(props: TooltipContentProps) {
+  const rest = omit(props, "appearance");
   return (
     <UiTooltipContent
-      {...props}
+      {...rest}
       data-fluent="tooltip-content"
       data-appearance={props.appearance ?? "normal"}
     />

@@ -9,7 +9,7 @@ import {
   DrawerOutlet,
   DrawerShortcut,
   DrawerTitle as UiDrawerTitle,
-  DrawerTrigger,
+  DrawerTrigger as UiDrawerTrigger,
   createDrawerController,
   sheetPhysics,
 } from "@ui-sdk/angular/drawer";
@@ -72,9 +72,8 @@ export class Drawer {
 
       const resolvedModal = this.uiDrawer.modal() ?? drawerType === "overlay";
       const resolvedSide = this.uiDrawer.side();
-
       const opts: Parameters<typeof this.uiDrawer.handle.instance.setOptions>[0] = {
-        id: "",
+        id: this.uiDrawer.handle.instance.id,
         modal: resolvedModal,
         onOpenChange: (open, details) => {
           this.uiDrawer.beforeOpenChange.emit({ ...details, value: open });
@@ -148,14 +147,35 @@ export class Drawer {
 }
 
 @Directive({
+  selector: "[fluentDrawerTrigger]",
+  standalone: true,
+  hostDirectives: [
+    {
+      directive: UiDrawerTrigger,
+      inputs: ["disabled", "focusableWhenDisabled", "payload", "shortcut", "controller"],
+    },
+  ],
+  host: {
+    "[attr.data-fluent]": "'drawer-trigger'",
+  },
+})
+export class DrawerTrigger {}
+
+@Directive({
   selector: "[fluentDrawerBackdrop]",
   standalone: true,
   hostDirectives: [{ directive: UiDrawerBackdrop }],
   host: {
     "[attr.data-fluent]": "'drawer-backdrop'",
+    "[attr.hidden]": "isInline() ? '' : null",
   },
 })
-export class DrawerBackdrop {}
+export class DrawerBackdrop {
+  private readonly drawer = inject(Drawer, { optional: true });
+  protected isInline(): boolean {
+    return this.drawer?.type() === "inline";
+  }
+}
 
 @Directive({
   selector: "[fluentDrawerContent]",
@@ -168,6 +188,7 @@ export class DrawerBackdrop {}
   ],
   host: {
     "[attr.data-fluent]": "'drawer-content'",
+    "[attr.data-type]": "drawerType()",
     "[attr.data-size]": "size()",
     "[attr.data-separator]": "separator() ? 'true' : null",
   },
@@ -175,6 +196,10 @@ export class DrawerBackdrop {}
 export class DrawerContent {
   readonly size = input<DrawerSize>("small");
   readonly separator = input<boolean>(false);
+  private readonly drawer = inject(Drawer, { optional: true });
+  protected drawerType(): DrawerType {
+    return this.drawer?.type() ?? "overlay";
+  }
 }
 
 @Directive({
@@ -183,9 +208,15 @@ export class DrawerContent {
   hostDirectives: [{ directive: UiDrawerHandle }],
   host: {
     "[attr.data-fluent]": "'drawer-handle'",
+    "[attr.hidden]": "isInline() ? '' : null",
   },
 })
-export class DrawerHandle {}
+export class DrawerHandle {
+  private readonly drawer = inject(Drawer, { optional: true });
+  protected isInline(): boolean {
+    return this.drawer?.type() === "inline";
+  }
+}
 
 @Directive({
   selector: "[fluentDrawerTitle]",
@@ -223,7 +254,7 @@ export class DrawerDescription {}
 })
 export class DrawerClose {}
 
-export { DrawerOutlet, DrawerShortcut, DrawerTrigger, createDrawerController, sheetPhysics };
+export { DrawerOutlet, DrawerShortcut, createDrawerController, sheetPhysics };
 export type {
   DrawerApi,
   DrawerBackdropState,

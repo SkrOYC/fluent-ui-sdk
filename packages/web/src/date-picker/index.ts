@@ -1,4 +1,5 @@
 import "@ui-sdk/web/date-picker";
+import { tagFluentParts } from "../internal/index.js";
 
 export type DatePickerAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type DatePickerSize = "small" | "medium" | "large";
@@ -9,29 +10,19 @@ export function applyFluentDatePicker(
     appearance?: DatePickerAppearance;
     size?: DatePickerSize;
   } = {},
-): void {
+): () => void {
   el.setAttribute("data-fluent", "date-picker");
   el.setAttribute("data-appearance", options.appearance ?? "outline");
   el.setAttribute("data-size", options.size ?? "medium");
 
-  for (const input of el.querySelectorAll("ui-date-picker-input")) {
-    input.setAttribute("data-fluent", "date-picker-input");
-  }
-  for (const trigger of el.querySelectorAll("ui-date-picker-trigger")) {
-    trigger.setAttribute("data-fluent", "date-picker-trigger");
-  }
-  for (const content of el.querySelectorAll("ui-date-picker-content")) {
-    content.setAttribute("data-fluent", "date-picker-content");
-  }
-  for (const hint of el.querySelectorAll("ui-date-picker-hint")) {
-    hint.setAttribute("data-fluent", "date-picker-hint");
-  }
-  for (const clear of el.querySelectorAll("ui-date-picker-clear")) {
-    clear.setAttribute("data-fluent", "date-picker-clear");
-  }
-  for (const preset of el.querySelectorAll("ui-date-picker-preset")) {
-    preset.setAttribute("data-fluent", "date-picker-preset");
-  }
+  return tagFluentParts(el, [
+    { selector: "ui-date-picker-input", fluent: "date-picker-input" },
+    { selector: "ui-date-picker-trigger", fluent: "date-picker-trigger" },
+    { selector: "ui-date-picker-content", fluent: "date-picker-content" },
+    { selector: "ui-date-picker-hint", fluent: "date-picker-hint" },
+    { selector: "ui-date-picker-clear", fluent: "date-picker-clear" },
+    { selector: "ui-date-picker-preset", fluent: "date-picker-preset" },
+  ]);
 }
 
 export { createDatePickerController } from "@ui-sdk/core/date-picker";

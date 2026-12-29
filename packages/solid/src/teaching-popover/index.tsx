@@ -10,7 +10,7 @@ import {
   createPopoverController as createTeachingPopoverController,
 } from "@ui-sdk/solid/popover";
 import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type TeachingPopoverAppearance = "default" | "brand";
 export type TeachingPopoverSize = "small" | "medium" | "large";
@@ -22,9 +22,10 @@ export type TeachingPopoverSurfaceProps = ComponentProps<typeof UiPopoverContent
 };
 
 export function TeachingPopoverSurface(props: TeachingPopoverSurfaceProps) {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiPopoverContent
-      {...props}
+      {...rest}
       data-fluent="teaching-popover-surface"
       data-appearance={props.appearance ?? "default"}
       data-size={props.size ?? "medium"}
@@ -51,9 +52,10 @@ export type TeachingPopoverFooterProps = JSX.HTMLAttributes<HTMLDivElement> & {
   layout?: TeachingPopoverFooterLayout;
 };
 export function TeachingPopoverFooter(props: TeachingPopoverFooterProps) {
+  const rest = omit(props, "layout");
   return (
     <div
-      {...props}
+      {...rest}
       data-fluent="teaching-popover-footer"
       data-layout={props.layout ?? "horizontal"}
     />

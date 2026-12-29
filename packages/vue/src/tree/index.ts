@@ -36,6 +36,7 @@ export const Tree = defineComponent({
         UiTree,
         {
           ...attrs,
+          "data-fluent": "tree",
           "data-size": props.size,
           "data-appearance": props.appearance,
           class: ["fluent-tree", attrs.class],
@@ -61,6 +62,7 @@ export const TreeItem = defineComponent({
         {
           ...attrs,
           value: props.value,
+          "data-fluent": "tree-item",
           class: ["fluent-tree-item", attrs.class],
         },
         slots,
@@ -77,6 +79,7 @@ export const TreeItemLabel = defineComponent({
         UiTreeItemLabel,
         {
           ...attrs,
+          "data-fluent": "tree-item-label",
           class: ["fluent-tree-item-label", attrs.class],
         },
         slots,
@@ -93,6 +96,7 @@ export const TreeItemIndicator = defineComponent({
         UiTreeItemIndicator,
         {
           ...attrs,
+          "data-fluent": "tree-item-indicator",
           class: ["fluent-tree-item-indicator", attrs.class],
         },
         slots,
@@ -109,6 +113,7 @@ export const TreeItemCheckbox = defineComponent({
         UiTreeItemCheckbox,
         {
           ...attrs,
+          "data-fluent": "tree-item-checkbox",
           class: ["fluent-tree-item-checkbox", attrs.class],
         },
         slots,
@@ -125,6 +130,7 @@ export const TreeGroup = defineComponent({
         UiTreeGroup,
         {
           ...attrs,
+          "data-fluent": "tree-group",
           class: ["fluent-tree-group", attrs.class],
         },
         slots,

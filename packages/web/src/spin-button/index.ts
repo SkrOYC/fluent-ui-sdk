@@ -1,4 +1,5 @@
 import "@ui-sdk/web/number-input";
+import { tagFluentParts } from "../internal/index.js";
 
 export type SpinButtonAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type SpinButtonSize = "small" | "medium";
@@ -9,23 +10,17 @@ export function applyFluentSpinButton(
     appearance?: SpinButtonAppearance;
     size?: SpinButtonSize;
   } = {},
-): void {
+): () => void {
   el.setAttribute("data-fluent", "spin-button");
   el.setAttribute("data-appearance", options.appearance ?? "outline");
   el.setAttribute("data-size", options.size ?? "medium");
 
-  for (const group of el.querySelectorAll("ui-number-input-group")) {
-    group.setAttribute("data-fluent", "spin-button-group");
-  }
-  for (const input of el.querySelectorAll("ui-number-input-control input")) {
-    input.setAttribute("data-fluent", "spin-button-input");
-  }
-  for (const inc of el.querySelectorAll("ui-number-input-increment button")) {
-    inc.setAttribute("data-fluent", "spin-button-increment");
-  }
-  for (const dec of el.querySelectorAll("ui-number-input-decrement button")) {
-    dec.setAttribute("data-fluent", "spin-button-decrement");
-  }
+  return tagFluentParts(el, [
+    { selector: "ui-number-input-group", fluent: "spin-button-group" },
+    { selector: "ui-number-input-control input", fluent: "spin-button-input" },
+    { selector: "ui-number-input-increment button", fluent: "spin-button-increment" },
+    { selector: "ui-number-input-decrement button", fluent: "spin-button-decrement" },
+  ]);
 }
 
 export { createNumberInputController as createSpinButtonController } from "@ui-sdk/core/number-input";

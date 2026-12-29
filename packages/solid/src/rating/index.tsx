@@ -4,7 +4,7 @@ import {
   createRatingController,
 } from "@ui-sdk/solid/rating";
 import type { JSX } from "@solidjs/web";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type RatingSize = "small" | "medium" | "large" | "extra-large";
 export type RatingColor = "neutral" | "brand" | "marigold";
@@ -15,9 +15,10 @@ export type RatingProps = ComponentProps<typeof UiRating> & {
 };
 
 export function Rating(props: RatingProps): JSX.Element {
+  const rest = omit(props, "size", "color");
   return (
     <UiRating
-      {...props}
+      {...rest}
       data-fluent="rating"
       data-size={props.size ?? "medium"}
       data-color={props.color ?? "neutral"}

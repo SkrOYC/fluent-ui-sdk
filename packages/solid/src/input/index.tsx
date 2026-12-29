@@ -1,4 +1,4 @@
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import { Input as UiInput, InputClear, InputGroup } from "@ui-sdk/solid/input";
 
 export type InputAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
@@ -10,9 +10,10 @@ export type InputProps = Omit<ComponentProps<typeof UiInput>, "size"> & {
 };
 
 export function Input(props: InputProps) {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiInput
-      {...props}
+      {...rest}
       data-fluent="input"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}

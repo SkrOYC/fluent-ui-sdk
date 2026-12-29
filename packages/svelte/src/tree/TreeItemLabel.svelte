@@ -11,5 +11,6 @@
 
 <UiTreeItemLabel
   {...rest}
+  data-fluent="tree-item-label"
   class={className ? `fluent-tree-item-label ${className}` : "fluent-tree-item-label"}
 />

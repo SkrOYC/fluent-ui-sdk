@@ -8,7 +8,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "@ui-sdk/solid/field";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type FieldOrientation = "vertical" | "horizontal";
 export type FieldSize = "small" | "medium" | "large";
@@ -21,9 +21,10 @@ export type FieldProps = ComponentProps<typeof UiField> & {
 };
 
 export function Field(props: FieldProps) {
+  const rest = omit(props, "orientation", "size", "validationState");
   return (
     <UiField
-      {...props}
+      {...rest}
       data-fluent="field"
       data-orientation={props.orientation ?? "vertical"}
       data-size={props.size ?? "medium"}

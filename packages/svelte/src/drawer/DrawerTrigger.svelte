@@ -1,7 +1,11 @@
 <script lang="ts">
   import { DrawerTrigger as UiDrawerTrigger } from "@ui-sdk/svelte/drawer";
   import type { ComponentProps } from "svelte";
-  import { getInlineDrawerContext, pickSafeButtonAttrs } from "./inline-context.js";
+  import {
+    getInlineDrawerContext,
+    pickSafeButtonAttrs,
+    resolveSvelteClass,
+  } from "./inline-context.js";
 
   export type DrawerTriggerProps = ComponentProps<typeof UiDrawerTrigger>;
 
@@ -9,14 +13,21 @@
 
   const inlineCtx = getInlineDrawerContext();
   const safeButtonAttrs = $derived(pickSafeButtonAttrs(rest));
+  const triggerState = $derived({
+    open: inlineCtx?.open ?? false,
+    disabled: Boolean(rest.disabled),
+  });
 </script>
 
 {#if inlineCtx?.active}
   <button
     type="button"
     {...safeButtonAttrs}
+    data-fluent="drawer-trigger"
+    data-open={inlineCtx.open ? "" : undefined}
     aria-expanded={inlineCtx.open}
-    class={typeof rest.class === "string" ? rest.class : undefined}
+    aria-controls={inlineCtx.contentId}
+    class={resolveSvelteClass(rest.class, triggerState)}
     onclick={(event) => {
       rest.onclick?.(event);
       if (!event.defaultPrevented) {
@@ -24,8 +35,8 @@
       }
     }}
   >
-    {@render children?.({ open: inlineCtx.open, disabled: Boolean(rest.disabled) })}
+    {@render children?.(triggerState)}
   </button>
 {:else}
-  <UiDrawerTrigger {children} {...rest} />
+  <UiDrawerTrigger {...rest} data-fluent="drawer-trigger" {children} />
 {/if}

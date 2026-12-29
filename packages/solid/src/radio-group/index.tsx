@@ -4,7 +4,7 @@ import {
   RadioIndicator,
   createRadioGroupController,
 } from "@ui-sdk/solid/radio";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type RadioGroupLayout = "vertical" | "horizontal" | "horizontal-stacked";
 
@@ -15,8 +15,9 @@ export type RadioGroupProps = ComponentProps<typeof UiRadioGroup> & {
 export type RadioProps = ComponentProps<typeof UiRadio>;
 
 export function RadioGroup(props: RadioGroupProps) {
+  const rest = omit(props, "layout");
   return (
-    <UiRadioGroup {...props} data-fluent="radio-group" data-layout={props.layout ?? "vertical"} />
+    <UiRadioGroup {...rest} data-fluent="radio-group" data-layout={props.layout ?? "vertical"} />
   );
 }
 

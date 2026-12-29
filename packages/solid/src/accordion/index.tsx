@@ -6,7 +6,7 @@ import {
   AccordionTrigger as UiAccordionTrigger,
   createAccordionController,
 } from "@ui-sdk/solid/accordion";
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 
 export type AccordionSize = "small" | "medium" | "large" | "extra-large";
 export type AccordionExpandIconPosition = "start" | "end";
@@ -17,9 +17,10 @@ export type AccordionProps = ComponentProps<typeof UiAccordion> & {
 };
 
 export function Accordion(props: AccordionProps) {
+  const rest = omit(props, "size", "expandIconPosition");
   return (
     <UiAccordion
-      {...props}
+      {...rest}
       data-fluent="accordion"
       data-size={props.size ?? "medium"}
       data-expand-icon-position={props.expandIconPosition ?? "start"}
@@ -38,9 +39,10 @@ export type AccordionHeaderProps = ComponentProps<typeof UiAccordionHeader> & {
 };
 
 export function AccordionHeader(props: AccordionHeaderProps) {
+  const rest = omit(props, "size", "expandIconPosition");
   return (
     <UiAccordionHeader
-      {...props}
+      {...rest}
       data-fluent="accordion-header"
       data-size={props.size}
       data-expand-icon-position={props.expandIconPosition}
