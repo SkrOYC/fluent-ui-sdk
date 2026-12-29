@@ -68,3 +68,24 @@ export function pickSafeDialogAttrs(source: Record<string, unknown>): Record<str
   }
   return result;
 }
+
+export function pickSafeButtonAttrs(source: Record<string, unknown>): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(source)) {
+    if (
+      key.startsWith("aria-") ||
+      key.startsWith("data-") ||
+      key === "id" ||
+      key === "title" ||
+      key === "role" ||
+      key === "lang" ||
+      key === "dir" ||
+      key === "disabled" ||
+      key === "name" ||
+      key === "value"
+    ) {
+      result[key] = value;
+    }
+  }
+  return result;
+}

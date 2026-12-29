@@ -323,7 +323,7 @@ export const overflow = definePrimitive({
         resizeObserver.observe(el);
         const mutationObserver =
           typeof MutationObserver !== "undefined" ? new MutationObserver(measure) : null;
-        mutationObserver?.observe(el, { childList: true });
+        mutationObserver?.observe(el, { childList: true, subtree: true });
         measure();
         return () => {
           resizeObserver.disconnect();

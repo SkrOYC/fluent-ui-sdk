@@ -19,8 +19,8 @@
 
 {#if inlineCtx?.active}
   <p
-    id={inlineCtx.descriptionId}
     {...rest}
+    id={inlineCtx.descriptionId}
     data-fluent="drawer-description"
     class={typeof rest.class === "string" ? rest.class : undefined}
   >

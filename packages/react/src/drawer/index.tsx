@@ -287,8 +287,8 @@ export function DrawerTitle(props: DrawerTitleProps) {
     const { render: _render, className, style: _style, children, ...headingProps } = props;
     return (
       <h2
-        id={inlineCtx.titleId}
         {...headingProps}
+        id={inlineCtx.titleId}
         data-fluent="drawer-title"
         className={typeof className === "string" ? className : undefined}
       >
@@ -314,8 +314,8 @@ export function DrawerDescription(props: DrawerDescriptionProps) {
     const { render: _render, className, style: _style, children, ...paragraphProps } = props;
     return (
       <p
-        id={inlineCtx.descriptionId}
         {...paragraphProps}
+        id={inlineCtx.descriptionId}
         data-fluent="drawer-description"
         className={typeof className === "string" ? className : undefined}
       >

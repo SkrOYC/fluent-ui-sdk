@@ -26,6 +26,7 @@
     class: className,
     "aria-label": ariaLabel,
     children,
+    onclick,
     ...rest
   }: Props = $props();
 
@@ -65,6 +66,17 @@
     class={typeof className === "string" ? className : undefined}
     aria-label={ariaLabel}
     aria-disabled={disabled ? "true" : rest["aria-disabled"]}
+    onclick={
+      onclick
+        ? (event) => {
+            if (disabled) {
+              event.preventDefault();
+              return;
+            }
+            onclick(event, { source: event.detail === 0 ? "keyboard" : "mouse" });
+          }
+        : undefined
+    }
   >
     {#if children}
       {@render children({ disabled: Boolean(disabled), pending: false, error: undefined })}
@@ -80,6 +92,7 @@
     {title}
     class={className}
     aria-label={ariaLabel}
+    {onclick}
     {...rest}
     {children}
   />

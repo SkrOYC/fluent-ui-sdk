@@ -19,8 +19,8 @@
 
 {#if inlineCtx?.active}
   <h2
-    id={inlineCtx.titleId}
     {...rest}
+    id={inlineCtx.titleId}
     data-fluent="drawer-title"
     class={typeof rest.class === "string" ? rest.class : undefined}
   >
