@@ -354,7 +354,8 @@
         "supported": true,
         "mode": "read-only"
       },
-      "ssr": true
+      "ssr": true,
+      "primitiveEntry": "badge"
     },
     {
       "id": "spinner",
@@ -379,7 +380,8 @@
         "supported": true,
         "mode": "read-only"
       },
-      "ssr": true
+      "ssr": true,
+      "primitiveEntry": "spinner"
     },
     {
       "id": "dialog",
@@ -416,7 +418,7 @@
       "cssFile": "drawer.css",
       "variants": {
         "type": ["overlay", "inline"],
-        "position": ["start", "end", "bottom"],
+        "position": ["start", "end", "top", "bottom"],
         "size": ["small", "medium", "large", "full"]
       },
       "frameworks": {
@@ -504,7 +506,8 @@
         "mode": "interactive"
       },
       "ssr": true,
-      "variants": {}
+      "variants": {},
+      "cssFile": "menu.css"
     },
     {
       "id": "tabs",
@@ -529,7 +532,8 @@
       "variants": {
         "appearance": ["transparent", "subtle"],
         "size": ["small", "medium", "large"]
-      }
+      },
+      "cssFile": "tabs.css"
     },
     {
       "id": "accordion",
@@ -554,7 +558,8 @@
       "variants": {
         "size": ["small", "medium", "large", "extra-large"],
         "expandIconPosition": ["start", "end"]
-      }
+      },
+      "cssFile": "accordion.css"
     },
     {
       "id": "toast",
@@ -579,7 +584,8 @@
       "variants": {
         "appearance": ["default", "inverted"],
         "intent": ["info", "success", "warning", "error"]
-      }
+      },
+      "cssFile": "toast.css"
     },
     {
       "id": "breadcrumb",
@@ -603,7 +609,9 @@
       "variants": {
         "size": ["small", "medium", "large"],
         "focusMode": ["tab", "arrow"]
-      }
+      },
+      "cssFile": "breadcrumb.css",
+      "primitiveEntry": "breadcrumb"
     },
     {
       "id": "link",
@@ -653,7 +661,8 @@
       "variants": {
         "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
         "size": ["small", "medium", "large"]
-      }
+      },
+      "cssFile": "select.css"
     },
     {
       "id": "combobox",
@@ -678,7 +687,8 @@
       "variants": {
         "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
         "size": ["small", "medium", "large"]
-      }
+      },
+      "cssFile": "combobox.css"
     },
     {
       "id": "dropdown",
@@ -703,7 +713,8 @@
       "variants": {
         "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
         "size": ["small", "medium", "large"]
-      }
+      },
+      "cssFile": "dropdown.css"
     },
     {
       "id": "slider",
@@ -727,7 +738,8 @@
       "ssr": true,
       "variants": {
         "size": ["small", "medium"]
-      }
+      },
+      "cssFile": "slider.css"
     },
     {
       "id": "spin-button",
@@ -752,7 +764,8 @@
       "variants": {
         "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
         "size": ["small", "medium"]
-      }
+      },
+      "cssFile": "spin-button.css"
     },
     {
       "id": "rating",
@@ -777,7 +790,8 @@
       "variants": {
         "size": ["small", "medium", "large", "extra-large"],
         "color": ["neutral", "brand", "marigold"]
-      }
+      },
+      "cssFile": "rating.css"
     },
     {
       "id": "calendar",
@@ -799,7 +813,8 @@
         "mode": "interactive"
       },
       "ssr": true,
-      "variants": {}
+      "variants": {},
+      "cssFile": "calendar.css"
     },
     {
       "id": "date-picker",
@@ -824,7 +839,8 @@
       "variants": {
         "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
         "size": ["small", "medium", "large"]
-      }
+      },
+      "cssFile": "date-picker.css"
     },
     {
       "id": "time-picker",
@@ -849,7 +865,8 @@
       "variants": {
         "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
         "size": ["small", "medium", "large"]
-      }
+      },
+      "cssFile": "time-picker.css"
     },
     {
       "id": "tag-picker",
@@ -876,7 +893,8 @@
         "size": ["medium", "large", "extra-large"],
         "tagAppearance": ["filled", "outline", "brand"],
         "tagShape": ["rounded", "circular"]
-      }
+      },
+      "cssFile": "tag-picker.css"
     },
     {
       "id": "swatch-picker",
@@ -902,7 +920,8 @@
         "size": ["extra-small", "small", "medium", "large"],
         "shape": ["square", "rounded", "circular"],
         "layout": ["row", "grid"]
-      }
+      },
+      "cssFile": "swatch-picker.css"
     },
     {
       "id": "tree",
@@ -927,7 +946,8 @@
       "variants": {
         "size": ["small", "medium"],
         "appearance": ["subtle", "subtle-alpha", "transparent"]
-      }
+      },
+      "cssFile": "tree.css"
     },
     {
       "id": "toolbar",
@@ -952,7 +972,8 @@
       "variants": {
         "size": ["small", "medium", "large"],
         "buttonAppearance": ["primary", "subtle", "transparent"]
-      }
+      },
+      "cssFile": "toolbar.css"
     },
     {
       "id": "carousel",
@@ -976,7 +997,8 @@
       "ssr": true,
       "variants": {
         "appearance": ["default", "subtle", "elevated"]
-      }
+      },
+      "cssFile": "carousel.css"
     },
     {
       "id": "data-grid",
@@ -1001,7 +1023,9 @@
         "size": ["extra-small", "small", "medium"],
         "selectionMode": ["none", "single", "multiselect"],
         "sortDirection": ["ascending", "descending", "none"]
-      }
+      },
+      "cssFile": "data-grid.css",
+      "primitiveEntry": "data-grid"
     },
     {
       "id": "persona",
@@ -1026,7 +1050,9 @@
         "size": ["extra-small", "small", "medium", "large", "extra-large", "huge"],
         "textPosition": ["before", "after", "below"],
         "textAlignment": ["start", "center"]
-      }
+      },
+      "cssFile": "persona.css",
+      "primitiveEntry": "persona"
     },
     {
       "id": "teaching-popover",
@@ -1052,7 +1078,8 @@
         "appearance": ["default", "brand"],
         "size": ["small", "medium", "large"],
         "footerLayout": ["horizontal", "vertical"]
-      }
+      },
+      "cssFile": "teaching-popover.css"
     },
     {
       "id": "overflow",
@@ -1076,7 +1103,9 @@
       "variants": {
         "axis": ["horizontal", "vertical"],
         "direction": ["end", "start"]
-      }
+      },
+      "cssFile": "overflow.css",
+      "primitiveEntry": "overflow"
     }
   ]
 }

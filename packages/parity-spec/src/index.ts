@@ -17,7 +17,7 @@ export interface ParityComponentSpec {
   strategy: ComponentStrategy;
   uiSdkEntry?: string;
   primitiveEntry?: string;
-  cssFile?: string;
+  cssFile: string;
   status: ParityStatus;
   variants: Record<string, Array<string | number>>;
   agent: AgentExpectation;
@@ -33,14 +33,23 @@ export interface ParityManifest {
   components: ParityComponentSpec[];
 }
 
+const REQUIRED_FRAMEWORKS: readonly FrameworkId[] = [
+  "react",
+  "svelte",
+  "vue",
+  "solid",
+  "web",
+  "angular",
+];
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function expectString(obj: Record<string, unknown>, key: string, ctx: string): string {
+function expectNonEmptyString(obj: Record<string, unknown>, key: string, ctx: string): string {
   const val = obj[key];
-  if (typeof val !== "string") {
-    throw new Error(`Invalid parity manifest: expected string at ${ctx}.${key}`);
+  if (typeof val !== "string" || val.trim().length === 0) {
+    throw new Error(`Invalid parity manifest: expected non-empty string at ${ctx}.${key}`);
   }
   return val;
 }
@@ -54,8 +63,8 @@ function expectOptionalString(
   if (val === undefined) {
     return undefined;
   }
-  if (typeof val !== "string") {
-    throw new Error(`Invalid parity manifest: expected optional string at ${ctx}.${key}`);
+  if (typeof val !== "string" || val.trim().length === 0) {
+    throw new Error(`Invalid parity manifest: expected non-empty optional string at ${ctx}.${key}`);
   }
   return val;
 }
@@ -141,11 +150,13 @@ function parseComponentSpec(raw: unknown, index: number): ParityComponentSpec {
     throw new Error(`Invalid parity manifest: expected object at ${ctx}.agent`);
   }
 
+  const strategy = parseStrategy(raw["strategy"], ctx);
   const spec: ParityComponentSpec = {
-    id: expectString(raw, "id", ctx),
-    upstreamName: expectString(raw, "upstreamName", ctx),
+    id: expectNonEmptyString(raw, "id", ctx),
+    upstreamName: expectNonEmptyString(raw, "upstreamName", ctx),
     tier: parseTier(raw["tier"], ctx),
-    strategy: parseStrategy(raw["strategy"], ctx),
+    strategy,
+    cssFile: expectNonEmptyString(raw, "cssFile", ctx),
     status: parseStatus(raw["status"], ctx),
     variants: parseVariants(raw["variants"], ctx),
     agent: {
@@ -158,14 +169,17 @@ function parseComponentSpec(raw: unknown, index: number): ParityComponentSpec {
   const uiSdkEntry = expectOptionalString(raw, "uiSdkEntry", ctx);
   if (uiSdkEntry !== undefined) {
     spec.uiSdkEntry = uiSdkEntry;
+  } else if (strategy === "wrap") {
+    throw new Error(`Invalid parity manifest: wrap component "${spec.id}" requires uiSdkEntry`);
   }
+
   const primitiveEntry = expectOptionalString(raw, "primitiveEntry", ctx);
   if (primitiveEntry !== undefined) {
     spec.primitiveEntry = primitiveEntry;
-  }
-  const cssFile = expectOptionalString(raw, "cssFile", ctx);
-  if (cssFile !== undefined) {
-    spec.cssFile = cssFile;
+  } else if (strategy === "custom-primitive") {
+    throw new Error(
+      `Invalid parity manifest: custom-primitive component "${spec.id}" requires primitiveEntry`,
+    );
   }
 
   return spec;
@@ -175,21 +189,44 @@ export function parseParityManifest(raw: unknown): ParityManifest {
   if (!isRecord(raw)) {
     throw new Error("Invalid parity manifest: expected root object");
   }
+  const version = expectNonEmptyString(raw, "version", "root");
+  if (!/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error(`Invalid parity manifest: expected semver version, got "${version}"`);
+  }
   const frameworksRaw = raw["frameworks"];
   if (!Array.isArray(frameworksRaw)) {
     throw new Error("Invalid parity manifest: expected frameworks array");
   }
+  const frameworks = frameworksRaw.map(parseFrameworkId);
+  if (
+    new Set(frameworks).size !== frameworks.length ||
+    !REQUIRED_FRAMEWORKS.every((fw) => frameworks.includes(fw))
+  ) {
+    throw new Error(
+      "Invalid parity manifest: frameworks must list all 6 frameworks without duplicates",
+    );
+  }
+
   const componentsRaw = raw["components"];
   if (!Array.isArray(componentsRaw)) {
     throw new Error("Invalid parity manifest: expected components array");
   }
+  const components = componentsRaw.map(parseComponentSpec);
+  const seenIds = new Set<string>();
+  for (const comp of components) {
+    if (seenIds.has(comp.id)) {
+      throw new Error(`Invalid parity manifest: duplicate component id "${comp.id}"`);
+    }
+    seenIds.add(comp.id);
+  }
+
   return {
-    version: expectString(raw, "version", "root"),
-    upstreamPackage: expectString(raw, "upstreamPackage", "root"),
-    upstreamVersion: expectString(raw, "upstreamVersion", "root"),
-    uiSdkVersion: expectString(raw, "uiSdkVersion", "root"),
-    frameworks: frameworksRaw.map(parseFrameworkId),
-    components: componentsRaw.map(parseComponentSpec),
+    version,
+    upstreamPackage: expectNonEmptyString(raw, "upstreamPackage", "root"),
+    upstreamVersion: expectNonEmptyString(raw, "upstreamVersion", "root"),
+    uiSdkVersion: expectNonEmptyString(raw, "uiSdkVersion", "root"),
+    frameworks,
+    components,
   };
 }
 
