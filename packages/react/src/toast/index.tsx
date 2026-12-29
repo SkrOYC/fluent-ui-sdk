@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Toast as UiToast,
   ToastAction as UiToastAction,

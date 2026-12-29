@@ -1,7 +1,14 @@
 {
   "name": "@fluent-ui-sdk/solid",
   "version": "0.1.0",
+  "homepage": "https://github.com/SkrOYC/fluent-ui-sdk#readme",
+  "bugs": "https://github.com/SkrOYC/fluent-ui-sdk/issues",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SkrOYC/fluent-ui-sdk.git",
+    "directory": "packages/solid"
+  },
   "files": [
     "dist"
   ],
@@ -11,12 +18,12 @@
     "./button": {
       "types": "./dist/button/index.d.ts",
       "solid": "./dist/button/index.jsx",
-      "default": "./dist/button/index.jsx"
+      "default": "./dist/button/index.js"
     },
     "./message-bar": {
       "types": "./dist/message-bar/index.d.ts",
       "solid": "./dist/message-bar/index.jsx",
-      "default": "./dist/message-bar/index.jsx"
+      "default": "./dist/message-bar/index.js"
     },
     "./agent": {
       "types": "./dist/agent/index.d.ts",
@@ -26,206 +33,209 @@
     "./toggle-button": {
       "types": "./dist/toggle-button/index.d.ts",
       "solid": "./dist/toggle-button/index.jsx",
-      "default": "./dist/toggle-button/index.jsx"
+      "default": "./dist/toggle-button/index.js"
     },
     "./input": {
       "types": "./dist/input/index.d.ts",
       "solid": "./dist/input/index.jsx",
-      "default": "./dist/input/index.jsx"
+      "default": "./dist/input/index.js"
     },
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
       "solid": "./dist/checkbox/index.jsx",
-      "default": "./dist/checkbox/index.jsx"
+      "default": "./dist/checkbox/index.js"
     },
     "./switch": {
       "types": "./dist/switch/index.d.ts",
       "solid": "./dist/switch/index.jsx",
-      "default": "./dist/switch/index.jsx"
+      "default": "./dist/switch/index.js"
     },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
       "solid": "./dist/textarea/index.jsx",
-      "default": "./dist/textarea/index.jsx"
+      "default": "./dist/textarea/index.js"
     },
     "./radio-group": {
       "types": "./dist/radio-group/index.d.ts",
       "solid": "./dist/radio-group/index.jsx",
-      "default": "./dist/radio-group/index.jsx"
+      "default": "./dist/radio-group/index.js"
     },
     "./field": {
       "types": "./dist/field/index.d.ts",
       "solid": "./dist/field/index.jsx",
-      "default": "./dist/field/index.jsx"
+      "default": "./dist/field/index.js"
     },
     "./avatar": {
       "types": "./dist/avatar/index.d.ts",
       "solid": "./dist/avatar/index.jsx",
-      "default": "./dist/avatar/index.jsx"
+      "default": "./dist/avatar/index.js"
     },
     "./divider": {
       "types": "./dist/divider/index.d.ts",
       "solid": "./dist/divider/index.jsx",
-      "default": "./dist/divider/index.jsx"
+      "default": "./dist/divider/index.js"
     },
     "./progress-bar": {
       "types": "./dist/progress-bar/index.d.ts",
       "solid": "./dist/progress-bar/index.jsx",
-      "default": "./dist/progress-bar/index.jsx"
+      "default": "./dist/progress-bar/index.js"
     },
     "./badge": {
       "types": "./dist/badge/index.d.ts",
       "solid": "./dist/badge/index.jsx",
-      "default": "./dist/badge/index.jsx"
+      "default": "./dist/badge/index.js"
     },
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
       "solid": "./dist/spinner/index.jsx",
-      "default": "./dist/spinner/index.jsx"
+      "default": "./dist/spinner/index.js"
     },
     "./link": {
       "types": "./dist/link/index.d.ts",
       "solid": "./dist/link/index.jsx",
-      "default": "./dist/link/index.jsx"
+      "default": "./dist/link/index.js"
     },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "solid": "./dist/dialog/index.jsx",
-      "default": "./dist/dialog/index.jsx"
+      "default": "./dist/dialog/index.js"
     },
     "./drawer": {
       "types": "./dist/drawer/index.d.ts",
       "solid": "./dist/drawer/index.jsx",
-      "default": "./dist/drawer/index.jsx"
+      "default": "./dist/drawer/index.js"
     },
     "./popover": {
       "types": "./dist/popover/index.d.ts",
       "solid": "./dist/popover/index.jsx",
-      "default": "./dist/popover/index.jsx"
+      "default": "./dist/popover/index.js"
     },
     "./tooltip": {
       "types": "./dist/tooltip/index.d.ts",
       "solid": "./dist/tooltip/index.jsx",
-      "default": "./dist/tooltip/index.jsx"
+      "default": "./dist/tooltip/index.js"
     },
     "./menu": {
       "types": "./dist/menu/index.d.ts",
       "solid": "./dist/menu/index.jsx",
-      "default": "./dist/menu/index.jsx"
+      "default": "./dist/menu/index.js"
     },
     "./tabs": {
       "types": "./dist/tabs/index.d.ts",
       "solid": "./dist/tabs/index.jsx",
-      "default": "./dist/tabs/index.jsx"
+      "default": "./dist/tabs/index.js"
     },
     "./accordion": {
       "types": "./dist/accordion/index.d.ts",
       "solid": "./dist/accordion/index.jsx",
-      "default": "./dist/accordion/index.jsx"
+      "default": "./dist/accordion/index.js"
     },
     "./toast": {
       "types": "./dist/toast/index.d.ts",
       "solid": "./dist/toast/index.jsx",
-      "default": "./dist/toast/index.jsx"
+      "default": "./dist/toast/index.js"
     },
     "./breadcrumb": {
       "types": "./dist/breadcrumb/index.d.ts",
       "solid": "./dist/breadcrumb/index.jsx",
-      "default": "./dist/breadcrumb/index.jsx"
+      "default": "./dist/breadcrumb/index.js"
     },
     "./select": {
       "types": "./dist/select/index.d.ts",
       "solid": "./dist/select/index.jsx",
-      "default": "./dist/select/index.jsx"
+      "default": "./dist/select/index.js"
     },
     "./dropdown": {
       "types": "./dist/dropdown/index.d.ts",
       "solid": "./dist/dropdown/index.jsx",
-      "default": "./dist/dropdown/index.jsx"
+      "default": "./dist/dropdown/index.js"
     },
     "./combobox": {
       "types": "./dist/combobox/index.d.ts",
       "solid": "./dist/combobox/index.jsx",
-      "default": "./dist/combobox/index.jsx"
+      "default": "./dist/combobox/index.js"
     },
     "./slider": {
       "types": "./dist/slider/index.d.ts",
       "solid": "./dist/slider/index.jsx",
-      "default": "./dist/slider/index.jsx"
+      "default": "./dist/slider/index.js"
     },
     "./spin-button": {
       "types": "./dist/spin-button/index.d.ts",
       "solid": "./dist/spin-button/index.jsx",
-      "default": "./dist/spin-button/index.jsx"
+      "default": "./dist/spin-button/index.js"
     },
     "./rating": {
       "types": "./dist/rating/index.d.ts",
       "solid": "./dist/rating/index.jsx",
-      "default": "./dist/rating/index.jsx"
+      "default": "./dist/rating/index.js"
     },
     "./calendar": {
       "types": "./dist/calendar/index.d.ts",
       "solid": "./dist/calendar/index.jsx",
-      "default": "./dist/calendar/index.jsx"
+      "default": "./dist/calendar/index.js"
     },
     "./date-picker": {
       "types": "./dist/date-picker/index.d.ts",
       "solid": "./dist/date-picker/index.jsx",
-      "default": "./dist/date-picker/index.jsx"
+      "default": "./dist/date-picker/index.js"
     },
     "./time-picker": {
       "types": "./dist/time-picker/index.d.ts",
       "solid": "./dist/time-picker/index.jsx",
-      "default": "./dist/time-picker/index.jsx"
+      "default": "./dist/time-picker/index.js"
     },
     "./tag-picker": {
       "types": "./dist/tag-picker/index.d.ts",
       "solid": "./dist/tag-picker/index.jsx",
-      "default": "./dist/tag-picker/index.jsx"
+      "default": "./dist/tag-picker/index.js"
     },
     "./swatch-picker": {
       "types": "./dist/swatch-picker/index.d.ts",
       "solid": "./dist/swatch-picker/index.jsx",
-      "default": "./dist/swatch-picker/index.jsx"
+      "default": "./dist/swatch-picker/index.js"
     },
     "./tree": {
       "types": "./dist/tree/index.d.ts",
       "solid": "./dist/tree/index.jsx",
-      "default": "./dist/tree/index.jsx"
+      "default": "./dist/tree/index.js"
     },
     "./toolbar": {
       "types": "./dist/toolbar/index.d.ts",
       "solid": "./dist/toolbar/index.jsx",
-      "default": "./dist/toolbar/index.jsx"
+      "default": "./dist/toolbar/index.js"
     },
     "./carousel": {
       "types": "./dist/carousel/index.d.ts",
       "solid": "./dist/carousel/index.jsx",
-      "default": "./dist/carousel/index.jsx"
+      "default": "./dist/carousel/index.js"
     },
     "./data-grid": {
       "types": "./dist/data-grid/index.d.ts",
       "solid": "./dist/data-grid/index.jsx",
-      "default": "./dist/data-grid/index.jsx"
+      "default": "./dist/data-grid/index.js"
     },
     "./persona": {
       "types": "./dist/persona/index.d.ts",
       "solid": "./dist/persona/index.jsx",
-      "default": "./dist/persona/index.jsx"
+      "default": "./dist/persona/index.js"
     },
     "./teaching-popover": {
       "types": "./dist/teaching-popover/index.d.ts",
       "solid": "./dist/teaching-popover/index.jsx",
-      "default": "./dist/teaching-popover/index.jsx"
+      "default": "./dist/teaching-popover/index.js"
     },
     "./overflow": {
       "types": "./dist/overflow/index.d.ts",
       "solid": "./dist/overflow/index.jsx",
-      "default": "./dist/overflow/index.jsx"
+      "default": "./dist/overflow/index.js"
     }
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
     "test": "vitest run"
   },

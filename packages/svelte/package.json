@@ -1,7 +1,14 @@
 {
   "name": "@fluent-ui-sdk/svelte",
   "version": "0.1.0",
+  "homepage": "https://github.com/SkrOYC/fluent-ui-sdk#readme",
+  "bugs": "https://github.com/SkrOYC/fluent-ui-sdk/issues",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SkrOYC/fluent-ui-sdk.git",
+    "directory": "packages/svelte"
+  },
   "files": [
     "dist"
   ],
@@ -223,6 +230,9 @@
       "svelte": "./dist/overflow/index.js",
       "default": "./dist/overflow/index.js"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

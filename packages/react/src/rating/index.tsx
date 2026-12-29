@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Rating as UiRating,
   RatingItem as UiRatingItem,

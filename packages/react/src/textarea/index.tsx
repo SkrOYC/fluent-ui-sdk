@@ -1,3 +1,5 @@
+"use client";
+
 import { Textarea as UiTextarea, createInputController } from "@ui-sdk/react/textarea";
 import type { ComponentProps } from "react";
 import type {

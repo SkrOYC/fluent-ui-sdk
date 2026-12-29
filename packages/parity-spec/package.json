@@ -1,7 +1,14 @@
 {
   "name": "@fluent-ui-sdk/parity-spec",
   "version": "0.1.0",
+  "homepage": "https://github.com/SkrOYC/fluent-ui-sdk#readme",
+  "bugs": "https://github.com/SkrOYC/fluent-ui-sdk/issues",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SkrOYC/fluent-ui-sdk.git",
+    "directory": "packages/parity-spec"
+  },
   "files": [
     "dist",
     "manifest.json"
@@ -14,6 +21,9 @@
       "default": "./dist/index.js"
     },
     "./manifest.json": "./manifest.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

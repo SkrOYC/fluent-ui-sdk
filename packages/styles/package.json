@@ -1,7 +1,14 @@
 {
   "name": "@fluent-ui-sdk/styles",
   "version": "0.1.0",
+  "homepage": "https://github.com/SkrOYC/fluent-ui-sdk#readme",
+  "bugs": "https://github.com/SkrOYC/fluent-ui-sdk/issues",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SkrOYC/fluent-ui-sdk.git",
+    "directory": "packages/styles"
+  },
   "files": [
     "src"
   ],
@@ -55,6 +62,9 @@
     "./teaching-popover.css": "./src/components/teaching-popover.css",
     "./overflow.css": "./src/components/overflow.css"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node -e \"console.log('@fluent-ui-sdk/styles ready')\"",
     "typecheck": "node -e \"process.exit(0)\"",
@@ -62,6 +72,6 @@
   },
   "peerDependencies": {
     "@fluent-ui-sdk/tokens": "workspace:*",
-    "@ui-sdk/core": "^0.1.0-beta.26"
+    "@ui-sdk/core": "0.1.0-beta.26"
   }
 }

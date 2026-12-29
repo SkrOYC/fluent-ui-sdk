@@ -1,3 +1,5 @@
+"use client";
+
 import {
   DatePicker as UiDatePicker,
   DatePickerClear as UiDatePickerClear,
