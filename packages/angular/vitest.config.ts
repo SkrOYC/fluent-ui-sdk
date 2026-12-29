@@ -3,6 +3,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "jsdom",
-    setupFiles: ["./vitest.setup.ts"],
+    isolate: false,
+    setupFiles: ["@fluent-ui-sdk/test-utils/setup", "./vitest.setup.ts"],
   },
 });

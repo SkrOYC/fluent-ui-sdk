@@ -2,7 +2,13 @@
   "name": "@fluent-ui-sdk/tokens",
   "version": "0.1.0",
   "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": [
+    "./dist/tokens.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

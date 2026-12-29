@@ -5,9 +5,6 @@ import { createApp, h } from "vue";
 import { createAgent } from "../agent/index.js";
 import { Radio, RadioGroup, RadioIndicator } from "./index.js";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 let root: HTMLDivElement | undefined;

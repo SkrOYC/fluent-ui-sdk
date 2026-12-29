@@ -92,8 +92,7 @@
   [data-fluent="tabs-tab"][aria-selected="true"]::after {
     content: "";
     position: absolute;
-    left: var(--spacingHorizontalMNudge);
-    right: var(--spacingHorizontalMNudge);
+    inset-inline: var(--spacingHorizontalMNudge);
     bottom: 0;
     height: var(--strokeWidthThicker);
     border-radius: var(--borderRadiusCircular);
@@ -103,8 +102,8 @@
   [data-fluent="tabs"][data-orientation="vertical"] [data-fluent="tabs-tab"][data-selected]::after,
   [data-fluent="tabs"][data-orientation="vertical"]
     [data-fluent="tabs-tab"][aria-selected="true"]::after {
-    left: 0;
-    right: auto;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
     top: var(--spacingVerticalSNudge);
     bottom: var(--spacingVerticalSNudge);
     width: var(--strokeWidthThicker);

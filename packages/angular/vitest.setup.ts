@@ -1,10 +1,14 @@
 import "@angular/compiler";
-import { TestBed } from "@angular/core/testing";
+import { getTestBed, TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
+import { afterEach } from "vitest";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
-TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+if (!getTestBed().platform) {
+  TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+}
+
+afterEach(() => {
+  TestBed.resetTestingModule();
+});

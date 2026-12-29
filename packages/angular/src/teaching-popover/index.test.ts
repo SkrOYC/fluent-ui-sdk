@@ -13,16 +13,9 @@ import {
   TeachingPopoverTitle,
   TeachingPopoverTrigger,
 } from "../../dist/teaching-popover/index.js";
-import { asInstance, must } from "../../test/dom.js";
+import { asInstance, must } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
-if (typeof globalThis.ResizeObserver === "undefined") {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 
 @Component({
   standalone: true,

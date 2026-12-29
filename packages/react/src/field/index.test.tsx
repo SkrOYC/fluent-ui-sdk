@@ -9,11 +9,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
 import { Input } from "../input/index.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(cleanup);

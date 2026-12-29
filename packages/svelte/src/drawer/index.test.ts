@@ -4,17 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
 import DrawerFixture from "../../test/drawer/DrawerFixture.svelte";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
-if (typeof globalThis.ResizeObserver === "undefined") {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 
 afterEach(cleanup);
 

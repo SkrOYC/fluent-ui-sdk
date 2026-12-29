@@ -1,16 +1,9 @@
 import { createApp, h, nextTick } from "vue";
 import { afterEach, describe, expect, it } from "vitest";
 import { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger } from "./index.js";
-import { must } from "../../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
-if (typeof globalThis.ResizeObserver === "undefined") {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 
 let container: HTMLDivElement | null = null;
 let unmountApp: (() => void) | null = null;

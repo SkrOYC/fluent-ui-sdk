@@ -3,18 +3,6 @@ name: CI
 on:
   push:
     branches: [main]
-    paths:
-      - "packages/**"
-      - "tools/**"
-      - "types/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
-      - "tsconfig.base.json"
-      - "turbo.json"
-      - "oxlint.json"
-      - ".oxfmtrc.json"
-      - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "packages/**"
@@ -24,15 +12,21 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "tsconfig.base.json"
-      - "turbo.json"
       - "oxlint.json"
       - ".oxfmtrc.json"
+      - "knip.json"
+      - "turbo.json"
       - ".github/workflows/ci.yml"
-  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CI: true
 
 jobs:
   verify:
@@ -44,11 +38,17 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
       - run: pnpm install --frozen-lockfile
       - run: pnpm run verify
       - run: node tools/cli/src/cli.mjs summary
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: verification-summary
           path: proof-artifacts/summary.*

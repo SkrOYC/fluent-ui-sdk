@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import TabsFixture from "../../test/tabs/TabsFixture.svelte";
-import { must } from "../../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

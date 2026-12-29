@@ -13,16 +13,9 @@ import {
   MenuShortcut,
   MenuTrigger,
 } from "../../dist/menu/index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
-if (typeof globalThis.ResizeObserver === "undefined") {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 if (typeof Element.prototype.scrollIntoView !== "function") {
   Element.prototype.scrollIntoView = () => {};
 }

@@ -3,11 +3,8 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Link } from "../../dist/link/index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {

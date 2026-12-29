@@ -284,7 +284,10 @@
       "uiSdkEntry": "separator",
       "status": "implemented",
       "cssFile": "divider.css",
-      "variants": ["appearance", "alignContent", "inset", "vertical"],
+      "variants": {
+        "appearance": ["default", "strong", "subtle", "brand"],
+        "alignContent": ["start", "center", "end"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -307,7 +310,11 @@
       "uiSdkEntry": "progress",
       "status": "implemented",
       "cssFile": "progress-bar.css",
-      "variants": ["shape", "thickness", "color"],
+      "variants": {
+        "shape": ["rounded", "square"],
+        "thickness": ["medium", "large"],
+        "color": ["brand", "success", "warning", "error"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -329,7 +336,12 @@
       "strategy": "custom-primitive",
       "status": "implemented",
       "cssFile": "badge.css",
-      "variants": ["appearance", "color", "shape", "size", "iconPosition"],
+      "variants": {
+        "appearance": ["filled", "ghost", "outline", "tint"],
+        "shape": ["circular", "rounded", "square"],
+        "size": ["tiny", "extra-small", "small", "medium", "large", "extra-large"],
+        "iconPosition": ["before", "after"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -351,7 +363,10 @@
       "strategy": "custom-primitive",
       "status": "implemented",
       "cssFile": "spinner.css",
-      "variants": ["appearance", "size", "labelPosition"],
+      "variants": {
+        "appearance": ["primary", "inverted"],
+        "labelPosition": ["before", "after", "above", "below"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -374,7 +389,9 @@
       "uiSdkEntry": "dialog",
       "status": "implemented",
       "cssFile": "dialog.css",
-      "variants": ["modal", "non-modal", "alert"],
+      "variants": {
+        "modalType": ["modal", "non-modal", "alert"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -397,17 +414,11 @@
       "uiSdkEntry": "drawer",
       "status": "implemented",
       "cssFile": "drawer.css",
-      "variants": [
-        "overlay",
-        "inline",
-        "start",
-        "end",
-        "bottom",
-        "small",
-        "medium",
-        "large",
-        "full"
-      ],
+      "variants": {
+        "type": ["overlay", "inline"],
+        "position": ["start", "end", "bottom"],
+        "size": ["small", "medium", "large", "full"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -430,7 +441,10 @@
       "uiSdkEntry": "popover",
       "status": "implemented",
       "cssFile": "popover.css",
-      "variants": ["appearance", "size"],
+      "variants": {
+        "appearance": ["default", "brand", "inverted"],
+        "size": ["small", "medium", "large"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -453,7 +467,9 @@
       "uiSdkEntry": "tooltip",
       "status": "implemented",
       "cssFile": "tooltip.css",
-      "variants": ["appearance"],
+      "variants": {
+        "appearance": ["normal", "inverted"]
+      },
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -487,7 +503,8 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {}
     },
     {
       "id": "tabs",
@@ -508,7 +525,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["transparent", "subtle"],
+        "size": ["small", "medium", "large"]
+      }
     },
     {
       "id": "accordion",
@@ -529,7 +550,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["small", "medium", "large", "extra-large"],
+        "expandIconPosition": ["start", "end"]
+      }
     },
     {
       "id": "toast",
@@ -550,7 +575,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["default", "inverted"],
+        "intent": ["info", "success", "warning", "error"]
+      }
     },
     {
       "id": "breadcrumb",
@@ -570,7 +599,11 @@
         "supported": true,
         "mode": "read-only"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["small", "medium", "large"],
+        "focusMode": ["tab", "arrow"]
+      }
     },
     {
       "id": "link",
@@ -588,7 +621,9 @@
         "angular": "verified"
       },
       "cssFile": "link.css",
-      "variants": ["appearance", "inline"],
+      "variants": {
+        "appearance": ["default", "subtle"]
+      },
       "agent": {
         "supported": true,
         "mode": "interactive"
@@ -614,7 +649,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["small", "medium", "large"]
+      }
     },
     {
       "id": "combobox",
@@ -635,7 +674,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["small", "medium", "large"]
+      }
     },
     {
       "id": "dropdown",
@@ -656,7 +699,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["small", "medium", "large"]
+      }
     },
     {
       "id": "slider",
@@ -677,7 +724,10 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["small", "medium"]
+      }
     },
     {
       "id": "spin-button",
@@ -698,7 +748,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["small", "medium"]
+      }
     },
     {
       "id": "rating",
@@ -719,7 +773,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["small", "medium", "large", "extra-large"],
+        "color": ["neutral", "brand", "marigold"]
+      }
     },
     {
       "id": "calendar",
@@ -740,7 +798,8 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {}
     },
     {
       "id": "date-picker",
@@ -761,7 +820,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["small", "medium", "large"]
+      }
     },
     {
       "id": "time-picker",
@@ -782,7 +845,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["small", "medium", "large"]
+      }
     },
     {
       "id": "tag-picker",
@@ -803,7 +870,13 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["medium", "large", "extra-large"],
+        "tagAppearance": ["filled", "outline", "brand"],
+        "tagShape": ["rounded", "circular"]
+      }
     },
     {
       "id": "swatch-picker",
@@ -824,7 +897,12 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["extra-small", "small", "medium", "large"],
+        "shape": ["square", "rounded", "circular"],
+        "layout": ["row", "grid"]
+      }
     },
     {
       "id": "tree",
@@ -845,7 +923,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["small", "medium"],
+        "appearance": ["subtle", "subtle-alpha", "transparent"]
+      }
     },
     {
       "id": "toolbar",
@@ -866,7 +948,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["small", "medium", "large"],
+        "buttonAppearance": ["primary", "subtle", "transparent"]
+      }
     },
     {
       "id": "carousel",
@@ -887,7 +973,10 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["default", "subtle", "elevated"]
+      }
     },
     {
       "id": "data-grid",
@@ -907,7 +996,12 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["extra-small", "small", "medium"],
+        "selectionMode": ["none", "single", "multiselect"],
+        "sortDirection": ["ascending", "descending", "none"]
+      }
     },
     {
       "id": "persona",
@@ -927,7 +1021,12 @@
         "supported": true,
         "mode": "read-only"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "size": ["extra-small", "small", "medium", "large", "extra-large", "huge"],
+        "textPosition": ["before", "after", "below"],
+        "textAlignment": ["start", "center"]
+      }
     },
     {
       "id": "teaching-popover",
@@ -948,7 +1047,12 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "appearance": ["default", "brand"],
+        "size": ["small", "medium", "large"],
+        "footerLayout": ["horizontal", "vertical"]
+      }
     },
     {
       "id": "overflow",
@@ -968,7 +1072,11 @@
         "supported": true,
         "mode": "interactive"
       },
-      "ssr": true
+      "ssr": true,
+      "variants": {
+        "axis": ["horizontal", "vertical"],
+        "direction": ["end", "start"]
+      }
     }
   ]
 }

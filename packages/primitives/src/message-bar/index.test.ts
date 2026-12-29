@@ -2,11 +2,8 @@ import { checkServer, mount } from "@ui-sdk/core/testing";
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { messageBar, type MessageBarIntent, type MessageBarPoliteness } from "./index.js";
-import { must } from "../../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 const MARKUP = `

@@ -5,9 +5,6 @@ import { defineComponent, h } from "vue";
 import { createAgent } from "../agent/index.js";
 import { ToggleButton } from "./index.js";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(cleanup);

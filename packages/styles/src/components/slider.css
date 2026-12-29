@@ -122,9 +122,9 @@
   [data-fluent="slider"][data-orientation="vertical"] [data-slot="slider-thumb"] {
     top: auto;
     bottom: var(--slider-thumb-position, 0%);
-    left: 50%;
-    inset-inline-start: auto;
-    transform: translate(-50%, 50%);
+    inset-inline: 0;
+    margin-inline: auto;
+    transform: translateY(50%);
   }
 
   [data-fluent="slider"]:not([data-disabled]):hover {

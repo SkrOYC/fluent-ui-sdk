@@ -5,11 +5,8 @@ import { createAgent } from "./agent/index.js";
 import { applyFluentButton } from "./button/index.js";
 import "./message-bar/index.js";
 import { applyFluentToggleButton } from "./toggle-button/index.js";
-import { must } from "../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | undefined;

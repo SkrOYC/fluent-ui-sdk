@@ -3,7 +3,7 @@ import { flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { createAgent } from "@ui-sdk/core/agent";
 import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "./index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

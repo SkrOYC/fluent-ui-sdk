@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mount, unmount, flushSync } from "svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import ComboboxFixture from "../../test/combobox/ComboboxFixture.svelte";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

@@ -4,9 +4,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
 import ToggleButtonFixture from "../../test/ToggleButtonFixture.svelte";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(cleanup);

@@ -8,13 +8,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger } from "./index.js";
 
 globalThis.__UI_SDK_STRICT__ = true;
-if (typeof globalThis.ResizeObserver === "undefined") {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 
 afterEach(cleanup);
 

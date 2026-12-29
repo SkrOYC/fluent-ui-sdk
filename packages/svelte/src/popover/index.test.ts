@@ -4,13 +4,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import PopoverFixture from "../../test/popover/PopoverFixture.svelte";
 
 globalThis.__UI_SDK_STRICT__ = true;
-if (typeof globalThis.ResizeObserver === "undefined") {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 
 afterEach(cleanup);
 

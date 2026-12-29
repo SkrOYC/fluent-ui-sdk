@@ -12,7 +12,7 @@ import {
   CarouselPrevious,
   CarouselViewport,
 } from "../../dist/carousel/index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

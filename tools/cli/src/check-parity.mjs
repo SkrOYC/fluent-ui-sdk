@@ -17,6 +17,38 @@ const primitivesPkg = JSON.parse(
   readFileSync(join(ROOT, "packages/primitives/package.json"), "utf8"),
 );
 
+const PUBLISHABLE_PACKAGES = [
+  "angular",
+  "parity-spec",
+  "primitives",
+  "react",
+  "solid",
+  "styles",
+  "svelte",
+  "tokens",
+  "vue",
+  "web",
+];
+
+for (const pkgName of PUBLISHABLE_PACKAGES) {
+  const pkgPath = join(ROOT, "packages", pkgName, "package.json");
+  if (!existsSync(pkgPath)) {
+    errors.push(`Missing publishable package: packages/${pkgName}/package.json`);
+    continue;
+  }
+  const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
+  if (!Array.isArray(pkg.files) || pkg.files.length === 0) {
+    errors.push(
+      `packages/${pkgName}/package.json must declare an explicit non-empty "files" array for clean npm packaging.`,
+    );
+  }
+  if (typeof pkg.sideEffects !== "boolean" && !Array.isArray(pkg.sideEffects)) {
+    errors.push(
+      `packages/${pkgName}/package.json must declare "sideEffects" (boolean or string[]) for bundler tree-shaking.`,
+    );
+  }
+}
+
 const testExtByFw = {
   react: "index.test.tsx",
   solid: "index.test.tsx",
@@ -26,11 +58,26 @@ const testExtByFw = {
   angular: "index.test.ts",
 };
 
+const uiSdkReactPkgPath = join(ROOT, "packages/react/node_modules/@ui-sdk/react/package.json");
+let uiSdkReactExports = null;
+if (!existsSync(uiSdkReactPkgPath)) {
+  errors.push(
+    `Missing installed upstream contract at ${uiSdkReactPkgPath}; run "pnpm install" before running parity checks.`,
+  );
+} else {
+  uiSdkReactExports = JSON.parse(readFileSync(uiSdkReactPkgPath, "utf8")).exports ?? {};
+}
+
 for (const comp of implemented) {
   const exportKey = `./${comp.id}`;
 
   if (typeof comp.ssr !== "boolean") {
     errors.push(`Component "${comp.id}" is missing boolean "ssr" expectation in manifest.json.`);
+  }
+  if (!comp.variants || typeof comp.variants !== "object" || Array.isArray(comp.variants)) {
+    errors.push(
+      `Component "${comp.id}" must declare normalized object "variants" (Record<string, (string | number)[]>) in manifest.json.`,
+    );
   }
   if (
     !comp.agent ||
@@ -40,6 +87,15 @@ for (const comp of implemented) {
     errors.push(
       `Component "${comp.id}" is missing valid "agent": { supported, mode } metadata in manifest.json.`,
     );
+  }
+
+  if (comp.strategy === "wrap" && comp.uiSdkEntry && uiSdkReactExports) {
+    const uiKey = `./${comp.uiSdkEntry}`;
+    if (!uiSdkReactExports[uiKey]) {
+      errors.push(
+        `Upstream @ui-sdk/react contract drift: missing export "${uiKey}" required by "${comp.id}".`,
+      );
+    }
   }
 
   for (const fw of manifest.frameworks) {
@@ -98,5 +154,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Parity check passed (manifest v${manifest.version}): ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}) with dedicated per-component tests.`,
+  `Parity check passed (manifest v${manifest.version}): ${implemented.length}/${manifest.components.length} components verified across all ${manifest.frameworks.length} frameworks (${manifest.frameworks.join(", ")}), normalized variants, publish metadata, and @ui-sdk contract.`,
 );

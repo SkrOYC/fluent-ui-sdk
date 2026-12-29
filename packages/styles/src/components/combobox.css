@@ -47,8 +47,8 @@
   [data-fluent="combobox-input"][data-appearance="underline"] {
     border-radius: var(--borderRadiusNone);
     border-top-color: transparent;
-    border-left-color: transparent;
-    border-right-color: transparent;
+    border-inline-start-color: transparent;
+    border-inline-end-color: transparent;
     background: var(--colorTransparentBackground);
   }
 

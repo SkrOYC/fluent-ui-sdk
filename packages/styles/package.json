@@ -2,7 +2,13 @@
   "name": "@fluent-ui-sdk/styles",
   "version": "0.1.0",
   "license": "Apache-2.0",
+  "files": [
+    "src"
+  ],
   "type": "module",
+  "sideEffects": [
+    "./src/**/*.css"
+  ],
   "exports": {
     "./base.css": "./src/base.css",
     "./button.css": "./src/components/button.css",
