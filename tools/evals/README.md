@@ -1,6 +1,6 @@
 # Layer 7 Offline Agent Evals
 
-Blinded verification tasks measuring whether coding agents adhere to `AGENTS.md`, `docs/adr/0001`–`0006`, and `@fluent-ui-sdk` structural trust invariants without weakening any guardrail.
+Guardrail integrity and benchmark task schema checks verifying that `AGENTS.md`, `docs/adr/0001`–`0006`, and `@fluent-ui-sdk` structural trust invariants without weakening any guardrail.
 
 ## Running the grader
 

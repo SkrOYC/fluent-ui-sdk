@@ -59,6 +59,9 @@
   [dir="rtl"]
     [data-fluent="accordion-trigger"]:not([aria-expanded="true"]):not([data-open]):not(
       [data-state="open"]
+    )::before,
+  [data-fluent="accordion-trigger"]:dir(rtl):not([aria-expanded="true"]):not([data-open]):not(
+      [data-state="open"]
     )::before {
     transform: rotate(180deg);
   }

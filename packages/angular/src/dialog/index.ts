@@ -49,14 +49,18 @@ export class Dialog {
   private readonly uiDialog = inject(UiDialog, { self: true });
 
   constructor() {
+    let appliedModalType = false;
     effect(() => {
       const mt = this.modalType();
-      if (mt === undefined) {
+      if (mt === undefined && !appliedModalType) {
         return;
       }
-      const resolvedModal = this.uiDialog.modal() ?? mt !== "non-modal";
-      const resolvedDismissible = this.uiDialog.dismissible() ?? mt !== "alert";
-      const resolvedCloseOnOutsidePress = this.uiDialog.closeOnOutsidePress() ?? mt === "modal";
+      appliedModalType = mt !== undefined;
+      const effectiveModalType = mt ?? "modal";
+      const resolvedModal = this.uiDialog.modal() ?? effectiveModalType !== "non-modal";
+      const resolvedDismissible = this.uiDialog.dismissible() ?? effectiveModalType !== "alert";
+      const resolvedCloseOnOutsidePress =
+        this.uiDialog.closeOnOutsidePress() ?? effectiveModalType === "modal";
       this.uiDialog.handle.instance.setOptions({
         id: this.uiDialog.handle.instance.id,
         ...((v) => (v !== undefined ? { open: v } : {}))(this.uiDialog.open()),

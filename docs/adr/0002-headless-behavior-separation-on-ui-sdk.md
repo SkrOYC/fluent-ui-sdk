@@ -11,7 +11,7 @@ Re-implementing ARIA roles, keyboard navigation, focus management, roving tabind
 ## Decision
 
 1. Components provided natively by `@ui-sdk` are wrapped in framework adapters via per-component entry points (`@ui-sdk/<fw>/<component>`), never the root barrel and never `@ui-sdk/core/internal/*`.
-2. Fluent UI v9 components not shipped by `@ui-sdk` (`badge`, `breadcrumb`, `data-grid`, `message-bar`, `overflow`, `persona`, `spinner`) are authored once in `packages/primitives` using `definePrimitive` (with `agent: { actions }` and `@ui-sdk/core/testing` + `fast-check` property tests) and projected to all six frameworks via `createParts` (or Angular `usePrimitive` + `usePart`).
+2. Fluent UI v9 components not shipped by `@ui-sdk` (`badge`, `breadcrumb`, `data-grid`, `inline-drawer`, `message-bar`, `overflow`, `persona`, `spinner`) are authored once in `packages/primitives` using `definePrimitive` (with `agent: { actions }` and `@ui-sdk/core/testing` + `fast-check` property tests) and projected to all six frameworks via `createParts` (or Angular `usePrimitive` + `usePart`).
 3. Framework adapters remain thin, zero-behavior wrappers that only bind props, slots, and Fluent `data-*` attributes.
 
 ## Consequences

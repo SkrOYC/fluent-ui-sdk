@@ -99,7 +99,8 @@
     mask-position: center;
   }
 
-  [dir="rtl"] [data-fluent="breadcrumb-divider"]:empty::before {
+  [dir="rtl"] [data-fluent="breadcrumb-divider"]:empty::before,
+  [data-fluent="breadcrumb-divider"]:dir(rtl):empty::before {
     transform: rotate(180deg);
   }
 }

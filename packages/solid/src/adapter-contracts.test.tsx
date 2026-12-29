@@ -102,6 +102,12 @@ describe("@fluent-ui-sdk/solid Wave 4 adapter contracts", () => {
     expect(content?.getAttribute("data-fluent")).toBe("drawer-content");
     expect(content?.getAttribute("data-type")).toBe("inline");
     expect(content?.classList.contains("solid-open")).toBe(true);
+    const titleEl = content?.querySelector('[data-fluent="drawer-title"]');
+    const descEl = content?.querySelector('[data-fluent="drawer-description"]');
+    expect(titleEl?.id).toBeTruthy();
+    expect(descEl?.id).toBeTruthy();
+    expect(content?.getAttribute("aria-labelledby")).toBe(titleEl?.id);
+    expect(content?.getAttribute("aria-describedby")).toBe(descEl?.id);
 
     const closeBtn = root.querySelector<HTMLButtonElement>('[data-fluent="drawer-close"]');
     closeBtn?.click();
