@@ -3,11 +3,10 @@ import {
   defineComponent,
   h,
   inject,
-  onBeforeUnmount,
-  onMounted,
   provide,
   ref,
   useId,
+  watchEffect,
   type ComputedRef,
   type InjectionKey,
   type PropType,
@@ -32,6 +31,7 @@ export type DrawerPosition = "start" | "end" | "bottom" | "top";
 export type DrawerSize = "small" | "medium" | "large" | "full";
 
 interface InlineDrawerContextValue {
+  readonly active: ComputedRef<boolean>;
   readonly open: ComputedRef<boolean>;
   readonly side: ComputedRef<string>;
   readonly contentId: string;
@@ -46,21 +46,43 @@ interface InlineDrawerContextValue {
 
 const INLINE_DRAWER_KEY: InjectionKey<InlineDrawerContextValue> = Symbol("fluent-inline-drawer");
 
+function invokeListener(listener: unknown, ...args: unknown[]): void {
+  if (typeof listener === "function") {
+    listener(...args);
+    return;
+  }
+  if (Array.isArray(listener)) {
+    for (const fn of listener) {
+      if (typeof fn === "function") {
+        fn(...args);
+      }
+    }
+  }
+}
+
 function omitInlineDialogNonDomAttrs(source: Record<string, unknown>): Record<string, unknown> {
   const excluded = new Set([
     "initialFocus",
+    "initial-focus",
     "finalFocus",
+    "final-focus",
     "keepMounted",
+    "keep-mounted",
     "container",
     "aria-labelledby",
     "aria-describedby",
     "snapPoints",
+    "snap-points",
     "defaultSnapPoint",
+    "default-snap-point",
     "snapPoint",
+    "snap-point",
     "dismissible",
     "physics",
     "swipeDirection",
+    "swipe-direction",
     "dragHandleOnly",
+    "drag-handle-only",
   ]);
   const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(source)) {
@@ -106,6 +128,7 @@ export const Drawer = defineComponent({
     const titleCount = ref(0);
     const descriptionCount = ref(0);
 
+    const active = computed(() => props.type === "inline");
     const resolvedOpen = computed(() =>
       props.open !== undefined ? props.open : uncontrolledOpen.value,
     );
@@ -113,55 +136,50 @@ export const Drawer = defineComponent({
 
     const setOpen = (next: boolean) => {
       let canceled = false;
-      const onOpenChange = attrs["onOpenChange"];
-      if (typeof onOpenChange === "function") {
-        onOpenChange(next, {
-          reason: "imperative",
-          source: "programmatic",
-          cancel: () => {
-            canceled = true;
-          },
-          get canceled() {
-            return canceled;
-          },
-        });
-      }
-      const onUpdateOpen = attrs["onUpdate:open"];
-      if (!canceled && typeof onUpdateOpen === "function") {
-        onUpdateOpen(next);
+      invokeListener(attrs["onOpenChange"], next, {
+        reason: "imperative",
+        source: "programmatic",
+        cancel: () => {
+          canceled = true;
+        },
+        get canceled() {
+          return canceled;
+        },
+      });
+      if (!canceled) {
+        invokeListener(attrs["onUpdate:open"], next);
       }
       if (!canceled && props.open === undefined) {
         uncontrolledOpen.value = next;
       }
     };
 
-    if (props.type === "inline") {
-      provide(INLINE_DRAWER_KEY, {
-        open: resolvedOpen,
-        side: resolvedSide,
-        contentId: `${uid}-content`,
-        titleId: `${uid}-title`,
-        descriptionId: `${uid}-description`,
-        hasTitle: computed(() => titleCount.value > 0),
-        hasDescription: computed(() => descriptionCount.value > 0),
-        registerTitle: () => {
-          titleCount.value += 1;
-          return () => {
-            titleCount.value = Math.max(0, titleCount.value - 1);
-          };
-        },
-        registerDescription: () => {
-          descriptionCount.value += 1;
-          return () => {
-            descriptionCount.value = Math.max(0, descriptionCount.value - 1);
-          };
-        },
-        setOpen,
-      });
-    }
+    provide(INLINE_DRAWER_KEY, {
+      active,
+      open: resolvedOpen,
+      side: resolvedSide,
+      contentId: `${uid}-content`,
+      titleId: `${uid}-title`,
+      descriptionId: `${uid}-description`,
+      hasTitle: computed(() => titleCount.value > 0),
+      hasDescription: computed(() => descriptionCount.value > 0),
+      registerTitle: () => {
+        titleCount.value += 1;
+        return () => {
+          titleCount.value = Math.max(0, titleCount.value - 1);
+        };
+      },
+      registerDescription: () => {
+        descriptionCount.value += 1;
+        return () => {
+          descriptionCount.value = Math.max(0, descriptionCount.value - 1);
+        };
+      },
+      setOpen,
+    });
 
     return () => {
-      if (props.type === "inline") {
+      if (active.value) {
         return slots["default"]?.();
       }
       return h(
@@ -185,12 +203,13 @@ export const DrawerTrigger = defineComponent({
   setup(_, { attrs, slots }) {
     const inlineCtx = inject(INLINE_DRAWER_KEY, null);
     return () => {
-      if (inlineCtx) {
+      if (inlineCtx?.active.value) {
         const {
           controller: _controller,
           payload: _payload,
           shortcut: _shortcut,
           focusableWhenDisabled: _fwd,
+          "focusable-when-disabled": _fwdKebab,
           onClick,
           ...rest
         } = attrs;
@@ -204,9 +223,7 @@ export const DrawerTrigger = defineComponent({
             "aria-expanded": inlineCtx.open.value,
             "aria-controls": inlineCtx.contentId,
             onClick: (event: MouseEvent) => {
-              if (typeof onClick === "function") {
-                onClick(event);
-              }
+              invokeListener(onClick, event);
               if (!event.defaultPrevented) {
                 inlineCtx.setOpen(!inlineCtx.open.value);
               }
@@ -226,7 +243,7 @@ export const DrawerBackdrop = defineComponent({
   setup(_, { attrs, slots }) {
     const inlineCtx = inject(INLINE_DRAWER_KEY, null);
     return () => {
-      if (inlineCtx) {
+      if (inlineCtx?.active.value) {
         return null;
       }
       return h(UiDrawerBackdrop, { ...attrs, "data-fluent": "drawer-backdrop" }, slots);
@@ -258,8 +275,9 @@ export const DrawerContent = defineComponent({
   setup(props, { attrs, slots }) {
     const inlineCtx = inject(INLINE_DRAWER_KEY, null);
     return () => {
-      if (inlineCtx) {
-        const keepMounted = Boolean(attrs["keepMounted"]);
+      if (inlineCtx?.active.value) {
+        const rawKeepMounted = attrs["keepMounted"] ?? attrs["keep-mounted"];
+        const keepMounted = rawKeepMounted === "" || Boolean(rawKeepMounted);
         if (!inlineCtx.open.value && !keepMounted) {
           return null;
         }
@@ -310,7 +328,7 @@ export const DrawerHandle = defineComponent({
   setup(_, { attrs, slots }) {
     const inlineCtx = inject(INLINE_DRAWER_KEY, null);
     return () => {
-      if (inlineCtx) {
+      if (inlineCtx?.active.value) {
         return null;
       }
       return h(UiDrawerHandle, { ...attrs, "data-fluent": "drawer-handle" }, slots);
@@ -323,15 +341,15 @@ export const DrawerTitle = defineComponent({
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
     const inlineCtx = inject(INLINE_DRAWER_KEY, null);
-    let unregister: (() => void) | undefined;
-    onMounted(() => {
-      unregister = inlineCtx?.registerTitle();
-    });
-    onBeforeUnmount(() => {
-      unregister?.();
+    watchEffect((onCleanup) => {
+      if (!inlineCtx?.active.value) {
+        return;
+      }
+      const unregister = inlineCtx.registerTitle();
+      onCleanup(unregister);
     });
     return () => {
-      if (inlineCtx) {
+      if (inlineCtx?.active.value) {
         return h(
           "h2",
           {
@@ -352,15 +370,15 @@ export const DrawerDescription = defineComponent({
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
     const inlineCtx = inject(INLINE_DRAWER_KEY, null);
-    let unregister: (() => void) | undefined;
-    onMounted(() => {
-      unregister = inlineCtx?.registerDescription();
-    });
-    onBeforeUnmount(() => {
-      unregister?.();
+    watchEffect((onCleanup) => {
+      if (!inlineCtx?.active.value) {
+        return;
+      }
+      const unregister = inlineCtx.registerDescription();
+      onCleanup(unregister);
     });
     return () => {
-      if (inlineCtx) {
+      if (inlineCtx?.active.value) {
         return h(
           "p",
           {
@@ -382,7 +400,7 @@ export const DrawerClose = defineComponent({
   setup(_, { attrs, slots }) {
     const inlineCtx = inject(INLINE_DRAWER_KEY, null);
     return () => {
-      if (inlineCtx) {
+      if (inlineCtx?.active.value) {
         const { onClick, ...rest } = attrs;
         return h(
           "button",
@@ -391,9 +409,7 @@ export const DrawerClose = defineComponent({
             ...rest,
             "data-fluent": "drawer-close",
             onClick: (event: MouseEvent) => {
-              if (typeof onClick === "function") {
-                onClick(event);
-              }
+              invokeListener(onClick, event);
               if (!event.defaultPrevented) {
                 inlineCtx.setOpen(false);
               }

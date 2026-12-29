@@ -3,10 +3,26 @@ import { defineComponent, h, type PropType } from "vue";
 
 export type LinkAppearance = "default" | "subtle";
 
+function invokeListener(listener: unknown, ...args: unknown[]): void {
+  if (typeof listener === "function") {
+    listener(...args);
+    return;
+  }
+  if (Array.isArray(listener)) {
+    for (const fn of listener) {
+      if (typeof fn === "function") {
+        fn(...args);
+      }
+    }
+  }
+}
+
 function omitButtonOnlyAttrs(source: Record<string, unknown>): Record<string, unknown> {
   const excluded = new Set([
     "focusableWhenDisabled",
+    "focusable-when-disabled",
     "pendingAnnouncement",
+    "pending-announcement",
     "onAction",
     "render",
     "onClick",
@@ -74,9 +90,7 @@ export const Link = defineComponent({
                 event.preventDefault();
                 return;
               }
-              if (typeof onClickAttr === "function") {
-                onClickAttr(event);
-              }
+              invokeListener(onClickAttr, event);
             },
           },
           slots["default"]?.(),
