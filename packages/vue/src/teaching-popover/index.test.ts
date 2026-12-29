@@ -14,7 +14,7 @@ import {
   TeachingPopoverTrigger,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -72,15 +72,11 @@ describe("Vue TeachingPopover", () => {
 
     await fireEvent.click(trigger);
 
-    const surface = document.querySelector<HTMLElement>(
-      '[data-fluent="teaching-popover-surface"]',
-    );
+    const surface = document.querySelector<HTMLElement>('[data-fluent="teaching-popover-surface"]');
     expect(surface).not.toBeNull();
     expect(surface?.getAttribute("data-appearance")).toBe("brand");
     expect(surface?.getAttribute("data-size")).toBe("large");
-    expect(
-      surface?.querySelector('[data-fluent="teaching-popover-header"]'),
-    ).not.toBeNull();
+    expect(surface?.querySelector('[data-fluent="teaching-popover-header"]')).not.toBeNull();
     expect(
       surface
         ?.querySelector('[data-fluent="teaching-popover-footer"]')

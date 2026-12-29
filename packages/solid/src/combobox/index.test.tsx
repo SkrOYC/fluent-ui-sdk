@@ -12,8 +12,9 @@ import {
   ComboboxItem,
   ComboboxItemText,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 let host: HTMLDivElement | undefined;
@@ -51,12 +52,17 @@ describe("@fluent-ui-sdk/solid/combobox", () => {
     );
     flush();
 
-    const input = host.querySelector('[data-fluent="combobox-input"]') as HTMLInputElement;
+    const input = asInstance(
+      host.querySelector('[data-fluent="combobox-input"]'),
+      HTMLInputElement,
+    );
     expect(input.getAttribute("data-appearance")).toBe("underline");
     expect(input.getAttribute("data-size")).toBe("small");
 
     const agent = createAgent();
-    const res = await agent.act({ steps: [{ ref: "Fruit", action: "setValue", args: ["banana"] }] });
+    const res = await agent.act({
+      steps: [{ ref: "Fruit", action: "setValue", args: ["banana"] }],
+    });
     expect(res.ok, res.error?.message).toBe(true);
     flush();
     expect(input.value).toBe("Banana");

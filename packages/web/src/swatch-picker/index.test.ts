@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { SWATCH_PICKER_CLASSES } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -34,11 +35,11 @@ describe("Fluent Web SwatchPicker", () => {
     `;
     await Promise.resolve();
 
-    const root = document.querySelector("ui-color-picker") as HTMLElement;
+    const root = asInstance(document.querySelector("ui-color-picker"), HTMLElement);
     expect(root.classList.contains("fluent-swatch-picker")).toBe(true);
     expect(root.getAttribute("data-size")).toBe("large");
 
-    const redBtn = root.querySelector('button[aria-label="Red"]') as HTMLButtonElement;
+    const redBtn = asInstance(root.querySelector('button[aria-label="Red"]'), HTMLButtonElement);
     redBtn.click();
     await Promise.resolve();
     expect(redBtn.hasAttribute("data-selected")).toBe(true);
@@ -65,7 +66,10 @@ describe("Fluent Web SwatchPicker", () => {
     });
     await Promise.resolve();
 
-    const greenBtn = document.querySelector('button[aria-label="Green"]') as HTMLButtonElement;
+    const greenBtn = asInstance(
+      document.querySelector('button[aria-label="Green"]'),
+      HTMLButtonElement,
+    );
     expect(greenBtn.hasAttribute("data-selected")).toBe(true);
   });
 });

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { defineComponent, h } from "vue";
 import { Rating, RatingItem } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();

@@ -2,8 +2,9 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import CalendarFixture from "../../test/calendar/CalendarFixture.svelte";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -13,7 +14,7 @@ describe("@fluent-ui-sdk/svelte/calendar", () => {
   it("renders Fluent calendar attributes and selects a date via agent", async () => {
     render(CalendarFixture);
 
-    const root = document.querySelector('[data-fluent="calendar"]') as HTMLElement;
+    const root = asInstance(document.querySelector('[data-fluent="calendar"]'), HTMLElement);
     expect(root).not.toBeNull();
     expect(root.querySelector('[data-value="2026-10-10"][data-selected]')).not.toBeNull();
 

@@ -3,8 +3,9 @@ import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { afterEach, describe, expect, it } from "vitest";
 import { TagPicker, TagPickerControl, TagPickerTag, TagPickerTagRemove } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 let container: HTMLDivElement | undefined;
@@ -44,14 +45,23 @@ describe("@fluent-ui-sdk/solid/tag-picker", () => {
     );
     flush();
 
-    const control = container.querySelector('[data-fluent="tag-picker-control"]') as HTMLElement;
+    const control = asInstance(
+      container.querySelector('[data-fluent="tag-picker-control"]'),
+      HTMLElement,
+    );
     expect(control.getAttribute("data-appearance")).toBe("filled-darker");
     expect(control.getAttribute("data-size")).toBe("large");
     expect(control.textContent).toContain("Fluent");
 
     const agent = createAgent();
     const res = await agent.act({
-      steps: [{ ref: "Project tags", action: "insert", args: [{ id: "t2", type: "tag", value: "design", label: "Design" }] }],
+      steps: [
+        {
+          ref: "Project tags",
+          action: "insert",
+          args: [{ id: "t2", type: "tag", value: "design", label: "Design" }],
+        },
+      ],
     });
     flush();
     expect(res.ok).toBe(true);

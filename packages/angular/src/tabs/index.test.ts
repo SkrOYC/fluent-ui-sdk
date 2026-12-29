@@ -3,8 +3,9 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../../dist/tabs/index.js";
+import { asInstance, asInstances } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   TestBed.resetTestingModule();
@@ -31,15 +32,14 @@ describe("Angular Tabs", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector(
-      '[data-fluent="tabs"]',
-    ) as HTMLElement;
+    const root = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="tabs"]'),
+      HTMLElement,
+    );
     expect(root.getAttribute("data-appearance")).toBe("subtle");
     expect(root.getAttribute("data-size")).toBe("large");
 
-    const tabs = Array.from(
-      fixture.nativeElement.querySelectorAll('[role="tab"]'),
-    ) as HTMLElement[];
+    const tabs = asInstances(fixture.nativeElement.querySelectorAll('[role="tab"]'), HTMLElement);
     expect(tabs[0]?.getAttribute("aria-selected")).toBe("true");
     tabs[1]?.click();
     fixture.detectChanges();

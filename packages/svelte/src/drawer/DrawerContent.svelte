@@ -10,11 +10,7 @@
     separator?: boolean;
   };
 
-  let {
-    size = "small",
-    separator = false,
-    ...rest
-  }: DrawerContentProps = $props();
+  let { size = "small", separator = false, ...rest }: DrawerContentProps = $props();
 </script>
 
 <UiDrawerContent

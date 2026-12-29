@@ -13,15 +13,9 @@ import {
   TeachingPopoverTitle,
   TeachingPopoverTrigger,
 } from "./index.jsx";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -51,9 +45,7 @@ function mountTeachingPopover(appearance: "default" | "brand" = "brand") {
           <TeachingPopoverArrow />
           <TeachingPopoverHeader>Tip 1 of 3</TeachingPopoverHeader>
           <TeachingPopoverTitle>New keyboard shortcuts</TeachingPopoverTitle>
-          <TeachingPopoverBody>
-            Press Ctrl+K anywhere to jump to commands.
-          </TeachingPopoverBody>
+          <TeachingPopoverBody>Press Ctrl+K anywhere to jump to commands.</TeachingPopoverBody>
           <TeachingPopoverFooter layout="vertical">
             <TeachingPopoverClose>Got it</TeachingPopoverClose>
           </TeachingPopoverFooter>
@@ -75,27 +67,21 @@ describe("Solid TeachingPopover", () => {
     trigger.click();
     flush();
 
-    const surface = document.querySelector<HTMLElement>(
-      '[data-fluent="teaching-popover-surface"]',
-    );
+    const surface = document.querySelector<HTMLElement>('[data-fluent="teaching-popover-surface"]');
     expect(surface).not.toBeNull();
     expect(surface?.getAttribute("data-appearance")).toBe("brand");
     expect(surface?.getAttribute("data-size")).toBe("large");
-    expect(
-      surface?.querySelector('[data-fluent="teaching-popover-header"]'),
-    ).not.toBeNull();
+    expect(surface?.querySelector('[data-fluent="teaching-popover-header"]')).not.toBeNull();
     expect(
       surface
         ?.querySelector('[data-fluent="teaching-popover-footer"]')
         ?.getAttribute("data-layout"),
     ).toBe("vertical");
-    expect(
-      surface?.querySelector('[data-fluent="teaching-popover-arrow"]'),
-    ).not.toBeNull();
+    expect(surface?.querySelector('[data-fluent="teaching-popover-arrow"]')).not.toBeNull();
 
-    const closeBtn = must(must(surface).querySelector<HTMLButtonElement>(
-      '[data-fluent="teaching-popover-close"]',
-    ));
+    const closeBtn = must(
+      must(surface).querySelector<HTMLButtonElement>('[data-fluent="teaching-popover-close"]'),
+    );
     closeBtn.click();
     flush();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
@@ -111,9 +97,7 @@ describe("Solid TeachingPopover", () => {
     expect(res.ok, res.error?.message).toBe(true);
     flush();
 
-    const surface = document.querySelector<HTMLElement>(
-      '[data-fluent="teaching-popover-surface"]',
-    );
+    const surface = document.querySelector<HTMLElement>('[data-fluent="teaching-popover-surface"]');
     expect(surface).not.toBeNull();
     expect(surface?.getAttribute("data-appearance")).toBe("default");
   });

@@ -1,1 +1,1 @@
-export { agentTools, createAgent, registerTools } from "@ui-sdk/svelte/agent"
+export { agentTools, createAgent, registerTools } from "@ui-sdk/svelte/agent";

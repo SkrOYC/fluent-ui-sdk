@@ -66,7 +66,8 @@
     font-weight: var(--fontWeightSemibold);
     line-height: inherit;
     cursor: pointer;
-    transition: background-color var(--durationUltraFast) var(--curveEasyEase),
+    transition:
+      background-color var(--durationUltraFast) var(--curveEasyEase),
       color var(--durationUltraFast) var(--curveEasyEase);
   }
 

@@ -47,11 +47,17 @@
     color: var(--colorNeutralForegroundOnBrand);
   }
 
-  [data-fluent="button"][data-slot="button"][data-appearance="primary"]:hover:not(:disabled, [aria-disabled="true"]) {
+  [data-fluent="button"][data-slot="button"][data-appearance="primary"]:hover:not(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
     background-color: var(--colorBrandBackgroundHover);
   }
 
-  [data-fluent="button"][data-slot="button"][data-appearance="primary"]:active:not(:disabled, [aria-disabled="true"]) {
+  [data-fluent="button"][data-slot="button"][data-appearance="primary"]:active:not(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
     background-color: var(--colorBrandBackgroundPressed);
   }
 
@@ -67,7 +73,10 @@
     color: var(--colorNeutralForeground2);
   }
 
-  [data-fluent="button"][data-slot="button"][data-appearance="subtle"]:hover:not(:disabled, [aria-disabled="true"]) {
+  [data-fluent="button"][data-slot="button"][data-appearance="subtle"]:hover:not(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
     background-color: var(--colorSubtleBackgroundHover);
     color: var(--colorNeutralForeground2Hover);
   }
@@ -78,7 +87,10 @@
     color: var(--colorNeutralForeground2);
   }
 
-  [data-fluent="button"][data-slot="button"][data-appearance="transparent"]:hover:not(:disabled, [aria-disabled="true"]) {
+  [data-fluent="button"][data-slot="button"][data-appearance="transparent"]:hover:not(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
     color: var(--colorNeutralForeground2BrandHover);
   }
 

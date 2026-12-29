@@ -41,11 +41,7 @@ export type AccordionHeaderProps = ComponentProps<typeof UiAccordionHeader> & {
   expandIconPosition?: AccordionExpandIconPosition;
 };
 
-export function AccordionHeader({
-  size,
-  expandIconPosition,
-  ...rest
-}: AccordionHeaderProps) {
+export function AccordionHeader({ size, expandIconPosition, ...rest }: AccordionHeaderProps) {
   return (
     <UiAccordionHeader
       {...rest}

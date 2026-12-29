@@ -1,15 +1,9 @@
-import { definePrimitive } from "@ui-sdk/core"
+import { definePrimitive } from "@ui-sdk/core";
 
-export type PersonaSize =
-  | "extra-small"
-  | "small"
-  | "medium"
-  | "large"
-  | "extra-large"
-  | "huge"
+export type PersonaSize = "extra-small" | "small" | "medium" | "large" | "extra-large" | "huge";
 
-export type PersonaTextPosition = "before" | "after" | "below"
-export type PersonaTextAlignment = "start" | "center"
+export type PersonaTextPosition = "before" | "after" | "below";
+export type PersonaTextAlignment = "start" | "center";
 export type PersonaPresenceStatus =
   | "available"
   | "away"
@@ -18,24 +12,24 @@ export type PersonaPresenceStatus =
   | "offline"
   | "out-of-office"
   | "blocked"
-  | "unknown"
+  | "unknown";
 
 export interface PersonaOptions {
-  size?: PersonaSize | undefined
-  textPosition?: PersonaTextPosition | undefined
-  textAlignment?: PersonaTextAlignment | undefined
-  presenceOnly?: boolean | undefined
-  presence?: PersonaPresenceStatus | undefined
-  name?: string | undefined
+  size?: PersonaSize | undefined;
+  textPosition?: PersonaTextPosition | undefined;
+  textAlignment?: PersonaTextAlignment | undefined;
+  presenceOnly?: boolean | undefined;
+  presence?: PersonaPresenceStatus | undefined;
+  name?: string | undefined;
 }
 
 export interface PersonaState {
-  size: PersonaSize
-  textPosition: PersonaTextPosition
-  textAlignment: PersonaTextAlignment
-  presenceOnly: boolean
-  presence: PersonaPresenceStatus | undefined
-  name: string | undefined
+  size: PersonaSize;
+  textPosition: PersonaTextPosition;
+  textAlignment: PersonaTextAlignment;
+  presenceOnly: boolean;
+  presence: PersonaPresenceStatus | undefined;
+  name: string | undefined;
 }
 
 const PRESENCE_LABELS: Record<PersonaPresenceStatus, string> = {
@@ -47,7 +41,7 @@ const PRESENCE_LABELS: Record<PersonaPresenceStatus, string> = {
   "out-of-office": "Out of office",
   blocked: "Blocked",
   unknown: "Unknown",
-}
+};
 
 export const persona = definePrimitive({
   name: "persona",
@@ -69,14 +63,14 @@ export const persona = definePrimitive({
     name: options.name,
   }),
   sync: (options): Partial<PersonaState> => {
-    const next: Partial<PersonaState> = {}
-    if (options.size !== undefined) next.size = options.size
-    if (options.textPosition !== undefined) next.textPosition = options.textPosition
-    if (options.textAlignment !== undefined) next.textAlignment = options.textAlignment
-    if (options.presenceOnly !== undefined) next.presenceOnly = options.presenceOnly
-    if (options.presence !== undefined) next.presence = options.presence
-    if (options.name !== undefined) next.name = options.name
-    return next
+    const next: Partial<PersonaState> = {};
+    if (options.size !== undefined) next.size = options.size;
+    if (options.textPosition !== undefined) next.textPosition = options.textPosition;
+    if (options.textAlignment !== undefined) next.textAlignment = options.textAlignment;
+    if (options.presenceOnly !== undefined) next.presenceOnly = options.presenceOnly;
+    if (options.presence !== undefined) next.presence = options.presence;
+    if (options.name !== undefined) next.name = options.name;
+    return next;
   },
   api: () => ({}),
   slots: (slot) => ({
@@ -129,4 +123,4 @@ export const persona = definePrimitive({
     actions: [],
     shown: () => true,
   },
-})
+});

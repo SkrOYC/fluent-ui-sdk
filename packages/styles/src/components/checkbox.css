@@ -37,8 +37,12 @@
     color: var(--colorNeutralForegroundOnBrand);
   }
 
-  [data-fluent="checkbox"][data-slot="checkbox"][data-checked]:hover:not(:disabled):not([data-disabled]),
-  [data-fluent="checkbox"][data-slot="checkbox"][data-indeterminate]:hover:not(:disabled):not([data-disabled]) {
+  [data-fluent="checkbox"][data-slot="checkbox"][data-checked]:hover:not(:disabled):not(
+      [data-disabled]
+    ),
+  [data-fluent="checkbox"][data-slot="checkbox"][data-indeterminate]:hover:not(:disabled):not(
+      [data-disabled]
+    ) {
     background-color: var(--colorCompoundBrandBackgroundHover);
     border-color: var(--colorCompoundBrandBackgroundHover);
   }

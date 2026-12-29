@@ -1,2 +1,2 @@
-export { default as Link } from "./Link.svelte"
-export type LinkAppearance = "default" | "subtle"
+export { default as Link } from "./Link.svelte";
+export type LinkAppearance = "default" | "subtle";

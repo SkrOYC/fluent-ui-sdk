@@ -3,8 +3,9 @@ import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { afterEach, describe, expect, it } from "vitest";
 import { Calendar } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 let container: HTMLDivElement | undefined;
@@ -22,14 +23,12 @@ describe("@fluent-ui-sdk/solid/calendar", () => {
     document.body.append(container);
 
     dispose = render(
-      () => (
-        <Calendar aria-label="Booking date" defaultMonth="2026-10" defaultValue="2026-10-10" />
-      ),
+      () => <Calendar aria-label="Booking date" defaultMonth="2026-10" defaultValue="2026-10-10" />,
       container,
     );
     flush();
 
-    const root = container.querySelector('[data-fluent="calendar"]') as HTMLElement;
+    const root = asInstance(container.querySelector('[data-fluent="calendar"]'), HTMLElement);
     expect(root).not.toBeNull();
     expect(root.querySelector('[data-value="2026-10-10"][data-selected]')).not.toBeNull();
 

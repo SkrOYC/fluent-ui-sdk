@@ -20,11 +20,7 @@
     footerLayout?: TeachingPopoverFooterLayout;
   };
 
-  let {
-    appearance = "brand",
-    size = "large",
-    footerLayout = "horizontal",
-  }: Props = $props();
+  let { appearance = "brand", size = "large", footerLayout = "horizontal" }: Props = $props();
 </script>
 
 <TeachingPopover>
@@ -33,9 +29,7 @@
     <TeachingPopoverArrow />
     <TeachingPopoverHeader>Tip 1 of 3</TeachingPopoverHeader>
     <TeachingPopoverTitle>New keyboard shortcuts</TeachingPopoverTitle>
-    <TeachingPopoverBody>
-      Press Ctrl+K anywhere to jump to commands.
-    </TeachingPopoverBody>
+    <TeachingPopoverBody>Press Ctrl+K anywhere to jump to commands.</TeachingPopoverBody>
     <TeachingPopoverFooter layout={footerLayout}>
       <TeachingPopoverClose>Got it</TeachingPopoverClose>
     </TeachingPopoverFooter>

@@ -1,34 +1,22 @@
-import { Component } from "@angular/core"
-import { TestBed } from "@angular/core/testing"
-import { describe, expect, it } from "vitest"
+import { Component } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { describe, expect, it } from "vitest";
 import {
   Breadcrumb,
   BreadcrumbButton,
   BreadcrumbDivider,
   BreadcrumbItem,
   BreadcrumbList,
-} from "../../dist/breadcrumb/index.js"
+} from "../../dist/breadcrumb/index.js";
+import { asInstance, must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("Angular Breadcrumb", () => {
   it("renders Fluent Breadcrumb with nav landmark, aria-current, and size/focusMode attributes", () => {
     @Component({
       standalone: true,
-      imports: [
-        Breadcrumb,
-        BreadcrumbList,
-        BreadcrumbItem,
-        BreadcrumbButton,
-        BreadcrumbDivider,
-      ],
+      imports: [Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbButton, BreadcrumbDivider],
       template: `
         <nav fluentBreadcrumb size="large" focusMode="arrow" label="Path">
           <ol fluentBreadcrumbList>
@@ -45,17 +33,19 @@ describe("Angular Breadcrumb", () => {
     })
     class HostComponent {}
 
-    const fixture = TestBed.createComponent(HostComponent)
-    fixture.detectChanges()
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
 
-    const host = fixture.nativeElement as HTMLElement
-    const nav = must(host.querySelector("nav"))
-    const buttons = host.querySelectorAll("button")
-    expect(nav.getAttribute("aria-label")).toBe("Path")
-    expect(nav.getAttribute("data-size")).toBe("large")
-    expect(nav.getAttribute("data-focus-mode")).toBe("arrow")
-    expect(buttons[1]?.getAttribute("aria-current")).toBe("page")
-    expect(host.querySelector('[data-fluent="breadcrumb-divider"]')?.getAttribute("aria-hidden")).toBe("true")
-    fixture.destroy()
-  })
-})
+    const host = asInstance(fixture.nativeElement, HTMLElement);
+    const nav = must(host.querySelector("nav"));
+    const buttons = host.querySelectorAll("button");
+    expect(nav.getAttribute("aria-label")).toBe("Path");
+    expect(nav.getAttribute("data-size")).toBe("large");
+    expect(nav.getAttribute("data-focus-mode")).toBe("arrow");
+    expect(buttons[1]?.getAttribute("aria-current")).toBe("page");
+    expect(
+      host.querySelector('[data-fluent="breadcrumb-divider"]')?.getAttribute("aria-hidden"),
+    ).toBe("true");
+    fixture.destroy();
+  });
+});

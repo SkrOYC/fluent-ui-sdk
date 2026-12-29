@@ -1,13 +1,10 @@
-import {
-  Button as UiButton,
-  type ButtonProps as UiButtonProps,
-} from "@ui-sdk/solid/button"
+import { Button as UiButton, type ButtonProps as UiButtonProps } from "@ui-sdk/solid/button";
 
-export type LinkAppearance = "default" | "subtle"
+export type LinkAppearance = "default" | "subtle";
 
 export interface LinkProps extends UiButtonProps {
-  appearance?: LinkAppearance
-  inline?: boolean
+  appearance?: LinkAppearance;
+  inline?: boolean;
 }
 
 export function Link(props: LinkProps) {
@@ -18,5 +15,5 @@ export function Link(props: LinkProps) {
       data-appearance={props.appearance ?? "default"}
       data-inline={props.inline ? "true" : undefined}
     />
-  )
+  );
 }

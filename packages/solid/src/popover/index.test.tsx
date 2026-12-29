@@ -11,15 +11,9 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "./index.jsx";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -68,19 +62,15 @@ describe("Solid Popover", () => {
     trigger.click();
     flush();
 
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="popover-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="popover-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("data-appearance")).toBe("brand");
     expect(content?.getAttribute("data-size")).toBe("large");
-    expect(
-      content?.querySelector('[data-fluent="popover-arrow"]'),
-    ).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="popover-arrow"]')).not.toBeNull();
 
-    const closeBtn = must(must(content).querySelector<HTMLButtonElement>(
-      '[data-fluent="popover-close"]',
-    ));
+    const closeBtn = must(
+      must(content).querySelector<HTMLButtonElement>('[data-fluent="popover-close"]'),
+    );
     closeBtn.click();
     flush();
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
@@ -96,9 +86,7 @@ describe("Solid Popover", () => {
     expect(res.ok, res.error?.message).toBe(true);
     flush();
 
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="popover-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="popover-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("data-appearance")).toBe("inverted");
   });

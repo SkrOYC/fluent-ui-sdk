@@ -9,8 +9,9 @@ import {
   SpinButtonIncrement,
   SpinButtonInput,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 
@@ -52,7 +53,10 @@ describe("@fluent-ui-sdk/solid/spin-button", () => {
     expect(root?.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root?.getAttribute("data-size")).toBe("small");
 
-    const input = container.querySelector('input[data-fluent="spin-button-input"]') as HTMLInputElement;
+    const input = asInstance(
+      container.querySelector('input[data-fluent="spin-button-input"]'),
+      HTMLInputElement,
+    );
     expect(input.value).toBe("10");
 
     const agent = createAgent();

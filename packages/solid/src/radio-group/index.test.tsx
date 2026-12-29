@@ -45,8 +45,8 @@ describe("@fluent-ui-sdk/solid RadioGroup", () => {
     const light = screen.getByRole("radio", { name: "Light" });
     const dark = screen.getByRole("radio", { name: "Dark" });
 
-    expect(group.dataset.fluent).toBe("radio-group");
-    expect(group.dataset.layout).toBe("horizontal-stacked");
+    expect(group.dataset["fluent"]).toBe("radio-group");
+    expect(group.dataset["layout"]).toBe("horizontal-stacked");
     expect(light.getAttribute("aria-checked")).toBe("true");
 
     const user = userEvent.setup();

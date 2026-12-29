@@ -1,8 +1,9 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFluentTimePicker } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -10,7 +11,7 @@ afterEach(() => {
 
 function readSegmentValues(root: HTMLElement): string[] {
   return Array.from(root.querySelectorAll("input:not([type='hidden'])")).map(
-    (el) => (el as HTMLInputElement).value,
+    (el) => asInstance(el, HTMLInputElement).value,
   );
 }
 
@@ -23,7 +24,7 @@ describe("@fluent-ui-sdk/web/time-picker", () => {
     document.body.append(wrapper);
     await Promise.resolve();
 
-    const root = wrapper.querySelector("ui-time-input") as HTMLElement;
+    const root = asInstance(wrapper.querySelector("ui-time-input"), HTMLElement);
     applyFluentTimePicker(root, { appearance: "filled-darker", size: "large" });
 
     expect(root.getAttribute("data-fluent")).toBe("time-picker");

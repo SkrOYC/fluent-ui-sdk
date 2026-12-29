@@ -1,8 +1,4 @@
-import {
-  FluentProvider,
-  Link as UpstreamLink,
-  webLightTheme,
-} from "@fluentui/react-components";
+import { FluentProvider, Link as UpstreamLink, webLightTheme } from "@fluentui/react-components";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createAgent } from "@ui-sdk/core/agent";
@@ -36,9 +32,9 @@ describe("@fluent-ui-sdk/react Link", () => {
     const upstream = screen.getByRole("button", { name: "Upstream learn more" });
     const linkEl = screen.getByRole("button", { name: "Learn more" });
     expect(linkEl.tagName).toBe(upstream.tagName);
-    expect(linkEl.dataset.fluent).toBe("link");
-    expect(linkEl.dataset.appearance).toBe("subtle");
-    expect(linkEl.dataset.inline).toBe("true");
+    expect(linkEl.dataset["fluent"]).toBe("link");
+    expect(linkEl.dataset["appearance"]).toBe("subtle");
+    expect(linkEl.dataset["inline"]).toBe("true");
 
     await user.click(linkEl);
     expect(onClick).toHaveBeenCalledTimes(1);

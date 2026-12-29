@@ -10,11 +10,7 @@
   let { appearance = "normal", children, ...rest }: Props = $props();
 </script>
 
-<UiTooltipContent
-  {...rest}
-  data-fluent="tooltip-content"
-  data-appearance={appearance}
->
+<UiTooltipContent {...rest} data-fluent="tooltip-content" data-appearance={appearance}>
   {#if children}
     {@render children()}
   {/if}

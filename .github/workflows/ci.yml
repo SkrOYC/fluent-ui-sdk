@@ -6,23 +6,27 @@ on:
     paths:
       - "packages/**"
       - "tools/**"
+      - "types/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "tsconfig.base.json"
       - "turbo.json"
       - "oxlint.json"
+      - ".oxfmtrc.json"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "packages/**"
       - "tools/**"
+      - "types/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "tsconfig.base.json"
       - "turbo.json"
       - "oxlint.json"
+      - ".oxfmtrc.json"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 

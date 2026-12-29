@@ -1,15 +1,15 @@
 <script lang="ts">
-  import type { ComponentProps } from "svelte"
-  import { Checkbox as UiCheckbox } from "@ui-sdk/svelte/checkbox"
+  import type { ComponentProps } from "svelte";
+  import { Checkbox as UiCheckbox } from "@ui-sdk/svelte/checkbox";
 
-  export type CheckboxShape = "square" | "circular"
-  export type CheckboxSize = "medium" | "large"
+  export type CheckboxShape = "square" | "circular";
+  export type CheckboxSize = "medium" | "large";
 
-  type UiCheckboxProps = ComponentProps<typeof UiCheckbox>
+  type UiCheckboxProps = ComponentProps<typeof UiCheckbox>;
 
   interface Props extends UiCheckboxProps {
-    shape?: CheckboxShape
-    size?: CheckboxSize
+    shape?: CheckboxShape;
+    size?: CheckboxSize;
   }
 
   let {
@@ -18,7 +18,7 @@
     checked = $bindable(),
     children,
     ...rest
-  }: Props = $props()
+  }: Props = $props();
 </script>
 
 <UiCheckbox

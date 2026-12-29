@@ -78,7 +78,9 @@ export function SelectItemText(props: ComponentProps<typeof UiSelectItemText>): 
   return <UiSelectItemText {...props} data-fluent="select-item-text" />;
 }
 
-export function SelectItemIndicator(props: ComponentProps<typeof UiSelectItemIndicator>): JSX.Element {
+export function SelectItemIndicator(
+  props: ComponentProps<typeof UiSelectItemIndicator>,
+): JSX.Element {
   return <UiSelectItemIndicator {...props} data-fluent="select-item-indicator" />;
 }
 
@@ -122,10 +124,14 @@ export function SelectArrow(props: ComponentProps<typeof UiSelectArrow>): JSX.El
   return <UiSelectArrow {...props} data-fluent="select-arrow" />;
 }
 
-export function SelectScrollUpArrow(props: ComponentProps<typeof UiSelectScrollUpArrow>): JSX.Element {
+export function SelectScrollUpArrow(
+  props: ComponentProps<typeof UiSelectScrollUpArrow>,
+): JSX.Element {
   return <UiSelectScrollUpArrow {...props} data-fluent="select-scroll-up-arrow" />;
 }
 
-export function SelectScrollDownArrow(props: ComponentProps<typeof UiSelectScrollDownArrow>): JSX.Element {
+export function SelectScrollDownArrow(
+  props: ComponentProps<typeof UiSelectScrollDownArrow>,
+): JSX.Element {
   return <UiSelectScrollDownArrow {...props} data-fluent="select-scroll-down-arrow" />;
 }

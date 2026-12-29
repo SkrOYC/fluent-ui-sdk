@@ -11,7 +11,13 @@
   } from "../../src/../src/dropdown/index.js";
 </script>
 
-<Dropdown defaultValue="cat" items={[{ value: "cat", label: "Cat" }, { value: "dog", label: "Dog" }]}>
+<Dropdown
+  defaultValue="cat"
+  items={[
+    { value: "cat", label: "Cat" },
+    { value: "dog", label: "Dog" },
+  ]}
+>
   <DropdownLabel>Animal</DropdownLabel>
   <DropdownTrigger appearance="filled-darker" size="large">
     <DropdownValue placeholder="Select" />

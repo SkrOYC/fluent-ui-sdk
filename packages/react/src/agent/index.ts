@@ -1,3 +1,3 @@
-"use client"
+"use client";
 
-export { agentTools, createAgent, registerTools } from "@ui-sdk/react/agent"
+export { agentTools, createAgent, registerTools } from "@ui-sdk/react/agent";

@@ -1,18 +1,18 @@
-import "@ui-sdk/web/checkbox"
+import "@ui-sdk/web/checkbox";
 
-export type CheckboxShape = "square" | "circular"
-export type CheckboxSize = "medium" | "large"
+export type CheckboxShape = "square" | "circular";
+export type CheckboxSize = "medium" | "large";
 
 export interface FluentCheckboxOptions {
-  shape?: CheckboxShape
-  size?: CheckboxSize
+  shape?: CheckboxShape;
+  size?: CheckboxSize;
 }
 
 export function applyFluentCheckbox(
   checkbox: HTMLElement,
-  options: FluentCheckboxOptions = {}
+  options: FluentCheckboxOptions = {},
 ): void {
-  checkbox.setAttribute("data-fluent", "checkbox")
-  checkbox.setAttribute("data-shape", options.shape ?? "square")
-  checkbox.setAttribute("data-size", options.size ?? "medium")
+  checkbox.setAttribute("data-fluent", "checkbox");
+  checkbox.setAttribute("data-shape", options.shape ?? "square");
+  checkbox.setAttribute("data-size", options.size ?? "medium");
 }

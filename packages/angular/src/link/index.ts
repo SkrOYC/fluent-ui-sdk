@@ -1,7 +1,7 @@
-import { Directive, input } from "@angular/core"
-import { Button as UiButton } from "@ui-sdk/angular/button"
+import { Directive, input } from "@angular/core";
+import { Button as UiButton } from "@ui-sdk/angular/button";
 
-export type LinkAppearance = "default" | "subtle"
+export type LinkAppearance = "default" | "subtle";
 
 @Directive({
   selector: "[fluentLink]",
@@ -20,6 +20,6 @@ export type LinkAppearance = "default" | "subtle"
   },
 })
 export class Link {
-  readonly appearance = input<LinkAppearance>("default")
-  readonly inline = input<boolean>(false)
+  readonly appearance = input<LinkAppearance>("default");
+  readonly inline = input<boolean>(false);
 }

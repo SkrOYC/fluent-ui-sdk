@@ -10,7 +10,7 @@ import {
   SwatchPickerPreview,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -22,7 +22,12 @@ describe("Fluent Vue SwatchPicker", () => {
       render() {
         return h(
           SwatchPicker,
-          { "aria-label": "Theme color", defaultValue: "#0f6cbd", size: "large", shape: "circular" },
+          {
+            "aria-label": "Theme color",
+            defaultValue: "#0f6cbd",
+            size: "large",
+            shape: "circular",
+          },
           {
             default: () => [
               h(SwatchPickerPreview),

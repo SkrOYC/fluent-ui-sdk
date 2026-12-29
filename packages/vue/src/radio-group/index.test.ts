@@ -45,8 +45,8 @@ describe("@fluent-ui-sdk/vue RadioGroup", () => {
     const light = screen.getByRole("radio", { name: "Light" });
     const dark = screen.getByRole("radio", { name: "Dark" });
 
-    expect(group.dataset.fluent).toBe("radio-group");
-    expect(group.dataset.layout).toBe("horizontal");
+    expect(group.dataset["fluent"]).toBe("radio-group");
+    expect(group.dataset["layout"]).toBe("horizontal");
     expect(light.getAttribute("aria-checked")).toBe("true");
 
     const user = userEvent.setup();

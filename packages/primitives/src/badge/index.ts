@@ -1,6 +1,6 @@
-import { definePrimitive } from "@ui-sdk/core"
+import { definePrimitive } from "@ui-sdk/core";
 
-export type BadgeAppearance = "filled" | "ghost" | "outline" | "tint"
+export type BadgeAppearance = "filled" | "ghost" | "outline" | "tint";
 export type BadgeColor =
   | "brand"
   | "danger"
@@ -9,31 +9,25 @@ export type BadgeColor =
   | "severe"
   | "subtle"
   | "success"
-  | "warning"
-export type BadgeShape = "circular" | "rounded" | "square"
-export type BadgeSize =
-  | "tiny"
-  | "extra-small"
-  | "small"
-  | "medium"
-  | "large"
-  | "extra-large"
-export type BadgeIconPosition = "before" | "after"
+  | "warning";
+export type BadgeShape = "circular" | "rounded" | "square";
+export type BadgeSize = "tiny" | "extra-small" | "small" | "medium" | "large" | "extra-large";
+export type BadgeIconPosition = "before" | "after";
 
 export interface BadgeOptions {
-  appearance?: BadgeAppearance | undefined
-  color?: BadgeColor | undefined
-  shape?: BadgeShape | undefined
-  size?: BadgeSize | undefined
-  iconPosition?: BadgeIconPosition | undefined
+  appearance?: BadgeAppearance | undefined;
+  color?: BadgeColor | undefined;
+  shape?: BadgeShape | undefined;
+  size?: BadgeSize | undefined;
+  iconPosition?: BadgeIconPosition | undefined;
 }
 
 export interface BadgeState {
-  appearance: BadgeAppearance
-  color: BadgeColor
-  shape: BadgeShape
-  size: BadgeSize
-  iconPosition: BadgeIconPosition
+  appearance: BadgeAppearance;
+  color: BadgeColor;
+  shape: BadgeShape;
+  size: BadgeSize;
+  iconPosition: BadgeIconPosition;
 }
 
 export const badge = definePrimitive({
@@ -54,23 +48,23 @@ export const badge = definePrimitive({
     iconPosition: options.iconPosition ?? "before",
   }),
   sync: (options): Partial<BadgeState> => {
-    const next: Partial<BadgeState> = {}
+    const next: Partial<BadgeState> = {};
     if (options.appearance !== undefined) {
-      next.appearance = options.appearance
+      next.appearance = options.appearance;
     }
     if (options.color !== undefined) {
-      next.color = options.color
+      next.color = options.color;
     }
     if (options.shape !== undefined) {
-      next.shape = options.shape
+      next.shape = options.shape;
     }
     if (options.size !== undefined) {
-      next.size = options.size
+      next.size = options.size;
     }
     if (options.iconPosition !== undefined) {
-      next.iconPosition = options.iconPosition
+      next.iconPosition = options.iconPosition;
     }
-    return next
+    return next;
   },
   api: () => ({}),
   slots: (slot) => ({
@@ -95,4 +89,4 @@ export const badge = definePrimitive({
     actions: [],
     shown: () => true,
   },
-})
+});

@@ -1,21 +1,16 @@
 <script lang="ts">
-  import type { ComponentProps } from "svelte"
-  import { Switch as UiSwitch } from "@ui-sdk/svelte/switch"
+  import type { ComponentProps } from "svelte";
+  import { Switch as UiSwitch } from "@ui-sdk/svelte/switch";
 
-  export type SwitchLabelPosition = "after" | "before" | "above"
+  export type SwitchLabelPosition = "after" | "before" | "above";
 
-  type UiSwitchProps = ComponentProps<typeof UiSwitch>
+  type UiSwitchProps = ComponentProps<typeof UiSwitch>;
 
   interface Props extends UiSwitchProps {
-    labelPosition?: SwitchLabelPosition
+    labelPosition?: SwitchLabelPosition;
   }
 
-  let {
-    labelPosition = "after",
-    checked = $bindable(),
-    children,
-    ...rest
-  }: Props = $props()
+  let { labelPosition = "after", checked = $bindable(), children, ...rest }: Props = $props();
 </script>
 
 <UiSwitch

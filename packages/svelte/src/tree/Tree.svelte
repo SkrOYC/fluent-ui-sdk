@@ -11,12 +11,7 @@
     class?: string;
   }
 
-  let {
-    size = "medium",
-    appearance = "subtle",
-    class: className = "",
-    ...rest
-  }: Props = $props();
+  let { size = "medium", appearance = "subtle", class: className = "", ...rest }: Props = $props();
 </script>
 
 <UiTree

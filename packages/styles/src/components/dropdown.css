@@ -58,7 +58,9 @@
     background: var(--colorNeutralBackground3);
   }
 
-  [data-fluent="dropdown-trigger"][data-appearance="filled-darker"]:hover:not([data-disabled="true"]):not(:disabled) {
+  [data-fluent="dropdown-trigger"][data-appearance="filled-darker"]:hover:not(
+      [data-disabled="true"]
+    ):not(:disabled) {
     background: var(--colorNeutralBackground3Hover);
   }
 
@@ -67,7 +69,9 @@
     background: var(--colorNeutralBackground1);
   }
 
-  [data-fluent="dropdown-trigger"][data-appearance="filled-lighter"]:hover:not([data-disabled="true"]):not(:disabled) {
+  [data-fluent="dropdown-trigger"][data-appearance="filled-lighter"]:hover:not(
+      [data-disabled="true"]
+    ):not(:disabled) {
     background: var(--colorNeutralBackground1Hover);
   }
 

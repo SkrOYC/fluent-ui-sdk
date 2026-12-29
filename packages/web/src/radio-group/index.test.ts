@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
 import { applyFluentRadio, applyFluentRadioGroup } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -30,13 +31,13 @@ describe("@fluent-ui-sdk/web RadioGroup", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const group = container.querySelector("ui-radio-group") as HTMLElement;
+    const group = asInstance(container.querySelector("ui-radio-group"), HTMLElement);
     const radios = container.querySelectorAll("ui-radio");
     applyFluentRadioGroup(group, { layout: "horizontal" });
-    radios.forEach((r) => applyFluentRadio(r as HTMLElement));
+    radios.forEach((r) => applyFluentRadio(asInstance(r, HTMLElement)));
 
-    expect(group.dataset.fluent).toBe("radio-group");
-    expect(group.dataset.layout).toBe("horizontal");
+    expect(group.dataset["fluent"]).toBe("radio-group");
+    expect(group.dataset["layout"]).toBe("horizontal");
 
     const result = await agent.act({
       steps: [{ ref: "Theme", action: "setValue", args: ["dark"] }],

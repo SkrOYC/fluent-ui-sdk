@@ -1,5 +1,5 @@
-import { persona } from "@fluent-ui-sdk/primitives/persona"
-import { createParts } from "@ui-sdk/svelte/primitive"
+import { persona } from "@fluent-ui-sdk/primitives/persona";
+import { createParts } from "@ui-sdk/svelte/primitive";
 
 const {
   Root: Persona,
@@ -17,7 +17,7 @@ const {
   "secondary-text": "span",
   "tertiary-text": "span",
   "quaternary-text": "span",
-})
+});
 
 export {
   Persona,
@@ -27,7 +27,7 @@ export {
   PersonaQuaternaryText,
   PersonaSecondaryText,
   PersonaTertiaryText,
-}
+};
 export type {
   PersonaOptions,
   PersonaPresenceStatus,
@@ -35,4 +35,4 @@ export type {
   PersonaState,
   PersonaTextAlignment,
   PersonaTextPosition,
-} from "@fluent-ui-sdk/primitives/persona"
+} from "@fluent-ui-sdk/primitives/persona";

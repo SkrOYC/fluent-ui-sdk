@@ -13,7 +13,7 @@ import {
   SelectItemText,
 } from "../../dist/select/index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 @Component({
   standalone: true,

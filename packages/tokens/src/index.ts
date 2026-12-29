@@ -3,18 +3,18 @@ import {
   webDarkTheme,
   webLightTheme,
   type Theme,
-} from "@fluentui/react-components"
+} from "@fluentui/react-components";
 
-export type FluentThemeName = "light" | "dark" | "high-contrast"
+export type FluentThemeName = "light" | "dark" | "high-contrast";
 
 export const fluentThemes: Record<FluentThemeName, Theme> = {
   light: webLightTheme,
   dark: webDarkTheme,
   "high-contrast": teamsHighContrastTheme,
-}
+};
 
 export function themeToCssVars(theme: Theme): string[] {
-  return Object.entries(theme).map(([key, value]) => `  --${key}: ${value};`)
+  return Object.entries(theme).map(([key, value]) => `  --${key}: ${value};`);
 }
 
 export function buildUiSdkBridge(theme: Theme): string[] {
@@ -33,22 +33,18 @@ export function buildUiSdkBridge(theme: Theme): string[] {
     `  --ui-radius: ${theme.borderRadiusMedium};`,
     `  --ui-font-sans: ${theme.fontFamilyBase};`,
     `  --ui-font-mono: ${theme.fontFamilyMonospace};`,
-  ]
+  ];
 }
 
 export function generateTokensCss(): string {
-  const lightVars = [
-    ...themeToCssVars(webLightTheme),
-    ...buildUiSdkBridge(webLightTheme),
-  ].join("\n")
-  const darkVars = [
-    ...themeToCssVars(webDarkTheme),
-    ...buildUiSdkBridge(webDarkTheme),
-  ].join("\n")
+  const lightVars = [...themeToCssVars(webLightTheme), ...buildUiSdkBridge(webLightTheme)].join(
+    "\n",
+  );
+  const darkVars = [...themeToCssVars(webDarkTheme), ...buildUiSdkBridge(webDarkTheme)].join("\n");
   const hcVars = [
     ...themeToCssVars(teamsHighContrastTheme),
     ...buildUiSdkBridge(teamsHighContrastTheme),
-  ].join("\n")
+  ].join("\n");
 
   return [
     "@layer fluent-tokens {",
@@ -66,5 +62,5 @@ export function generateTokensCss(): string {
     "  }",
     "}",
     "",
-  ].join("\n")
+  ].join("\n");
 }

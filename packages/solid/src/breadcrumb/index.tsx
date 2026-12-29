@@ -1,5 +1,5 @@
-import { breadcrumb } from "@fluent-ui-sdk/primitives/breadcrumb"
-import { createParts } from "@ui-sdk/solid/primitive"
+import { breadcrumb } from "@fluent-ui-sdk/primitives/breadcrumb";
+import { createParts } from "@ui-sdk/solid/primitive";
 
 const {
   Root: Breadcrumb,
@@ -13,18 +13,12 @@ const {
   item: "li",
   button: "button",
   divider: "li",
-})
+});
 
-export {
-  Breadcrumb,
-  BreadcrumbButton,
-  BreadcrumbDivider,
-  BreadcrumbItem,
-  BreadcrumbList,
-}
+export { Breadcrumb, BreadcrumbButton, BreadcrumbDivider, BreadcrumbItem, BreadcrumbList };
 export type {
   BreadcrumbFocusMode,
   BreadcrumbOptions,
   BreadcrumbSize,
   BreadcrumbState,
-} from "@fluent-ui-sdk/primitives/breadcrumb"
+} from "@fluent-ui-sdk/primitives/breadcrumb";

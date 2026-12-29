@@ -36,7 +36,9 @@ export const Combobox = UiCombobox;
 export const ComboboxItems = UiComboboxItems;
 export { createComboboxController };
 
-export function ComboboxLabel(props: React.ComponentProps<typeof UiComboboxLabel>): React.JSX.Element | null {
+export function ComboboxLabel(
+  props: React.ComponentProps<typeof UiComboboxLabel>,
+): React.JSX.Element | null {
   return <UiComboboxLabel {...props} data-fluent="combobox-label" />;
 }
 
@@ -60,31 +62,45 @@ export function ComboboxInput({
   );
 }
 
-export function ComboboxTrigger(props: React.ComponentProps<typeof UiComboboxTrigger>): React.JSX.Element {
+export function ComboboxTrigger(
+  props: React.ComponentProps<typeof UiComboboxTrigger>,
+): React.JSX.Element {
   return <UiComboboxTrigger {...props} data-fluent="combobox-trigger" />;
 }
 
-export function ComboboxValue(props: React.ComponentProps<typeof UiComboboxValue>): React.JSX.Element {
+export function ComboboxValue(
+  props: React.ComponentProps<typeof UiComboboxValue>,
+): React.JSX.Element {
   return <UiComboboxValue {...props} data-fluent="combobox-value" />;
 }
 
-export function ComboboxValueIcon(props: React.ComponentProps<typeof UiComboboxValueIcon>): React.JSX.Element | null {
+export function ComboboxValueIcon(
+  props: React.ComponentProps<typeof UiComboboxValueIcon>,
+): React.JSX.Element | null {
   return <UiComboboxValueIcon {...props} data-fluent="combobox-value-icon" />;
 }
 
-export function ComboboxContent(props: React.ComponentProps<typeof UiComboboxContent>): React.JSX.Element | null {
+export function ComboboxContent(
+  props: React.ComponentProps<typeof UiComboboxContent>,
+): React.JSX.Element | null {
   return <UiComboboxContent {...props} data-fluent="combobox-content" />;
 }
 
-export function ComboboxList(props: React.ComponentProps<typeof UiComboboxList>): React.JSX.Element {
+export function ComboboxList(
+  props: React.ComponentProps<typeof UiComboboxList>,
+): React.JSX.Element {
   return <UiComboboxList {...props} data-fluent="combobox-list" />;
 }
 
-export function ComboboxItem(props: React.ComponentProps<typeof UiComboboxItem>): React.JSX.Element {
+export function ComboboxItem(
+  props: React.ComponentProps<typeof UiComboboxItem>,
+): React.JSX.Element {
   return <UiComboboxItem {...props} data-fluent="combobox-item" />;
 }
 
-export function ComboboxItemText(props: React.ComponentProps<typeof UiComboboxItemText>): React.JSX.Element {
+export function ComboboxItemText(
+  props: React.ComponentProps<typeof UiComboboxItemText>,
+): React.JSX.Element {
   return <UiComboboxItemText {...props} data-fluent="combobox-item-text" />;
 }
 
@@ -94,55 +110,81 @@ export function ComboboxItemIndicator(
   return <UiComboboxItemIndicator {...props} data-fluent="combobox-item-indicator" />;
 }
 
-export function ComboboxItemIcon(props: React.ComponentProps<typeof UiComboboxItemIcon>): React.JSX.Element | null {
+export function ComboboxItemIcon(
+  props: React.ComponentProps<typeof UiComboboxItemIcon>,
+): React.JSX.Element | null {
   return <UiComboboxItemIcon {...props} data-fluent="combobox-item-icon" />;
 }
 
-export function ComboboxGroup(props: React.ComponentProps<typeof UiComboboxGroup>): React.JSX.Element {
+export function ComboboxGroup(
+  props: React.ComponentProps<typeof UiComboboxGroup>,
+): React.JSX.Element {
   return <UiComboboxGroup {...props} data-fluent="combobox-group" />;
 }
 
-export function ComboboxGroupLabel(props: React.ComponentProps<typeof UiComboboxGroupLabel>): React.JSX.Element {
+export function ComboboxGroupLabel(
+  props: React.ComponentProps<typeof UiComboboxGroupLabel>,
+): React.JSX.Element {
   return <UiComboboxGroupLabel {...props} data-fluent="combobox-group-label" />;
 }
 
-export function ComboboxSeparator(props: React.ComponentProps<typeof UiComboboxSeparator>): React.JSX.Element {
+export function ComboboxSeparator(
+  props: React.ComponentProps<typeof UiComboboxSeparator>,
+): React.JSX.Element {
   return <UiComboboxSeparator {...props} data-fluent="combobox-separator" />;
 }
 
-export function ComboboxClear(props: React.ComponentProps<typeof UiComboboxClear>): React.JSX.Element | null {
+export function ComboboxClear(
+  props: React.ComponentProps<typeof UiComboboxClear>,
+): React.JSX.Element | null {
   return <UiComboboxClear {...props} data-fluent="combobox-clear" />;
 }
 
-export function ComboboxEmpty(props: React.ComponentProps<typeof UiComboboxEmpty>): React.JSX.Element | null {
+export function ComboboxEmpty(
+  props: React.ComponentProps<typeof UiComboboxEmpty>,
+): React.JSX.Element | null {
   return <UiComboboxEmpty {...props} data-fluent="combobox-empty" />;
 }
 
-export function ComboboxCreate(props: React.ComponentProps<typeof UiComboboxCreate>): React.JSX.Element | null {
+export function ComboboxCreate(
+  props: React.ComponentProps<typeof UiComboboxCreate>,
+): React.JSX.Element | null {
   return <UiComboboxCreate {...props} data-fluent="combobox-create" />;
 }
 
-export function ComboboxStatus(props: React.ComponentProps<typeof UiComboboxStatus>): React.JSX.Element | null {
+export function ComboboxStatus(
+  props: React.ComponentProps<typeof UiComboboxStatus>,
+): React.JSX.Element | null {
   return <UiComboboxStatus {...props} data-fluent="combobox-status" />;
 }
 
-export function ComboboxSelectAll(props: React.ComponentProps<typeof UiComboboxSelectAll>): React.JSX.Element | null {
+export function ComboboxSelectAll(
+  props: React.ComponentProps<typeof UiComboboxSelectAll>,
+): React.JSX.Element | null {
   return <UiComboboxSelectAll {...props} data-fluent="combobox-select-all" />;
 }
 
-export function ComboboxArrow(props: React.ComponentProps<typeof UiComboboxArrow>): React.JSX.Element | null {
+export function ComboboxArrow(
+  props: React.ComponentProps<typeof UiComboboxArrow>,
+): React.JSX.Element | null {
   return <UiComboboxArrow {...props} data-fluent="combobox-arrow" />;
 }
 
-export function ComboboxChips(props: React.ComponentProps<typeof UiComboboxChips>): React.JSX.Element {
+export function ComboboxChips(
+  props: React.ComponentProps<typeof UiComboboxChips>,
+): React.JSX.Element {
   return <UiComboboxChips {...props} data-fluent="combobox-chips" />;
 }
 
-export function ComboboxChip(props: React.ComponentProps<typeof UiComboboxChip>): React.JSX.Element {
+export function ComboboxChip(
+  props: React.ComponentProps<typeof UiComboboxChip>,
+): React.JSX.Element {
   return <UiComboboxChip {...props} data-fluent="combobox-chip" />;
 }
 
-export function ComboboxChipRemove(props: React.ComponentProps<typeof UiComboboxChipRemove>): React.JSX.Element {
+export function ComboboxChipRemove(
+  props: React.ComponentProps<typeof UiComboboxChipRemove>,
+): React.JSX.Element {
   return <UiComboboxChipRemove {...props} data-fluent="combobox-chip-remove" />;
 }
 

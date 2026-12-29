@@ -1,4 +1,8 @@
-export { default as Toast, type FluentToastAppearance, type FluentToastIntent } from "./Toast.svelte";
+export {
+  default as Toast,
+  type FluentToastAppearance,
+  type FluentToastIntent,
+} from "./Toast.svelte";
 export { default as ToastAction } from "./ToastAction.svelte";
 export { default as ToastClose } from "./ToastClose.svelte";
 export { default as ToastDescription } from "./ToastDescription.svelte";

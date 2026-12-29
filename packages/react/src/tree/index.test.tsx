@@ -1,15 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/core/agent";
-import {
-  Tree,
-  TreeGroup,
-  TreeItem,
-  TreeItemIndicator,
-  TreeItemLabel,
-} from "./index.js";
+import { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();

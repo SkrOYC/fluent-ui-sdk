@@ -1,17 +1,13 @@
-import type { ComponentProps } from "solid-js"
-import {
-  Checkbox as UiCheckbox,
-  CheckboxGroup,
-  CheckboxIndicator,
-} from "@ui-sdk/solid/checkbox"
+import type { ComponentProps } from "solid-js";
+import { Checkbox as UiCheckbox, CheckboxGroup, CheckboxIndicator } from "@ui-sdk/solid/checkbox";
 
-export type CheckboxShape = "square" | "circular"
-export type CheckboxSize = "medium" | "large"
+export type CheckboxShape = "square" | "circular";
+export type CheckboxSize = "medium" | "large";
 
 export type CheckboxProps = ComponentProps<typeof UiCheckbox> & {
-  shape?: CheckboxShape
-  size?: CheckboxSize
-}
+  shape?: CheckboxShape;
+  size?: CheckboxSize;
+};
 
 export function Checkbox(props: CheckboxProps) {
   return (
@@ -21,7 +17,7 @@ export function Checkbox(props: CheckboxProps) {
       data-shape={props.shape ?? "square"}
       data-size={props.size ?? "medium"}
     />
-  )
+  );
 }
 
-export { CheckboxGroup, CheckboxIndicator }
+export { CheckboxGroup, CheckboxIndicator };

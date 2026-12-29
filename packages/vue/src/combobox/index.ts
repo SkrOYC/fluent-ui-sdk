@@ -71,25 +71,77 @@ export const ComboboxInput = defineComponent({
   },
 });
 
-export const ComboboxTrigger = wrapSimple("FluentComboboxTrigger", UiComboboxTrigger, "combobox-trigger");
+export const ComboboxTrigger = wrapSimple(
+  "FluentComboboxTrigger",
+  UiComboboxTrigger,
+  "combobox-trigger",
+);
 export const ComboboxValue = wrapSimple("FluentComboboxValue", UiComboboxValue, "combobox-value");
-export const ComboboxValueIcon = wrapSimple("FluentComboboxValueIcon", UiComboboxValueIcon, "combobox-value-icon");
-export const ComboboxContent = wrapSimple("FluentComboboxContent", UiComboboxContent, "combobox-content");
+export const ComboboxValueIcon = wrapSimple(
+  "FluentComboboxValueIcon",
+  UiComboboxValueIcon,
+  "combobox-value-icon",
+);
+export const ComboboxContent = wrapSimple(
+  "FluentComboboxContent",
+  UiComboboxContent,
+  "combobox-content",
+);
 export const ComboboxList = wrapSimple("FluentComboboxList", UiComboboxList, "combobox-list");
 export const ComboboxItem = wrapSimple("FluentComboboxItem", UiComboboxItem, "combobox-item");
-export const ComboboxItemText = wrapSimple("FluentComboboxItemText", UiComboboxItemText, "combobox-item-text");
-export const ComboboxItemIndicator = wrapSimple("FluentComboboxItemIndicator", UiComboboxItemIndicator, "combobox-item-indicator");
-export const ComboboxItemIcon = wrapSimple("FluentComboboxItemIcon", UiComboboxItemIcon, "combobox-item-icon");
+export const ComboboxItemText = wrapSimple(
+  "FluentComboboxItemText",
+  UiComboboxItemText,
+  "combobox-item-text",
+);
+export const ComboboxItemIndicator = wrapSimple(
+  "FluentComboboxItemIndicator",
+  UiComboboxItemIndicator,
+  "combobox-item-indicator",
+);
+export const ComboboxItemIcon = wrapSimple(
+  "FluentComboboxItemIcon",
+  UiComboboxItemIcon,
+  "combobox-item-icon",
+);
 export const ComboboxGroup = wrapSimple("FluentComboboxGroup", UiComboboxGroup, "combobox-group");
-export const ComboboxGroupLabel = wrapSimple("FluentComboboxGroupLabel", UiComboboxGroupLabel, "combobox-group-label");
-export const ComboboxSeparator = wrapSimple("FluentComboboxSeparator", UiComboboxSeparator, "combobox-separator");
+export const ComboboxGroupLabel = wrapSimple(
+  "FluentComboboxGroupLabel",
+  UiComboboxGroupLabel,
+  "combobox-group-label",
+);
+export const ComboboxSeparator = wrapSimple(
+  "FluentComboboxSeparator",
+  UiComboboxSeparator,
+  "combobox-separator",
+);
 export const ComboboxClear = wrapSimple("FluentComboboxClear", UiComboboxClear, "combobox-clear");
 export const ComboboxEmpty = wrapSimple("FluentComboboxEmpty", UiComboboxEmpty, "combobox-empty");
-export const ComboboxCreate = wrapSimple("FluentComboboxCreate", UiComboboxCreate, "combobox-create");
-export const ComboboxStatus = wrapSimple("FluentComboboxStatus", UiComboboxStatus, "combobox-status");
-export const ComboboxSelectAll = wrapSimple("FluentComboboxSelectAll", UiComboboxSelectAll, "combobox-select-all");
+export const ComboboxCreate = wrapSimple(
+  "FluentComboboxCreate",
+  UiComboboxCreate,
+  "combobox-create",
+);
+export const ComboboxStatus = wrapSimple(
+  "FluentComboboxStatus",
+  UiComboboxStatus,
+  "combobox-status",
+);
+export const ComboboxSelectAll = wrapSimple(
+  "FluentComboboxSelectAll",
+  UiComboboxSelectAll,
+  "combobox-select-all",
+);
 export const ComboboxArrow = wrapSimple("FluentComboboxArrow", UiComboboxArrow, "combobox-arrow");
 export const ComboboxChips = wrapSimple("FluentComboboxChips", UiComboboxChips, "combobox-chips");
 export const ComboboxChip = wrapSimple("FluentComboboxChip", UiComboboxChip, "combobox-chip");
-export const ComboboxChipRemove = wrapSimple("FluentComboboxChipRemove", UiComboboxChipRemove, "combobox-chip-remove");
-export const ComboboxChipsOverflow = wrapSimple("FluentComboboxChipsOverflow", UiComboboxChipsOverflow, "combobox-chips-overflow");
+export const ComboboxChipRemove = wrapSimple(
+  "FluentComboboxChipRemove",
+  UiComboboxChipRemove,
+  "combobox-chip-remove",
+);
+export const ComboboxChipsOverflow = wrapSimple(
+  "FluentComboboxChipsOverflow",
+  UiComboboxChipsOverflow,
+  "combobox-chips-overflow",
+);

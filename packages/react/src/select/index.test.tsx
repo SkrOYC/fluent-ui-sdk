@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, fireEvent } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/core/agent";
+import { asInstance } from "../../test/dom.js";
 import {
   Select,
   SelectLabel,
@@ -12,7 +13,7 @@ import {
   SelectItemText,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/react/select", () => {
   it("renders Fluent data attributes and selects an option via click", () => {
@@ -41,10 +42,13 @@ describe("@fluent-ui-sdk/react/select", () => {
     expect(trigger?.getAttribute("data-size")).toBe("large");
     expect(trigger?.textContent).toContain("Red");
 
-    fireEvent.click(trigger as HTMLElement);
-    const blueItem = Array.from(document.querySelectorAll('[data-fluent="select-item"]')).find((el) => el.textContent?.includes("Blue")) ?? null;
+    fireEvent.click(asInstance(trigger, HTMLElement));
+    const blueItem =
+      Array.from(document.querySelectorAll('[data-fluent="select-item"]')).find((el) =>
+        el.textContent?.includes("Blue"),
+      ) ?? null;
     expect(blueItem).not.toBeNull();
-    fireEvent.click(blueItem as HTMLElement);
+    fireEvent.click(asInstance(blueItem, HTMLElement));
     expect(trigger?.textContent).toContain("Blue");
   });
 
@@ -69,7 +73,9 @@ describe("@fluent-ui-sdk/react/select", () => {
     );
 
     const agent = createAgent();
-    const res = await agent.act({ steps: [{ ref: "Priority", action: "setValue", args: ["high"] }] });
+    const res = await agent.act({
+      steps: [{ ref: "Priority", action: "setValue", args: ["high"] }],
+    });
     expect(res.ok, res.error?.message).toBe(true);
     const trigger = container.querySelector('[data-fluent="select-trigger"]');
     expect(trigger?.textContent).toContain("High");

@@ -7,21 +7,10 @@ import {
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
-import {
-  Overflow,
-  OverflowDivider,
-  OverflowItem,
-  OverflowMenuTrigger,
-} from "./index.js";
+import { Overflow, OverflowDivider, OverflowItem, OverflowMenuTrigger } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -62,23 +51,17 @@ describe("React Overflow", () => {
       </div>,
     );
 
-    const root = must(document.querySelector<HTMLElement>(
-      '[data-fluent="overflow"]',
-    ));
+    const root = must(document.querySelector<HTMLElement>('[data-fluent="overflow"]'));
     expect(root.getAttribute("data-overflow-axis")).toBe("horizontal");
     expect(root.getAttribute("data-overflow-count")).toBe("1");
     expect(root.hasAttribute("data-has-overflow")).toBe(true);
 
-    const items = root.querySelectorAll<HTMLElement>(
-      '[data-fluent="overflow-item"]',
-    );
+    const items = root.querySelectorAll<HTMLElement>('[data-fluent="overflow-item"]');
     expect(items[0]?.hasAttribute("hidden")).toBe(false);
     expect(items[1]?.hasAttribute("hidden")).toBe(true);
     expect(items[2]?.hasAttribute("hidden")).toBe(false);
 
-    const trigger = must(root.querySelector<HTMLElement>(
-      '[data-fluent="overflow-menu-trigger"]',
-    ));
+    const trigger = must(root.querySelector<HTMLElement>('[data-fluent="overflow-menu-trigger"]'));
     expect(trigger.hasAttribute("hidden")).toBe(false);
     expect(trigger.getAttribute("data-overflow-count")).toBe("1");
 

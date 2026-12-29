@@ -13,8 +13,9 @@ import {
   MenuShortcut,
   MenuTrigger,
 } from "../../dist/menu/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -73,9 +74,7 @@ describe("Angular Menu", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector(
-      "button",
-    ) as HTMLButtonElement;
+    const trigger = asInstance(fixture.nativeElement.querySelector("button"), HTMLButtonElement);
     trigger.click();
     fixture.detectChanges();
 
@@ -98,9 +97,7 @@ describe("Angular Menu", () => {
     expect(res.ok, res.error?.message).toBe(true);
     expect(menu?.hasAttribute("data-open")).toBe(true);
 
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     fixture.detectChanges();
     expect(menu?.hasAttribute("data-open")).toBe(false);
   });

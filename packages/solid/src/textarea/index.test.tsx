@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../agent/index.js";
 import { Textarea } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -39,11 +40,14 @@ describe("@fluent-ui-sdk/solid Textarea", () => {
     );
 
     const screen = within(container);
-    const ta = screen.getByRole("textbox", { name: "Description" }) as HTMLTextAreaElement;
-    expect(ta.dataset.fluent).toBe("textarea");
-    expect(ta.dataset.appearance).toBe("filled-darker-shadow");
-    expect(ta.dataset.size).toBe("large");
-    expect(ta.dataset.resize).toBe("vertical");
+    const ta = asInstance(
+      screen.getByRole("textbox", { name: "Description" }),
+      HTMLTextAreaElement,
+    );
+    expect(ta.dataset["fluent"]).toBe("textarea");
+    expect(ta.dataset["appearance"]).toBe("filled-darker-shadow");
+    expect(ta.dataset["size"]).toBe("large");
+    expect(ta.dataset["resize"]).toBe("vertical");
 
     const user = userEvent.setup();
     await user.type(ta, "Detailed description");

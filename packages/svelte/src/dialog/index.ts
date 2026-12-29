@@ -12,11 +12,7 @@ export type { DialogContentProps } from "./DialogContent.svelte";
 export type { DialogTitleProps } from "./DialogTitle.svelte";
 export type { DialogDescriptionProps } from "./DialogDescription.svelte";
 export type { DialogCloseProps } from "./DialogClose.svelte";
-export {
-  DialogShortcut,
-  DialogTrigger,
-  createDialogController,
-} from "@ui-sdk/svelte/dialog";
+export { DialogShortcut, DialogTrigger, createDialogController } from "@ui-sdk/svelte/dialog";
 export type {
   DialogApi,
   DialogBackdropState,

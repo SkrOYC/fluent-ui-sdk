@@ -2,14 +2,10 @@ import { describe, expect, it, afterEach, vi } from "vitest";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { createAgent } from "@ui-sdk/core/agent";
-import {
-  Toolbar,
-  ToolbarButton,
-  ToolbarDivider,
-  ToolbarGroup,
-} from "./index.js";
+import { Toolbar, ToolbarButton, ToolbarDivider, ToolbarGroup } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 
@@ -42,12 +38,15 @@ describe("Fluent Solid Toolbar", () => {
     );
     flush();
 
-    const toolbar = root.querySelector('[role="toolbar"]') as HTMLElement;
+    const toolbar = asInstance(root.querySelector('[role="toolbar"]'), HTMLElement);
     expect(toolbar).not.toBeNull();
     expect(toolbar.getAttribute("data-fluent")).toBe("toolbar");
     expect(toolbar.getAttribute("data-size")).toBe("small");
 
-    const bold = root.querySelector('[data-fluent="toolbar-button"]') as HTMLButtonElement;
+    const bold = asInstance(
+      root.querySelector('[data-fluent="toolbar-button"]'),
+      HTMLButtonElement,
+    );
     expect(bold.getAttribute("data-appearance")).toBe("primary");
 
     bold.click();

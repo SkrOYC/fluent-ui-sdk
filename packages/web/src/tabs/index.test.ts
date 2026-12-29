@@ -6,15 +6,9 @@ import {
   applyFluentTabsPanel,
   applyFluentTabsTab,
 } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
 
@@ -41,12 +35,8 @@ describe("Web Components Tabs", () => {
 
     const root = must(container.querySelector<HTMLElement>("ui-tabs"));
     const list = must(container.querySelector<HTMLElement>("ui-tabs-list"));
-    const tabs = Array.from(
-      container.querySelectorAll<HTMLButtonElement>("ui-tabs-tab button"),
-    );
-    const panels = Array.from(
-      container.querySelectorAll<HTMLElement>("ui-tabs-panel"),
-    );
+    const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>("ui-tabs-tab button"));
+    const panels = Array.from(container.querySelectorAll<HTMLElement>("ui-tabs-panel"));
 
     applyFluentTabs(root, { appearance: "subtle", size: "large" });
     applyFluentTabsList(list);

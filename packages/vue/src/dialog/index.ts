@@ -43,8 +43,7 @@ export const Dialog = defineComponent({
           ...attrs,
           modal: props.modal ?? props.modalType !== "non-modal",
           dismissible: props.dismissible ?? props.modalType !== "alert",
-          closeOnOutsidePress:
-            props.closeOnOutsidePress ?? props.modalType === "modal",
+          closeOnOutsidePress: props.closeOnOutsidePress ?? props.modalType === "modal",
         },
         slots,
       );
@@ -55,8 +54,7 @@ export const DialogBackdrop = defineComponent({
   name: "FluentDialogBackdrop",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDialogBackdrop, { ...attrs, "data-fluent": "dialog-backdrop" }, slots);
+    return () => h(UiDialogBackdrop, { ...attrs, "data-fluent": "dialog-backdrop" }, slots);
   },
 });
 
@@ -64,8 +62,7 @@ export const DialogViewport = defineComponent({
   name: "FluentDialogViewport",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDialogViewport, { ...attrs, "data-fluent": "dialog-viewport" }, slots);
+    return () => h(UiDialogViewport, { ...attrs, "data-fluent": "dialog-viewport" }, slots);
   },
 });
 
@@ -73,8 +70,7 @@ export const DialogContent = defineComponent({
   name: "FluentDialogContent",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDialogContent, { ...attrs, "data-fluent": "dialog-content" }, slots);
+    return () => h(UiDialogContent, { ...attrs, "data-fluent": "dialog-content" }, slots);
   },
 });
 
@@ -82,8 +78,7 @@ export const DialogTitle = defineComponent({
   name: "FluentDialogTitle",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDialogTitle, { ...attrs, "data-fluent": "dialog-title" }, slots);
+    return () => h(UiDialogTitle, { ...attrs, "data-fluent": "dialog-title" }, slots);
   },
 });
 
@@ -91,12 +86,7 @@ export const DialogDescription = defineComponent({
   name: "FluentDialogDescription",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(
-        UiDialogDescription,
-        { ...attrs, "data-fluent": "dialog-description" },
-        slots,
-      );
+    return () => h(UiDialogDescription, { ...attrs, "data-fluent": "dialog-description" }, slots);
   },
 });
 
@@ -104,8 +94,7 @@ export const DialogClose = defineComponent({
   name: "FluentDialogClose",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiDialogClose, { ...attrs, "data-fluent": "dialog-close" }, slots);
+    return () => h(UiDialogClose, { ...attrs, "data-fluent": "dialog-close" }, slots);
   },
 });
 

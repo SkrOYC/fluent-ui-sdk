@@ -13,9 +13,4 @@
   let { appearance = "outline", size = "medium", ...rest }: SpinButtonProps = $props();
 </script>
 
-<UiNumberInput
-  data-fluent="spin-button"
-  data-appearance={appearance}
-  data-size={size}
-  {...rest}
-/>
+<UiNumberInput data-fluent="spin-button" data-appearance={appearance} data-size={size} {...rest} />

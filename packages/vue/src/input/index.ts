@@ -1,16 +1,8 @@
-import {
-  Input as UiInput,
-  InputClear,
-  InputGroup,
-} from "@ui-sdk/vue/input"
-import { defineComponent, h, type PropType } from "vue"
+import { Input as UiInput, InputClear, InputGroup } from "@ui-sdk/vue/input";
+import { defineComponent, h, type PropType } from "vue";
 
-export type InputAppearance =
-  | "outline"
-  | "underline"
-  | "filled-darker"
-  | "filled-lighter"
-export type InputSize = "small" | "medium" | "large"
+export type InputAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
+export type InputSize = "small" | "medium" | "large";
 
 export const Input = defineComponent({
   name: "FluentInput",
@@ -31,8 +23,8 @@ export const Input = defineComponent({
         "data-fluent": "input",
         "data-appearance": props.appearance,
         "data-size": props.size,
-      })
+      });
   },
-})
+});
 
-export { InputClear, InputGroup }
+export { InputClear, InputGroup };

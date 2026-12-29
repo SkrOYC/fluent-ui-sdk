@@ -3,8 +3,9 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { describe, expect, it } from "vitest";
 import { Calendar, FluentCalendar } from "../../dist/calendar/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/angular/calendar", () => {
   it("renders Fluent calendar attributes and selects a date via agent", async () => {
@@ -26,7 +27,10 @@ describe("@fluent-ui-sdk/angular/calendar", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector('[data-fluent="calendar"]') as HTMLElement;
+    const root = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="calendar"]'),
+      HTMLElement,
+    );
     expect(root).not.toBeNull();
     expect(root.querySelector('[data-value="2026-10-10"][data-selected]')).not.toBeNull();
 

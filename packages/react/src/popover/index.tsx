@@ -14,9 +14,7 @@ import type * as React from "react";
 export type PopoverAppearance = "default" | "brand" | "inverted";
 export type PopoverSize = "small" | "medium" | "large";
 
-export type PopoverContentProps = React.ComponentProps<
-  typeof UiPopoverContent
-> & {
+export type PopoverContentProps = React.ComponentProps<typeof UiPopoverContent> & {
   appearance?: PopoverAppearance;
   size?: PopoverSize;
 };
@@ -46,9 +44,7 @@ export function PopoverTitle(props: PopoverTitleProps) {
   return <UiPopoverTitle {...props} data-fluent="popover-title" />;
 }
 
-export type PopoverDescriptionProps = React.ComponentProps<
-  typeof UiPopoverDescription
->;
+export type PopoverDescriptionProps = React.ComponentProps<typeof UiPopoverDescription>;
 export function PopoverDescription(props: PopoverDescriptionProps) {
   return <UiPopoverDescription {...props} data-fluent="popover-description" />;
 }

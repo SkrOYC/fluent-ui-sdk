@@ -32,11 +32,7 @@ import {
 export type ComboboxAppearance = "outline" | "underline" | "filled-darker" | "filled-lighter";
 export type ComboboxSize = "small" | "medium" | "large";
 
-export {
-  UiCombobox as Combobox,
-  ComboboxItems,
-  createComboboxController,
-};
+export { UiCombobox as Combobox, ComboboxItems, createComboboxController };
 
 @Directive({
   selector: "[fluentComboboxLabel]",

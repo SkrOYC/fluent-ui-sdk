@@ -1,16 +1,8 @@
-import {
-  createChange,
-  definePrimitive,
-  type ChangeDetails,
-} from "@ui-sdk/core";
+import { createChange, definePrimitive, type ChangeDetails } from "@ui-sdk/core";
 
 export type OverflowAxis = "horizontal" | "vertical";
 export type OverflowDirection = "end" | "start";
-export type OverflowChangeReason =
-  | "set-overflowing"
-  | "hide-item"
-  | "show-item"
-  | "reset";
+export type OverflowChangeReason = "set-overflowing" | "hide-item" | "show-item" | "reset";
 
 export interface OverflowOptions {
   overflowAxis?: OverflowAxis | undefined;
@@ -49,9 +41,7 @@ export interface OverflowDividerProps {
   groupId?: string | undefined;
 }
 
-function parseIdListAttribute(
-  attribute: string | null,
-): readonly string[] | undefined {
+function parseIdListAttribute(attribute: string | null): readonly string[] | undefined {
   if (attribute === null) {
     return undefined;
   }
@@ -91,9 +81,7 @@ export const overflow = definePrimitive({
     overflowDirection: options.overflowDirection ?? "end",
     minimumVisible: Math.max(0, options.minimumVisible ?? 0),
     padding: Math.max(0, options.padding ?? 10),
-    overflowingIds: dedupeIds(
-      options.overflowingIds ?? options.defaultOverflowingIds ?? [],
-    ),
+    overflowingIds: dedupeIds(options.overflowingIds ?? options.defaultOverflowingIds ?? []),
     label: options.label ?? "Overflow container",
   }),
   sync: (options): Partial<OverflowState> => {
@@ -121,10 +109,7 @@ export const overflow = definePrimitive({
   api: (context) => {
     const change = createChange(context);
 
-    const setOverflowing = (
-      ids: readonly string[],
-      event?: Event,
-    ): boolean => {
+    const setOverflowing = (ids: readonly string[], event?: Event): boolean => {
       const normalized = dedupeIds(ids);
       return change("overflowingIds", normalized, {
         reason: "set-overflowing",
@@ -209,8 +194,7 @@ export const overflow = definePrimitive({
           "data-fluent": "overflow-item",
           "data-overflowing": isOverflowing ? "" : undefined,
           "data-pinned": props.pinned ? "" : undefined,
-          "data-priority":
-            props.priority !== undefined ? String(props.priority) : undefined,
+          "data-priority": props.priority !== undefined ? String(props.priority) : undefined,
           "data-group-id": props.groupId,
           hidden: isOverflowing ? "" : undefined,
         };
@@ -223,8 +207,7 @@ export const overflow = definePrimitive({
       },
       attrs: (state, { props }) => ({
         role: "separator",
-        "aria-orientation":
-          state.overflowAxis === "horizontal" ? "vertical" : "horizontal",
+        "aria-orientation": state.overflowAxis === "horizontal" ? "vertical" : "horizontal",
         "data-fluent": "overflow-divider",
         "data-group-id": props.groupId,
       }),

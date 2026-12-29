@@ -70,8 +70,7 @@ export class Drawer {
         return;
       }
 
-      const resolvedModal =
-        this.uiDrawer.modal() ?? drawerType === "overlay";
+      const resolvedModal = this.uiDrawer.modal() ?? drawerType === "overlay";
       const resolvedSide = this.uiDrawer.side();
 
       const opts: Parameters<typeof this.uiDrawer.handle.instance.setOptions>[0] = {
@@ -164,13 +163,7 @@ export class DrawerBackdrop {}
   hostDirectives: [
     {
       directive: UiDrawerContent,
-      inputs: [
-        "initialFocus",
-        "finalFocus",
-        "keepMounted",
-        "container",
-        "uiDrawerContent",
-      ],
+      inputs: ["initialFocus", "finalFocus", "keepMounted", "container", "uiDrawerContent"],
     },
   ],
   host: {
@@ -230,13 +223,7 @@ export class DrawerDescription {}
 })
 export class DrawerClose {}
 
-export {
-  DrawerOutlet,
-  DrawerShortcut,
-  DrawerTrigger,
-  createDrawerController,
-  sheetPhysics,
-};
+export { DrawerOutlet, DrawerShortcut, DrawerTrigger, createDrawerController, sheetPhysics };
 export type {
   DrawerApi,
   DrawerBackdropState,

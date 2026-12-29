@@ -69,9 +69,7 @@ export class AccordionItem {}
 })
 export class AccordionHeader {
   readonly size = input<AccordionSize | undefined>(undefined);
-  readonly expandIconPosition = input<AccordionExpandIconPosition | undefined>(
-    undefined,
-  );
+  readonly expandIconPosition = input<AccordionExpandIconPosition | undefined>(undefined);
 }
 
 @Directive({
@@ -105,7 +103,4 @@ export class AccordionTrigger {}
 export class AccordionPanel {}
 
 export { createAccordionController };
-export type {
-  AccordionItemOpenChange,
-  AccordionValueChange,
-} from "@ui-sdk/angular/accordion";
+export type { AccordionItemOpenChange, AccordionValueChange } from "@ui-sdk/angular/accordion";

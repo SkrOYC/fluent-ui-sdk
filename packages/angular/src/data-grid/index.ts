@@ -1,13 +1,13 @@
-import { booleanAttribute, Directive, inject, input, output } from "@angular/core"
-import type { ChangeDetails } from "@ui-sdk/core"
+import { booleanAttribute, Directive, inject, input, output } from "@angular/core";
+import type { ChangeDetails } from "@ui-sdk/core";
 import {
   dataGrid,
   type DataGridChangeReason,
   type DataGridSelectionMode,
   type DataGridSize,
   type DataGridSortDirection,
-} from "@fluent-ui-sdk/primitives/data-grid"
-import { usePart, usePrimitive } from "@ui-sdk/angular/primitive"
+} from "@fluent-ui-sdk/primitives/data-grid";
+import { usePart, usePrimitive } from "@ui-sdk/angular/primitive";
 
 @Directive({
   standalone: true,
@@ -15,31 +15,31 @@ import { usePart, usePrimitive } from "@ui-sdk/angular/primitive"
   exportAs: "fluentDataGrid",
 })
 export class DataGrid {
-  readonly size = input<DataGridSize>("medium")
-  readonly selectionMode = input<DataGridSelectionMode>("none")
-  readonly sortable = input(false, { transform: booleanAttribute })
-  readonly sortColumn = input<string | undefined>(undefined)
-  readonly defaultSortColumn = input<string | undefined>(undefined)
-  readonly sortDirection = input<DataGridSortDirection | undefined>(undefined)
-  readonly defaultSortDirection = input<DataGridSortDirection | undefined>(undefined)
-  readonly selectedRows = input<readonly string[] | undefined>(undefined)
-  readonly defaultSelectedRows = input<readonly string[] | undefined>(undefined)
-  readonly subtleSelection = input(false, { transform: booleanAttribute })
-  readonly resizableColumns = input(false, { transform: booleanAttribute })
-  readonly label = input<string>("Data grid")
+  readonly size = input<DataGridSize>("medium");
+  readonly selectionMode = input<DataGridSelectionMode>("none");
+  readonly sortable = input(false, { transform: booleanAttribute });
+  readonly sortColumn = input<string | undefined>(undefined);
+  readonly defaultSortColumn = input<string | undefined>(undefined);
+  readonly sortDirection = input<DataGridSortDirection | undefined>(undefined);
+  readonly defaultSortDirection = input<DataGridSortDirection | undefined>(undefined);
+  readonly selectedRows = input<readonly string[] | undefined>(undefined);
+  readonly defaultSelectedRows = input<readonly string[] | undefined>(undefined);
+  readonly subtleSelection = input(false, { transform: booleanAttribute });
+  readonly resizableColumns = input(false, { transform: booleanAttribute });
+  readonly label = input<string>("Data grid");
 
   readonly sortColumnChange = output<{
-    column: string
-    details: ChangeDetails<DataGridChangeReason>
-  }>()
+    column: string;
+    details: ChangeDetails<DataGridChangeReason>;
+  }>();
   readonly sortDirectionChange = output<{
-    direction: DataGridSortDirection
-    details: ChangeDetails<DataGridChangeReason>
-  }>()
+    direction: DataGridSortDirection;
+    details: ChangeDetails<DataGridChangeReason>;
+  }>();
   readonly selectedRowsChange = output<{
-    rows: readonly string[]
-    details: ChangeDetails<DataGridChangeReason>
-  }>()
+    rows: readonly string[];
+    details: ChangeDetails<DataGridChangeReason>;
+  }>();
 
   readonly handle = usePrimitive(dataGrid, () => ({
     size: this.size(),
@@ -54,15 +54,13 @@ export class DataGrid {
     subtleSelection: this.subtleSelection(),
     resizableColumns: this.resizableColumns(),
     label: this.label(),
-    onSortColumnChange: (column, details) =>
-      this.sortColumnChange.emit({ column, details }),
+    onSortColumnChange: (column, details) => this.sortColumnChange.emit({ column, details }),
     onSortDirectionChange: (direction, details) =>
       this.sortDirectionChange.emit({ direction, details }),
-    onSelectedRowsChange: (rows, details) =>
-      this.selectedRowsChange.emit({ rows, details }),
-  }))
+    onSelectedRowsChange: (rows, details) => this.selectedRowsChange.emit({ rows, details }),
+  }));
 
-  readonly state = usePart(this.handle, "root").state
+  readonly state = usePart(this.handle, "root").state;
 }
 
 @Directive({
@@ -71,7 +69,7 @@ export class DataGrid {
   exportAs: "fluentDataGridHeader",
 })
 export class DataGridHeader {
-  readonly state = usePart(inject(DataGrid).handle, "header").state
+  readonly state = usePart(inject(DataGrid).handle, "header").state;
 }
 
 @Directive({
@@ -80,7 +78,7 @@ export class DataGridHeader {
   exportAs: "fluentDataGridBody",
 })
 export class DataGridBody {
-  readonly state = usePart(inject(DataGrid).handle, "body").state
+  readonly state = usePart(inject(DataGrid).handle, "body").state;
 }
 
 @Directive({
@@ -89,15 +87,15 @@ export class DataGridBody {
   exportAs: "fluentDataGridRow",
 })
 export class DataGridRow {
-  readonly value = input<string | undefined>(undefined)
-  readonly header = input(false, { transform: booleanAttribute })
-  readonly disabled = input(false, { transform: booleanAttribute })
+  readonly value = input<string | undefined>(undefined);
+  readonly header = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   readonly state = usePart(inject(DataGrid).handle, "row", () => ({
     value: this.value(),
     header: this.header(),
     disabled: this.disabled(),
-  })).state
+  })).state;
 }
 
 @Directive({
@@ -106,13 +104,13 @@ export class DataGridRow {
   exportAs: "fluentDataGridHeaderCell",
 })
 export class DataGridHeaderCell {
-  readonly value = input<string | undefined>(undefined)
-  readonly sortable = input<boolean | undefined>(undefined)
+  readonly value = input<string | undefined>(undefined);
+  readonly sortable = input<boolean | undefined>(undefined);
 
   readonly state = usePart(inject(DataGrid).handle, "header-cell", () => ({
     value: this.value(),
     sortable: this.sortable(),
-  })).state
+  })).state;
 }
 
 @Directive({
@@ -121,11 +119,11 @@ export class DataGridHeaderCell {
   exportAs: "fluentDataGridCell",
 })
 export class DataGridCell {
-  readonly focusable = input(false, { transform: booleanAttribute })
+  readonly focusable = input(false, { transform: booleanAttribute });
 
   readonly state = usePart(inject(DataGrid).handle, "cell", () => ({
     focusable: this.focusable(),
-  })).state
+  })).state;
 }
 
 @Directive({
@@ -134,13 +132,13 @@ export class DataGridCell {
   exportAs: "fluentDataGridSelectionCell",
 })
 export class DataGridSelectionCell {
-  readonly value = input<string | undefined>(undefined)
-  readonly disabled = input(false, { transform: booleanAttribute })
+  readonly value = input<string | undefined>(undefined);
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   readonly state = usePart(inject(DataGrid).handle, "selection-cell", () => ({
     value: this.value(),
     disabled: this.disabled(),
-  })).state
+  })).state;
 }
 
 export type {
@@ -154,4 +152,4 @@ export type {
   DataGridSize,
   DataGridSortDirection,
   DataGridState,
-} from "@fluent-ui-sdk/primitives/data-grid"
+} from "@fluent-ui-sdk/primitives/data-grid";

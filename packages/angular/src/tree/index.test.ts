@@ -9,8 +9,9 @@ import {
   TreeItemIndicator,
   TreeItemLabel,
 } from "../../dist/tree/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 @Component({
   standalone: true,
@@ -43,12 +44,15 @@ describe("Fluent Angular Tree", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const tree = fixture.nativeElement.querySelector('[role="tree"]') as HTMLElement;
+    const tree = asInstance(fixture.nativeElement.querySelector('[role="tree"]'), HTMLElement);
     expect(tree.classList.contains("fluent-tree")).toBe(true);
     expect(tree.getAttribute("data-size")).toBe("small");
     expect(tree.getAttribute("data-appearance")).toBe("subtle-alpha");
 
-    const srcItem = fixture.nativeElement.querySelector('[role="treeitem"]') as HTMLElement;
+    const srcItem = asInstance(
+      fixture.nativeElement.querySelector('[role="treeitem"]'),
+      HTMLElement,
+    );
     expect(srcItem.getAttribute("aria-expanded")).toBe("false");
     srcItem.click();
     fixture.detectChanges();
@@ -68,9 +72,10 @@ describe("Fluent Angular Tree", () => {
     });
     fixture.detectChanges();
 
-    const indexItem = fixture.nativeElement.querySelector(
-      '[role="treeitem"][data-level="2"]',
-    ) as HTMLElement;
+    const indexItem = asInstance(
+      fixture.nativeElement.querySelector('[role="treeitem"][data-level="2"]'),
+      HTMLElement,
+    );
     expect(indexItem.getAttribute("aria-selected")).toBe("true");
   });
 });

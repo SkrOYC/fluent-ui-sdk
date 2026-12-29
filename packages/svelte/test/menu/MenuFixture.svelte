@@ -26,8 +26,6 @@
       </MenuItem>
     </MenuGroup>
     <MenuSeparator />
-    <MenuCheckboxItem value="autosave" bind:checked={autoSave}>
-      Auto save
-    </MenuCheckboxItem>
+    <MenuCheckboxItem value="autosave" bind:checked={autoSave}>Auto save</MenuCheckboxItem>
   </MenuContent>
 </Menu>

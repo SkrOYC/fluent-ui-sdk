@@ -8,8 +8,9 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "../../dist/tooltip/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -20,13 +21,7 @@ if (typeof globalThis.ResizeObserver === "undefined") {
 
 @Component({
   standalone: true,
-  imports: [
-    Tooltip,
-    TooltipTrigger,
-    TooltipContent,
-    TooltipArrow,
-    TooltipShortcut,
-  ],
+  imports: [Tooltip, TooltipTrigger, TooltipContent, TooltipArrow, TooltipShortcut],
   template: `
     <div uiTooltip [delay]="0" shortcut="mod+s">
       <button uiTooltipTrigger type="button">Save</button>
@@ -57,12 +52,11 @@ describe("Angular Tooltip", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const trigger = fixture.nativeElement.querySelector(
-      "button[uiTooltipTrigger]",
-    ) as HTMLButtonElement;
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="tooltip-content"]',
+    const trigger = asInstance(
+      fixture.nativeElement.querySelector("button[uiTooltipTrigger]"),
+      HTMLButtonElement,
     );
+    const content = document.querySelector<HTMLElement>('[data-fluent="tooltip-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("role")).toBe("tooltip");
     expect(content?.getAttribute("data-appearance")).toBe("inverted");
@@ -71,16 +65,10 @@ describe("Angular Tooltip", () => {
     trigger.dispatchEvent(createMousePointerEnter());
     fixture.detectChanges();
     expect(content?.hasAttribute("data-open")).toBe(true);
-    expect(
-      content?.querySelector('[data-fluent="tooltip-arrow"]'),
-    ).not.toBeNull();
-    expect(
-      content?.querySelector('[data-fluent="tooltip-shortcut"]'),
-    ).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="tooltip-arrow"]')).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="tooltip-shortcut"]')).not.toBeNull();
 
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     fixture.detectChanges();
     expect(content?.hasAttribute("data-open")).toBe(false);
   });

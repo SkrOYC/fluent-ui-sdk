@@ -5,15 +5,9 @@ import {
 } from "@fluentui/react-components";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipShortcut,
-  TooltipTrigger,
-} from "./index.js";
+import { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -28,11 +22,7 @@ describe("React Tooltip", () => {
   it("matches upstream Fluent Tooltip role", () => {
     render(
       <FluentProvider theme={webLightTheme}>
-        <UpstreamTooltip
-          content="Upstream hint"
-          relationship="description"
-          visible
-        >
+        <UpstreamTooltip content="Upstream hint" relationship="description" visible>
           <button type="button">Upstream button</button>
         </UpstreamTooltip>
       </FluentProvider>,
@@ -53,9 +43,7 @@ describe("React Tooltip", () => {
     );
 
     const trigger = screen.getByRole("button", { name: "Save" });
-    const content = document.querySelector<HTMLElement>(
-      '[data-fluent="tooltip-content"]',
-    );
+    const content = document.querySelector<HTMLElement>('[data-fluent="tooltip-content"]');
     expect(content).not.toBeNull();
     expect(content?.getAttribute("role")).toBe("tooltip");
     expect(content?.getAttribute("data-appearance")).toBe("inverted");
@@ -63,12 +51,8 @@ describe("React Tooltip", () => {
 
     fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
     expect(content?.hasAttribute("data-open")).toBe(true);
-    expect(
-      content?.querySelector('[data-fluent="tooltip-arrow"]'),
-    ).not.toBeNull();
-    expect(
-      content?.querySelector('[data-fluent="tooltip-shortcut"]'),
-    ).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="tooltip-arrow"]')).not.toBeNull();
+    expect(content?.querySelector('[data-fluent="tooltip-shortcut"]')).not.toBeNull();
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(content?.hasAttribute("data-open")).toBe(false);

@@ -2,6 +2,7 @@ import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { afterEach, describe, expect, it } from "vitest";
 import { Badge, BadgeIcon, type BadgeAppearance, type BadgeColor } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -28,7 +29,13 @@ describe("@fluent-ui-sdk/solid Badge", () => {
 
     dispose = render(
       () => (
-        <Badge appearance={appearance()} color={color()} shape="rounded" size="large" iconPosition="after">
+        <Badge
+          appearance={appearance()}
+          color={color()}
+          shape="rounded"
+          size="large"
+          iconPosition="after"
+        >
           <BadgeIcon>*</BadgeIcon>
           Active
         </Badge>
@@ -36,12 +43,12 @@ describe("@fluent-ui-sdk/solid Badge", () => {
       container,
     );
 
-    const badgeEl = container.querySelector('[data-fluent="badge"]') as HTMLElement;
-    expect(badgeEl.dataset.appearance).toBe("tint");
-    expect(badgeEl.dataset.color).toBe("success");
-    expect(badgeEl.dataset.shape).toBe("rounded");
-    expect(badgeEl.dataset.size).toBe("large");
-    expect(badgeEl.dataset.iconPosition).toBe("after");
+    const badgeEl = asInstance(container.querySelector('[data-fluent="badge"]'), HTMLElement);
+    expect(badgeEl.dataset["appearance"]).toBe("tint");
+    expect(badgeEl.dataset["color"]).toBe("success");
+    expect(badgeEl.dataset["shape"]).toBe("rounded");
+    expect(badgeEl.dataset["size"]).toBe("large");
+    expect(badgeEl.dataset["iconPosition"]).toBe("after");
     expect(badgeEl.textContent).toContain("Active");
     expect(badgeEl.querySelector('[data-fluent="badge-icon"]')?.getAttribute("aria-hidden")).toBe(
       "true",
@@ -50,7 +57,7 @@ describe("@fluent-ui-sdk/solid Badge", () => {
     setAppearance("outline");
     setColor("warning");
     flush();
-    expect(badgeEl.dataset.appearance).toBe("outline");
-    expect(badgeEl.dataset.color).toBe("warning");
+    expect(badgeEl.dataset["appearance"]).toBe("outline");
+    expect(badgeEl.dataset["color"]).toBe("warning");
   });
 });

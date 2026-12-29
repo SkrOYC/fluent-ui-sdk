@@ -9,8 +9,9 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "../../dist/accordion/index.js";
+import { asInstance, asInstances } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   TestBed.resetTestingModule();
@@ -20,13 +21,7 @@ describe("Angular Accordion", () => {
   it("expands and collapses items on click, applies Fluent attributes, and supports agent press", async () => {
     @Component({
       standalone: true,
-      imports: [
-        Accordion,
-        AccordionItem,
-        AccordionHeader,
-        AccordionTrigger,
-        AccordionPanel,
-      ],
+      imports: [Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel],
       template: `
         <div
           fluentAccordion
@@ -55,15 +50,17 @@ describe("Angular Accordion", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector(
-      '[data-fluent="accordion"]',
-    ) as HTMLElement;
+    const root = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="accordion"]'),
+      HTMLElement,
+    );
     expect(root.getAttribute("data-size")).toBe("large");
     expect(root.getAttribute("data-expand-icon-position")).toBe("end");
 
-    const buttons = Array.from(
+    const buttons = asInstances(
       fixture.nativeElement.querySelectorAll("button"),
-    ) as HTMLButtonElement[];
+      HTMLButtonElement,
+    );
     expect(buttons[0]?.getAttribute("aria-expanded")).toBe("true");
     expect(buttons[1]?.getAttribute("aria-expanded")).toBe("false");
 

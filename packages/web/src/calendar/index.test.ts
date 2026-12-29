@@ -1,8 +1,9 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFluentCalendar } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -17,7 +18,7 @@ describe("@fluent-ui-sdk/web/calendar", () => {
     document.body.append(wrapper);
     await Promise.resolve();
 
-    const root = wrapper.querySelector("ui-calendar") as HTMLElement;
+    const root = asInstance(wrapper.querySelector("ui-calendar"), HTMLElement);
     applyFluentCalendar(root);
 
     expect(root.getAttribute("data-fluent")).toBe("calendar");

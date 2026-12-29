@@ -13,7 +13,7 @@ import {
   CarouselViewport,
 } from "./index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 const origClientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth");
 const origScrollWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollWidth");
@@ -24,7 +24,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "clientWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-viewport" || this.getAttribute("data-fluent") === "carousel-viewport") {
+      if (
+        this.getAttribute("data-slot") === "carousel-viewport" ||
+        this.getAttribute("data-fluent") === "carousel-viewport"
+      ) {
         return 300;
       }
       return origClientWidth?.get ? origClientWidth.get.call(this) : 0;
@@ -33,7 +36,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-viewport" || this.getAttribute("data-fluent") === "carousel-viewport") {
+      if (
+        this.getAttribute("data-slot") === "carousel-viewport" ||
+        this.getAttribute("data-fluent") === "carousel-viewport"
+      ) {
         return 900;
       }
       return origScrollWidth?.get ? origScrollWidth.get.call(this) : 0;
@@ -42,7 +48,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-item" || this.getAttribute("data-fluent") === "carousel-item") {
+      if (
+        this.getAttribute("data-slot") === "carousel-item" ||
+        this.getAttribute("data-fluent") === "carousel-item"
+      ) {
         return 300;
       }
       return origOffsetWidth?.get ? origOffsetWidth.get.call(this) : 0;
@@ -51,7 +60,10 @@ function mockCarouselLayout(): void {
   Object.defineProperty(HTMLElement.prototype, "offsetLeft", {
     configurable: true,
     get(this: HTMLElement) {
-      if (this.getAttribute("data-slot") === "carousel-item" || this.getAttribute("data-fluent") === "carousel-item") {
+      if (
+        this.getAttribute("data-slot") === "carousel-item" ||
+        this.getAttribute("data-fluent") === "carousel-item"
+      ) {
         const siblings = Array.from(this.parentElement?.children ?? []);
         return Math.max(0, siblings.indexOf(this)) * 300;
       }

@@ -1,23 +1,23 @@
 <script lang="ts">
-  import type { ComponentProps } from "svelte"
-  import { Toggle as UiToggle } from "@ui-sdk/svelte/toggle"
+  import type { ComponentProps } from "svelte";
+  import { Toggle as UiToggle } from "@ui-sdk/svelte/toggle";
 
   export type ToggleButtonAppearance =
     | "secondary"
     | "primary"
     | "outline"
     | "subtle"
-    | "transparent"
-  export type ToggleButtonSize = "small" | "medium" | "large"
-  export type ToggleButtonShape = "rounded" | "circular" | "square"
+    | "transparent";
+  export type ToggleButtonSize = "small" | "medium" | "large";
+  export type ToggleButtonShape = "rounded" | "circular" | "square";
 
-  type UiToggleProps = ComponentProps<typeof UiToggle>
+  type UiToggleProps = ComponentProps<typeof UiToggle>;
 
   interface Props extends UiToggleProps {
-    appearance?: ToggleButtonAppearance
-    size?: ToggleButtonSize
-    shape?: ToggleButtonShape
-    iconOnly?: boolean
+    appearance?: ToggleButtonAppearance;
+    size?: ToggleButtonSize;
+    shape?: ToggleButtonShape;
+    iconOnly?: boolean;
   }
 
   let {
@@ -28,7 +28,7 @@
     pressed = $bindable(),
     children,
     ...rest
-  }: Props = $props()
+  }: Props = $props();
 </script>
 
 <UiToggle

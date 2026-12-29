@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import ProgressBarFixture from "../../test/progress-bar/ProgressBarFixture.svelte";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -18,12 +19,12 @@ describe("@fluent-ui-sdk/svelte ProgressBar", () => {
     expect(detBar.getAttribute("aria-valuemax")).toBe("1");
 
     const fluentBars = container.querySelectorAll('[data-fluent="progress-bar"]');
-    const first = fluentBars[0] as HTMLElement;
-    expect(first.dataset.shape).toBe("square");
-    expect(first.dataset.thickness).toBe("large");
-    expect(first.dataset.color).toBe("success");
+    const first = asInstance(fluentBars[0], HTMLElement);
+    expect(first.dataset["shape"]).toBe("square");
+    expect(first.dataset["thickness"]).toBe("large");
+    expect(first.dataset["color"]).toBe("success");
 
-    const second = fluentBars[1] as HTMLElement;
+    const second = asInstance(fluentBars[1], HTMLElement);
     expect(second.hasAttribute("data-indeterminate")).toBe(true);
   });
 });

@@ -219,14 +219,16 @@
       "default": "./dist/overflow/index.js"
     }
   },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
   "dependencies": {
     "@fluent-ui-sdk/primitives": "workspace:*",
     "@fluent-ui-sdk/styles": "workspace:*",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/svelte": "0.1.0-beta.26"
-  },
-  "peerDependencies": {
-    "svelte": ">=5.33"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.4.0",
@@ -236,9 +238,7 @@
     "svelte": "5.63.0",
     "svelte-check": "4.8.2"
   },
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "vitest run"
+  "peerDependencies": {
+    "svelte": ">=5.33"
   }
 }

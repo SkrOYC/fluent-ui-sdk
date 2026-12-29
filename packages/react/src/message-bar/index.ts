@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { messageBar } from "@fluent-ui-sdk/primitives/message-bar"
-import { createParts } from "@ui-sdk/react/primitive"
+import { messageBar } from "@fluent-ui-sdk/primitives/message-bar";
+import { createParts } from "@ui-sdk/react/primitive";
 
 const {
   Root: MessageBar,
@@ -15,15 +15,9 @@ const {
   title: "span",
   actions: "div",
   dismiss: "button",
-})
+});
 
-export {
-  MessageBar,
-  MessageBarActions,
-  MessageBarBody,
-  MessageBarDismiss,
-  MessageBarTitle,
-}
+export { MessageBar, MessageBarActions, MessageBarBody, MessageBarDismiss, MessageBarTitle };
 export type {
   MessageBarChangeReason,
   MessageBarIntent,
@@ -31,4 +25,4 @@ export type {
   MessageBarOptions,
   MessageBarPoliteness,
   MessageBarShape,
-} from "@fluent-ui-sdk/primitives/message-bar"
+} from "@fluent-ui-sdk/primitives/message-bar";

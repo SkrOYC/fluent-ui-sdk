@@ -21,8 +21,8 @@ describe("@fluent-ui-sdk/svelte RadioGroup", () => {
     const dark = screen.getByRole("radio", { name: "Dark" });
     const out = screen.getByTestId("val");
 
-    expect(group.dataset.fluent).toBe("radio-group");
-    expect(group.dataset.layout).toBe("horizontal");
+    expect(group.dataset["fluent"]).toBe("radio-group");
+    expect(group.dataset["layout"]).toBe("horizontal");
     expect(out.textContent).toBe("light");
 
     const user = userEvent.setup();

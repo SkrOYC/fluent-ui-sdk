@@ -1,4 +1,7 @@
-export { Select as Dropdown, createSelectController as createDropdownController } from "@ui-sdk/svelte/select";
+export {
+  Select as Dropdown,
+  createSelectController as createDropdownController,
+} from "@ui-sdk/svelte/select";
 export { default as DropdownTrigger } from "./DropdownTrigger.svelte";
 export { default as DropdownLabel } from "./DropdownLabel.svelte";
 export { default as DropdownValue } from "./DropdownValue.svelte";

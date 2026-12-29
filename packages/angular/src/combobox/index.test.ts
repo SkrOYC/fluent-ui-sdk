@@ -12,8 +12,9 @@ import {
   ComboboxItem,
   ComboboxItemText,
 } from "../../dist/combobox/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 @Component({
   standalone: true,
@@ -30,7 +31,13 @@ import {
   template: `
     <div uiCombobox defaultValue="apple">
       <div fluentComboboxLabel>Fruit</div>
-      <input type="text" fluentComboboxInput appearance="filled-darker" size="large" placeholder="Search" />
+      <input
+        type="text"
+        fluentComboboxInput
+        appearance="filled-darker"
+        size="large"
+        placeholder="Search"
+      />
       <button type="button" fluentComboboxTrigger>v</button>
       <div fluentComboboxContent>
         <div fluentComboboxList>
@@ -52,13 +59,18 @@ describe("@fluent-ui-sdk/angular/combobox", () => {
     const fixture = TestBed.createComponent(ComboboxHost);
     fixture.detectChanges();
 
-    const input = fixture.nativeElement.querySelector('[data-fluent="combobox-input"]') as HTMLInputElement;
+    const input = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="combobox-input"]'),
+      HTMLInputElement,
+    );
     expect(input).not.toBeNull();
     expect(input.getAttribute("data-appearance")).toBe("filled-darker");
     expect(input.getAttribute("data-size")).toBe("large");
 
     const agent = createAgent();
-    const res = await agent.act({ steps: [{ ref: "Fruit", action: "setValue", args: ["banana"] }] });
+    const res = await agent.act({
+      steps: [{ ref: "Fruit", action: "setValue", args: ["banana"] }],
+    });
     expect(res.ok, res.error?.message).toBe(true);
     fixture.detectChanges();
     expect(input.value).toBe("Banana");

@@ -16,11 +16,7 @@ export type RadioProps = ComponentProps<typeof UiRadio>;
 
 export function RadioGroup(props: RadioGroupProps) {
   return (
-    <UiRadioGroup
-      {...props}
-      data-fluent="radio-group"
-      data-layout={props.layout ?? "vertical"}
-    />
+    <UiRadioGroup {...props} data-fluent="radio-group" data-layout={props.layout ?? "vertical"} />
   );
 }
 

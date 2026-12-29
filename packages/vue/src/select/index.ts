@@ -69,21 +69,57 @@ export const SelectTrigger = defineComponent({
 });
 
 export const SelectValue = wrapSimple("FluentSelectValue", UiSelectValue, "select-value");
-export const SelectValueIcon = wrapSimple("FluentSelectValueIcon", UiSelectValueIcon, "select-value-icon");
+export const SelectValueIcon = wrapSimple(
+  "FluentSelectValueIcon",
+  UiSelectValueIcon,
+  "select-value-icon",
+);
 export const SelectContent = wrapSimple("FluentSelectContent", UiSelectContent, "select-content");
 export const SelectList = wrapSimple("FluentSelectList", UiSelectList, "select-list");
 export const SelectItem = wrapSimple("FluentSelectItem", UiSelectItem, "select-item");
-export const SelectItemText = wrapSimple("FluentSelectItemText", UiSelectItemText, "select-item-text");
-export const SelectItemIndicator = wrapSimple("FluentSelectItemIndicator", UiSelectItemIndicator, "select-item-indicator");
-export const SelectItemIcon = wrapSimple("FluentSelectItemIcon", UiSelectItemIcon, "select-item-icon");
+export const SelectItemText = wrapSimple(
+  "FluentSelectItemText",
+  UiSelectItemText,
+  "select-item-text",
+);
+export const SelectItemIndicator = wrapSimple(
+  "FluentSelectItemIndicator",
+  UiSelectItemIndicator,
+  "select-item-indicator",
+);
+export const SelectItemIcon = wrapSimple(
+  "FluentSelectItemIcon",
+  UiSelectItemIcon,
+  "select-item-icon",
+);
 export const SelectGroup = wrapSimple("FluentSelectGroup", UiSelectGroup, "select-group");
-export const SelectGroupLabel = wrapSimple("FluentSelectGroupLabel", UiSelectGroupLabel, "select-group-label");
-export const SelectSeparator = wrapSimple("FluentSelectSeparator", UiSelectSeparator, "select-separator");
+export const SelectGroupLabel = wrapSimple(
+  "FluentSelectGroupLabel",
+  UiSelectGroupLabel,
+  "select-group-label",
+);
+export const SelectSeparator = wrapSimple(
+  "FluentSelectSeparator",
+  UiSelectSeparator,
+  "select-separator",
+);
 export const SelectClear = wrapSimple("FluentSelectClear", UiSelectClear, "select-clear");
 export const SelectEmpty = wrapSimple("FluentSelectEmpty", UiSelectEmpty, "select-empty");
 export const SelectInput = wrapSimple("FluentSelectInput", UiSelectInput, "select-input");
 export const SelectStatus = wrapSimple("FluentSelectStatus", UiSelectStatus, "select-status");
-export const SelectSelectAll = wrapSimple("FluentSelectSelectAll", UiSelectSelectAll, "select-select-all");
+export const SelectSelectAll = wrapSimple(
+  "FluentSelectSelectAll",
+  UiSelectSelectAll,
+  "select-select-all",
+);
 export const SelectArrow = wrapSimple("FluentSelectArrow", UiSelectArrow, "select-arrow");
-export const SelectScrollUpArrow = wrapSimple("FluentSelectScrollUpArrow", UiSelectScrollUpArrow, "select-scroll-up-arrow");
-export const SelectScrollDownArrow = wrapSimple("FluentSelectScrollDownArrow", UiSelectScrollDownArrow, "select-scroll-down-arrow");
+export const SelectScrollUpArrow = wrapSimple(
+  "FluentSelectScrollUpArrow",
+  UiSelectScrollUpArrow,
+  "select-scroll-up-arrow",
+);
+export const SelectScrollDownArrow = wrapSimple(
+  "FluentSelectScrollDownArrow",
+  UiSelectScrollDownArrow,
+  "select-scroll-down-arrow",
+);

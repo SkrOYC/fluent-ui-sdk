@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgent } from "../../dist/agent/index.js";
 import { Textarea } from "../../dist/textarea/index.js";
-
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -33,11 +33,11 @@ describe("@fluent-ui-sdk/angular Textarea", () => {
     fixture.detectChanges();
     const agent = createAgent();
 
-    const ta = fixture.nativeElement.querySelector("textarea") as HTMLTextAreaElement;
-    expect(ta.dataset.fluent).toBe("textarea");
-    expect(ta.dataset.appearance).toBe("filled-darker");
-    expect(ta.dataset.size).toBe("large");
-    expect(ta.dataset.resize).toBe("vertical");
+    const ta = asInstance(fixture.nativeElement.querySelector("textarea"), HTMLTextAreaElement);
+    expect(ta.dataset["fluent"]).toBe("textarea");
+    expect(ta.dataset["appearance"]).toBe("filled-darker");
+    expect(ta.dataset["size"]).toBe("large");
+    expect(ta.dataset["resize"]).toBe("vertical");
 
     ta.value = "Manual edit";
     ta.dispatchEvent(new Event("input", { bubbles: true }));

@@ -3,8 +3,9 @@ import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { afterEach, describe, expect, it } from "vitest";
 import { Rating, RatingItem } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let dispose: (() => void) | undefined;
 let container: HTMLDivElement | undefined;
@@ -23,13 +24,7 @@ describe("@fluent-ui-sdk/solid/rating", () => {
 
     dispose = render(
       () => (
-        <Rating
-          aria-label="Product rating"
-          size="large"
-          color="marigold"
-          defaultValue={2}
-          max={5}
-        >
+        <Rating aria-label="Product rating" size="large" color="marigold" defaultValue={2} max={5}>
           <RatingItem>★</RatingItem>
         </Rating>
       ),
@@ -37,7 +32,7 @@ describe("@fluent-ui-sdk/solid/rating", () => {
     );
     flush();
 
-    const root = container.querySelector('[data-fluent="rating"]') as HTMLElement;
+    const root = asInstance(container.querySelector('[data-fluent="rating"]'), HTMLElement);
     expect(root.getAttribute("data-size")).toBe("large");
     expect(root.getAttribute("data-color")).toBe("marigold");
     expect(root.querySelectorAll('[data-fluent="rating-item"]').length).toBe(5);

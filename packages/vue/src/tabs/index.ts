@@ -78,8 +78,7 @@ export const TabsTab = defineComponent({
     },
   },
   setup(props, { attrs, slots }) {
-    return () =>
-      h(UiTabsTab, { ...attrs, value: props.value, "data-fluent": "tabs-tab" }, slots);
+    return () => h(UiTabsTab, { ...attrs, value: props.value, "data-fluent": "tabs-tab" }, slots);
   },
 });
 

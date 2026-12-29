@@ -129,29 +129,21 @@
     cursor: pointer;
   }
 
-  [data-fluent="teaching-popover-close"]:hover:not(:disabled):not(
-      [aria-disabled="true"]
-    ) {
+  [data-fluent="teaching-popover-close"]:hover:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--colorNeutralBackground1Hover);
   }
 
-  [data-fluent="teaching-popover-close"]:active:not(:disabled):not(
-      [aria-disabled="true"]
-    ) {
+  [data-fluent="teaching-popover-close"]:active:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--colorNeutralBackground1Pressed);
   }
 
   [data-fluent="teaching-popover-surface"][data-appearance="brand"]
-    [data-fluent="teaching-popover-close"]:hover:not(:disabled):not(
-      [aria-disabled="true"]
-    ) {
+    [data-fluent="teaching-popover-close"]:hover:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--colorBrandBackgroundHover);
   }
 
   [data-fluent="teaching-popover-surface"][data-appearance="brand"]
-    [data-fluent="teaching-popover-close"]:active:not(:disabled):not(
-      [aria-disabled="true"]
-    ) {
+    [data-fluent="teaching-popover-close"]:active:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--colorBrandBackgroundPressed);
   }
 

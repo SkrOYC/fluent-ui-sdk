@@ -44,20 +44,76 @@
   }
 
   /* Fluent UI v9 Avatar size ramp */
-  [data-fluent="avatar"][data-size="16"] { width: 16px; height: 16px; font-size: var(--fontSizeBase100); }
-  [data-fluent="avatar"][data-size="20"] { width: 20px; height: 20px; font-size: var(--fontSizeBase100); }
-  [data-fluent="avatar"][data-size="24"] { width: 24px; height: 24px; font-size: var(--fontSizeBase100); }
-  [data-fluent="avatar"][data-size="28"] { width: 28px; height: 28px; font-size: var(--fontSizeBase200); }
-  [data-fluent="avatar"][data-size="32"] { width: 32px; height: 32px; font-size: var(--fontSizeBase200); }
-  [data-fluent="avatar"][data-size="36"] { width: 36px; height: 36px; font-size: var(--fontSizeBase300); }
-  [data-fluent="avatar"][data-size="40"] { width: 40px; height: 40px; font-size: var(--fontSizeBase300); }
-  [data-fluent="avatar"][data-size="48"] { width: 48px; height: 48px; font-size: var(--fontSizeBase400); }
-  [data-fluent="avatar"][data-size="56"] { width: 56px; height: 56px; font-size: var(--fontSizeBase500); }
-  [data-fluent="avatar"][data-size="64"] { width: 64px; height: 64px; font-size: var(--fontSizeBase500); }
-  [data-fluent="avatar"][data-size="72"] { width: 72px; height: 72px; font-size: var(--fontSizeBase600); }
-  [data-fluent="avatar"][data-size="96"] { width: 96px; height: 96px; font-size: var(--fontSizeHero700); }
-  [data-fluent="avatar"][data-size="120"] { width: 120px; height: 120px; font-size: var(--fontSizeHero800); }
-  [data-fluent="avatar"][data-size="128"] { width: 128px; height: 128px; font-size: var(--fontSizeHero800); }
+  [data-fluent="avatar"][data-size="16"] {
+    width: 16px;
+    height: 16px;
+    font-size: var(--fontSizeBase100);
+  }
+  [data-fluent="avatar"][data-size="20"] {
+    width: 20px;
+    height: 20px;
+    font-size: var(--fontSizeBase100);
+  }
+  [data-fluent="avatar"][data-size="24"] {
+    width: 24px;
+    height: 24px;
+    font-size: var(--fontSizeBase100);
+  }
+  [data-fluent="avatar"][data-size="28"] {
+    width: 28px;
+    height: 28px;
+    font-size: var(--fontSizeBase200);
+  }
+  [data-fluent="avatar"][data-size="32"] {
+    width: 32px;
+    height: 32px;
+    font-size: var(--fontSizeBase200);
+  }
+  [data-fluent="avatar"][data-size="36"] {
+    width: 36px;
+    height: 36px;
+    font-size: var(--fontSizeBase300);
+  }
+  [data-fluent="avatar"][data-size="40"] {
+    width: 40px;
+    height: 40px;
+    font-size: var(--fontSizeBase300);
+  }
+  [data-fluent="avatar"][data-size="48"] {
+    width: 48px;
+    height: 48px;
+    font-size: var(--fontSizeBase400);
+  }
+  [data-fluent="avatar"][data-size="56"] {
+    width: 56px;
+    height: 56px;
+    font-size: var(--fontSizeBase500);
+  }
+  [data-fluent="avatar"][data-size="64"] {
+    width: 64px;
+    height: 64px;
+    font-size: var(--fontSizeBase500);
+  }
+  [data-fluent="avatar"][data-size="72"] {
+    width: 72px;
+    height: 72px;
+    font-size: var(--fontSizeBase600);
+  }
+  [data-fluent="avatar"][data-size="96"] {
+    width: 96px;
+    height: 96px;
+    font-size: var(--fontSizeHero700);
+  }
+  [data-fluent="avatar"][data-size="120"] {
+    width: 120px;
+    height: 120px;
+    font-size: var(--fontSizeHero800);
+  }
+  [data-fluent="avatar"][data-size="128"] {
+    width: 128px;
+    height: 128px;
+    font-size: var(--fontSizeHero800);
+  }
 
   [data-fluent="avatar"] [data-slot="avatar-image"],
   [data-fluent="avatar"] img {

@@ -13,11 +13,7 @@ export type TimePickerProps = ComponentProps<typeof UiTimeInput> & {
   size?: TimePickerSize;
 };
 
-export function TimePicker({
-  appearance = "outline",
-  size = "medium",
-  ...rest
-}: TimePickerProps) {
+export function TimePicker({ appearance = "outline", size = "medium", ...rest }: TimePickerProps) {
   return (
     <UiTimeInput
       data-fluent="time-picker"

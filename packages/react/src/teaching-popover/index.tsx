@@ -15,9 +15,7 @@ export type TeachingPopoverAppearance = "default" | "brand";
 export type TeachingPopoverSize = "small" | "medium" | "large";
 export type TeachingPopoverFooterLayout = "horizontal" | "vertical";
 
-export type TeachingPopoverSurfaceProps = React.ComponentProps<
-  typeof UiPopoverContent
-> & {
+export type TeachingPopoverSurfaceProps = React.ComponentProps<typeof UiPopoverContent> & {
   appearance?: TeachingPopoverAppearance;
   size?: TeachingPopoverSize;
 };
@@ -42,20 +40,14 @@ export function TeachingPopoverHeader(props: TeachingPopoverHeaderProps) {
   return <div {...props} data-fluent="teaching-popover-header" />;
 }
 
-export type TeachingPopoverTitleProps = React.ComponentProps<
-  typeof UiPopoverTitle
->;
+export type TeachingPopoverTitleProps = React.ComponentProps<typeof UiPopoverTitle>;
 export function TeachingPopoverTitle(props: TeachingPopoverTitleProps) {
   return <UiPopoverTitle {...props} data-fluent="teaching-popover-title" />;
 }
 
-export type TeachingPopoverBodyProps = React.ComponentProps<
-  typeof UiPopoverDescription
->;
+export type TeachingPopoverBodyProps = React.ComponentProps<typeof UiPopoverDescription>;
 export function TeachingPopoverBody(props: TeachingPopoverBodyProps) {
-  return (
-    <UiPopoverDescription {...props} data-fluent="teaching-popover-body" />
-  );
+  return <UiPopoverDescription {...props} data-fluent="teaching-popover-body" />;
 }
 
 export type TeachingPopoverFooterProps = React.ComponentProps<"div"> & {
@@ -65,25 +57,15 @@ export function TeachingPopoverFooter({
   layout = "horizontal",
   ...props
 }: TeachingPopoverFooterProps) {
-  return (
-    <div
-      {...props}
-      data-fluent="teaching-popover-footer"
-      data-layout={layout}
-    />
-  );
+  return <div {...props} data-fluent="teaching-popover-footer" data-layout={layout} />;
 }
 
-export type TeachingPopoverCloseProps = React.ComponentProps<
-  typeof UiPopoverClose
->;
+export type TeachingPopoverCloseProps = React.ComponentProps<typeof UiPopoverClose>;
 export function TeachingPopoverClose(props: TeachingPopoverCloseProps) {
   return <UiPopoverClose {...props} data-fluent="teaching-popover-close" />;
 }
 
-export type TeachingPopoverArrowProps = React.ComponentProps<
-  typeof UiPopoverArrow
->;
+export type TeachingPopoverArrowProps = React.ComponentProps<typeof UiPopoverArrow>;
 export function TeachingPopoverArrow(props: TeachingPopoverArrowProps) {
   return <UiPopoverArrow {...props} data-fluent="teaching-popover-arrow" />;
 }

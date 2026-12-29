@@ -40,9 +40,7 @@ export function PopoverTitle(props: PopoverTitleProps) {
   return <UiPopoverTitle {...props} data-fluent="popover-title" />;
 }
 
-export type PopoverDescriptionProps = ComponentProps<
-  typeof UiPopoverDescription
->;
+export type PopoverDescriptionProps = ComponentProps<typeof UiPopoverDescription>;
 export function PopoverDescription(props: PopoverDescriptionProps) {
   return <UiPopoverDescription {...props} data-fluent="popover-description" />;
 }

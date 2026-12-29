@@ -50,11 +50,7 @@ export const AccordionItem = defineComponent({
   },
   setup(props, { attrs, slots }) {
     return () =>
-      h(
-        UiAccordionItem,
-        { ...attrs, value: props.value, "data-fluent": "accordion-item" },
-        slots,
-      );
+      h(UiAccordionItem, { ...attrs, value: props.value, "data-fluent": "accordion-item" }, slots);
   },
 });
 
@@ -90,8 +86,7 @@ export const AccordionTrigger = defineComponent({
   name: "FluentAccordionTrigger",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiAccordionTrigger, { ...attrs, "data-fluent": "accordion-trigger" }, slots);
+    return () => h(UiAccordionTrigger, { ...attrs, "data-fluent": "accordion-trigger" }, slots);
   },
 });
 
@@ -99,8 +94,7 @@ export const AccordionPanel = defineComponent({
   name: "FluentAccordionPanel",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(UiAccordionPanel, { ...attrs, "data-fluent": "accordion-panel" }, slots);
+    return () => h(UiAccordionPanel, { ...attrs, "data-fluent": "accordion-panel" }, slots);
   },
 });
 

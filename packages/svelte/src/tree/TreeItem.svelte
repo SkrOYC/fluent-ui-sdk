@@ -9,7 +9,4 @@
   let { class: className = "", ...rest }: Props = $props();
 </script>
 
-<UiTreeItem
-  {...rest}
-  class={className ? `fluent-tree-item ${className}` : "fluent-tree-item"}
-/>
+<UiTreeItem {...rest} class={className ? `fluent-tree-item ${className}` : "fluent-tree-item"} />

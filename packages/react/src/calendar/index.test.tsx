@@ -2,8 +2,9 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Calendar } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -21,7 +22,7 @@ describe("@fluent-ui-sdk/react/calendar", () => {
       />,
     );
 
-    const root = document.querySelector('[data-fluent="calendar"]') as HTMLElement;
+    const root = asInstance(document.querySelector('[data-fluent="calendar"]'), HTMLElement);
     expect(root).not.toBeNull();
     expect(root.querySelector('[data-value="2026-10-10"][data-selected]')).not.toBeNull();
 

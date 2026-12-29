@@ -13,7 +13,7 @@ import {
   createToaster,
 } from "../../dist/toast/index.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("Angular Toast", () => {
   it("renders toasts from toaster, applies Fluent attributes, and supports agent press", async () => {
@@ -45,7 +45,9 @@ describe("Angular Toast", () => {
             <li [fluentToast]="item.toast" appearance="inverted" intent="success">
               <div fluentToastTitle></div>
               <div fluentToastDescription></div>
-              <button type="button" fluentToastAction [dismiss]="false" (action)="onUndo()">Undo</button>
+              <button type="button" fluentToastAction [dismiss]="false" (action)="onUndo()">
+                Undo
+              </button>
               <button type="button" fluentToastClose>Dismiss</button>
             </li>
           }

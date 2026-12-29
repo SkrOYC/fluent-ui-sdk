@@ -9,15 +9,9 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "./index.jsx";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 let container: HTMLDivElement | null = null;
 let dispose: (() => void) | null = null;
@@ -35,12 +29,7 @@ describe("Solid Accordion", () => {
     document.body.appendChild(container);
     dispose = render(
       () => (
-        <Accordion
-          defaultValue={["item-1"]}
-          collapsible
-          size="large"
-          expandIconPosition="end"
-        >
+        <Accordion defaultValue={["item-1"]} collapsible size="large" expandIconPosition="end">
           <AccordionItem value="item-1">
             <AccordionHeader>
               <AccordionTrigger>General</AccordionTrigger>

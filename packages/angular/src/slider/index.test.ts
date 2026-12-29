@@ -10,8 +10,9 @@ import {
   SliderTrack,
   SliderValue,
 } from "../../dist/slider/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/angular/slider", () => {
   it("renders Fluent slider attributes and updates value via agent", async () => {
@@ -35,12 +36,15 @@ describe("@fluent-ui-sdk/angular/slider", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector('[data-fluent="slider"]') as HTMLElement;
+    const root = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="slider"]'),
+      HTMLElement,
+    );
     expect(root.getAttribute("data-size")).toBe("small");
     expect(root.querySelector('[data-fluent="slider-track"]')).not.toBeNull();
     expect(root.querySelector('[data-fluent="slider-indicator"]')).not.toBeNull();
 
-    const input = root.querySelector('input[type="range"]') as HTMLInputElement;
+    const input = asInstance(root.querySelector('input[type="range"]'), HTMLInputElement);
     expect(input.value).toBe("25");
 
     const agent = createAgent();

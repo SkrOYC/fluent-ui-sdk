@@ -2,14 +2,10 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
-import {
-  Toolbar,
-  ToolbarButton,
-  ToolbarDivider,
-  ToolbarGroup,
-} from "../../dist/toolbar/index.js";
+import { Toolbar, ToolbarButton, ToolbarDivider, ToolbarGroup } from "../../dist/toolbar/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 const onBoldSpy = vi.fn<(...args: unknown[]) => void>();
 
@@ -43,13 +39,16 @@ describe("Fluent Angular Toolbar", () => {
     const fixture = TestBed.createComponent(ToolbarHost);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement as HTMLElement;
-    const toolbar = root.querySelector('[role="toolbar"]') as HTMLElement;
+    const root = asInstance(fixture.nativeElement, HTMLElement);
+    const toolbar = asInstance(root.querySelector('[role="toolbar"]'), HTMLElement);
     expect(toolbar).not.toBeNull();
     expect(toolbar.getAttribute("data-fluent")).toBe("toolbar");
     expect(toolbar.getAttribute("data-size")).toBe("small");
 
-    const bold = root.querySelector('[data-fluent="toolbar-button"]') as HTMLButtonElement;
+    const bold = asInstance(
+      root.querySelector('[data-fluent="toolbar-button"]'),
+      HTMLButtonElement,
+    );
     expect(bold.getAttribute("data-appearance")).toBe("primary");
 
     bold.click();

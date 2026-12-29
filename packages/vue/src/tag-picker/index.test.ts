@@ -3,8 +3,9 @@ import { cleanup, render } from "@testing-library/vue";
 import { afterEach, describe, expect, it } from "vitest";
 import { defineComponent, h } from "vue";
 import { TagPicker, TagPickerControl } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -33,14 +34,23 @@ describe("@fluent-ui-sdk/vue/tag-picker", () => {
 
     render(Host);
 
-    const control = document.querySelector('[data-fluent="tag-picker-control"]') as HTMLElement;
+    const control = asInstance(
+      document.querySelector('[data-fluent="tag-picker-control"]'),
+      HTMLElement,
+    );
     expect(control.getAttribute("data-appearance")).toBe("filled-darker");
     expect(control.getAttribute("data-size")).toBe("large");
     expect(control.textContent).toContain("Fluent");
 
     const agent = createAgent();
     const res = await agent.act({
-      steps: [{ ref: "Project tags", action: "insert", args: [{ id: "t2", type: "tag", value: "design", label: "Design" }] }],
+      steps: [
+        {
+          ref: "Project tags",
+          action: "insert",
+          args: [{ id: "t2", type: "tag", value: "design", label: "Design" }],
+        },
+      ],
     });
     expect(res.ok).toBe(true);
     expect(control.textContent).toContain("Design");

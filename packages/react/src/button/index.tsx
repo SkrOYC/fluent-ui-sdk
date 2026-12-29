@@ -1,24 +1,16 @@
-"use client"
+"use client";
 
-import {
-  Button as UiButton,
-  type ButtonProps as UiButtonProps,
-} from "@ui-sdk/react/button"
+import { Button as UiButton, type ButtonProps as UiButtonProps } from "@ui-sdk/react/button";
 
-export type ButtonAppearance =
-  | "secondary"
-  | "primary"
-  | "outline"
-  | "subtle"
-  | "transparent"
-export type ButtonSize = "small" | "medium" | "large"
-export type ButtonShape = "rounded" | "circular" | "square"
+export type ButtonAppearance = "secondary" | "primary" | "outline" | "subtle" | "transparent";
+export type ButtonSize = "small" | "medium" | "large";
+export type ButtonShape = "rounded" | "circular" | "square";
 
 export interface ButtonProps extends UiButtonProps {
-  appearance?: ButtonAppearance
-  size?: ButtonSize
-  shape?: ButtonShape
-  iconOnly?: boolean
+  appearance?: ButtonAppearance;
+  size?: ButtonSize;
+  shape?: ButtonShape;
+  iconOnly?: boolean;
 }
 
 export function Button({
@@ -37,5 +29,5 @@ export function Button({
       data-icon-only={iconOnly ? "true" : undefined}
       {...rest}
     />
-  )
+  );
 }

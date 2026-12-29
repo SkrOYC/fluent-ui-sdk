@@ -9,8 +9,9 @@ import {
   SpinButtonIncrement,
   SpinButtonInput,
 } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -49,7 +50,7 @@ describe("@fluent-ui-sdk/vue/spin-button", () => {
     expect(root?.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root?.getAttribute("data-size")).toBe("small");
 
-    const input = screen.getByRole("textbox", { name: "Quantity" }) as HTMLInputElement;
+    const input = asInstance(screen.getByRole("textbox", { name: "Quantity" }), HTMLInputElement);
     expect(input.value).toBe("10");
 
     const agent = createAgent();

@@ -3,14 +3,7 @@
   "upstreamPackage": "@fluentui/react-components",
   "upstreamVersion": "9.75.3",
   "uiSdkVersion": "0.1.0-beta.26",
-  "frameworks": [
-    "react",
-    "svelte",
-    "vue",
-    "solid",
-    "web",
-    "angular"
-  ],
+  "frameworks": ["react", "svelte", "vue", "solid", "web", "angular"],
   "components": [
     {
       "id": "button",
@@ -21,23 +14,9 @@
       "cssFile": "button.css",
       "status": "implemented",
       "variants": {
-        "appearance": [
-          "secondary",
-          "primary",
-          "outline",
-          "subtle",
-          "transparent"
-        ],
-        "size": [
-          "small",
-          "medium",
-          "large"
-        ],
-        "shape": [
-          "rounded",
-          "circular",
-          "square"
-        ]
+        "appearance": ["secondary", "primary", "outline", "subtle", "transparent"],
+        "size": ["small", "medium", "large"],
+        "shape": ["rounded", "circular", "square"]
       },
       "frameworks": {
         "react": "verified",
@@ -62,21 +41,9 @@
       "cssFile": "message-bar.css",
       "status": "implemented",
       "variants": {
-        "intent": [
-          "info",
-          "warning",
-          "error",
-          "success"
-        ],
-        "layout": [
-          "singleline",
-          "multiline",
-          "auto"
-        ],
-        "shape": [
-          "rounded",
-          "square"
-        ]
+        "intent": ["info", "warning", "error", "success"],
+        "layout": ["singleline", "multiline", "auto"],
+        "shape": ["rounded", "square"]
       },
       "frameworks": {
         "react": "verified",
@@ -101,23 +68,9 @@
       "status": "implemented",
       "cssFile": "toggle-button.css",
       "variants": {
-        "appearance": [
-          "secondary",
-          "primary",
-          "outline",
-          "subtle",
-          "transparent"
-        ],
-        "size": [
-          "small",
-          "medium",
-          "large"
-        ],
-        "shape": [
-          "rounded",
-          "circular",
-          "square"
-        ]
+        "appearance": ["secondary", "primary", "outline", "subtle", "transparent"],
+        "size": ["small", "medium", "large"],
+        "shape": ["rounded", "circular", "square"]
       },
       "frameworks": {
         "react": "verified",
@@ -142,17 +95,8 @@
       "status": "implemented",
       "cssFile": "input.css",
       "variants": {
-        "appearance": [
-          "outline",
-          "underline",
-          "filled-darker",
-          "filled-lighter"
-        ],
-        "size": [
-          "small",
-          "medium",
-          "large"
-        ]
+        "appearance": ["outline", "underline", "filled-darker", "filled-lighter"],
+        "size": ["small", "medium", "large"]
       },
       "frameworks": {
         "react": "verified",
@@ -183,17 +127,8 @@
           "filled-darker-shadow",
           "filled-lighter-shadow"
         ],
-        "size": [
-          "small",
-          "medium",
-          "large"
-        ],
-        "resize": [
-          "none",
-          "horizontal",
-          "vertical",
-          "both"
-        ]
+        "size": ["small", "medium", "large"],
+        "resize": ["none", "horizontal", "vertical", "both"]
       },
       "frameworks": {
         "react": "verified",
@@ -219,14 +154,8 @@
       "status": "implemented",
       "cssFile": "checkbox.css",
       "variants": {
-        "shape": [
-          "square",
-          "circular"
-        ],
-        "size": [
-          "medium",
-          "large"
-        ]
+        "shape": ["square", "circular"],
+        "size": ["medium", "large"]
       },
       "frameworks": {
         "react": "verified",
@@ -251,11 +180,7 @@
       "status": "implemented",
       "cssFile": "switch.css",
       "variants": {
-        "labelPosition": [
-          "after",
-          "before",
-          "above"
-        ]
+        "labelPosition": ["after", "before", "above"]
       },
       "frameworks": {
         "react": "verified",
@@ -280,11 +205,7 @@
       "status": "implemented",
       "cssFile": "radio-group.css",
       "variants": {
-        "layout": [
-          "vertical",
-          "horizontal",
-          "horizontal-stacked"
-        ]
+        "layout": ["vertical", "horizontal", "horizontal-stacked"]
       },
       "frameworks": {
         "react": "verified",
@@ -309,21 +230,9 @@
       "status": "implemented",
       "cssFile": "field.css",
       "variants": {
-        "orientation": [
-          "vertical",
-          "horizontal"
-        ],
-        "size": [
-          "small",
-          "medium",
-          "large"
-        ],
-        "validationState": [
-          "error",
-          "warning",
-          "success",
-          "none"
-        ]
+        "orientation": ["vertical", "horizontal"],
+        "size": ["small", "medium", "large"],
+        "validationState": ["error", "warning", "success", "none"]
       },
       "frameworks": {
         "react": "verified",
@@ -348,36 +257,10 @@
       "status": "implemented",
       "cssFile": "avatar.css",
       "variants": {
-        "shape": [
-          "circular",
-          "square"
-        ],
-        "size": [
-          16,
-          20,
-          24,
-          28,
-          32,
-          36,
-          40,
-          48,
-          56,
-          64,
-          72,
-          96,
-          120,
-          128
-        ],
-        "color": [
-          "neutral",
-          "brand",
-          "colorful"
-        ],
-        "active": [
-          "active",
-          "inactive",
-          "unset"
-        ]
+        "shape": ["circular", "square"],
+        "size": [16, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 96, 120, 128],
+        "color": ["neutral", "brand", "colorful"],
+        "active": ["active", "inactive", "unset"]
       },
       "frameworks": {
         "react": "verified",
@@ -401,12 +284,7 @@
       "uiSdkEntry": "separator",
       "status": "implemented",
       "cssFile": "divider.css",
-      "variants": [
-        "appearance",
-        "alignContent",
-        "inset",
-        "vertical"
-      ],
+      "variants": ["appearance", "alignContent", "inset", "vertical"],
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -429,11 +307,7 @@
       "uiSdkEntry": "progress",
       "status": "implemented",
       "cssFile": "progress-bar.css",
-      "variants": [
-        "shape",
-        "thickness",
-        "color"
-      ],
+      "variants": ["shape", "thickness", "color"],
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -455,13 +329,7 @@
       "strategy": "custom-primitive",
       "status": "implemented",
       "cssFile": "badge.css",
-      "variants": [
-        "appearance",
-        "color",
-        "shape",
-        "size",
-        "iconPosition"
-      ],
+      "variants": ["appearance", "color", "shape", "size", "iconPosition"],
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -483,11 +351,7 @@
       "strategy": "custom-primitive",
       "status": "implemented",
       "cssFile": "spinner.css",
-      "variants": [
-        "appearance",
-        "size",
-        "labelPosition"
-      ],
+      "variants": ["appearance", "size", "labelPosition"],
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -510,11 +374,7 @@
       "uiSdkEntry": "dialog",
       "status": "implemented",
       "cssFile": "dialog.css",
-      "variants": [
-        "modal",
-        "non-modal",
-        "alert"
-      ],
+      "variants": ["modal", "non-modal", "alert"],
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -570,10 +430,7 @@
       "uiSdkEntry": "popover",
       "status": "implemented",
       "cssFile": "popover.css",
-      "variants": [
-        "appearance",
-        "size"
-      ],
+      "variants": ["appearance", "size"],
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -596,9 +453,7 @@
       "uiSdkEntry": "tooltip",
       "status": "implemented",
       "cssFile": "tooltip.css",
-      "variants": [
-        "appearance"
-      ],
+      "variants": ["appearance"],
       "frameworks": {
         "react": "verified",
         "svelte": "verified",
@@ -733,10 +588,7 @@
         "angular": "verified"
       },
       "cssFile": "link.css",
-      "variants": [
-        "appearance",
-        "inline"
-      ],
+      "variants": ["appearance", "inline"],
       "agent": {
         "supported": true,
         "mode": "interactive"

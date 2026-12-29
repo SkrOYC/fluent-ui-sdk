@@ -1,6 +1,7 @@
 import { render } from "@solidjs/web";
 import { afterEach, describe, expect, it } from "vitest";
 import { Avatar, AvatarFallback, AvatarImage } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -32,11 +33,11 @@ describe("@fluent-ui-sdk/solid Avatar", () => {
       container,
     );
 
-    const avatarEl = container.querySelector('[data-fluent="avatar"]') as HTMLElement;
-    expect(avatarEl.dataset.shape).toBe("square");
-    expect(avatarEl.dataset.size).toBe("48");
-    expect(avatarEl.dataset.color).toBe("brand");
-    expect(avatarEl.dataset.active).toBe("active");
+    const avatarEl = asInstance(container.querySelector('[data-fluent="avatar"]'), HTMLElement);
+    expect(avatarEl.dataset["shape"]).toBe("square");
+    expect(avatarEl.dataset["size"]).toBe("48");
+    expect(avatarEl.dataset["color"]).toBe("brand");
+    expect(avatarEl.dataset["active"]).toBe("active");
     expect(avatarEl.textContent).toContain("AL");
   });
 });

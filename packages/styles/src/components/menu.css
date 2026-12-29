@@ -46,11 +46,17 @@
   [data-fluent="menu-item"]:hover:not([data-disabled]):not([aria-disabled="true"]),
   [data-fluent="menu-item"][data-highlighted]:not([data-disabled]):not([aria-disabled="true"]),
   [data-fluent="menu-checkbox-item"]:hover:not([data-disabled]):not([aria-disabled="true"]),
-  [data-fluent="menu-checkbox-item"][data-highlighted]:not([data-disabled]):not([aria-disabled="true"]),
+  [data-fluent="menu-checkbox-item"][data-highlighted]:not([data-disabled]):not(
+      [aria-disabled="true"]
+    ),
   [data-fluent="menu-radio-item"]:hover:not([data-disabled]):not([aria-disabled="true"]),
-  [data-fluent="menu-radio-item"][data-highlighted]:not([data-disabled]):not([aria-disabled="true"]),
+  [data-fluent="menu-radio-item"][data-highlighted]:not([data-disabled]):not(
+      [aria-disabled="true"]
+    ),
   [data-fluent="menu-sub-trigger"]:hover:not([data-disabled]):not([aria-disabled="true"]),
-  [data-fluent="menu-sub-trigger"][data-highlighted]:not([data-disabled]):not([aria-disabled="true"]) {
+  [data-fluent="menu-sub-trigger"][data-highlighted]:not([data-disabled]):not(
+      [aria-disabled="true"]
+    ) {
     background-color: var(--colorNeutralBackground1Hover);
     color: var(--colorNeutralForeground2Hover);
   }

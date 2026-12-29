@@ -7,8 +7,8 @@
 
 <UiCarouselIndicatorGroup
   data-fluent="carousel-indicator-group"
-  class={className
-    ? `fluent-carousel-indicator-group ${className}`
-    : "fluent-carousel-indicator-group"}
+  class={
+    className ? `fluent-carousel-indicator-group ${className}` : "fluent-carousel-indicator-group"
+  }
   {...rest}
 />

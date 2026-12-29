@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -29,18 +30,18 @@ describe("@fluent-ui-sdk/web Spinner", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const spinnerEl = container.querySelector("fluent-spinner") as HTMLElement;
-    const labelEl = container.querySelector("fluent-spinner-label") as HTMLElement;
+    const spinnerEl = asInstance(container.querySelector("fluent-spinner"), HTMLElement);
+    const labelEl = asInstance(container.querySelector("fluent-spinner-label"), HTMLElement);
     expect(spinnerEl.getAttribute("role")).toBe("progressbar");
     expect(spinnerEl.getAttribute("aria-labelledby")).toBe(labelEl.id);
-    expect(spinnerEl.dataset.appearance).toBe("inverted");
-    expect(spinnerEl.dataset.size).toBe("large");
-    expect(spinnerEl.dataset.labelPosition).toBe("below");
+    expect(spinnerEl.dataset["appearance"]).toBe("inverted");
+    expect(spinnerEl.dataset["size"]).toBe("large");
+    expect(spinnerEl.dataset["labelPosition"]).toBe("below");
 
     spinnerEl.setAttribute("appearance", "primary");
     spinnerEl.setAttribute("size", "small");
     await Promise.resolve();
-    expect(spinnerEl.dataset.appearance).toBe("primary");
-    expect(spinnerEl.dataset.size).toBe("small");
+    expect(spinnerEl.dataset["appearance"]).toBe("primary");
+    expect(spinnerEl.dataset["size"]).toBe("small");
   });
 });

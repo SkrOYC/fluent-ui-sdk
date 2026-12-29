@@ -10,10 +10,7 @@ export function applyFluentDialog(
   el.setAttribute("data-fluent", "dialog");
   el.setAttribute("modal", modalType !== "non-modal" ? "true" : "false");
   el.setAttribute("dismissible", modalType !== "alert" ? "true" : "false");
-  el.setAttribute(
-    "close-on-outside-press",
-    modalType === "modal" ? "true" : "false",
-  );
+  el.setAttribute("close-on-outside-press", modalType === "modal" ? "true" : "false");
 }
 
 export function applyFluentDialogBackdrop(el: HTMLElement): void {

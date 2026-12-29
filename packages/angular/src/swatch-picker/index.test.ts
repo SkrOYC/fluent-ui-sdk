@@ -9,18 +9,13 @@ import {
   SwatchPickerInput,
   SwatchPickerPreview,
 } from "../../dist/swatch-picker/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 @Component({
   standalone: true,
-  imports: [
-    SwatchPicker,
-    SwatchPickerGroup,
-    ColorSwatch,
-    SwatchPickerPreview,
-    SwatchPickerInput,
-  ],
+  imports: [SwatchPicker, SwatchPickerGroup, ColorSwatch, SwatchPickerPreview, SwatchPickerInput],
   template: `
     <div
       fluentSwatchPicker
@@ -50,14 +45,15 @@ describe("Fluent Angular SwatchPicker", () => {
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector('[role="group"]') as HTMLElement;
+    const root = asInstance(fixture.nativeElement.querySelector('[role="group"]'), HTMLElement);
     expect(root.classList.contains("fluent-swatch-picker")).toBe(true);
     expect(root.getAttribute("data-size")).toBe("large");
     expect(root.getAttribute("data-shape")).toBe("circular");
 
-    const redSwatch = fixture.nativeElement.querySelector(
-      'button[aria-label="Red"]',
-    ) as HTMLButtonElement;
+    const redSwatch = asInstance(
+      fixture.nativeElement.querySelector('button[aria-label="Red"]'),
+      HTMLButtonElement,
+    );
     redSwatch.click();
     fixture.detectChanges();
     expect(redSwatch.hasAttribute("data-selected")).toBe(true);
@@ -73,9 +69,10 @@ describe("Fluent Angular SwatchPicker", () => {
     });
     fixture.detectChanges();
 
-    const greenSwatch = fixture.nativeElement.querySelector(
-      'button[aria-label="Green"]',
-    ) as HTMLButtonElement;
+    const greenSwatch = asInstance(
+      fixture.nativeElement.querySelector('button[aria-label="Green"]'),
+      HTMLButtonElement,
+    );
     expect(greenSwatch.hasAttribute("data-selected")).toBe(true);
   });
 });

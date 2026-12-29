@@ -1,4 +1,4 @@
-import type { ComponentProps } from "solid-js";
+import { omit, type ComponentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import {
   Combobox as UiCombobox,
@@ -47,9 +47,10 @@ export type ComboboxInputProps = Omit<ComponentProps<typeof UiComboboxInput>, "s
 };
 
 export function ComboboxInput(props: ComboboxInputProps): JSX.Element {
+  const rest = omit(props, "appearance", "size");
   return (
     <UiComboboxInput
-      {...(props as ComponentProps<typeof UiComboboxInput>)}
+      {...rest}
       data-fluent="combobox-input"
       data-appearance={props.appearance ?? "outline"}
       data-size={props.size ?? "medium"}
@@ -85,7 +86,9 @@ export function ComboboxItemText(props: ComponentProps<typeof UiComboboxItemText
   return <UiComboboxItemText {...props} data-fluent="combobox-item-text" />;
 }
 
-export function ComboboxItemIndicator(props: ComponentProps<typeof UiComboboxItemIndicator>): JSX.Element {
+export function ComboboxItemIndicator(
+  props: ComponentProps<typeof UiComboboxItemIndicator>,
+): JSX.Element {
   return <UiComboboxItemIndicator {...props} data-fluent="combobox-item-indicator" />;
 }
 
@@ -97,7 +100,9 @@ export function ComboboxGroup(props: ComponentProps<typeof UiComboboxGroup>): JS
   return <UiComboboxGroup {...props} data-fluent="combobox-group" />;
 }
 
-export function ComboboxGroupLabel(props: ComponentProps<typeof UiComboboxGroupLabel>): JSX.Element {
+export function ComboboxGroupLabel(
+  props: ComponentProps<typeof UiComboboxGroupLabel>,
+): JSX.Element {
   return <UiComboboxGroupLabel {...props} data-fluent="combobox-group-label" />;
 }
 
@@ -137,10 +142,14 @@ export function ComboboxChip(props: ComponentProps<typeof UiComboboxChip>): JSX.
   return <UiComboboxChip {...props} data-fluent="combobox-chip" />;
 }
 
-export function ComboboxChipRemove(props: ComponentProps<typeof UiComboboxChipRemove>): JSX.Element {
+export function ComboboxChipRemove(
+  props: ComponentProps<typeof UiComboboxChipRemove>,
+): JSX.Element {
   return <UiComboboxChipRemove {...props} data-fluent="combobox-chip-remove" />;
 }
 
-export function ComboboxChipsOverflow(props: ComponentProps<typeof UiComboboxChipsOverflow>): JSX.Element {
+export function ComboboxChipsOverflow(
+  props: ComponentProps<typeof UiComboboxChipsOverflow>,
+): JSX.Element {
   return <UiComboboxChipsOverflow {...props} data-fluent="combobox-chips-overflow" />;
 }

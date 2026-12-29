@@ -47,8 +47,7 @@ export const TeachingPopoverHeader = defineComponent({
   name: "FluentTeachingPopoverHeader",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h("div", { ...attrs, "data-fluent": "teaching-popover-header" }, slots);
+    return () => h("div", { ...attrs, "data-fluent": "teaching-popover-header" }, slots);
   },
 });
 
@@ -56,12 +55,7 @@ export const TeachingPopoverTitle = defineComponent({
   name: "FluentTeachingPopoverTitle",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(
-        UiPopoverTitle,
-        { ...attrs, "data-fluent": "teaching-popover-title" },
-        slots,
-      );
+    return () => h(UiPopoverTitle, { ...attrs, "data-fluent": "teaching-popover-title" }, slots);
   },
 });
 
@@ -70,11 +64,7 @@ export const TeachingPopoverBody = defineComponent({
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
     return () =>
-      h(
-        UiPopoverDescription,
-        { ...attrs, "data-fluent": "teaching-popover-body" },
-        slots,
-      );
+      h(UiPopoverDescription, { ...attrs, "data-fluent": "teaching-popover-body" }, slots);
   },
 });
 
@@ -105,12 +95,7 @@ export const TeachingPopoverClose = defineComponent({
   name: "FluentTeachingPopoverClose",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(
-        UiPopoverClose,
-        { ...attrs, "data-fluent": "teaching-popover-close" },
-        slots,
-      );
+    return () => h(UiPopoverClose, { ...attrs, "data-fluent": "teaching-popover-close" }, slots);
   },
 });
 
@@ -118,12 +103,7 @@ export const TeachingPopoverArrow = defineComponent({
   name: "FluentTeachingPopoverArrow",
   inheritAttrs: false,
   setup(_, { attrs, slots }) {
-    return () =>
-      h(
-        UiPopoverArrow,
-        { ...attrs, "data-fluent": "teaching-popover-arrow" },
-        slots,
-      );
+    return () => h(UiPopoverArrow, { ...attrs, "data-fluent": "teaching-popover-arrow" }, slots);
   },
 });
 

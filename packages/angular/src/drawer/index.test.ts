@@ -11,6 +11,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../../dist/drawer/index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -59,24 +60,29 @@ describe("@fluent-ui-sdk/angular Drawer", () => {
     fixture.detectChanges();
     const agent = createAgent();
 
-    const trigger = fixture.nativeElement.querySelector(
-      "button[uiDrawerTrigger]",
-    ) as HTMLButtonElement;
-    const drawer = document.querySelector("[data-fluent='drawer-content']") as HTMLElement;
+    const trigger = asInstance(
+      fixture.nativeElement.querySelector("button[uiDrawerTrigger]"),
+      HTMLButtonElement,
+    );
+    const drawer = asInstance(
+      document.querySelector("[data-fluent='drawer-content']"),
+      HTMLElement,
+    );
     expect(drawer.hasAttribute("data-open")).toBe(false);
-    expect(drawer.dataset.size).toBe("medium");
-    expect(drawer.dataset.separator).toBe("true");
+    expect(drawer.dataset["size"]).toBe("medium");
+    expect(drawer.dataset["separator"]).toBe("true");
 
     trigger.click();
     fixture.detectChanges();
 
     expect(drawer.getAttribute("role")).toBe("dialog");
     expect(drawer.hasAttribute("data-open")).toBe(true);
-    expect(drawer.dataset.side).toBe("right");
+    expect(drawer.dataset["side"]).toBe("right");
 
-    const closeBtn = drawer.querySelector(
-      "[data-fluent='drawer-close']",
-    ) as HTMLButtonElement;
+    const closeBtn = asInstance(
+      drawer.querySelector("[data-fluent='drawer-close']"),
+      HTMLButtonElement,
+    );
     closeBtn.click();
     fixture.detectChanges();
     expect(drawer.hasAttribute("data-open")).toBe(false);

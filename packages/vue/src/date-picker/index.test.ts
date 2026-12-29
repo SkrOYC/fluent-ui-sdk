@@ -3,8 +3,9 @@ import { cleanup, render } from "@testing-library/vue";
 import { afterEach, describe, expect, it } from "vitest";
 import { defineComponent, h } from "vue";
 import { DatePicker } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -27,11 +28,14 @@ describe("@fluent-ui-sdk/vue/date-picker", () => {
 
     render(Host);
 
-    const root = document.querySelector('[data-fluent="date-picker"]') as HTMLElement;
+    const root = asInstance(document.querySelector('[data-fluent="date-picker"]'), HTMLElement);
     expect(root.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root.getAttribute("data-size")).toBe("large");
 
-    const hidden = root.querySelector('input[type="hidden"][name="start"]') as HTMLInputElement;
+    const hidden = asInstance(
+      root.querySelector('input[type="hidden"][name="start"]'),
+      HTMLInputElement,
+    );
     expect(hidden.value).toBe("2026-10-10");
 
     const agent = createAgent();

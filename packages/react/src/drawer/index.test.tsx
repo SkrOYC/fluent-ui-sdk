@@ -70,9 +70,9 @@ describe("@fluent-ui-sdk/react Drawer", () => {
     expect(drawer).not.toBeNull();
     expect(drawer?.getAttribute("role")).toBe(upstream.getAttribute("role"));
     expect(drawer?.hasAttribute("data-open")).toBe(true);
-    expect(drawer?.dataset.size).toBe("medium");
-    expect(drawer?.dataset.separator).toBe("true");
-    expect(drawer?.dataset.side).toBe("right");
+    expect(drawer?.dataset["size"]).toBe("medium");
+    expect(drawer?.dataset["separator"]).toBe("true");
+    expect(drawer?.dataset["side"]).toBe("right");
 
     const title = screen.getByText("Details");
     const desc = screen.getByText("Inspect item properties.");

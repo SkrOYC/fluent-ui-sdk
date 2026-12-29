@@ -1,27 +1,27 @@
-import { booleanAttribute, Directive, inject, input } from "@angular/core"
+import { booleanAttribute, Directive, inject, input } from "@angular/core";
 import {
   breadcrumb,
   type BreadcrumbFocusMode,
   type BreadcrumbSize,
-} from "@fluent-ui-sdk/primitives/breadcrumb"
-import { usePart, usePrimitive } from "@ui-sdk/angular/primitive"
+} from "@fluent-ui-sdk/primitives/breadcrumb";
+import { usePart, usePrimitive } from "@ui-sdk/angular/primitive";
 
 @Directive({
   selector: "[fluentBreadcrumb]",
   exportAs: "fluentBreadcrumb",
 })
 export class Breadcrumb {
-  readonly size = input<BreadcrumbSize>("medium")
-  readonly focusMode = input<BreadcrumbFocusMode>("tab")
-  readonly label = input<string>("Breadcrumb")
+  readonly size = input<BreadcrumbSize>("medium");
+  readonly focusMode = input<BreadcrumbFocusMode>("tab");
+  readonly label = input<string>("Breadcrumb");
 
   readonly handle = usePrimitive(breadcrumb, () => ({
     size: this.size(),
     focusMode: this.focusMode(),
     label: this.label(),
-  }))
+  }));
 
-  readonly state = usePart(this.handle, "root").state
+  readonly state = usePart(this.handle, "root").state;
 }
 
 @Directive({
@@ -29,7 +29,7 @@ export class Breadcrumb {
   exportAs: "fluentBreadcrumbList",
 })
 export class BreadcrumbList {
-  readonly state = usePart(inject(Breadcrumb).handle, "list").state
+  readonly state = usePart(inject(Breadcrumb).handle, "list").state;
 }
 
 @Directive({
@@ -37,7 +37,7 @@ export class BreadcrumbList {
   exportAs: "fluentBreadcrumbItem",
 })
 export class BreadcrumbItem {
-  readonly state = usePart(inject(Breadcrumb).handle, "item").state
+  readonly state = usePart(inject(Breadcrumb).handle, "item").state;
 }
 
 @Directive({
@@ -45,13 +45,13 @@ export class BreadcrumbItem {
   exportAs: "fluentBreadcrumbButton",
 })
 export class BreadcrumbButton {
-  readonly current = input(false, { transform: booleanAttribute })
-  readonly disabled = input(false, { transform: booleanAttribute })
+  readonly current = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   readonly state = usePart(inject(Breadcrumb).handle, "button", () => ({
     current: this.current(),
     disabled: this.disabled(),
-  })).state
+  })).state;
 }
 
 @Directive({
@@ -59,7 +59,7 @@ export class BreadcrumbButton {
   exportAs: "fluentBreadcrumbDivider",
 })
 export class BreadcrumbDivider {
-  readonly state = usePart(inject(Breadcrumb).handle, "divider").state
+  readonly state = usePart(inject(Breadcrumb).handle, "divider").state;
 }
 
 export type {
@@ -67,4 +67,4 @@ export type {
   BreadcrumbOptions,
   BreadcrumbSize,
   BreadcrumbState,
-} from "@fluent-ui-sdk/primitives/breadcrumb"
+} from "@fluent-ui-sdk/primitives/breadcrumb";

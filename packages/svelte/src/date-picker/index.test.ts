@@ -2,8 +2,9 @@ import { createAgent } from "@ui-sdk/core/agent";
 import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import DatePickerFixture from "../../test/date-picker/DatePickerFixture.svelte";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   cleanup();
@@ -13,11 +14,11 @@ describe("@fluent-ui-sdk/svelte/date-picker", () => {
   it("renders Fluent date-picker attributes and updates date via agent", async () => {
     render(DatePickerFixture);
 
-    const root = document.querySelector('[data-fluent="date-picker"]') as HTMLElement;
+    const root = asInstance(document.querySelector('[data-fluent="date-picker"]'), HTMLElement);
     expect(root.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root.getAttribute("data-size")).toBe("large");
 
-    const input = root.querySelector("input:not([type='hidden'])") as HTMLInputElement;
+    const input = asInstance(root.querySelector("input:not([type='hidden'])"), HTMLInputElement);
     expect(input).not.toBeNull();
     const initialValue = input.value;
     expect(initialValue).toContain("10");

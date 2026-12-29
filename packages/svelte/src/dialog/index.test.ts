@@ -29,8 +29,8 @@ describe("@fluent-ui-sdk/svelte Dialog", () => {
 
     const title = screen.getByText("Delete item");
     const desc = screen.getByText("This action cannot be undone.");
-    expect(title.dataset.fluent).toBe("dialog-title");
-    expect(desc.dataset.fluent).toBe("dialog-description");
+    expect(title.dataset["fluent"]).toBe("dialog-title");
+    expect(desc.dataset["fluent"]).toBe("dialog-description");
     expect(dialog?.getAttribute("aria-labelledby")).toBe(title.id);
     expect(dialog?.getAttribute("aria-describedby")).toBe(desc.id);
 

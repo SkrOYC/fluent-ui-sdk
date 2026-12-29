@@ -1,7 +1,7 @@
-import { Directive, input } from "@angular/core"
-import { Switch as UiSwitch, SwitchThumb } from "@ui-sdk/angular/switch"
+import { Directive, input } from "@angular/core";
+import { Switch as UiSwitch, SwitchThumb } from "@ui-sdk/angular/switch";
 
-export type SwitchLabelPosition = "after" | "before" | "above"
+export type SwitchLabelPosition = "after" | "before" | "above";
 
 @Directive({
   selector: "[fluentSwitch]",
@@ -28,7 +28,7 @@ export type SwitchLabelPosition = "after" | "before" | "above"
   },
 })
 export class Switch {
-  readonly labelPosition = input<SwitchLabelPosition>("after")
+  readonly labelPosition = input<SwitchLabelPosition>("after");
 }
 
-export { SwitchThumb }
+export { SwitchThumb };

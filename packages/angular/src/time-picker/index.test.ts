@@ -3,12 +3,13 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { describe, expect, it } from "vitest";
 import { FluentTimePicker, TimePicker } from "../../dist/time-picker/index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 function readSegmentValues(root: HTMLElement): string[] {
   return Array.from(root.querySelectorAll("input:not([type='hidden'])")).map(
-    (el) => (el as HTMLInputElement).value,
+    (el) => asInstance(el, HTMLInputElement).value,
   );
 }
 
@@ -34,7 +35,10 @@ describe("@fluent-ui-sdk/angular/time-picker", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement.querySelector('[data-fluent="time-picker"]') as HTMLElement;
+    const root = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="time-picker"]'),
+      HTMLElement,
+    );
     expect(root.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root.getAttribute("data-size")).toBe("large");
     expect(readSegmentValues(root)).toContain("30");

@@ -8,15 +8,9 @@ import {
   applyFluentMenuItem,
   applyFluentMenuSeparator,
 } from "./index.js";
+import { must } from "../../test/dom.js";
 
-function must<T>(value: T | null | undefined, label = "value"): T {
-  if (value === null || value === undefined) {
-    throw new Error(`Expected ${label} to be defined`);
-  }
-  return value;
-}
-
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {
     observe() {}
@@ -54,9 +48,7 @@ describe("Web Components Menu", () => {
     document.body.appendChild(container);
     await Promise.resolve();
 
-    const trigger = must(container.querySelector<HTMLButtonElement>(
-      "ui-menu-trigger button",
-    ));
+    const trigger = must(container.querySelector<HTMLButtonElement>("ui-menu-trigger button"));
     const content = must(document.querySelector<HTMLElement>("ui-menu-content"));
     const group = must(content.querySelector<HTMLElement>("ui-menu-group"));
     const label = must(content.querySelector<HTMLElement>("ui-menu-group-label"));
@@ -89,9 +81,7 @@ describe("Web Components Menu", () => {
     expect(res.ok, res.error?.message).toBe(true);
     expect(content.hasAttribute("data-open")).toBe(true);
 
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     await Promise.resolve();
     expect(content.hasAttribute("data-open")).toBe(false);
   });

@@ -8,6 +8,7 @@ import {
   type SpinnerAppearance,
   type SpinnerSize,
 } from "../../dist/spinner/index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -38,18 +39,24 @@ describe("@fluent-ui-sdk/angular Spinner", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
 
-    const spinnerEl = fixture.nativeElement.querySelector('[data-fluent="spinner"]') as HTMLElement;
-    const labelEl = spinnerEl.querySelector('[data-fluent="spinner-label"]') as HTMLElement;
+    const spinnerEl = asInstance(
+      fixture.nativeElement.querySelector('[data-fluent="spinner"]'),
+      HTMLElement,
+    );
+    const labelEl = asInstance(
+      spinnerEl.querySelector('[data-fluent="spinner-label"]'),
+      HTMLElement,
+    );
     expect(spinnerEl.getAttribute("role")).toBe("progressbar");
     expect(spinnerEl.getAttribute("aria-labelledby")).toBe(labelEl.id);
-    expect(spinnerEl.dataset.appearance).toBe("inverted");
-    expect(spinnerEl.dataset.size).toBe("large");
-    expect(spinnerEl.dataset.labelPosition).toBe("below");
+    expect(spinnerEl.dataset["appearance"]).toBe("inverted");
+    expect(spinnerEl.dataset["size"]).toBe("large");
+    expect(spinnerEl.dataset["labelPosition"]).toBe("below");
 
     fixture.componentInstance.appearance.set("primary");
     fixture.componentInstance.size.set("small");
     fixture.detectChanges();
-    expect(spinnerEl.dataset.appearance).toBe("primary");
-    expect(spinnerEl.dataset.size).toBe("small");
+    expect(spinnerEl.dataset["appearance"]).toBe("primary");
+    expect(spinnerEl.dataset["size"]).toBe("small");
   });
 });

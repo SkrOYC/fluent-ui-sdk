@@ -108,7 +108,8 @@
   }
 
   [data-fluent="calendar-day"]:hover:not([data-disabled]):not([data-unavailable]),
-  [data-fluent="calendar"] [data-slot="calendar-day"]:hover:not([data-disabled]):not([data-unavailable]) {
+  [data-fluent="calendar"]
+    [data-slot="calendar-day"]:hover:not([data-disabled]):not([data-unavailable]) {
     background-color: var(--colorNeutralBackground1Hover);
   }
 

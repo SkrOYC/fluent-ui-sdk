@@ -28,8 +28,7 @@ export function Dialog({
 }: DialogProps) {
   const resolvedModal = modal ?? modalType !== "non-modal";
   const resolvedDismissible = dismissible ?? modalType !== "alert";
-  const resolvedCloseOnOutsidePress =
-    closeOnOutsidePress ?? modalType === "modal";
+  const resolvedCloseOnOutsidePress = closeOnOutsidePress ?? modalType === "modal";
 
   return (
     <UiDialog
@@ -51,12 +50,8 @@ export function DialogViewport(props: DialogViewportProps) {
   return <UiDialogViewport {...props} data-fluent="dialog-viewport" />;
 }
 
-export type DialogContentProps<Payload = unknown> = ComponentProps<
-  typeof UiDialogContent<Payload>
->;
-export function DialogContent<Payload = unknown>(
-  props: DialogContentProps<Payload>,
-) {
+export type DialogContentProps<Payload = unknown> = ComponentProps<typeof UiDialogContent<Payload>>;
+export function DialogContent<Payload = unknown>(props: DialogContentProps<Payload>) {
   return <UiDialogContent {...props} data-fluent="dialog-content" />;
 }
 

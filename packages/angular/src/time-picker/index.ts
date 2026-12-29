@@ -32,7 +32,11 @@ export class FluentTimePicker {
 })
 export class FluentTimePickerSegment {}
 
-export { UiTimeInput as TimePicker, UiTimeInputSegment as TimePickerSegment, createTimeInputController };
+export {
+  UiTimeInput as TimePicker,
+  UiTimeInputSegment as TimePickerSegment,
+  createTimeInputController,
+};
 export type {
   HourCycle,
   TimeInputApi,

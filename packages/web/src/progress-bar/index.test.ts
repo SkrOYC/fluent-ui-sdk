@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFluentProgressBar } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -28,7 +29,7 @@ describe("@fluent-ui-sdk/web ProgressBar", () => {
     document.body.append(container);
     await Promise.resolve();
 
-    const progressEl = container.querySelector("ui-progress") as HTMLElement;
+    const progressEl = asInstance(container.querySelector("ui-progress"), HTMLElement);
     applyFluentProgressBar(progressEl, {
       shape: "square",
       thickness: "large",
@@ -37,10 +38,10 @@ describe("@fluent-ui-sdk/web ProgressBar", () => {
 
     expect(progressEl.getAttribute("role")).toBe("progressbar");
     expect(progressEl.getAttribute("aria-valuenow")).toBe("0.5");
-    expect(progressEl.dataset.fluent).toBe("progress-bar");
-    expect(progressEl.dataset.shape).toBe("square");
-    expect(progressEl.dataset.thickness).toBe("large");
-    expect(progressEl.dataset.color).toBe("success");
+    expect(progressEl.dataset["fluent"]).toBe("progress-bar");
+    expect(progressEl.dataset["shape"]).toBe("square");
+    expect(progressEl.dataset["thickness"]).toBe("large");
+    expect(progressEl.dataset["color"]).toBe("success");
     expect(progressEl.querySelector("ui-progress-track")?.getAttribute("data-fluent")).toBe(
       "progress-bar-track",
     );

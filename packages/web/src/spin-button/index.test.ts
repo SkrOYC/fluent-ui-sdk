@@ -1,8 +1,9 @@
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFluentSpinButton } from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
-(globalThis as Record<string, unknown>).__UI_SDK_STRICT__ = true;
+globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(() => {
   document.body.innerHTML = "";
@@ -23,14 +24,14 @@ describe("@fluent-ui-sdk/web/spin-button", () => {
     document.body.append(wrapper);
     await Promise.resolve();
 
-    const root = wrapper.querySelector("ui-number-input") as HTMLElement;
+    const root = asInstance(wrapper.querySelector("ui-number-input"), HTMLElement);
     applyFluentSpinButton(root, { appearance: "filled-darker", size: "small" });
 
     expect(root.getAttribute("data-fluent")).toBe("spin-button");
     expect(root.getAttribute("data-appearance")).toBe("filled-darker");
     expect(root.getAttribute("data-size")).toBe("small");
 
-    const input = root.querySelector("input") as HTMLInputElement;
+    const input = asInstance(root.querySelector("input"), HTMLInputElement);
     expect(input.value).toBe("10");
 
     const agent = createAgent();

@@ -34,12 +34,7 @@ export function ToastRegion(props: ToastRegionProps) {
 
 export function Toast({ appearance = "default", intent, ...props }: ToastProps) {
   return (
-    <UiToast
-      {...props}
-      data-fluent="toast"
-      data-appearance={appearance}
-      data-intent={intent}
-    />
+    <UiToast {...props} data-fluent="toast" data-appearance={appearance} data-intent={intent} />
   );
 }
 

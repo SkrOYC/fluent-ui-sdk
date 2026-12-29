@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createApp, h, nextTick, ref } from "vue";
-import { Spinner, SpinnerLabel, SpinnerTrack, type SpinnerAppearance, type SpinnerSize } from "./index.js";
+import {
+  Spinner,
+  SpinnerLabel,
+  SpinnerTrack,
+  type SpinnerAppearance,
+  type SpinnerSize,
+} from "./index.js";
+import { asInstance } from "../../test/dom.js";
 
 declare global {
   var __UI_SDK_STRICT__: boolean | undefined;
@@ -37,18 +44,21 @@ describe("@fluent-ui-sdk/vue Spinner", () => {
     cleanupApp = () => app.unmount();
     await nextTick();
 
-    const spinnerEl = root.querySelector('[data-fluent="spinner"]') as HTMLElement;
+    const spinnerEl = asInstance(root.querySelector('[data-fluent="spinner"]'), HTMLElement);
     expect(spinnerEl.getAttribute("role")).toBe("progressbar");
-    const labelEl = spinnerEl.querySelector('[data-fluent="spinner-label"]') as HTMLElement;
+    const labelEl = asInstance(
+      spinnerEl.querySelector('[data-fluent="spinner-label"]'),
+      HTMLElement,
+    );
     expect(spinnerEl.getAttribute("aria-labelledby")).toBe(labelEl.id);
-    expect(spinnerEl.dataset.appearance).toBe("inverted");
-    expect(spinnerEl.dataset.size).toBe("large");
-    expect(spinnerEl.dataset.labelPosition).toBe("below");
+    expect(spinnerEl.dataset["appearance"]).toBe("inverted");
+    expect(spinnerEl.dataset["size"]).toBe("large");
+    expect(spinnerEl.dataset["labelPosition"]).toBe("below");
 
     appearance.value = "primary";
     size.value = "small";
     await nextTick();
-    expect(spinnerEl.dataset.appearance).toBe("primary");
-    expect(spinnerEl.dataset.size).toBe("small");
+    expect(spinnerEl.dataset["appearance"]).toBe("primary");
+    expect(spinnerEl.dataset["size"]).toBe("small");
   });
 });

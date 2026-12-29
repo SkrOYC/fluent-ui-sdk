@@ -11,11 +11,15 @@
   ],
   "categories": {
     "correctness": "error",
-    "suspicious": "error"
+    "suspicious": "error",
+    "perf": "error"
   },
   "rules": {
     "no-debugger": "error",
     "no-console": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "eqeqeq": "error",
     "no-underscore-dangle": [
       "error",
       {
@@ -24,14 +28,27 @@
         ]
       }
     ],
+    "import/no-cycle": "error",
     "typescript/no-explicit-any": "error",
     "typescript/consistent-type-imports": "error",
+    "typescript/consistent-type-assertions": [
+      "error",
+      {
+        "assertionStyle": "never"
+      }
+    ],
     "typescript/no-extraneous-class": [
       "error",
       {
         "allowWithDecorator": true
       }
     ],
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unsafe-type-assertion": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/switch-exhaustiveness-check": "error",
     "react/react-in-jsx-scope": "off",
     "import/no-unassigned-import": "off",
     "vitest/valid-expect": [
@@ -53,8 +70,7 @@
     ],
     "vitest/no-focused-tests": "error",
     "vitest/no-disabled-tests": "error",
-    "vitest/require-mock-type-parameters": "error",
-    "typescript/no-non-null-assertion": "error"
+    "vitest/require-mock-type-parameters": "error"
   },
   "overrides": [
     {
@@ -64,6 +80,20 @@
       ],
       "rules": {
         "no-console": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/vue/src/*/index.ts"
+      ],
+      "rules": {
+        "typescript/consistent-type-assertions": [
+          "error",
+          {
+            "assertionStyle": "as"
+          }
+        ],
+        "typescript/no-unsafe-type-assertion": "off"
       }
     }
   ],

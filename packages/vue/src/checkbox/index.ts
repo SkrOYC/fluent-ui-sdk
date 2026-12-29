@@ -1,12 +1,8 @@
-import {
-  Checkbox as UiCheckbox,
-  CheckboxGroup,
-  CheckboxIndicator,
-} from "@ui-sdk/vue/checkbox"
-import { defineComponent, h, type PropType } from "vue"
+import { Checkbox as UiCheckbox, CheckboxGroup, CheckboxIndicator } from "@ui-sdk/vue/checkbox";
+import { defineComponent, h, type PropType } from "vue";
 
-export type CheckboxShape = "square" | "circular"
-export type CheckboxSize = "medium" | "large"
+export type CheckboxShape = "square" | "circular";
+export type CheckboxSize = "medium" | "large";
 
 export const Checkbox = defineComponent({
   name: "FluentCheckbox",
@@ -30,9 +26,9 @@ export const Checkbox = defineComponent({
           "data-shape": props.shape,
           "data-size": props.size,
         },
-        slots
-      )
+        slots,
+      );
   },
-})
+});
 
-export { CheckboxGroup, CheckboxIndicator }
+export { CheckboxGroup, CheckboxIndicator };
