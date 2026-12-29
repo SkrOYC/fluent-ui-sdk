@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { render, fireEvent } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render, fireEvent } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/core/agent";
 import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 import {
@@ -14,6 +14,8 @@ import {
 } from "./index.js";
 
 globalThis.__UI_SDK_STRICT__ = true;
+
+afterEach(cleanup);
 
 describe("@fluent-ui-sdk/react/select", () => {
   it("renders Fluent data attributes and selects an option via click", () => {

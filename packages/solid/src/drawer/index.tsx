@@ -17,10 +17,10 @@ import {
 import {
   Show,
   createContext,
+  createEffect,
   createSignal,
   createUniqueId,
   omit,
-  onCleanup,
   useContext,
   type ComponentProps,
 } from "solid-js";
@@ -299,8 +299,10 @@ export function DrawerTitle(props: DrawerTitleProps): JSX.Element {
       const resolved = resolveStyle(props.style, {});
       return resolved !== undefined ? { style: resolved } : {};
     };
-    const unregister = inlineCtx.registerTitle();
-    onCleanup(unregister);
+    createEffect(
+      () => true,
+      () => inlineCtx.registerTitle(),
+    );
     return (
       <h2
         {...titleRest}
@@ -325,8 +327,10 @@ export function DrawerDescription(props: DrawerDescriptionProps): JSX.Element {
       const resolved = resolveStyle(props.style, {});
       return resolved !== undefined ? { style: resolved } : {};
     };
-    const unregister = inlineCtx.registerDescription();
-    onCleanup(unregister);
+    createEffect(
+      () => true,
+      () => inlineCtx.registerDescription(),
+    );
     return (
       <p
         {...descRest}

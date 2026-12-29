@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Drawer as UiDrawer } from "@ui-sdk/svelte/drawer";
-  import type { ComponentProps } from "svelte";
+  import { untrack, type ComponentProps } from "svelte";
   import { setInlineDrawerContext } from "./inline-context.js";
 
   export type DrawerType = "overlay" | "inline";
@@ -53,15 +53,23 @@
     titleId: `${uid}-title`,
     descriptionId: `${uid}-description`,
     registerTitle() {
-      titleCount += 1;
+      untrack(() => {
+        titleCount += 1;
+      });
       return () => {
-        titleCount = Math.max(0, titleCount - 1);
+        untrack(() => {
+          titleCount = Math.max(0, titleCount - 1);
+        });
       };
     },
     registerDescription() {
-      descriptionCount += 1;
+      untrack(() => {
+        descriptionCount += 1;
+      });
       return () => {
-        descriptionCount = Math.max(0, descriptionCount - 1);
+        untrack(() => {
+          descriptionCount = Math.max(0, descriptionCount - 1);
+        });
       };
     },
     setOpen(next: boolean) {

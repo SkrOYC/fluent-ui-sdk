@@ -181,6 +181,10 @@ if (command === "prove") {
       label: "styles (token refs + @layer + exports)",
       cmd: "pnpm --filter @fluent-ui-sdk/styles test",
     },
+    {
+      label: "browser (headless Chromium CSS, media queries, z-index & keyboard proof)",
+      cmd: "pnpm run test:browser",
+    },
   ];
 
   const gateResults = [];
