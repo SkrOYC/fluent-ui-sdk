@@ -4,13 +4,6 @@ import { createAgent } from "../agent/index.js";
 import TeachingPopoverFixture from "../../test/teaching-popover/TeachingPopoverFixture.svelte";
 
 globalThis.__UI_SDK_STRICT__ = true;
-if (typeof globalThis.ResizeObserver === "undefined") {
-  globalThis.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 
 afterEach(cleanup);
 

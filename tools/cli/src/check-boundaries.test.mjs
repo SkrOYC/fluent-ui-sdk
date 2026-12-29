@@ -49,7 +49,7 @@ test("catches Vue, Angular, and Svelte keyboard template bindings and ignores co
 
   const commentsOnly = checkFileContent(
     "packages/vue/src/button/index.ts",
-    `/* :style is disallowed */\n// @keydown is disallowed\nexport const ok = true;`,
+    `/* :style and role="button" are disallowed */\n// @keydown and setTimeout(fn, 0) are disallowed\nexport const ok = true;`,
     { pkgName: "vue" },
   );
   assert.equal(commentsOnly.length, 0);

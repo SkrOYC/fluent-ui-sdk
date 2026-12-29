@@ -119,7 +119,7 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
       .replace(/(^|[^:])\/\/.*/g, "$1");
     if (
       /role\s*=\s*["'](?:button|dialog|grid|listbox|menu|option|radiogroup|slider|switch|tab|tablist|toolbar|tree)["']/.test(
-        content,
+        codeNoComments,
       )
     ) {
       addViolation(
@@ -143,8 +143,8 @@ export function checkFileContent(relFile, content, { pkgName, isTestDir = false 
     }
 
     if (
-      /\b(?:setTimeout|setInterval|requestAnimationFrame)\s*\(/.test(content) ||
-      /\b(?:Date\.now|performance\.now)\s*\(/.test(content)
+      /\b(?:setTimeout|setInterval|requestAnimationFrame)\s*\(/.test(codeNoComments) ||
+      /\b(?:Date\.now|performance\.now)\s*\(/.test(codeNoComments)
     ) {
       addViolation(
         "no-timers-or-clocks-in-adapter",
