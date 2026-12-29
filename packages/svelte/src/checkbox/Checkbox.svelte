@@ -22,18 +22,25 @@
     ...rest
   }: Props = $props();
 
-  $effect(() => {
-    if (indeterminate) {
-      checked = "indeterminate";
-    }
-  });
+  const resolvedChecked = $derived(indeterminate ? "indeterminate" : checked);
 </script>
 
-<UiCheckbox
-  data-fluent="checkbox"
-  data-shape={shape}
-  data-size={size}
-  bind:checked
-  {...rest}
-  {children}
-/>
+{#if indeterminate}
+  <UiCheckbox
+    data-fluent="checkbox"
+    data-shape={shape}
+    data-size={size}
+    checked={resolvedChecked}
+    {...rest}
+    {children}
+  />
+{:else}
+  <UiCheckbox
+    data-fluent="checkbox"
+    data-shape={shape}
+    data-size={size}
+    bind:checked
+    {...rest}
+    {children}
+  />
+{/if}

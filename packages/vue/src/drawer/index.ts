@@ -15,7 +15,7 @@ import {
 } from "@ui-sdk/vue/drawer";
 
 export type DrawerType = "overlay" | "inline";
-export type DrawerPosition = "start" | "end" | "bottom";
+export type DrawerPosition = "start" | "end" | "bottom" | "top";
 export type DrawerSize = "small" | "medium" | "large" | "full";
 
 export const Drawer = defineComponent({

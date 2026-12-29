@@ -25,19 +25,13 @@
   }: DrawerProps = $props();
 
   const uid = $props.id();
-  let internalOpen = $state(false);
-  let initialized = false;
-
-  $effect.pre(() => {
-    if (!initialized) {
-      initialized = true;
-      internalOpen = rest.defaultOpen ?? false;
-    }
-  });
+  let internalOpen = $state<boolean | undefined>(undefined);
+  let titleCount = $state(0);
+  let descriptionCount = $state(0);
 
   const resolvedModal = $derived(modal ?? type === "overlay");
   const resolvedSide = $derived(side ?? position);
-  const resolvedOpen = $derived(open ?? internalOpen);
+  const resolvedOpen = $derived(open ?? internalOpen ?? rest.defaultOpen ?? false);
 
   setInlineDrawerContext({
     get active() {
@@ -49,14 +43,27 @@
     get side() {
       return resolvedSide;
     },
+    get hasTitle() {
+      return titleCount > 0;
+    },
+    get hasDescription() {
+      return descriptionCount > 0;
+    },
     titleId: `${uid}-title`,
     descriptionId: `${uid}-description`,
+    registerTitle() {
+      titleCount += 1;
+      return () => {
+        titleCount = Math.max(0, titleCount - 1);
+      };
+    },
+    registerDescription() {
+      descriptionCount += 1;
+      return () => {
+        descriptionCount = Math.max(0, descriptionCount - 1);
+      };
+    },
     setOpen(next: boolean) {
-      if (open === undefined) {
-        internalOpen = next;
-      } else {
-        open = next;
-      }
       let canceled = false;
       rest.onOpenChange?.(next, {
         reason: "imperative",
@@ -68,6 +75,13 @@
           return canceled;
         },
       });
+      if (!canceled) {
+        if (open === undefined) {
+          internalOpen = next;
+        } else {
+          open = next;
+        }
+      }
     },
   });
 </script>

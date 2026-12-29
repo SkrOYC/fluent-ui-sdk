@@ -15,6 +15,10 @@ export const Checkbox = defineComponent({
       type: String as PropType<CheckboxSize>,
       default: "medium",
     },
+    indeterminate: {
+      type: Boolean,
+      default: false,
+    },
   },
   setup(props, { attrs, slots }) {
     return () =>
@@ -22,6 +26,7 @@ export const Checkbox = defineComponent({
         UiCheckbox,
         {
           ...attrs,
+          ...(props.indeterminate ? { checked: "indeterminate" as const } : {}),
           "data-fluent": "checkbox",
           "data-shape": props.shape,
           "data-size": props.size,

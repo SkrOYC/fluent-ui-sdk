@@ -7,6 +7,10 @@ export interface InlineDrawerContext {
   readonly side: string;
   readonly titleId: string;
   readonly descriptionId: string;
+  readonly hasTitle: boolean;
+  readonly hasDescription: boolean;
+  registerTitle: () => () => void;
+  registerDescription: () => () => void;
   setOpen: (next: boolean) => void;
 }
 
@@ -45,4 +49,22 @@ export function createInlineContentState(open: boolean, side: string): DrawerCon
     side: toPhysicalSide(side),
     interactive: true,
   };
+}
+
+export function pickSafeDialogAttrs(source: Record<string, unknown>): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(source)) {
+    if (
+      key.startsWith("aria-") ||
+      key.startsWith("data-") ||
+      key === "id" ||
+      key === "title" ||
+      key === "role" ||
+      key === "lang" ||
+      key === "dir"
+    ) {
+      result[key] = value;
+    }
+  }
+  return result;
 }

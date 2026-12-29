@@ -8,6 +8,10 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./avatar": {
+      "types": "./dist/avatar/index.d.ts",
+      "default": "./dist/avatar/index.js"
+    },
     "./message-bar": {
       "types": "./dist/message-bar/index.d.ts",
       "default": "./dist/message-bar/index.js"

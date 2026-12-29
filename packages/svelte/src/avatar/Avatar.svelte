@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolveAvatarColorfulPalette } from "@fluent-ui-sdk/primitives/avatar";
   import { Avatar as UiAvatar } from "@ui-sdk/svelte/avatar";
   import type { ComponentProps } from "svelte";
 
@@ -6,42 +7,6 @@
   export type AvatarColor = "neutral" | "brand" | "colorful";
   export type AvatarActive = "active" | "inactive" | "unset";
   export type AvatarSize = 16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 56 | 64 | 72 | 96 | 120 | 128;
-
-  const AVATAR_COLORFUL_PALETTE = [
-    "dark-red",
-    "cranberry",
-    "red",
-    "pumpkin",
-    "peach",
-    "marigold",
-    "gold",
-    "brass",
-    "brown",
-    "forest",
-    "seafoam",
-    "dark-green",
-    "light-teal",
-    "teal",
-    "steel",
-    "blue",
-    "royal-blue",
-    "cornflower",
-    "navy",
-    "lavender",
-    "purple",
-    "grape",
-    "lilac",
-    "pink",
-  ] as const;
-
-  function resolveColorfulPalette(seed: string | undefined): string | undefined {
-    if (!seed) return undefined;
-    let hash = 0;
-    for (let i = 0; i < seed.length; i++) {
-      hash = (hash * 31 + seed.charCodeAt(i)) | 0;
-    }
-    return AVATAR_COLORFUL_PALETTE[Math.abs(hash) % AVATAR_COLORFUL_PALETTE.length];
-  }
 
   type UiAvatarProps = ComponentProps<typeof UiAvatar>;
 
@@ -59,21 +24,25 @@
     color = "neutral",
     active = "unset",
     name,
-    role = "img",
+    role,
     "aria-label": ariaLabel,
     ...rest
   }: AvatarProps = $props();
 
+  const resolvedLabel = $derived(ariaLabel ?? name);
+  const resolvedRole = $derived(role ?? (resolvedLabel ? "img" : undefined));
   const colorPalette = $derived(
     color === "colorful"
-      ? resolveColorfulPalette(name ?? (typeof ariaLabel === "string" ? ariaLabel : undefined))
+      ? resolveAvatarColorfulPalette(
+          name ?? (typeof ariaLabel === "string" ? ariaLabel : undefined),
+        )
       : undefined,
   );
 </script>
 
 <UiAvatar
-  {role}
-  aria-label={ariaLabel ?? name}
+  role={resolvedRole}
+  aria-label={resolvedLabel}
   data-fluent="avatar"
   data-shape={shape}
   data-size={String(size)}

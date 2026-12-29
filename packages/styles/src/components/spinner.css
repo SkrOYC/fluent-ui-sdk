@@ -28,6 +28,12 @@
     --fluent-spinner-track-color: transparent;
   }
 
+  @media (forced-colors: active) {
+    [data-fluent="spinner"] {
+      --fluent-spinner-track-color: transparent;
+    }
+  }
+
   [data-fluent="spinner"][data-label-position="before"] {
     flex-direction: row-reverse;
   }

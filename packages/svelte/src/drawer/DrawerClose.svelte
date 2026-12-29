@@ -13,9 +13,15 @@
 {#if inlineCtx?.active}
   <button
     type="button"
+    {...rest}
     data-fluent="drawer-close"
     class={typeof rest.class === "string" ? rest.class : undefined}
-    onclick={() => inlineCtx.setOpen(false)}
+    onclick={(event) => {
+      rest.onclick?.(event);
+      if (!event.defaultPrevented) {
+        inlineCtx.setOpen(false);
+      }
+    }}
   >
     {@render children?.({ pending: false, error: undefined })}
   </button>

@@ -13,9 +13,15 @@
 {#if inlineCtx?.active}
   <button
     type="button"
+    {...rest}
     aria-expanded={inlineCtx.open}
     class={typeof rest.class === "string" ? rest.class : undefined}
-    onclick={() => inlineCtx.setOpen(!inlineCtx.open)}
+    onclick={(event) => {
+      rest.onclick?.(event);
+      if (!event.defaultPrevented) {
+        inlineCtx.setOpen(!inlineCtx.open);
+      }
+    }}
   >
     {@render children?.({ open: inlineCtx.open, disabled: Boolean(rest.disabled) })}
   </button>

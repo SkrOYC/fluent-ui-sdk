@@ -2,7 +2,11 @@
   import { DrawerContent as UiDrawerContent } from "@ui-sdk/svelte/drawer";
   import type { ComponentProps } from "svelte";
   import type { DrawerSize } from "./Drawer.svelte";
-  import { createInlineContentState, getInlineDrawerContext } from "./inline-context.js";
+  import {
+    createInlineContentState,
+    getInlineDrawerContext,
+    pickSafeDialogAttrs,
+  } from "./inline-context.js";
 
   type UiDrawerContentProps = ComponentProps<typeof UiDrawerContent>;
 
@@ -14,15 +18,21 @@
   let { size = "small", separator = false, children, ...rest }: DrawerContentProps = $props();
 
   const inlineCtx = getInlineDrawerContext();
+  const safeDialogAttrs = $derived(pickSafeDialogAttrs(rest));
 </script>
 
 {#if inlineCtx?.active}
   {#if inlineCtx.open || rest.keepMounted}
     <dialog
+      {...safeDialogAttrs}
       open={inlineCtx.open}
       aria-modal="false"
-      aria-labelledby={inlineCtx.titleId}
-      aria-describedby={inlineCtx.descriptionId}
+      aria-labelledby={
+        rest["aria-labelledby"] ?? (inlineCtx.hasTitle ? inlineCtx.titleId : undefined)
+      }
+      aria-describedby={
+        rest["aria-describedby"] ?? (inlineCtx.hasDescription ? inlineCtx.descriptionId : undefined)
+      }
       hidden={!inlineCtx.open || undefined}
       data-fluent="drawer-content"
       data-type="inline"

@@ -8,11 +8,19 @@
   let { children, ...rest }: DrawerTitleProps = $props();
 
   const inlineCtx = getInlineDrawerContext();
+
+  $effect(() => {
+    if (!inlineCtx?.active) {
+      return;
+    }
+    return inlineCtx.registerTitle();
+  });
 </script>
 
 {#if inlineCtx?.active}
   <h2
     id={inlineCtx.titleId}
+    {...rest}
     data-fluent="drawer-title"
     class={typeof rest.class === "string" ? rest.class : undefined}
   >

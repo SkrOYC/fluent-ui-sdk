@@ -8,11 +8,19 @@
   let { children, ...rest }: DrawerDescriptionProps = $props();
 
   const inlineCtx = getInlineDrawerContext();
+
+  $effect(() => {
+    if (!inlineCtx?.active) {
+      return;
+    }
+    return inlineCtx.registerDescription();
+  });
 </script>
 
 {#if inlineCtx?.active}
   <p
     id={inlineCtx.descriptionId}
+    {...rest}
     data-fluent="drawer-description"
     class={typeof rest.class === "string" ? rest.class : undefined}
   >

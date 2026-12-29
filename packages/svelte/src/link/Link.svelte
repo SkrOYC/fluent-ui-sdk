@@ -28,10 +28,32 @@
     children,
     ...rest
   }: Props = $props();
+
+  function pickSafeAnchorAttrs(source: Record<string, unknown>): Record<string, unknown> {
+    const result: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(source)) {
+      if (
+        key.startsWith("aria-") ||
+        key.startsWith("data-") ||
+        key === "role" ||
+        key === "lang" ||
+        key === "dir" ||
+        key === "download" ||
+        key === "hreflang" ||
+        key === "referrerpolicy"
+      ) {
+        result[key] = value;
+      }
+    }
+    return result;
+  }
+
+  const safeAnchorAttrs = $derived(pickSafeAnchorAttrs(rest));
 </script>
 
 {#if href !== undefined}
   <a
+    {...safeAnchorAttrs}
     data-fluent="link"
     data-appearance={appearance}
     data-inline={inline ? "true" : undefined}
@@ -42,7 +64,7 @@
     {title}
     class={typeof className === "string" ? className : undefined}
     aria-label={ariaLabel}
-    aria-disabled={disabled ? "true" : undefined}
+    aria-disabled={disabled ? "true" : rest["aria-disabled"]}
   >
     {#if children}
       {@render children({ disabled: Boolean(disabled), pending: false, error: undefined })}

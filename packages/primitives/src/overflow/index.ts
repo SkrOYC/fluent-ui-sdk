@@ -83,7 +83,15 @@ interface MeasuredOverflowItem {
   size: number;
 }
 
-function computeOverflowingIds(
+function queryOwnedElements(root: HTMLElement, selector: string): HTMLElement[] {
+  return Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(
+    (node) => node.closest('[data-fluent="overflow"]') === root,
+  );
+}
+
+const DEFAULT_TRIGGER_RESERVE_PX = 36;
+
+export function computeOverflowingIds(
   root: HTMLElement,
   state: OverflowState,
   cachedSizes: Map<string, number>,
@@ -98,11 +106,13 @@ function computeOverflowingIds(
   const gapRaw = computed ? (isVertical ? computed.rowGap : computed.columnGap) : "0";
   const gap = Number.parseFloat(gapRaw) || 0;
 
-  const itemEls = Array.from(root.querySelectorAll<HTMLElement>('[data-fluent="overflow-item"]'));
+  const itemEls = queryOwnedElements(root, '[data-fluent="overflow-item"]');
   if (itemEls.length === 0) {
+    cachedSizes.clear();
     return [];
   }
 
+  const activeIds = new Set<string>();
   const items: MeasuredOverflowItem[] = [];
   for (let index = 0; index < itemEls.length; index += 1) {
     const itemEl = itemEls[index];
@@ -110,6 +120,9 @@ function computeOverflowingIds(
       continue;
     }
     const id = itemEl.getAttribute("data-part-key") ?? itemEl.getAttribute("data-value") ?? "";
+    if (id) {
+      activeIds.add(id);
+    }
     const liveSize = isVertical ? itemEl.offsetHeight : itemEl.offsetWidth;
     if (liveSize > 0 && id) {
       cachedSizes.set(id, liveSize);
@@ -121,7 +134,14 @@ function computeOverflowingIds(
     items.push({ id, index, priority, pinned, size });
   }
 
-  const triggerEl = root.querySelector<HTMLElement>('[data-fluent="overflow-menu-trigger"]');
+  // Prune stale cached sizes for items that are no longer mounted.
+  for (const key of cachedSizes.keys()) {
+    if (key !== "__trigger__" && !activeIds.has(key)) {
+      cachedSizes.delete(key);
+    }
+  }
+
+  const triggerEl = queryOwnedElements(root, '[data-fluent="overflow-menu-trigger"]')[0] ?? null;
   const triggerLiveSize = triggerEl
     ? isVertical
       ? triggerEl.offsetHeight
@@ -130,19 +150,21 @@ function computeOverflowingIds(
   if (triggerLiveSize > 0) {
     cachedSizes.set("__trigger__", triggerLiveSize);
   }
-  const triggerReserve = triggerEl ? (cachedSizes.get("__trigger__") ?? 36) : 0;
+  const triggerReserve = triggerEl
+    ? (cachedSizes.get("__trigger__") ?? DEFAULT_TRIGGER_RESERVE_PX)
+    : 0;
 
-  const dividerEls = Array.from(
-    root.querySelectorAll<HTMLElement>('[data-fluent="overflow-divider"]'),
-  );
+  const dividerEls = queryOwnedElements(root, '[data-fluent="overflow-divider"]');
   let dividerTotal = 0;
   for (const dividerEl of dividerEls) {
-    dividerTotal += (isVertical ? dividerEl.offsetHeight : dividerEl.offsetWidth) + gap;
+    dividerTotal += isVertical ? dividerEl.offsetHeight : dividerEl.offsetWidth;
   }
 
-  const totalItemsSize =
-    items.reduce((sum, item) => sum + item.size, 0) + Math.max(0, items.length - 1) * gap;
-  if (totalItemsSize + dividerTotal <= containerSize) {
+  const childCount = items.length + dividerEls.length;
+  const totalGaps = Math.max(0, childCount - 1) * gap;
+  const itemsOnlySize = items.reduce((sum, item) => sum + item.size, 0);
+  const totalContentSize = itemsOnlySize + dividerTotal + totalGaps;
+  if (totalContentSize <= Math.max(0, containerSize - state.padding)) {
     return [];
   }
 
@@ -158,7 +180,7 @@ function computeOverflowingIds(
 
   const hiddenIds = new Set<string>();
   let visibleCount = items.length;
-  let usedSize = totalItemsSize;
+  let usedSize = itemsOnlySize + totalGaps;
 
   for (const candidate of candidates) {
     if (usedSize <= available || visibleCount <= state.minimumVisible) {
@@ -166,7 +188,7 @@ function computeOverflowingIds(
     }
     hiddenIds.add(candidate.id);
     visibleCount -= 1;
-    usedSize -= candidate.size + (visibleCount > 0 ? gap : 0);
+    usedSize -= candidate.size + (visibleCount + dividerEls.length > 0 ? gap : 0);
   }
 
   return items.filter((item) => hiddenIds.has(item.id)).map((item) => item.id);
@@ -297,11 +319,15 @@ export const overflow = definePrimitive({
             api.setOverflowing(nextIds);
           }
         };
-        const observer = new ResizeObserver(measure);
-        observer.observe(el);
+        const resizeObserver = new ResizeObserver(measure);
+        resizeObserver.observe(el);
+        const mutationObserver =
+          typeof MutationObserver !== "undefined" ? new MutationObserver(measure) : null;
+        mutationObserver?.observe(el, { childList: true });
         measure();
         return () => {
-          observer.disconnect();
+          resizeObserver.disconnect();
+          mutationObserver?.disconnect();
         };
       },
     }),

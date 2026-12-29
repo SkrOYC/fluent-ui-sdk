@@ -7,12 +7,14 @@ export type CheckboxSize = "medium" | "large";
 export type CheckboxProps = ComponentProps<typeof UiCheckbox> & {
   shape?: CheckboxShape;
   size?: CheckboxSize;
+  indeterminate?: boolean;
 };
 
 export function Checkbox(props: CheckboxProps) {
   return (
     <UiCheckbox
       {...props}
+      {...(props.indeterminate ? { checked: "indeterminate" as const } : {})}
       data-fluent="checkbox"
       data-shape={props.shape ?? "square"}
       data-size={props.size ?? "medium"}

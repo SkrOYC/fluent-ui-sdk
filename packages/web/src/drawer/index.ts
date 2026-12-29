@@ -1,7 +1,7 @@
 import "@ui-sdk/web/drawer";
 
 export type DrawerType = "overlay" | "inline";
-export type DrawerPosition = "start" | "end" | "bottom";
+export type DrawerPosition = "start" | "end" | "bottom" | "top";
 export type DrawerSize = "small" | "medium" | "large" | "full";
 
 export function applyFluentDrawer(

@@ -1,6 +1,6 @@
 "use client";
 
-import type { AnchorHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { Button as UiButton, type ButtonProps as UiButtonProps } from "@ui-sdk/react/button";
 
 export type LinkAppearance = "default" | "subtle";
@@ -13,11 +13,21 @@ export interface LinkProps extends UiButtonProps {
   rel?: AnchorHTMLAttributes<HTMLAnchorElement>["rel"];
 }
 
-function extractDataAttrs(source: Record<string, unknown>): Record<`data-${string}`, unknown> {
-  const result: Record<`data-${string}`, unknown> = {};
+function omitButtonOnlyProps(source: Record<string, unknown>): Record<string, unknown> {
+  const excluded = new Set<string>([
+    "focusableWhenDisabled",
+    "pendingAnnouncement",
+    "onAction",
+    "render",
+    "className",
+    "children",
+    "disabled",
+    "aria-disabled",
+  ]);
+  const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(source)) {
-    if (key.startsWith("data-")) {
-      result[`data-${key.slice(5)}`] = value;
+    if (!excluded.has(key)) {
+      result[key] = value;
     }
   }
   return result;
@@ -32,29 +42,22 @@ export function Link({
   ...rest
 }: LinkProps) {
   if (href !== undefined) {
-    const { disabled, className, children, id, title } = rest;
-    const ariaLabel = rest["aria-label"];
-    const ariaDescribedBy = rest["aria-describedby"];
-    const ariaCurrent = rest["aria-current"];
-    const dataAttrs = extractDataAttrs(rest);
+    const { disabled, className, children } = rest;
+    const anchorAttrs = omitButtonOnlyProps(rest);
+    const resolvedChildren: ReactNode = typeof children === "function" ? undefined : children;
     return (
       <a
-        {...dataAttrs}
+        {...anchorAttrs}
         data-fluent="link"
         data-appearance={appearance}
         data-inline={inline ? "true" : undefined}
         href={disabled ? undefined : href}
         target={target}
         rel={rel}
-        id={id}
-        title={title}
-        aria-label={ariaLabel}
-        aria-describedby={ariaDescribedBy}
-        aria-current={ariaCurrent}
-        aria-disabled={disabled ? "true" : undefined}
+        aria-disabled={disabled ? "true" : rest["aria-disabled"]}
         className={typeof className === "function" ? undefined : className}
       >
-        {typeof children === "function" ? undefined : children}
+        {resolvedChildren}
       </a>
     );
   }

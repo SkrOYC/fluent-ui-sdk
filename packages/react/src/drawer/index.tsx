@@ -17,6 +17,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useId,
   useMemo,
   useState,
@@ -34,6 +35,46 @@ interface InlineDrawerContextValue {
   side: string;
   titleId: string;
   descriptionId: string;
+  hasTitle: boolean;
+  hasDescription: boolean;
+  registerTitle: () => () => void;
+  registerDescription: () => () => void;
+}
+
+function extractDialogAttrs(source: Record<string, unknown>): Record<string, unknown> {
+  const excluded = new Set([
+    "initialFocus",
+    "finalFocus",
+    "keepMounted",
+    "container",
+    "render",
+    "className",
+    "style",
+    "ref",
+    "children",
+    "size",
+    "separator",
+    "aria-labelledby",
+    "aria-describedby",
+  ]);
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(source)) {
+    if (excluded.has(key)) {
+      continue;
+    }
+    if (
+      key.startsWith("aria-") ||
+      key.startsWith("data-") ||
+      key === "id" ||
+      key === "title" ||
+      key === "role" ||
+      key === "lang" ||
+      key === "dir"
+    ) {
+      result[key] = value;
+    }
+  }
+  return result;
 }
 
 const InlineDrawerContext = createContext<InlineDrawerContextValue | null>(null);
@@ -51,6 +92,8 @@ export function Drawer({
   ...rest
 }: DrawerProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(rest.defaultOpen ?? false);
+  const [titleCount, setTitleCount] = useState(0);
+  const [descriptionCount, setDescriptionCount] = useState(0);
   const id = useId();
   const { open, onOpenChange } = rest;
   const resolvedOpen = open ?? uncontrolledOpen;
@@ -58,9 +101,6 @@ export function Drawer({
 
   const setOpen = useCallback(
     (next: boolean) => {
-      if (open === undefined) {
-        setUncontrolledOpen(next);
-      }
       let canceled = false;
       onOpenChange?.(next, {
         reason: "imperative",
@@ -72,9 +112,26 @@ export function Drawer({
           return canceled;
         },
       });
+      if (!canceled && open === undefined) {
+        setUncontrolledOpen(next);
+      }
     },
     [open, onOpenChange],
   );
+
+  const registerTitle = useCallback(() => {
+    setTitleCount((count) => count + 1);
+    return () => {
+      setTitleCount((count) => Math.max(0, count - 1));
+    };
+  }, []);
+
+  const registerDescription = useCallback(() => {
+    setDescriptionCount((count) => count + 1);
+    return () => {
+      setDescriptionCount((count) => Math.max(0, count - 1));
+    };
+  }, []);
 
   const inlineValue = useMemo<InlineDrawerContextValue>(
     () => ({
@@ -83,8 +140,21 @@ export function Drawer({
       side: resolvedSide,
       titleId: `${id}-title`,
       descriptionId: `${id}-description`,
+      hasTitle: titleCount > 0,
+      hasDescription: descriptionCount > 0,
+      registerTitle,
+      registerDescription,
     }),
-    [resolvedOpen, setOpen, resolvedSide, id],
+    [
+      resolvedOpen,
+      setOpen,
+      resolvedSide,
+      id,
+      titleCount,
+      descriptionCount,
+      registerTitle,
+      registerDescription,
+    ],
   );
 
   if (type === "inline") {
@@ -122,7 +192,9 @@ export function DrawerTrigger(props: DrawerTriggerProps) {
         className={typeof className === "string" ? className : undefined}
         onClick={(event: MouseEvent<HTMLButtonElement>) => {
           onClick?.(event);
-          inlineCtx.setOpen(!inlineCtx.open);
+          if (!event.defaultPrevented) {
+            inlineCtx.setOpen(!inlineCtx.open);
+          }
         }}
       >
         {typeof children === "function" ? null : children}
@@ -155,28 +227,24 @@ export function DrawerContent<Payload = unknown>({
 }: DrawerContentProps<Payload>) {
   const inlineCtx = useContext(InlineDrawerContext);
   if (inlineCtx) {
-    const {
-      initialFocus: _initialFocus,
-      finalFocus: _finalFocus,
-      keepMounted,
-      container: _container,
-      render: _render,
-      className,
-      style: _style,
-      children,
-      id,
-    } = rest;
+    const { keepMounted, className, children } = rest;
     if (!inlineCtx.open && !keepMounted) {
       return null;
     }
+    const dialogAttrs = extractDialogAttrs(rest);
     return (
       <dialog
+        {...dialogAttrs}
         open={inlineCtx.open}
         aria-modal="false"
-        aria-labelledby={inlineCtx.titleId}
-        aria-describedby={inlineCtx.descriptionId}
+        aria-labelledby={
+          rest["aria-labelledby"] ?? (inlineCtx.hasTitle ? inlineCtx.titleId : undefined)
+        }
+        aria-describedby={
+          rest["aria-describedby"] ??
+          (inlineCtx.hasDescription ? inlineCtx.descriptionId : undefined)
+        }
         hidden={!inlineCtx.open || undefined}
-        id={id}
         data-fluent="drawer-content"
         data-type="inline"
         data-side={inlineCtx.side}
@@ -207,6 +275,14 @@ export function DrawerHandle(props: DrawerHandleProps) {
 export type DrawerTitleProps = ComponentProps<typeof UiDrawerTitle>;
 export function DrawerTitle(props: DrawerTitleProps) {
   const inlineCtx = useContext(InlineDrawerContext);
+  const registerTitle = inlineCtx?.registerTitle;
+  useEffect(() => {
+    if (!registerTitle) {
+      return undefined;
+    }
+    return registerTitle();
+  }, [registerTitle]);
+
   if (inlineCtx) {
     const { render: _render, className, style: _style, children, ...headingProps } = props;
     return (
@@ -226,6 +302,14 @@ export function DrawerTitle(props: DrawerTitleProps) {
 export type DrawerDescriptionProps = ComponentProps<typeof UiDrawerDescription>;
 export function DrawerDescription(props: DrawerDescriptionProps) {
   const inlineCtx = useContext(InlineDrawerContext);
+  const registerDescription = inlineCtx?.registerDescription;
+  useEffect(() => {
+    if (!registerDescription) {
+      return undefined;
+    }
+    return registerDescription();
+  }, [registerDescription]);
+
   if (inlineCtx) {
     const { render: _render, className, style: _style, children, ...paragraphProps } = props;
     return (
@@ -255,7 +339,9 @@ export function DrawerClose(props: DrawerCloseProps) {
         className={typeof className === "string" ? className : undefined}
         onClick={(event: MouseEvent<HTMLButtonElement>) => {
           onClick?.(event);
-          inlineCtx.setOpen(false);
+          if (!event.defaultPrevented) {
+            inlineCtx.setOpen(false);
+          }
         }}
       >
         {typeof children === "function" ? null : children}
