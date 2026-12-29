@@ -183,7 +183,7 @@ importers:
         specifier: workspace:*
         version: link:../tokens
       '@ui-sdk/core':
-        specifier: ^0.1.0-beta.26
+        specifier: 0.1.0-beta.26
         version: 0.1.0-beta.26
 
   packages/svelte:

@@ -1,5 +1,5 @@
 // Generated from @fluentui/react-components by scripts/generate-themes.mjs.
-// Do not edit manually; run `pnpm --filter @fluent-ui-sdk/tokens build` to regenerate.
+// Do not edit manually; run `pnpm --filter @fluent-ui-sdk/tokens generate` to regenerate.
 
 export const webLightTheme = {
   borderRadius2XLarge: "12px",

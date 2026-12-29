@@ -303,7 +303,7 @@ async function main() {
     if (fullPath.endsWith(".d.ts")) {
       allDtsFiles.push(fullPath);
       const dts = fs.readFileSync(fullPath, "utf8");
-      if (dts.includes("Component<Record<string, unknown>>")) {
+      if (dts.includes("Component<Record<string, unknown>")) {
         buildErrors.push(
           `${path.relative(pkgRoot, fullPath)}: erased component props to Component<Record<string, unknown>>`,
         );
