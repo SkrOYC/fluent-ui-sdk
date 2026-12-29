@@ -1,6 +1,7 @@
 {
   "name": "fluent-ui-sdk",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@10.34.10",
   "engines": {
