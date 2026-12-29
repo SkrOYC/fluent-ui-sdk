@@ -1,4 +1,4 @@
-import { checkServer, mount } from "@ui-sdk/core/testing";
+import { checkServer, mount, partAttrs } from "@ui-sdk/core/testing";
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { messageBar, type MessageBarIntent, type MessageBarPoliteness } from "./index.js";
@@ -121,5 +121,17 @@ describe("messageBar primitive", () => {
         },
       ),
     );
+  });
+
+  it("preserves explicit politeness override when intent changes via sync", () => {
+    const inst = messageBar({ id: "mb-politeness", intent: "info", politeness: "assertive" });
+    try {
+      inst.setOptions({ id: "mb-politeness", intent: "success" });
+      const rootAttrs = partAttrs(inst.part("root"));
+      expect(rootAttrs["aria-live"]).toBe("assertive");
+      expect(rootAttrs["role"]).toBe("alert");
+    } finally {
+      inst.destroy();
+    }
   });
 });

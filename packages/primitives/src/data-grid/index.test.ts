@@ -169,4 +169,37 @@ describe("dataGrid primitive", () => {
       ),
     );
   });
+
+  it("dedupes and clamps initial selectedRows and guards sortable=false and atomic sort cancellation", () => {
+    const clamped = mount(
+      dataGrid,
+      { selectionMode: "single", defaultSelectedRows: ["r1", "r1", "r2"] },
+      MARKUP,
+    );
+    try {
+      expect(clamped.state.selectedRows).toEqual(["r1"]);
+      expect(clamped.api.sortBy("name")).toBe(false);
+      expect(clamped.state.sortColumn).toBe("");
+    } finally {
+      clamped.unmount();
+    }
+
+    const cancelled = mount(
+      dataGrid,
+      {
+        sortable: true,
+        onSortColumnChange: (_col, details) => {
+          details.cancel();
+        },
+      },
+      MARKUP,
+    );
+    try {
+      expect(cancelled.api.sortBy("name")).toBe(false);
+      expect(cancelled.state.sortColumn).toBe("");
+      expect(cancelled.state.sortDirection).toBe("none");
+    } finally {
+      cancelled.unmount();
+    }
+  });
 });

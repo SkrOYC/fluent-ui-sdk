@@ -102,4 +102,16 @@ describe("persona primitive", () => {
       view.unmount();
     }
   });
+
+  it("provides fallback aria-label on presence slot when presence is undefined", () => {
+    const view = mount(persona, {}, MARKUP);
+    try {
+      const presence = view.part("presence");
+      expect(presence?.getAttribute("role")).toBe("img");
+      expect(presence?.getAttribute("aria-label")).toBe("Unknown");
+      expect(presence?.getAttribute("data-status")).toBe("unknown");
+    } finally {
+      view.unmount();
+    }
+  });
 });

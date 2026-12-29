@@ -154,7 +154,7 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     line-height: var(--lineHeightBase300);
-    z-index: 1000;
+    z-index: var(--fluent-z-dropdown);
   }
 
   [data-fluent="dropdown-list"] {

@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--colorBackgroundOverlay);
-    z-index: 1000000;
+    z-index: var(--fluent-z-overlay);
   }
 
   dialog[data-fluent="drawer-content"] {

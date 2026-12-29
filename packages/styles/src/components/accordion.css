@@ -56,7 +56,10 @@
     transition: transform var(--durationFaster) var(--curveEasyEase);
   }
 
-  [dir="rtl"] [data-fluent="accordion-trigger"]::before {
+  [dir="rtl"]
+    [data-fluent="accordion-trigger"]:not([aria-expanded="true"]):not([data-open]):not(
+      [data-state="open"]
+    )::before {
     transform: rotate(180deg);
   }
 

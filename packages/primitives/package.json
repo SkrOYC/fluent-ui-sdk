@@ -39,6 +39,10 @@
       "types": "./dist/data-grid/index.d.ts",
       "default": "./dist/data-grid/index.js"
     },
+    "./inline-drawer": {
+      "types": "./dist/inline-drawer/index.d.ts",
+      "default": "./dist/inline-drawer/index.js"
+    },
     "./persona": {
       "types": "./dist/persona/index.d.ts",
       "default": "./dist/persona/index.js"

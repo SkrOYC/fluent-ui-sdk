@@ -46,6 +46,7 @@ export const messageBar = definePrimitive({
       intent,
       layout,
       shape,
+      politenessOverride: options.politeness,
       politeness: resolvePoliteness(intent, options.politeness),
       dismissed: options.dismissed ?? options.defaultDismissed ?? false,
     };
@@ -55,14 +56,18 @@ export const messageBar = definePrimitive({
       intent: MessageBarIntent;
       layout: MessageBarLayout;
       shape: MessageBarShape;
+      politenessOverride: MessageBarPoliteness | undefined;
       politeness: MessageBarPoliteness;
       dismissed: boolean;
     }> = {};
     if (options.intent !== undefined) {
       next.intent = options.intent;
-      next.politeness = resolvePoliteness(options.intent, options.politeness);
-    } else if (options.politeness !== undefined) {
+    }
+    if (options.politeness !== undefined) {
+      next.politenessOverride = options.politeness;
       next.politeness = options.politeness;
+    } else if (options.intent !== undefined) {
+      next.politeness = resolvePoliteness(options.intent);
     }
     if (options.layout !== undefined) {
       next.layout = options.layout;
@@ -94,16 +99,19 @@ export const messageBar = definePrimitive({
   },
   slots: (slot) => ({
     root: slot({
-      attrs: (state) => ({
-        role: state.politeness === "assertive" ? "alert" : "status",
-        "aria-live": state.politeness,
-        "data-fluent": "message-bar",
-        "data-intent": state.intent,
-        "data-layout": state.layout,
-        "data-shape": state.shape,
-        "data-dismissed": state.dismissed ? "" : undefined,
-        hidden: state.dismissed ? "" : undefined,
-      }),
+      attrs: (state) => {
+        const effectivePoliteness = state.politenessOverride ?? state.politeness;
+        return {
+          role: effectivePoliteness === "assertive" ? "alert" : "status",
+          "aria-live": effectivePoliteness,
+          "data-fluent": "message-bar",
+          "data-intent": state.intent,
+          "data-layout": state.layout,
+          "data-shape": state.shape,
+          "data-dismissed": state.dismissed ? "" : undefined,
+          hidden: state.dismissed ? "" : undefined,
+        };
+      },
     }),
     body: slot({
       attrs: () => ({}),

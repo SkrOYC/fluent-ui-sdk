@@ -1,5 +1,6 @@
 @layer fluent {
-  .fluent-tree {
+  .fluent-tree,
+  [data-fluent="tree"] {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -11,14 +12,16 @@
     --fluent-tree-indent: 24px;
   }
 
-  .fluent-tree[data-size="small"] {
+  .fluent-tree[data-size="small"],
+  [data-fluent="tree"][data-size="small"] {
     font-size: var(--fontSizeBase200);
     line-height: var(--lineHeightBase200);
     --fluent-tree-item-height: 24px;
     --fluent-tree-indent: 16px;
   }
 
-  .fluent-tree-item {
+  .fluent-tree-item,
+  [data-fluent="tree-item"] {
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
@@ -26,31 +29,38 @@
     border-radius: var(--borderRadiusMedium);
   }
 
-  .fluent-tree-item > .fluent-tree-item-row {
+  .fluent-tree-item > .fluent-tree-item-row,
+  [data-fluent="tree-item"] > [data-fluent="tree-item-row"] {
     grid-column: 1 / -1;
     border-radius: var(--borderRadiusMedium);
   }
 
-  .fluent-tree-item > .fluent-tree-item-indicator {
+  .fluent-tree-item > .fluent-tree-item-indicator,
+  [data-fluent="tree-item"] > [data-fluent="tree-item-indicator"] {
     grid-column: 1;
     grid-row: 1;
   }
 
-  .fluent-tree-item > .fluent-tree-item-label {
+  .fluent-tree-item > .fluent-tree-item-label,
+  [data-fluent="tree-item"] > [data-fluent="tree-item-label"] {
     grid-column: 2;
     grid-row: 1;
   }
 
-  .fluent-tree-item:not(:has(> .fluent-tree-item-indicator)) > .fluent-tree-item-label {
+  .fluent-tree-item:not(:has(> .fluent-tree-item-indicator)) > .fluent-tree-item-label,
+  [data-fluent="tree-item"]:not(:has(> [data-fluent="tree-item-indicator"]))
+    > [data-fluent="tree-item-label"] {
     grid-column: 1 / -1;
   }
 
-  .fluent-tree-item > .fluent-tree-group {
+  .fluent-tree-item > .fluent-tree-group,
+  [data-fluent="tree-item"] > [data-fluent="tree-group"] {
     grid-column: 1 / -1;
     grid-row: 2;
   }
 
-  .fluent-tree-item-label {
+  .fluent-tree-item-label,
+  [data-fluent="tree-item-label"] {
     display: inline-flex;
     align-items: center;
     gap: var(--spacingHorizontalXS);
@@ -64,32 +74,42 @@
       color var(--durationUltraFast) var(--curveEasyEase);
   }
 
-  .fluent-tree[data-appearance="subtle"] .fluent-tree-item:hover > .fluent-tree-item-label {
+  .fluent-tree[data-appearance="subtle"] .fluent-tree-item:hover > .fluent-tree-item-label,
+  [data-fluent="tree"][data-appearance="subtle"]
+    [data-fluent="tree-item"]:hover
+    > [data-fluent="tree-item-label"] {
     background-color: var(--colorSubtleBackgroundHover);
     color: var(--colorNeutralForeground2Hover);
   }
 
-  .fluent-tree[data-appearance="subtle-alpha"] .fluent-tree-item:hover > .fluent-tree-item-label {
+  .fluent-tree[data-appearance="subtle-alpha"] .fluent-tree-item:hover > .fluent-tree-item-label,
+  [data-fluent="tree"][data-appearance="subtle-alpha"]
+    [data-fluent="tree-item"]:hover
+    > [data-fluent="tree-item-label"] {
     background-color: var(--colorSubtleBackgroundLightAlphaHover);
   }
 
-  .fluent-tree-item[data-selected] > .fluent-tree-item-label {
+  .fluent-tree-item[data-selected] > .fluent-tree-item-label,
+  [data-fluent="tree-item"][data-selected] > [data-fluent="tree-item-label"] {
     background-color: var(--colorSubtleBackgroundSelected);
     color: var(--colorNeutralForeground2Selected);
     font-weight: var(--fontWeightSemibold);
   }
 
-  .fluent-tree-item:focus-visible {
+  .fluent-tree-item:focus-visible,
+  [data-fluent="tree-item"]:focus-visible {
     outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
     outline-offset: -2px;
   }
 
-  .fluent-tree-item[data-disabled] {
+  .fluent-tree-item[data-disabled],
+  [data-fluent="tree-item"][data-disabled] {
     color: var(--colorNeutralForegroundDisabled);
     cursor: not-allowed;
   }
 
-  .fluent-tree-item-indicator {
+  .fluent-tree-item-indicator,
+  [data-fluent="tree-item-indicator"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -100,7 +120,8 @@
     transition: transform var(--durationFast) var(--curveEasyEase);
   }
 
-  .fluent-tree-item-indicator:empty::before {
+  .fluent-tree-item-indicator:empty::before,
+  [data-fluent="tree-item-indicator"]:empty::before {
     content: "";
     display: inline-block;
     width: 12px;
@@ -112,14 +133,23 @@
     mask-position: center;
   }
 
-  [dir="rtl"] .fluent-tree-item-indicator:empty::before {
+  [dir="rtl"] .fluent-tree-item-indicator:empty::before,
+  [dir="rtl"] [data-fluent="tree-item-indicator"]:empty::before {
     transform: rotate(180deg);
   }
 
   .fluent-tree-item[data-expanded] > .fluent-tree-item-indicator,
   .fluent-tree-item[aria-expanded="true"] > .fluent-tree-item-indicator,
   .fluent-tree-item[data-expanded] > .fluent-tree-item-label > .fluent-tree-item-indicator,
-  .fluent-tree-item[aria-expanded="true"] > .fluent-tree-item-label > .fluent-tree-item-indicator {
+  .fluent-tree-item[aria-expanded="true"] > .fluent-tree-item-label > .fluent-tree-item-indicator,
+  [data-fluent="tree-item"][data-expanded] > [data-fluent="tree-item-indicator"],
+  [data-fluent="tree-item"][aria-expanded="true"] > [data-fluent="tree-item-indicator"],
+  [data-fluent="tree-item"][data-expanded]
+    > [data-fluent="tree-item-label"]
+    > [data-fluent="tree-item-indicator"],
+  [data-fluent="tree-item"][aria-expanded="true"]
+    > [data-fluent="tree-item-label"]
+    > [data-fluent="tree-item-indicator"] {
     transform: rotate(90deg);
   }
 
@@ -132,11 +162,22 @@
   [dir="rtl"]
     .fluent-tree-item[aria-expanded="true"]
     > .fluent-tree-item-label
-    > .fluent-tree-item-indicator {
+    > .fluent-tree-item-indicator,
+  [dir="rtl"] [data-fluent="tree-item"][data-expanded] > [data-fluent="tree-item-indicator"],
+  [dir="rtl"] [data-fluent="tree-item"][aria-expanded="true"] > [data-fluent="tree-item-indicator"],
+  [dir="rtl"]
+    [data-fluent="tree-item"][data-expanded]
+    > [data-fluent="tree-item-label"]
+    > [data-fluent="tree-item-indicator"],
+  [dir="rtl"]
+    [data-fluent="tree-item"][aria-expanded="true"]
+    > [data-fluent="tree-item-label"]
+    > [data-fluent="tree-item-indicator"] {
     transform: rotate(-90deg);
   }
 
-  .fluent-tree-item-checkbox {
+  .fluent-tree-item-checkbox,
+  [data-fluent="tree-item-checkbox"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -148,7 +189,8 @@
     background-color: var(--colorNeutralBackground1);
   }
 
-  .fluent-tree-group {
+  .fluent-tree-group,
+  [data-fluent="tree-group"] {
     display: flex;
     flex-direction: column;
     gap: 0;

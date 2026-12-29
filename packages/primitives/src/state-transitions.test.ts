@@ -43,7 +43,7 @@ describe("Formal state-transition tables for stateful custom primitives", () => 
     }
   });
 
-  it("overflow satisfies deterministic hide, show, pinned-visibility, and reset transitions", () => {
+  it("overflow satisfies deterministic hide, show, pinned-rejection, and reset transitions", () => {
     const markup = `
       <root>
         <item value="a">A</item>
@@ -62,10 +62,11 @@ describe("Formal state-transition tables for stateful custom primitives", () => 
       }> = [
         { op: () => view.api.hideItem("a"), expected: ["a"], hasOverflow: true },
         { op: () => view.api.hideItem("a"), expected: ["a"], hasOverflow: true },
-        { op: () => view.api.hideItem("pinned"), expected: ["a", "pinned"], hasOverflow: true },
-        { op: () => view.api.hideItem("b"), expected: ["a", "pinned", "b"], hasOverflow: true },
-        { op: () => view.api.showItem("a"), expected: ["pinned", "b"], hasOverflow: true },
-        { op: () => view.api.showItem("unknown"), expected: ["pinned", "b"], hasOverflow: true },
+        { op: () => view.api.hideItem("pinned"), expected: ["a"], hasOverflow: true },
+        { op: () => view.api.hideItem("unknown"), expected: ["a"], hasOverflow: true },
+        { op: () => view.api.hideItem("b"), expected: ["a", "b"], hasOverflow: true },
+        { op: () => view.api.showItem("a"), expected: ["b"], hasOverflow: true },
+        { op: () => view.api.showItem("unknown"), expected: ["b"], hasOverflow: true },
         { op: () => view.api.reset(), expected: [], hasOverflow: false },
       ];
 
@@ -73,7 +74,7 @@ describe("Formal state-transition tables for stateful custom primitives", () => 
         step.op();
         expect(view.state.overflowingIds).toEqual(step.expected);
         expect(view.root.hasAttribute("data-has-overflow")).toBe(step.hasOverflow);
-        // Pinned items must never become hidden or marked data-overflowing even if in overflowingIds
+        expect(view.root.getAttribute("data-overflow-count")).toBe(String(step.expected.length));
         const pinnedEl = view.root.querySelector('[data-pinned=""]');
         expect(pinnedEl?.hasAttribute("hidden")).toBe(false);
         expect(pinnedEl?.hasAttribute("data-overflowing")).toBe(false);
@@ -105,7 +106,6 @@ describe("Formal state-transition tables for stateful custom primitives", () => 
       markup,
     );
     try {
-      // Sort cycle: none -> ascending -> descending -> ascending (switching column resets to ascending)
       multiView.api.sortBy("name");
       expect(multiView.state.sortColumn).toBe("name");
       expect(multiView.state.sortDirection).toBe("ascending");
@@ -117,7 +117,6 @@ describe("Formal state-transition tables for stateful custom primitives", () => 
       expect(multiView.state.sortColumn).toBe("role");
       expect(multiView.state.sortDirection).toBe("ascending");
 
-      // Multiselect toggle transitions
       multiView.api.toggleRow("r1");
       multiView.api.toggleRow("r2");
       expect(multiView.state.selectedRows).toEqual(["r1", "r2"]);

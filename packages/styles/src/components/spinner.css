@@ -23,17 +23,6 @@
     color: var(--colorNeutralForeground1);
   }
 
-  [data-fluent-theme="high-contrast"] [data-fluent="spinner"],
-  [data-fluent="spinner"][data-fluent-theme="high-contrast"] {
-    --fluent-spinner-track-color: transparent;
-  }
-
-  @media (forced-colors: active) {
-    [data-fluent="spinner"] {
-      --fluent-spinner-track-color: transparent;
-    }
-  }
-
   [data-fluent="spinner"][data-label-position="before"] {
     flex-direction: row-reverse;
   }
@@ -56,6 +45,20 @@
     );
     --fluent-spinner-tail-color: var(--colorNeutralForegroundOnBrand);
     color: var(--colorNeutralForegroundOnBrand);
+  }
+
+  [data-fluent-theme="high-contrast"] [data-fluent="spinner"],
+  [data-fluent="spinner"][data-fluent-theme="high-contrast"],
+  [data-fluent-theme="high-contrast"] [data-fluent="spinner"][data-appearance="inverted"],
+  [data-fluent="spinner"][data-fluent-theme="high-contrast"][data-appearance="inverted"] {
+    --fluent-spinner-track-color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    [data-fluent="spinner"],
+    [data-fluent="spinner"][data-appearance="inverted"] {
+      --fluent-spinner-track-color: transparent;
+    }
   }
 
   /* Sizes */

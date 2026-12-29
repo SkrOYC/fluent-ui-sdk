@@ -51,6 +51,13 @@ function parseIdListAttribute(attribute: string | null): readonly string[] | und
     .filter(Boolean);
 }
 
+function sanitizeNonNegative(value: number | undefined, fallback: number): number {
+  if (value === undefined || !Number.isFinite(value)) {
+    return fallback;
+  }
+  return Math.max(0, value);
+}
+
 function dedupeIds(ids: readonly string[]): readonly string[] {
   const seen = new Set<string>();
   const result: string[] = [];
@@ -67,8 +74,12 @@ function sameIdSet(a: readonly string[], b: readonly string[]): boolean {
   if (a.length !== b.length) {
     return false;
   }
-  for (let i = 0; i < a.length; i += 1) {
-    if (a[i] !== b[i]) {
+  const setA = new Set(a);
+  if (setA.size !== b.length) {
+    return false;
+  }
+  for (const id of b) {
+    if (!setA.has(id)) {
       return false;
     }
   }
@@ -80,6 +91,13 @@ interface MeasuredOverflowItem {
   index: number;
   priority: number;
   pinned: boolean;
+  groupId: string | undefined;
+  size: number;
+}
+
+interface MeasuredOverflowDivider {
+  el: HTMLElement;
+  groupId: string | undefined;
   size: number;
 }
 
@@ -114,6 +132,8 @@ export function computeOverflowingIds(
 
   const activeIds = new Set<string>();
   const items: MeasuredOverflowItem[] = [];
+  const groupItemCounts = new Map<string, number>();
+
   for (let index = 0; index < itemEls.length; index += 1) {
     const itemEl = itemEls[index];
     if (!itemEl) {
@@ -131,7 +151,11 @@ export function computeOverflowingIds(
     const priorityRaw = itemEl.getAttribute("data-priority");
     const priority = priorityRaw !== null ? Number.parseFloat(priorityRaw) || 0 : 0;
     const pinned = itemEl.hasAttribute("data-pinned");
-    items.push({ id, index, priority, pinned, size });
+    const groupId = itemEl.getAttribute("data-group-id") ?? undefined;
+    if (groupId) {
+      groupItemCounts.set(groupId, (groupItemCounts.get(groupId) ?? 0) + 1);
+    }
+    items.push({ id, index, priority, pinned, groupId, size });
   }
 
   // Prune stale cached sizes for items that are no longer mounted.
@@ -155,20 +179,30 @@ export function computeOverflowingIds(
     : 0;
 
   const dividerEls = queryOwnedElements(root, '[data-fluent="overflow-divider"]');
+  const dividers: MeasuredOverflowDivider[] = [];
   let dividerTotal = 0;
   for (const dividerEl of dividerEls) {
-    dividerTotal += isVertical ? dividerEl.offsetHeight : dividerEl.offsetWidth;
+    const dSize = isVertical ? dividerEl.offsetHeight : dividerEl.offsetWidth;
+    dividerTotal += dSize;
+    dividers.push({
+      el: dividerEl,
+      groupId: dividerEl.getAttribute("data-group-id") ?? undefined,
+      size: dSize,
+    });
   }
 
-  const childCount = items.length + dividerEls.length;
+  const childCount = items.length + dividers.length;
   const totalGaps = Math.max(0, childCount - 1) * gap;
   const itemsOnlySize = items.reduce((sum, item) => sum + item.size, 0);
   const totalContentSize = itemsOnlySize + dividerTotal + totalGaps;
-  if (totalContentSize <= Math.max(0, containerSize - state.padding)) {
+  const padding = sanitizeNonNegative(state.padding, 10);
+  const minimumVisible = sanitizeNonNegative(state.minimumVisible, 0);
+
+  if (totalContentSize <= Math.max(0, containerSize - padding)) {
     return [];
   }
 
-  const available = Math.max(0, containerSize - state.padding - triggerReserve - dividerTotal);
+  const available = Math.max(0, containerSize - padding - triggerReserve - dividerTotal);
   const candidates = items
     .filter((item) => !item.pinned && item.id !== "")
     .toSorted((a, b) => {
@@ -179,16 +213,32 @@ export function computeOverflowingIds(
     });
 
   const hiddenIds = new Set<string>();
+  const hiddenByGroup = new Map<string, number>();
   let visibleCount = items.length;
+  let visibleDividers = dividers.length;
   let usedSize = itemsOnlySize + totalGaps;
 
   for (const candidate of candidates) {
-    if (usedSize <= available || visibleCount <= state.minimumVisible) {
+    if (usedSize <= available || visibleCount <= minimumVisible) {
       break;
     }
     hiddenIds.add(candidate.id);
     visibleCount -= 1;
-    usedSize -= candidate.size + (visibleCount + dividerEls.length > 0 ? gap : 0);
+    usedSize -= candidate.size + (visibleCount + visibleDividers > 0 ? gap : 0);
+
+    // If all items in candidate's group are now hidden, reclaim any divider bound to that group.
+    if (candidate.groupId) {
+      const nextHidden = (hiddenByGroup.get(candidate.groupId) ?? 0) + 1;
+      hiddenByGroup.set(candidate.groupId, nextHidden);
+      if (nextHidden === groupItemCounts.get(candidate.groupId)) {
+        for (const div of dividers) {
+          if (div.groupId === candidate.groupId) {
+            visibleDividers = Math.max(0, visibleDividers - 1);
+            usedSize -= div.size + (visibleCount + visibleDividers > 0 ? gap : 0);
+          }
+        }
+      }
+    }
   }
 
   return items.filter((item) => hiddenIds.has(item.id)).map((item) => item.id);
@@ -210,8 +260,8 @@ export const overflow = definePrimitive({
   state: (options: OverflowOptions): OverflowState => ({
     overflowAxis: options.overflowAxis ?? "horizontal",
     overflowDirection: options.overflowDirection ?? "end",
-    minimumVisible: Math.max(0, options.minimumVisible ?? 0),
-    padding: Math.max(0, options.padding ?? 10),
+    minimumVisible: sanitizeNonNegative(options.minimumVisible, 0),
+    padding: sanitizeNonNegative(options.padding, 10),
     overflowingIds: dedupeIds(options.overflowingIds ?? options.defaultOverflowingIds ?? []),
     label: options.label ?? "Overflow container",
   }),
@@ -223,10 +273,10 @@ export const overflow = definePrimitive({
     if (options.overflowDirection !== undefined) {
       next.overflowDirection = options.overflowDirection;
     }
-    if (options.minimumVisible !== undefined) {
+    if (options.minimumVisible !== undefined && Number.isFinite(options.minimumVisible)) {
       next.minimumVisible = Math.max(0, options.minimumVisible);
     }
-    if (options.padding !== undefined) {
+    if (options.padding !== undefined && Number.isFinite(options.padding)) {
       next.padding = Math.max(0, options.padding);
     }
     if (options.overflowingIds !== undefined) {
@@ -239,9 +289,33 @@ export const overflow = definePrimitive({
   },
   api: (context) => {
     const change = createChange(context);
+    let mountedRoot: HTMLElement | null = null;
+
+    const getHideableItemIds = (): Set<string> | null => {
+      if (!mountedRoot) {
+        return null;
+      }
+      const itemEls = queryOwnedElements(mountedRoot, '[data-fluent="overflow-item"]');
+      if (itemEls.length === 0) {
+        return null;
+      }
+      const hideable = new Set<string>();
+      for (const el of itemEls) {
+        if (el.hasAttribute("data-pinned")) {
+          continue;
+        }
+        const itemId = el.getAttribute("data-part-key") ?? el.getAttribute("data-value") ?? "";
+        if (itemId) {
+          hideable.add(itemId);
+        }
+      }
+      return hideable;
+    };
 
     const setOverflowing = (ids: readonly string[], event?: Event): boolean => {
-      const normalized = dedupeIds(ids);
+      const hideable = getHideableItemIds();
+      const filtered = hideable ? ids.filter((id) => hideable.has(id)) : ids;
+      const normalized = dedupeIds(filtered);
       return change("overflowingIds", normalized, {
         reason: "set-overflowing",
         event,
@@ -250,6 +324,10 @@ export const overflow = definePrimitive({
 
     const hideItem = (id: string, event?: Event): boolean => {
       if (!id) {
+        return false;
+      }
+      const hideable = getHideableItemIds();
+      if (hideable && !hideable.has(id)) {
         return false;
       }
       const current = context.store.get().overflowingIds;
@@ -295,6 +373,9 @@ export const overflow = definePrimitive({
       hideItem,
       showItem,
       reset,
+      bindRoot: (el: HTMLElement | null) => {
+        mountedRoot = el;
+      },
     };
   },
   slots: (slot) => ({
@@ -308,8 +389,11 @@ export const overflow = definePrimitive({
         "data-overflow-count": String(state.overflowingIds.length),
       }),
       bind(el, { api, store }) {
+        api.bindRoot(el);
         if (typeof ResizeObserver === "undefined") {
-          return () => {};
+          return () => {
+            api.bindRoot(null);
+          };
         }
         const cachedSizes = new Map<string, number>();
         const measure = () => {
@@ -323,11 +407,17 @@ export const overflow = definePrimitive({
         resizeObserver.observe(el);
         const mutationObserver =
           typeof MutationObserver !== "undefined" ? new MutationObserver(measure) : null;
-        mutationObserver?.observe(el, { childList: true, subtree: true });
+        mutationObserver?.observe(el, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["data-pinned", "data-priority", "data-group-id", "data-value"],
+        });
         measure();
         return () => {
           resizeObserver.disconnect();
           mutationObserver?.disconnect();
+          api.bindRoot(null);
         };
       },
     }),

@@ -82,4 +82,37 @@ describe("breadcrumb primitive", () => {
       view.unmount();
     }
   });
+
+  it("moves focus with ArrowRight/ArrowLeft/Home/End when focusMode is arrow (LTR and RTL)", () => {
+    const multiMarkup = `
+      <root>
+        <list>
+          <item><button>Home</button></item>
+          <divider>/</divider>
+          <item><button>Docs</button></item>
+          <divider>/</divider>
+          <item><button current="true">API</button></item>
+        </list>
+      </root>
+    `;
+    const view = mount(breadcrumb, { focusMode: "arrow" }, multiMarkup);
+    try {
+      const buttons = Array.from(
+        view.root.querySelectorAll<HTMLElement>('[data-fluent="breadcrumb-button"]'),
+      );
+      buttons[0]?.focus();
+      view.root.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+      expect(document.activeElement).toBe(buttons[1]);
+      view.root.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+      expect(document.activeElement).toBe(buttons[2]);
+      view.root.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+      expect(document.activeElement).toBe(buttons[0]);
+
+      view.root.setAttribute("dir", "rtl");
+      view.root.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+      expect(document.activeElement).toBe(buttons[1]);
+    } finally {
+      view.unmount();
+    }
+  });
 });

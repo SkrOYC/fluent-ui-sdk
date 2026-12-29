@@ -1,7 +1,7 @@
 @layer fluent {
   [data-fluent="toast-region"] {
     position: fixed;
-    z-index: 1000000;
+    z-index: var(--fluent-z-toast);
     display: flex;
     flex-direction: column;
     gap: var(--spacingVerticalS);
