@@ -2,7 +2,13 @@
   "name": "@fluent-ui-sdk/solid",
   "version": "0.1.0",
   "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     "./button": {
       "types": "./dist/button/index.d.ts",
@@ -232,6 +238,7 @@
     "@ui-sdk/solid": "0.1.0-beta.26"
   },
   "devDependencies": {
+    "@fluent-ui-sdk/test-utils": "workspace:*",
     "@solidjs/compiler": "2.0.5",
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.6",

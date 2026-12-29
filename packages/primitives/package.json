@@ -2,7 +2,13 @@
   "name": "@fluent-ui-sdk/primitives",
   "version": "0.1.0",
   "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     "./message-bar": {
       "types": "./dist/message-bar/index.d.ts",
@@ -40,5 +46,8 @@
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.26"
+  },
+  "devDependencies": {
+    "@fluent-ui-sdk/test-utils": "workspace:*"
   }
 }

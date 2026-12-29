@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, fireEvent } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/core/agent";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 import {
   Dropdown,
   DropdownLabel,

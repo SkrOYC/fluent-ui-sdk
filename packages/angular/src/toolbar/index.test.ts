@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { Toolbar, ToolbarButton, ToolbarDivider, ToolbarGroup } from "../../dist/toolbar/index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

@@ -11,11 +11,8 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../../dist/drawer/index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver = class {

@@ -9,7 +9,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "../../dist/accordion/index.js";
-import { asInstance, asInstances } from "../../test/dom.js";
+import { asInstance, asInstances } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

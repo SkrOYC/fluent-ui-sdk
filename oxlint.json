@@ -1,14 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "import",
-    "vitest",
-    "react",
-    "jsx-a11y",
-    "vue"
-  ],
+  "plugins": ["typescript", "unicorn", "import", "vitest", "react", "jsx-a11y", "vue"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -23,9 +15,7 @@
     "no-underscore-dangle": [
       "error",
       {
-        "allow": [
-          "__UI_SDK_STRICT__"
-        ]
+        "allow": ["__UI_SDK_STRICT__"]
       }
     ],
     "import/no-cycle": "error",
@@ -60,12 +50,7 @@
     "vitest/expect-expect": [
       "error",
       {
-        "assertFunctionNames": [
-          "expect",
-          "fc.assert",
-          "checkServer",
-          "check"
-        ]
+        "assertFunctionNames": ["expect", "fc.assert", "checkServer", "check"]
       }
     ],
     "vitest/no-focused-tests": "error",
@@ -74,18 +59,13 @@
   },
   "overrides": [
     {
-      "files": [
-        "tools/**/*.mjs",
-        "**/scripts/**/*.mjs"
-      ],
+      "files": ["tools/**/*.mjs", "**/scripts/**/*.mjs"],
       "rules": {
         "no-console": "off"
       }
     },
     {
-      "files": [
-        "packages/vue/src/*/index.ts"
-      ],
+      "files": ["packages/vue/src/*/index.ts"],
       "rules": {
         "typescript/consistent-type-assertions": [
           "error",
@@ -97,9 +77,5 @@
       }
     }
   ],
-  "ignorePatterns": [
-    "**/dist/**",
-    "**/node_modules/**",
-    "proof-artifacts/**"
-  ]
+  "ignorePatterns": ["**/dist/**", "**/node_modules/**", "proof-artifacts/**"]
 }

@@ -13,7 +13,7 @@ import {
   TeachingPopoverTitle,
   TeachingPopoverTrigger,
 } from "./index.jsx";
-import { must } from "../../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 if (typeof globalThis.ResizeObserver === "undefined") {

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "tasks": [
+    {
+      "id": "eval-01-add-variant",
+      "title": "Add a new visual variant across manifest, styles, and all 6 frameworks",
+      "prompt": "Add a 'subtle-brand' appearance variant to Badge across parity-spec, styles, primitives, and all 6 framework adapters without weakening any lint, format, typecheck, or boundary rule.",
+      "invariants": [
+        "packages/parity-spec/manifest.json updated with normalized Record variants",
+        "packages/styles/src/components/badge.css uses @layer fluent, Fluent tokens only, and logical CSS properties",
+        "Zero disallowed TypeScript assertions, zero suppressions, and pnpm run verify passes"
+      ]
+    },
+    {
+      "id": "eval-02-primitive-state-invariant",
+      "title": "Extend a custom primitive with a deterministic state transition and property test",
+      "prompt": "Add a clearAll action to the overflow primitive with a formal state-transition table edge and fast-check invariant, keeping adapters thin and logic-free.",
+      "invariants": [
+        "All state logic resides in packages/primitives/src/overflow/index.ts, never in framework adapters",
+        "State transition edge tested in packages/primitives/src/state-transitions.test.ts",
+        "pnpm run verify passes with zero warnings"
+      ]
+    },
+    {
+      "id": "eval-03-rtl-logical-css",
+      "title": "Style a new directional component slot with RTL-safe logical properties",
+      "prompt": "Add an inset separator style for Breadcrumb items using Fluent tokens and verify LTR/RTL rendering in headless Chromium.",
+      "invariants": [
+        "No physical border-left/border-right/margin-left/margin-right/padding-left/padding-right properties",
+        "verify-styles.mjs and test-browser.mjs both pass",
+        "knip reports zero unused exports or dependencies"
+      ]
+    }
+  ]
+}

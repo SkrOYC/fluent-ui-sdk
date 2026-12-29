@@ -10,9 +10,6 @@ import {
   type ButtonSize,
 } from "./button/index.js";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 describe("@fluent-ui-sdk/web SSR & property invariants", () => {

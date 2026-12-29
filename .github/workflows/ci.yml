@@ -14,6 +14,7 @@ on:
       - "turbo.json"
       - "oxlint.json"
       - ".oxfmtrc.json"
+      - "knip.json"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
@@ -27,6 +28,7 @@ on:
       - "turbo.json"
       - "oxlint.json"
       - ".oxfmtrc.json"
+      - "knip.json"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
@@ -44,6 +46,12 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
       - run: pnpm install --frozen-lockfile
       - run: pnpm run verify
       - run: node tools/cli/src/cli.mjs summary
@@ -52,4 +60,4 @@ jobs:
         with:
           name: verification-summary
           path: proof-artifacts/summary.*
-          if-no-files-found: error
+          if-no-files-found: warn

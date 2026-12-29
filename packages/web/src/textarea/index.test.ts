@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createAgent } from "@ui-sdk/core/agent";
 import { applyFluentTextarea } from "./index.js";
-import { must } from "../../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
 describe("@fluent-ui-sdk/web Textarea", () => {
   it("registers ui-textarea, applies Fluent attributes, and responds to agent setValue", async () => {

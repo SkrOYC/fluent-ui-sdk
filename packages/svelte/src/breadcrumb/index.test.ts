@@ -1,7 +1,7 @@
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import BreadcrumbFixture from "../../test/breadcrumb/BreadcrumbFixture.svelte";
-import { must } from "../../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

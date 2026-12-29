@@ -5,5 +5,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    isolate: false,
+    setupFiles: ["@fluent-ui-sdk/test-utils/setup"],
   },
 });

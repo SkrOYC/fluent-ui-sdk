@@ -5,6 +5,7 @@ const PKG_DIR = resolve(import.meta.dirname, "..");
 const SRC_DIR = join(PKG_DIR, "src");
 const COMP_DIR = join(SRC_DIR, "components");
 const TOKENS_CSS = resolve(PKG_DIR, "../tokens/dist/tokens.css");
+const MANIFEST_JSON = resolve(PKG_DIR, "../parity-spec/manifest.json");
 
 const RUNTIME_UI_SDK_VARS = new Set([
   "--slider-indicator-start",
@@ -12,6 +13,9 @@ const RUNTIME_UI_SDK_VARS = new Set([
   "--slider-thumb-position",
   "--color-picker-color",
 ]);
+
+const PHYSICAL_DIRECTIONAL_RE =
+  /\b(?:border-left(?:-color|-width|-style)?|border-right(?:-color|-width|-style)?|margin-left|margin-right|padding-left|padding-right)\s*:/;
 
 const errors = [];
 
@@ -45,6 +49,9 @@ if (!existsSync(TOKENS_CSS)) {
 
 const tokensCss = readFileSync(TOKENS_CSS, "utf8");
 const definedTokens = new Set([...tokensCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
+
+const manifest = JSON.parse(readFileSync(MANIFEST_JSON, "utf8"));
+const componentIds = new Set([...manifest.components.map((c) => c.id), "radio"]);
 
 const pkgJson = JSON.parse(readFileSync(join(PKG_DIR, "package.json"), "utf8"));
 const pkgExports = pkgJson.exports ?? {};
@@ -91,6 +98,26 @@ for (const fileName of componentFiles) {
     errors.push(`package.json: missing or mismatched export "${expectedExport}"`);
   }
 
+  const cleanedCss = stripCommentsAndStrings(css);
+  const physMatch = cleanedCss.match(PHYSICAL_DIRECTIONAL_RE);
+  if (physMatch) {
+    errors.push(
+      `src/components/${fileName}: physical directional CSS property "${physMatch[0].trim()}" is disallowed; use RTL-safe logical properties (*-inline-start / *-inline-end).`,
+    );
+  }
+
+  for (const fluentMatch of css.matchAll(/\[data-fluent=["']([a-z0-9-]+)["']\]/g)) {
+    const attrVal = fluentMatch[1];
+    const matchesKnown = [...componentIds].some(
+      (id) => attrVal === id || attrVal.startsWith(`${id}-`),
+    );
+    if (!matchesKnown) {
+      errors.push(
+        `src/components/${fileName}: orphaned [data-fluent="${attrVal}"] selector does not map to any component id in packages/parity-spec/manifest.json.`,
+      );
+    }
+  }
+
   const localDefs = new Set([...css.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
   for (const match of css.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)) {
     const token = match[1];
@@ -119,5 +146,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Verified ${componentFiles.length} component stylesheets + base.css + all.css against ${definedTokens.size} Fluent tokens (0 errors).`,
+  `Verified ${componentFiles.length} component stylesheets + base.css + all.css against ${definedTokens.size} Fluent tokens, logical RTL properties, and manifest selectors (0 errors).`,
 );

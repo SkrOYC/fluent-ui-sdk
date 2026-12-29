@@ -2,7 +2,13 @@
   "name": "@fluent-ui-sdk/vue",
   "version": "0.1.0",
   "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     "./button": {
       "types": "./dist/button/index.d.ts",
@@ -189,6 +195,7 @@
     "@ui-sdk/vue": "0.1.0-beta.26"
   },
   "devDependencies": {
+    "@fluent-ui-sdk/test-utils": "workspace:*",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/user-event": "^14.6.1",
     "@testing-library/vue": "^8.1.0",

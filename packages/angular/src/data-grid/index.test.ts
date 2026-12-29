@@ -10,7 +10,7 @@ import {
   DataGridHeaderCell,
   DataGridRow,
 } from "../../dist/data-grid/index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

@@ -38,8 +38,8 @@
 
   [data-fluent="input"][data-slot="input"][data-appearance="underline"] {
     border-top-color: transparent;
-    border-right-color: transparent;
-    border-left-color: transparent;
+    border-inline-end-color: transparent;
+    border-inline-start-color: transparent;
     border-radius: var(--borderRadiusNone, 0px);
     background-color: var(--colorTransparentBackground);
   }

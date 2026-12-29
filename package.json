@@ -3,35 +3,40 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "packageManager": "pnpm@10.34.10",
-  "engines": {
-    "node": ">=22.0.0",
-    "pnpm": ">=10.0.0"
-  },
   "scripts": {
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "test:browser": "node tools/cli/src/test-browser.mjs",
+    "eval:check": "node tools/evals/grade.mjs",
     "lint:oxlint": "oxlint --config oxlint.json --type-aware --deny-warnings packages tools",
-    "lint:boundaries": "node tools/cli/src/check-boundaries.mjs",
-    "lint": "pnpm run lint:oxlint && pnpm run lint:boundaries",
+    "lint:boundaries": "node tools/cli/src/check-boundaries.mjs && node --test tools/cli/src/check-boundaries.test.mjs",
+    "lint:deadcode": "knip",
+    "lint": "pnpm run lint:oxlint && pnpm run lint:boundaries && pnpm run lint:deadcode",
     "parity": "node tools/cli/src/check-parity.mjs",
     "verify": "node tools/cli/src/cli.mjs verify",
     "prove": "node tools/cli/src/cli.mjs prove",
-    "format": "oxfmt --write packages tools types",
-    "format:check": "oxfmt --check packages tools types"
+    "format": "oxfmt --write packages tools types package.json tsconfig.base.json oxlint.json .oxfmtrc.json turbo.json knip.json .github/workflows/ci.yml",
+    "format:check": "oxfmt --check packages tools types package.json tsconfig.base.json oxlint.json .oxfmtrc.json turbo.json knip.json .github/workflows/ci.yml"
   },
   "devDependencies": {
     "@fluentui/react-components": "9.75.3",
     "@ui-sdk/core": "0.1.0-beta.26",
     "fast-check": "5.0.1",
     "jsdom": "31.3.0",
+    "knip": "6.59.0",
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
+    "playwright-core": "1.66.1",
     "turbo": "2.11.17",
     "typescript": "6.0.3",
     "vite": "8.4.6",
     "vitest": "5.1.2"
-  }
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.34.10"
 }

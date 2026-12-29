@@ -13,9 +13,6 @@ import {
 } from "./message-bar/index.js";
 import { ToggleButton } from "./toggle-button/index.js";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 afterEach(cleanup);

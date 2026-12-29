@@ -145,6 +145,8 @@ if (command === "verify") {
   run("pnpm run format:check");
   run("pnpm run parity");
   run("pnpm run test");
+  run("pnpm run test:browser");
+  run("pnpm run eval:check");
   console.log("\nAll verification gates passed.");
   process.exit(0);
 }

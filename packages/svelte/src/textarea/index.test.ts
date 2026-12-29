@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { render, fireEvent, cleanup } from "@testing-library/svelte";
 import { createAgent } from "@ui-sdk/core/agent";
 import TextareaFixture from "../../test/textarea/TextareaFixture.svelte";
-import { must } from "../../test/dom.js";
+import { must } from "@fluent-ui-sdk/test-utils/dom";
 
 afterEach(cleanup);
 

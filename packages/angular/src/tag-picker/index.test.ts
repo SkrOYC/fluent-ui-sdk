@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { describe, expect, it } from "vitest";
 import { TagPicker, TagPickerControl } from "../../dist/tag-picker/index.js";
-import { asInstance } from "../../test/dom.js";
+import { asInstance } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

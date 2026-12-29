@@ -19,7 +19,7 @@ export interface ParityComponentSpec {
   primitiveEntry?: string;
   cssFile?: string;
   status: ParityStatus;
-  variants?: string[] | Record<string, Array<string | number>>;
+  variants: Record<string, Array<string | number>>;
   agent: AgentExpectation;
   ssr: boolean;
 }
@@ -110,21 +110,9 @@ function parseAgentMode(val: unknown, ctx: string): AgentMode {
   throw new Error(`Invalid parity manifest: invalid agent mode at ${ctx}`);
 }
 
-function parseVariants(
-  val: unknown,
-  ctx: string,
-): string[] | Record<string, Array<string | number>> | undefined {
-  if (val === undefined) {
-    return undefined;
-  }
-  if (Array.isArray(val)) {
-    if (!val.every((item): item is string => typeof item === "string")) {
-      throw new Error(`Invalid parity manifest: expected string[] at ${ctx}.variants`);
-    }
-    return val;
-  }
+function parseVariants(val: unknown, ctx: string): Record<string, Array<string | number>> {
   if (!isRecord(val)) {
-    throw new Error(`Invalid parity manifest: expected variants array or object at ${ctx}`);
+    throw new Error(`Invalid parity manifest: expected variants record object at ${ctx}.variants`);
   }
   const result: Record<string, Array<string | number>> = {};
   for (const [k, v] of Object.entries(val)) {
@@ -159,6 +147,7 @@ function parseComponentSpec(raw: unknown, index: number): ParityComponentSpec {
     tier: parseTier(raw["tier"], ctx),
     strategy: parseStrategy(raw["strategy"], ctx),
     status: parseStatus(raw["status"], ctx),
+    variants: parseVariants(raw["variants"], ctx),
     agent: {
       supported: expectBoolean(agentRaw, "supported", `${ctx}.agent`),
       mode: parseAgentMode(agentRaw["mode"], `${ctx}.agent`),
@@ -177,10 +166,6 @@ function parseComponentSpec(raw: unknown, index: number): ParityComponentSpec {
   const cssFile = expectOptionalString(raw, "cssFile", ctx);
   if (cssFile !== undefined) {
     spec.cssFile = cssFile;
-  }
-  const variants = parseVariants(raw["variants"], ctx);
-  if (variants !== undefined) {
-    spec.variants = variants;
   }
 
   return spec;

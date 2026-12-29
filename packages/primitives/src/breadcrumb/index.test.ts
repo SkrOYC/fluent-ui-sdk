@@ -4,9 +4,6 @@ import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { breadcrumb, type BreadcrumbFocusMode, type BreadcrumbSize } from "./index.js";
 
-declare global {
-  var __UI_SDK_STRICT__: boolean | undefined;
-}
 globalThis.__UI_SDK_STRICT__ = true;
 
 const MARKUP = `

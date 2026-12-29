@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { createAgent } from "@ui-sdk/core/agent";
 import { afterEach, describe, expect, it } from "vitest";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../../dist/tabs/index.js";
-import { asInstance, asInstances } from "../../test/dom.js";
+import { asInstance, asInstances } from "@fluent-ui-sdk/test-utils/dom";
 
 globalThis.__UI_SDK_STRICT__ = true;
 

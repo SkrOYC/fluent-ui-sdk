@@ -64,18 +64,18 @@
   }
 
   [data-fluent="drawer-content"][data-separator="true"] {
-    border-right: 1px solid var(--colorNeutralStroke1);
+    border-inline-end: 1px solid var(--colorNeutralStroke1);
   }
 
   [data-fluent="drawer-content"][data-side="right"][data-separator="true"],
   [data-fluent="drawer-content"][data-side="end"][data-separator="true"] {
-    border-right: none;
-    border-left: 1px solid var(--colorNeutralStroke1);
+    border-inline-end: none;
+    border-inline-start: 1px solid var(--colorNeutralStroke1);
   }
 
   [data-fluent="drawer-content"][data-side="bottom"][data-separator="true"] {
-    border-right: none;
-    border-left: none;
+    border-inline-end: none;
+    border-inline-start: none;
     border-top: 1px solid var(--colorNeutralStroke1);
   }
 
